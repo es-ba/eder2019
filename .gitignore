@@ -40,7 +40,7 @@ package-lock.json
 /client
 !/client/css
 !/client/img
-/server
+/server/*
 /client/client.d.ts
 /client/client.js
 /client/client.js.map
