@@ -1,0 +1,50 @@
+{
+  "name": "eder2019",
+  "description": "Encuesta Demográfica Retrospectiva (EDER)",
+  "version": "0.1.0",
+  "private": true,
+  "author": "Codenautas <codenautas@googlegroups.com>",
+  "license": "MIT",
+  "main": "server/server-eder.js",
+  "files": [
+    "client",
+    "install",
+    "server",
+    "unlogged"
+  ],
+  "dependencies": {
+    "yazl": "~2.5.1",
+    "backend-plus": "~0.29.14",
+    "consistencias": "~0.4.3",
+    "guijarro": "~0.2.15",
+    "meta-enc": "~0.4.1",
+    "operativos": "~0.5.0",
+    "procesamiento": "~0.4.3",
+    "sql-tools": "~0.0.14",
+    "varcal": "~0.4.2"
+  },
+  "devDependencies": {
+    "@types/mocha": "~5.2.6",
+    "@types/yazl": "~2.4.1",
+    "discrepances": "~0.2.4",
+    "pg-triggers": "~0.2.3",
+    "types.d.ts": "~0.4.0"
+  },
+  "engines": {
+    "node": ">= 8.0.0"
+  },
+  "scripts": {
+    "prepublish": "npm run build",
+    "build": "(tsc -p tsconfig-client.json || echo \"continue w/error\") && (tsc -p tsconfig-tests.json || echo \"continue w/error\") && (tsc -p tsconfig-server.json  || echo \"continue w/error\")",
+    "test": "mocha --reporter spec --bail --check-leaks test/",
+    "start": "node server/server-eder.js"
+  },
+  "qa-control": {
+    "package-version": "0.3.0",
+    "coverage": 90,
+    "run-in": "server",
+    "stability": "extending",
+    "type": "app",
+    "ecmaVersion": 6
+  }
+}
