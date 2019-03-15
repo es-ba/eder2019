@@ -69,7 +69,7 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
     postConfig(){
         super.postConfig();
         var be=this;
-        return be.inTransaction(null,function(client:pg.Client){
+        /*return be.inTransaction(null,function(client:pg.Client){
             return Promise.all([
                 client.query(`
                     SELECT jsonb_object_agg(r.rol,jsonb_build_object('superuser',r.superuser,'puede',(
@@ -110,7 +110,7 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
                 console.dir(be.permisosRolSoloTrue,{depth:9});
                 console.dir(be.permisosSuperuser,{depth:9});
             });
-        });
+        });*/
     }
     configStaticConfig(){
         super.configStaticConfig();
@@ -123,7 +123,8 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
         ])
     }
     getContext(req:Request):Context{
-        var be = this;
+        return super.getContext(req);
+        /*var be = this;
         var fatherContext = super.getContext(req);
         if(fatherContext.user){
             if(be.permisosRol[req.user.rol].superuser){
@@ -132,11 +133,11 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
                 return {puede: be.permisosRol[req.user.rol].puede, ...fatherContext}
             }
         }
-        return {puede:{}, ...fatherContext};
+        return {puede:{}, ...fatherContext};*/
     }
     getMenu(){
         let menu:MenuDefinition = {menu:[
-            {menuType:'menu', name:'ingresar', menuContent:[
+            /*{menuType:'menu', name:'ingresar', menuContent:[
                 {menuType:'table'             , name:'supervision'        , label:'supervisión'              },
                 {menuType:'ingresarFormulario', name:'cargar_enc'         , label:'relevamiento'             },
                 // {menuType:'table'             , name:'hoja_ruta_paradores', label:'hoja de ruta de paradores'},
@@ -148,10 +149,10 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
                 {menuType:'table', name:'tabla_datos'  },
                 {menuType:'table', name:'diccionario'  , label:'diccionarios' },
                 // {menuType:'proc' , name:'gen_varcal'   , label:'regenerar', proc:'calculadas_generar'},
-            ]},
-            {menuType:'mapa', name:'mapa'},
+            ]},*/
+            //{menuType:'mapa', name:'mapa'},
             {menuType:'menu', name:'configurar', menuContent:[
-                {menuType:'menu', name:'carto', label:'recorridos y cartografía', menuContent:[
+                /*{menuType:'menu', name:'carto', label:'recorridos y cartografía', menuContent:[
                     {menuType:'table', name:'comunas'},
                     {menuType:'table', name:'barrios'},
                     {menuType:'table', name:'recorridos'},
@@ -160,36 +161,37 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
                     {menuType:'table', name:'lugares'},
                     {menuType:'table', name:'tipos_lugar'},
                     {menuType:'table', name:'parametros'},
-                ]},
+                ]},*/
                 {menuType:'menu', name:'metadatos', menuContent:[
                     {menuType:'table', name:'operativos'},
+                    {menuType:'proc', name:'generate_tabledef', proc:'generate/tabledef', label:'generar tablas'  },
                     {menuType:'table', name:'formularios' , table:'casilleros_principales'},
                     {menuType:'table', name:'plano'       , table:'casilleros'},
                     {menuType:'table', name:'tipoc'       , label:'tipos de celdas'},
                     {menuType:'table', name:'tipoc_tipoc' , label:'inclusiones de celdas'},
                 ]},
             ]},
-            {menuType:'menu', name:'materiales', menuContent:[
+            /*{menuType:'menu', name:'materiales', menuContent:[
                 {menuType:'table', name:'adjuntos'           },
                 {menuType:'table', name:'categorias_adjuntos', label:'categorías'},
                 {menuType:'table', name:'adjunto_categoria'  , label:'adjunto-categoría'},
-            ]},
-            {menuType:'menu', name:'usuarios', menuContent:[
+            ]},*/
+            /*{menuType:'menu', name:'usuarios', menuContent:[
                 {menuType:'table', name:'usuarios'},
                 {menuType:'table', name:'roles'},
                 {menuType:'table', name:'permisos'},
                 {menuType:'table', name:'roles_permisos'},
                 {menuType:'table', name:'estados'},
                 {menuType:'table', name:'estados_roles'},
-            ]}
+            ]}*/
         ]}
         return <procesamiento.MenuDefinition>menu;
     }
     prepareGetTables(){
         var be=this;
         super.prepareGetTables();
-        this.getTableDefinition={
-        }
+        /*this.getTableDefinition={
+        }*/
     }
   }
 }

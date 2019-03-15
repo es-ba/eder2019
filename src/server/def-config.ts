@@ -6,7 +6,7 @@ server:
 db:
   motor: postgresql
   host: localhost
-  database: eder_db
+  database: eder2019_db
   schema: eder
   user: eder_user
   search_path: 
