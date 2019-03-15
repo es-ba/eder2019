@@ -1,6 +1,6 @@
 "use strict";
 
-import { emergeAppEder } from "./app-repsic";
+import { emergeAppEder } from "./app-eder";
 import { emergeAppMetaEnc, emergeAppRelEnc, emergeAppOperativos, AppBackend} from "meta-enc";
 import { emergeAppProcesamiento, emergeAppDatosExt, emergeAppConsistencias, emergeAppVarCal, Consistencia} from "procesamiento";
 

@@ -3,7 +3,7 @@ import {html} from "js-to-html";
 import * as myOwn from "myOwn";
 import * as TypedControls from "typed-controls";
 
-var savesClientRepsic={
+var savesClientEder={
     validateDepot:formStructure.FormManager.prototype.validateDepot
 }
 formStructure.SurveyManager.prototype.saveSurvey = function saveSurvey(){
@@ -45,7 +45,7 @@ formStructure.FormManager.prototype.validateDepot = function validateDepot(){
         },this)
         this.variablesAdaptadas=true;
     }
-    savesClientRepsic.validateDepot.call(this);
+    savesClientEder.validateDepot.call(this);
 }
 
 
