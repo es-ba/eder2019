@@ -1,0 +1,42 @@
+"use strict";
+                
+import {TableDefinition, TableContext} from "backend-plus";
+export function annios_hijos(context:TableContext):TableDefinition {
+    var admin=context.user.rol==='admin';
+    return {
+    "name": "annios_hijos",
+    "fields": [
+        {
+            "name": "eder01910a",
+            "typeName": "bigint"
+        },
+        {
+            "name": "eder01910b",
+            "typeName": "bigint"
+        },
+        {
+            "name": "eder01910_7",
+            "typeName": "bigint"
+        }
+    ],
+    "primaryKey": [
+        "id_caso",
+        "hogar",
+        "p0",
+        "hijo",
+        "10a"
+    ],
+    "detailTables": [],
+    "foreignKeys": [
+        {
+            "references": "hijos",
+            "fields": [
+                "id_caso",
+                "hogar",
+                "p0",
+                "hijo"
+            ]
+        }
+    ]
+};
+}
