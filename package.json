@@ -14,11 +14,12 @@
   ],
   "dependencies": {
     "yazl": "~2.5.1",
-    "backend-plus": "~0.29.16",
+    "backend-plus": "~0.29.18",
     "consistencias": "~0.4.3",
     "guijarro": "~0.2.15",
-    "meta-enc": "~0.5.0",
+    "meta-enc": "~0.5.1",
     "operativos": "~0.5.2",
+    "pg-promise-strict": "~1.0.4",
     "procesamiento": "~0.4.3",
     "sql-tools": "~0.0.14",
     "varcal": "~0.5.0"
