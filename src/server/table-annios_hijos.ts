@@ -7,16 +7,39 @@ export function annios_hijos(context:TableContext):TableDefinition {
     "name": "annios_hijos",
     "fields": [
         {
-            "name": "eder01910a",
-            "typeName": "bigint"
+            "name": "id_caso",
+            "typeName": "text",
+            "nullable": false
+        },
+        {
+            "name": "hogar",
+            "typeName": "bigint",
+            "nullable": false
+        },
+        {
+            "name": "p0",
+            "typeName": "bigint",
+            "nullable": false
+        },
+        {
+            "name": "hijo",
+            "typeName": "bigint",
+            "nullable": false
+        },
+        {
+            "name": "annio_h",
+            "typeName": "bigint",
+            "nullable": false
         },
         {
             "name": "eder01910b",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         },
         {
             "name": "eder01910_7",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         }
     ],
     "primaryKey": [
@@ -24,7 +47,7 @@ export function annios_hijos(context:TableContext):TableDefinition {
         "hogar",
         "p0",
         "hijo",
-        "10a"
+        "annio_h"
     ],
     "detailTables": [],
     "foreignKeys": [

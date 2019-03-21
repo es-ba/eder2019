@@ -7,40 +7,64 @@ export function hijos(context:TableContext):TableDefinition {
     "name": "hijos",
     "fields": [
         {
+            "name": "id_caso",
+            "typeName": "text",
+            "nullable": false
+        },
+        {
+            "name": "hogar",
+            "typeName": "bigint",
+            "nullable": false
+        },
+        {
+            "name": "p0",
+            "typeName": "bigint",
+            "nullable": false
+        },
+        {
             "name": "hijo",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": false
         },
         {
             "name": "eder01910_2a",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         },
         {
             "name": "eder01910_2b",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         },
         {
             "name": "eder01910_3",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         },
         {
             "name": "eder01910_4",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         },
         {
             "name": "eder01910_5",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         },
         {
             "name": "eder01910_6",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         },
         {
             "name": "eder0192_esp",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         },
         {
             "name": "h_hijos",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         }
     ],
     "primaryKey": [

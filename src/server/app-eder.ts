@@ -13,6 +13,17 @@ import { NextFunction } from "express-serve-static-core";
 import "./types-eder";
 import {defConfig} from "./def-config"
 
+import {tem} from "./table-tem";
+import {hogares} from "./table-hogares";
+import {personas} from "./table-personas";
+import {conyuges} from "./table-conyuges";
+import {hijos} from "./table-hijos";
+import {visitas_hogar} from "./table-visitas_hogar";
+import {visitas_personas} from "./table-visitas_personas";
+import {annios_personas} from "./table-annios_personas";
+import {annios_conyuges} from "./table-annios_conyuges";
+import {annios_hijos} from "./table-annios_hijos";
+
 interface Context extends procesamiento.Context{
   puede:object
   superuser?:true
@@ -190,8 +201,19 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
     prepareGetTables(){
         var be=this;
         super.prepareGetTables();
-        /*this.getTableDefinition={
-        }*/
+        this.getTableDefinition={
+            ...this.getTableDefinition
+            tem,
+            hogares,
+            personas,
+            conyuges,
+            hijos,
+            visitas_hogar,
+            visitas_personas,
+            annios_personas,
+            annios_personas,
+            annios_hijos
+        }
     }
   }
 }

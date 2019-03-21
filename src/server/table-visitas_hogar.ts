@@ -7,16 +7,29 @@ export function visitas_hogar(context:TableContext):TableDefinition {
     "name": "visitas_hogar",
     "fields": [
         {
+            "name": "id_caso",
+            "typeName": "text",
+            "nullable": false
+        },
+        {
+            "name": "hogar",
+            "typeName": "bigint",
+            "nullable": false
+        },
+        {
             "name": "visita",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": false
         },
         {
             "name": "visita_fecha",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         },
         {
             "name": "visita_hora",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         }
     ],
     "primaryKey": [

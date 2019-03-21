@@ -7,120 +7,154 @@ export function hogares(context:TableContext):TableDefinition {
     "name": "hogares",
     "fields": [
         {
+            "name": "id_caso",
+            "typeName": "text",
+            "nullable": false
+        },
+        {
             "name": "hogar",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": false
         },
         {
             "name": "entrea",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         },
         {
             "name": "respond",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         },
         {
             "name": "nombrer",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         },
         {
             "name": "f_realiz_o",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         },
         {
             "name": "v1",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         },
         {
             "name": "total_h",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         },
         {
             "name": "vh",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         },
         {
             "name": "f1_f1_1",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         },
         {
             "name": "f1_f1_2",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         },
         {
             "name": "f1_f1_3",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         },
         {
             "name": "cho_m",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         },
         {
             "name": "total_m",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         },
         {
             "name": "m_selec",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         },
         {
             "name": "t1_a",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         },
         {
             "name": "razon",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         },
         {
             "name": "razon_1",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         },
         {
             "name": "razon_2",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         },
         {
             "name": "razon_3",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         },
         {
             "name": "razon_4",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         },
         {
             "name": "razon_5",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         },
         {
             "name": "razon_6",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         },
         {
             "name": "esp6_4",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         },
         {
             "name": "razon_7",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         },
         {
             "name": "razon_8",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         },
         {
             "name": "razon_9",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         },
         {
             "name": "telefono_fijo",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         },
         {
             "name": "telefono_movil",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         },
         {
             "name": "s1a1_obs",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         }
     ],
     "primaryKey": [

@@ -7,20 +7,39 @@ export function conyuges(context:TableContext):TableDefinition {
     "name": "conyuges",
     "fields": [
         {
+            "name": "id_caso",
+            "typeName": "text",
+            "nullable": false
+        },
+        {
+            "name": "hogar",
+            "typeName": "bigint",
+            "nullable": false
+        },
+        {
+            "name": "p0",
+            "typeName": "bigint",
+            "nullable": false
+        },
+        {
             "name": "conyuge",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": false
         },
         {
             "name": "eder0198_2a",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         },
         {
             "name": "eder0198_2b",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         },
         {
             "name": "t_cony",
-            "typeName": "bigint"
+            "typeName": "bigint",
+            "nullable": true
         }
     ],
     "primaryKey": [
