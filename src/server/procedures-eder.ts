@@ -17,11 +17,97 @@ var VarCal=require('varcal');
 
 var discrepances = require('discrepances');
 
-const pkPersonas = [{fieldName:'operativo'}, {fieldName:'id_caso'}, {fieldName:'p0'}];
-const fkPersonas = [{target:'operativo', source:'operativo'}, {target:'id_caso', source:'id_caso'}];
-const pkGrupoPersonas = [{fieldName:'operativo'},{fieldName:'id_caso'}];
-const formPrincipal = 'F:F1';
 const OPERATIVO = 'eder2019';
+
+/*Definición PKs*/
+const pkTem = [
+    {fieldName:'operativo'},
+    {fieldName:'id_caso'}
+];
+const pkHogares = [
+    {fieldName:'operativo'},
+    {fieldName:'id_caso'},
+    {fieldName:'hogar'}
+];
+const pkPersonas = [
+    {fieldName:'operativo'},
+    {fieldName:'id_caso'},
+    {fieldName:'hogar'},
+    {fieldName:'p0'}
+];
+const pkConyuges = [
+    {fieldName:'operativo'},
+    {fieldName:'id_caso'},
+    {fieldName:'hogar'},
+    {fieldName:'p0'},
+    {fieldName:'conyuge'}
+];
+const pkHijos = [
+    {fieldName:'operativo'},
+    {fieldName:'id_caso'},
+    {fieldName:'hogar'},
+    {fieldName:'p0'},
+    {fieldName:'hijo'}
+];
+const pkVisitasHogar = [
+    {fieldName:'operativo'},
+    {fieldName:'id_caso'},
+    {fieldName:'hogar'},
+    {fieldName:'visita'}
+];
+const pkVisitasPersonas = [
+    {fieldName:'operativo'},
+    {fieldName:'id_caso'},
+    {fieldName:'hogar'},
+    {fieldName:'p0'},
+    {fieldName:'visita_p'},
+];
+const pkAnniosPersonas = [
+    {fieldName:'operativo'},
+    {fieldName:'id_caso'},
+    {fieldName:'hogar'},
+    {fieldName:'p0'},
+    {fieldName:'annio_v'}
+];
+const pkAnniosConyuges = [
+    {fieldName:'operativo'},
+    {fieldName:'id_caso'},
+    {fieldName:'hogar'},
+    {fieldName:'p0'},
+    {fieldName:'conyuge'},
+    {fieldName:'annio_c'}
+];
+const pkAnniosHijos = [
+    {fieldName:'operativo'},
+    {fieldName:'id_caso'},
+    {fieldName:'hogar'},
+    {fieldName:'p0'},
+    {fieldName:'hijo'},
+    {fieldName:'annio_h'}
+];
+/* Fin Definición PKs*/
+const formPrincipal = 'F:CHo-S';
+
+const fkHogares = [
+    {target:'operativo', source:'operativo'}, 
+    {target:'id_caso', source:'id_caso'}
+];
+/*const fkPersonas = [{target:'operativo', source:'operativo'}, {target:'id_caso', source:'id_caso'}, {target:'id_caso', source:'id_caso'}];
+
+var struct_personas={
+    tableName:'personas',
+    pkFields:pkPersonas,
+    childTables:[],
+};
+
+var struct_grupo_personas={
+    tableName:'grupo_personas',
+    pkFields:pkGrupoPersonas,
+    childTables:[
+        changing(struct_personas,{fkFields: fkPersonas})
+    ]
+};*/
+
 const estructuraParaGenerar={
     aliases:{
         padre: {
@@ -59,20 +145,6 @@ const estructuraParaGenerar={
     }
 }
 // estructuraParaGenerar.tables.personas.laMadreEs=estructuraParaGenerar.tables.grupo_personas;
-
-var struct_personas={
-    tableName:'personas',
-    pkFields:pkPersonas,
-    childTables:[],
-};
-
-var struct_grupo_personas={
-    tableName:'grupo_personas',
-    pkFields:pkGrupoPersonas,
-    childTables:[
-        changing(struct_personas,{fkFields: fkPersonas})
-    ]
-};
 
 export const ProceduresEder : ProcedureDef[] = [
     {

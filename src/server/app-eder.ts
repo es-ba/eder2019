@@ -211,7 +211,7 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
             visitas_hogar,
             visitas_personas,
             annios_personas,
-            annios_personas,
+            annios_conyuges,
             annios_hijos
         }
     }
