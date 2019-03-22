@@ -7,6 +7,11 @@ export function hijos(context:TableContext):TableDefinition {
     "name": "hijos",
     "fields": [
         {
+            "name": "operativo",
+            "typeName": "text",
+            "nullable": false
+        },
+        {
             "name": "id_caso",
             "typeName": "text",
             "nullable": false
@@ -68,6 +73,7 @@ export function hijos(context:TableContext):TableDefinition {
         }
     ],
     "primaryKey": [
+        "operativo",
         "id_caso",
         "hogar",
         "p0",
@@ -77,6 +83,7 @@ export function hijos(context:TableContext):TableDefinition {
         {
             "table": "annios_hijos",
             "fields": [
+                "operativo",
                 "id_caso",
                 "hogar",
                 "p0",
@@ -89,6 +96,7 @@ export function hijos(context:TableContext):TableDefinition {
         {
             "references": "personas",
             "fields": [
+                "operativo",
                 "id_caso",
                 "hogar",
                 "p0"

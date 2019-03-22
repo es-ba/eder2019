@@ -7,18 +7,26 @@ export function tem(context:TableContext):TableDefinition {
     "name": "tem",
     "fields": [
         {
+            "name": "operativo",
+            "typeName": "text",
+            "visible": false,
+            "nullable": false
+        },
+        {
             "name": "id_caso",
             "typeName": "text",
             "nullable": false
         }
     ],
     "primaryKey": [
+        "operativo",
         "id_caso"
     ],
     "detailTables": [
         {
             "table": "hogares",
             "fields": [
+                "operativo",
                 "id_caso"
             ],
             "abr": "h"

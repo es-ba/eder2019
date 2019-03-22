@@ -7,6 +7,11 @@ export function hogares(context:TableContext):TableDefinition {
     "name": "hogares",
     "fields": [
         {
+            "name": "operativo",
+            "typeName": "text",
+            "nullable": false
+        },
+        {
             "name": "id_caso",
             "typeName": "text",
             "nullable": false
@@ -158,6 +163,7 @@ export function hogares(context:TableContext):TableDefinition {
         }
     ],
     "primaryKey": [
+        "operativo",
         "id_caso",
         "hogar"
     ],
@@ -165,6 +171,7 @@ export function hogares(context:TableContext):TableDefinition {
         {
             "table": "personas",
             "fields": [
+                "operativo",
                 "id_caso",
                 "hogar"
             ],
@@ -173,6 +180,7 @@ export function hogares(context:TableContext):TableDefinition {
         {
             "table": "visitas_hogar",
             "fields": [
+                "operativo",
                 "id_caso",
                 "hogar"
             ],
@@ -183,6 +191,7 @@ export function hogares(context:TableContext):TableDefinition {
         {
             "references": "tem",
             "fields": [
+                "operativo",
                 "id_caso"
             ]
         }

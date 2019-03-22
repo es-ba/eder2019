@@ -7,6 +7,11 @@ export function visitas_personas(context:TableContext):TableDefinition {
     "name": "visitas_personas",
     "fields": [
         {
+            "name": "operativo",
+            "typeName": "text",
+            "nullable": false
+        },
+        {
             "name": "id_caso",
             "typeName": "text",
             "nullable": false
@@ -43,6 +48,7 @@ export function visitas_personas(context:TableContext):TableDefinition {
         }
     ],
     "primaryKey": [
+        "operativo",
         "id_caso",
         "hogar",
         "p0",
@@ -53,6 +59,7 @@ export function visitas_personas(context:TableContext):TableDefinition {
         {
             "references": "personas",
             "fields": [
+                "operativo",
                 "id_caso",
                 "hogar",
                 "p0"

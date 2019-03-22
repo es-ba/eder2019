@@ -19,7 +19,18 @@ var discrepances = require('discrepances');
 
 const OPERATIVO = 'eder2019';
 
-/*Definición PKs*/
+/*Definición de structs */
+import {tem} from "./table-tem";
+import {hogares} from "./table-hogares";
+import {personas} from "./table-personas";
+import {conyuges} from "./table-conyuges";
+import {hijos} from "./table-hijos";
+import {visitas_hogar} from "./table-visitas_hogar";
+import {visitas_personas} from "./table-visitas_personas";
+import {annios_personas} from "./table-annios_personas";
+import {annios_conyuges} from "./table-annios_conyuges";
+import {annios_hijos} from "./table-annios_hijos";
+
 const pkTem = [
     {fieldName:'operativo'},
     {fieldName:'id_caso'}

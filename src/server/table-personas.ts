@@ -7,6 +7,11 @@ export function personas(context:TableContext):TableDefinition {
     "name": "personas",
     "fields": [
         {
+            "name": "operativo",
+            "typeName": "text",
+            "nullable": false
+        },
+        {
             "name": "id_caso",
             "typeName": "text",
             "nullable": false
@@ -448,6 +453,7 @@ export function personas(context:TableContext):TableDefinition {
         }
     ],
     "primaryKey": [
+        "operativo",
         "id_caso",
         "hogar",
         "p0"
@@ -456,6 +462,7 @@ export function personas(context:TableContext):TableDefinition {
         {
             "table": "conyuges",
             "fields": [
+                "operativo",
                 "id_caso",
                 "hogar",
                 "p0"
@@ -465,6 +472,7 @@ export function personas(context:TableContext):TableDefinition {
         {
             "table": "hijos",
             "fields": [
+                "operativo",
                 "id_caso",
                 "hogar",
                 "p0"
@@ -474,6 +482,7 @@ export function personas(context:TableContext):TableDefinition {
         {
             "table": "visitas_personas",
             "fields": [
+                "operativo",
                 "id_caso",
                 "hogar",
                 "p0"
@@ -483,6 +492,7 @@ export function personas(context:TableContext):TableDefinition {
         {
             "table": "annios_personas",
             "fields": [
+                "operativo",
                 "id_caso",
                 "hogar",
                 "p0"
@@ -494,6 +504,7 @@ export function personas(context:TableContext):TableDefinition {
         {
             "references": "hogares",
             "fields": [
+                "operativo",
                 "id_caso",
                 "hogar"
             ]

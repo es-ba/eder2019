@@ -7,6 +7,11 @@ export function annios_personas(context:TableContext):TableDefinition {
     "name": "annios_personas",
     "fields": [
         {
+            "name": "operativo",
+            "typeName": "text",
+            "nullable": false
+        },
+        {
             "name": "id_caso",
             "typeName": "text",
             "nullable": false
@@ -22,7 +27,7 @@ export function annios_personas(context:TableContext):TableDefinition {
             "nullable": false
         },
         {
-            "name": "annio_v",
+            "name": "annio_p",
             "typeName": "bigint",
             "nullable": false
         },
@@ -323,16 +328,18 @@ export function annios_personas(context:TableContext):TableDefinition {
         }
     ],
     "primaryKey": [
+        "operativo",
         "id_caso",
         "hogar",
         "p0",
-        "annio_v"
+        "annio_p"
     ],
     "detailTables": [],
     "foreignKeys": [
         {
             "references": "personas",
             "fields": [
+                "operativo",
                 "id_caso",
                 "hogar",
                 "p0"

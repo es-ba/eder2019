@@ -202,7 +202,7 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
         var be=this;
         super.prepareGetTables();
         this.getTableDefinition={
-            ...this.getTableDefinition
+            ...this.getTableDefinition,
             tem,
             hogares,
             personas,
