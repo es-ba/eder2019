@@ -1,6 +1,7 @@
 "use strict";
 
 import { ProcedureDef } from "./types-eder";
+import { TableDefinition } from "backend-plus";
 export * from "./types-eder";
 
 var changing = require('best-globals').changing;
@@ -18,106 +19,40 @@ var VarCal=require('varcal');
 var discrepances = require('discrepances');
 
 const OPERATIVO = 'eder2019';
+const MAIN_TABLENAME = 'tem';
 
-/*Definición de structs */
-import {tem} from "./table-tem";
-import {hogares} from "./table-hogares";
-import {personas} from "./table-personas";
-import {conyuges} from "./table-conyuges";
-import {hijos} from "./table-hijos";
-import {visitas_hogar} from "./table-visitas_hogar";
-import {visitas_personas} from "./table-visitas_personas";
-import {annios_personas} from "./table-annios_personas";
-import {annios_conyuges} from "./table-annios_conyuges";
-import {annios_hijos} from "./table-annios_hijos";
-
-const pkTem = [
-    {fieldName:'operativo'},
-    {fieldName:'id_caso'}
-];
-const pkHogares = [
-    {fieldName:'operativo'},
-    {fieldName:'id_caso'},
-    {fieldName:'hogar'}
-];
-const pkPersonas = [
-    {fieldName:'operativo'},
-    {fieldName:'id_caso'},
-    {fieldName:'hogar'},
-    {fieldName:'p0'}
-];
-const pkConyuges = [
-    {fieldName:'operativo'},
-    {fieldName:'id_caso'},
-    {fieldName:'hogar'},
-    {fieldName:'p0'},
-    {fieldName:'conyuge'}
-];
-const pkHijos = [
-    {fieldName:'operativo'},
-    {fieldName:'id_caso'},
-    {fieldName:'hogar'},
-    {fieldName:'p0'},
-    {fieldName:'hijo'}
-];
-const pkVisitasHogar = [
-    {fieldName:'operativo'},
-    {fieldName:'id_caso'},
-    {fieldName:'hogar'},
-    {fieldName:'visita'}
-];
-const pkVisitasPersonas = [
-    {fieldName:'operativo'},
-    {fieldName:'id_caso'},
-    {fieldName:'hogar'},
-    {fieldName:'p0'},
-    {fieldName:'visita_p'},
-];
-const pkAnniosPersonas = [
-    {fieldName:'operativo'},
-    {fieldName:'id_caso'},
-    {fieldName:'hogar'},
-    {fieldName:'p0'},
-    {fieldName:'annio_v'}
-];
-const pkAnniosConyuges = [
-    {fieldName:'operativo'},
-    {fieldName:'id_caso'},
-    {fieldName:'hogar'},
-    {fieldName:'p0'},
-    {fieldName:'conyuge'},
-    {fieldName:'annio_c'}
-];
-const pkAnniosHijos = [
-    {fieldName:'operativo'},
-    {fieldName:'id_caso'},
-    {fieldName:'hogar'},
-    {fieldName:'p0'},
-    {fieldName:'hijo'},
-    {fieldName:'annio_h'}
-];
-/* Fin Definición PKs*/
-const formPrincipal = 'F:CHo-S';
-
-const fkHogares = [
-    {target:'operativo', source:'operativo'}, 
-    {target:'id_caso', source:'id_caso'}
-];
-/*const fkPersonas = [{target:'operativo', source:'operativo'}, {target:'id_caso', source:'id_caso'}, {target:'id_caso', source:'id_caso'}];
-
-var struct_personas={
-    tableName:'personas',
-    pkFields:pkPersonas,
-    childTables:[],
-};
-
-var struct_grupo_personas={
-    tableName:'grupo_personas',
-    pkFields:pkGrupoPersonas,
-    childTables:[
-        changing(struct_personas,{fkFields: fkPersonas})
-    ]
-};*/
+/*definición de estructura completa, cuando exista ing-enc hay que ponerlo ahí*/ 
+function createStructure(context, tableName){
+    var be = context.be;
+    var mainTableDef:TableDefinition = be.tableStructures[tableName](context)
+    var getPkFromTableDef = function getPkFromTableDef(tableDef:TableDefinition){
+        return tableDef.primaryKey.map(function(pk){
+            return {fieldName:pk};
+        })
+    };
+    var getFkFromTableDef = function getFkFromTableDef(tableDef:TableDefinition){
+        return tableDef.foreignKeys.map(function(fk){
+            return fk.fields
+        });
+    }
+    var struct={
+        tableName:mainTableDef.name,
+        pkFields:getPkFromTableDef(mainTableDef),
+    };
+    if(mainTableDef.detailTables.length){
+        struct.childTables=[];
+        mainTableDef.detailTables.forEach(function(detailTable){
+            struct.childTables.push(
+                changing(
+                    createStructure(context, detailTable.table),
+                    getFkFromTableDef(be.tableStructures[detailTable.table](context))
+                )
+            );
+        })
+    }
+    return struct;
+}
+/* fin definicion estructura completa */
 
 const estructuraParaGenerar={
     aliases:{
@@ -213,7 +148,8 @@ export const ProceduresEder : ProcedureDef[] = [
             parameters.datos_caso['operativo'] = parameters.operativo;
             parameters.datos_caso['id_caso'] = parameters.id_caso;
 
-            var queries = sqlTools.structuredData.sqlWrite(parameters.datos_caso, struct_grupo_personas);
+            var mainStruct = createStructure(context, MAIN_TABLENAME);
+            var queries = sqlTools.structuredData.sqlWrite(parameters.datos_caso, mainStruct);
             console.log("#############",queries)
             return await queries.reduce(function(promise, query){
                 return promise.then(function() {
@@ -240,8 +176,9 @@ export const ProceduresEder : ProcedureDef[] = [
         definedIn: 'eder',
         coreFunction: async function(context, parameters){
             var client=context.client;
+            var mainStruct = createStructure(context, MAIN_TABLENAME);
             return client.query(
-                sqlTools.structuredData.sqlRead({operativo: parameters.operativo, id_caso:parameters.id_caso}, struct_grupo_personas)
+                sqlTools.structuredData.sqlRead({operativo: parameters.operativo, id_caso:parameters.id_caso}, mainStruct)
             ).fetchUniqueValue().then(function(result){
                 var response = {};
                 response['operativo'] = parameters.operativo;
