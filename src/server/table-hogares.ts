@@ -9,11 +9,10 @@ export function hogares(context:TableContext):TableDefinition {
         {
             "name": "operativo",
             "typeName": "text",
-            "visible": false,
             "nullable": false
         },
         {
-            "name": "hogar",
+            "name": "id_caso",
             "typeName": "text",
             "nullable": false
         },
@@ -34,12 +33,12 @@ export function hogares(context:TableContext):TableDefinition {
         },
         {
             "name": "nombrer",
-            "typeName": "text",
+            "typeName": "bigint",
             "nullable": true
         },
         {
             "name": "f_realiz_o",
-            "typeName": "date",
+            "typeName": "bigint",
             "nullable": true
         },
         {
@@ -129,7 +128,7 @@ export function hogares(context:TableContext):TableDefinition {
         },
         {
             "name": "esp6_4",
-            "typeName": "text",
+            "typeName": "bigint",
             "nullable": true
         },
         {
@@ -149,17 +148,17 @@ export function hogares(context:TableContext):TableDefinition {
         },
         {
             "name": "telefono_fijo",
-            "typeName": "text",
+            "typeName": "bigint",
             "nullable": true
         },
         {
             "name": "telefono_movil",
-            "typeName": "text",
+            "typeName": "bigint",
             "nullable": true
         },
         {
             "name": "s1a1_obs",
-            "typeName": "text",
+            "typeName": "bigint",
             "nullable": true
         }
     ],
