@@ -9,12 +9,6 @@ export function tem(context:TableContext):TableDefinition {
         {
             "name": "operativo",
             "typeName": "text",
-            "visible": false,
-            "nullable": false
-        },
-        {
-            "name": "id_caso",
-            "typeName": "text",
             "nullable": false
         }
     ],

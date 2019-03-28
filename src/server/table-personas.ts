@@ -28,7 +28,7 @@ export function personas(context:TableContext):TableDefinition {
         },
         {
             "name": "p1",
-            "typeName": "bigint",
+            "typeName": "text",
             "nullable": true
         },
         {
@@ -38,7 +38,7 @@ export function personas(context:TableContext):TableDefinition {
         },
         {
             "name": "p3a",
-            "typeName": "bigint",
+            "typeName": "date",
             "nullable": true
         },
         {
@@ -88,7 +88,7 @@ export function personas(context:TableContext):TableDefinition {
         },
         {
             "name": "ti2",
-            "typeName": "bigint",
+            "typeName": "text",
             "nullable": true
         },
         {
@@ -98,7 +98,7 @@ export function personas(context:TableContext):TableDefinition {
         },
         {
             "name": "ti4",
-            "typeName": "bigint",
+            "typeName": "interval",
             "nullable": true
         },
         {
@@ -128,17 +128,17 @@ export function personas(context:TableContext):TableDefinition {
         },
         {
             "name": "eder0192_1_2_esp",
-            "typeName": "bigint",
+            "typeName": "text",
             "nullable": true
         },
         {
             "name": "eder0192_1_3_esp",
-            "typeName": "bigint",
+            "typeName": "text",
             "nullable": true
         },
         {
             "name": "eder0192_1_4_esp",
-            "typeName": "bigint",
+            "typeName": "text",
             "nullable": true
         },
         {
@@ -313,17 +313,17 @@ export function personas(context:TableContext):TableDefinition {
         },
         {
             "name": "esp13_1_2",
-            "typeName": "bigint",
+            "typeName": "text",
             "nullable": true
         },
         {
             "name": "esp13_1_3",
-            "typeName": "bigint",
+            "typeName": "text",
             "nullable": true
         },
         {
             "name": "esp13_1_4",
-            "typeName": "bigint",
+            "typeName": "text",
             "nullable": true
         },
         {
@@ -348,12 +348,12 @@ export function personas(context:TableContext):TableDefinition {
         },
         {
             "name": "eder01913_6",
-            "typeName": "bigint",
+            "typeName": "text",
             "nullable": true
         },
         {
             "name": "eder01913_7",
-            "typeName": "bigint",
+            "typeName": "text",
             "nullable": true
         },
         {
@@ -363,7 +363,7 @@ export function personas(context:TableContext):TableDefinition {
         },
         {
             "name": "eder01913_9",
-            "typeName": "bigint",
+            "typeName": "text",
             "nullable": true
         },
         {
@@ -373,17 +373,17 @@ export function personas(context:TableContext):TableDefinition {
         },
         {
             "name": "esp14_1_2",
-            "typeName": "bigint",
+            "typeName": "text",
             "nullable": true
         },
         {
             "name": "esp_14_1_3",
-            "typeName": "bigint",
+            "typeName": "text",
             "nullable": true
         },
         {
             "name": "esp_14_1_4",
-            "typeName": "bigint",
+            "typeName": "text",
             "nullable": true
         },
         {
@@ -408,12 +408,12 @@ export function personas(context:TableContext):TableDefinition {
         },
         {
             "name": "eder01914_6",
-            "typeName": "bigint",
+            "typeName": "text",
             "nullable": true
         },
         {
             "name": "eder01914_7",
-            "typeName": "bigint",
+            "typeName": "text",
             "nullable": true
         },
         {
@@ -423,7 +423,7 @@ export function personas(context:TableContext):TableDefinition {
         },
         {
             "name": "eder01914_9",
-            "typeName": "bigint",
+            "typeName": "text",
             "nullable": true
         },
         {
@@ -443,12 +443,12 @@ export function personas(context:TableContext):TableDefinition {
         },
         {
             "name": "observaciones",
-            "typeName": "bigint",
+            "typeName": "text",
             "nullable": true
         },
         {
             "name": "ti5",
-            "typeName": "bigint",
+            "typeName": "interval",
             "nullable": true
         }
     ],

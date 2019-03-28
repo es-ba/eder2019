@@ -19,12 +19,12 @@ var VarCal=require('varcal');
 var discrepances = require('discrepances');
 
 const OPERATIVO = 'eder2019';
-const MAIN_TABLENAME = 'tem';
+const MAIN_TABLENAME = 'hogares';
 
 /*definición de estructura completa, cuando exista ing-enc hay que ponerlo ahí*/ 
 function createStructure(context, tableName){
     var be = context.be;
-    var mainTableDef:TableDefinition = be.tableStructures[tableName](context)
+    var mainTableDef:TableDefinition = be.tableStructures[tableName](context);
     var getPkFromTableDef = function getPkFromTableDef(tableDef:TableDefinition){
         return tableDef.primaryKey.map(function(pk){
             return {fieldName:pk};
@@ -39,7 +39,7 @@ function createStructure(context, tableName){
         tableName:mainTableDef.name,
         pkFields:getPkFromTableDef(mainTableDef),
     };
-    if(mainTableDef.detailTables.length){
+    if(mainTableDef.detailTables && mainTableDef.detailTables.length){
         struct.childTables=[];
         mainTableDef.detailTables.forEach(function(detailTable){
             struct.childTables.push(
@@ -135,7 +135,7 @@ export const ProceduresEder : ProcedureDef[] = [
             return {agregadas:result.rowCount}
         }
     },
-    {
+    /*{
         action:'caso_guardar',
         parameters:[
             {name:'operativo'   , typeName:'text', references:'operativos'},
@@ -191,7 +191,7 @@ export const ProceduresEder : ProcedureDef[] = [
                 throw err;
             });
         }
-    },
+    },*/
     {
         action:'pasar_json2ua',
         parameters:[

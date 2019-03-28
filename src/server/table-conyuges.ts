@@ -33,7 +33,7 @@ export function conyuges(context:TableContext):TableDefinition {
         },
         {
             "name": "eder0198_2a",
-            "typeName": "bigint",
+            "typeName": "text",
             "nullable": true
         },
         {

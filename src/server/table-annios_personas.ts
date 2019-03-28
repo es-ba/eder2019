@@ -43,17 +43,17 @@ export function annios_personas(context:TableContext):TableDefinition {
         },
         {
             "name": "eder0192_3_2_esp",
-            "typeName": "bigint",
+            "typeName": "text",
             "nullable": true
         },
         {
             "name": "eder0192_3_3_esp",
-            "typeName": "bigint",
+            "typeName": "text",
             "nullable": true
         },
         {
             "name": "eder0192_3_4_esp",
-            "typeName": "bigint",
+            "typeName": "text",
             "nullable": true
         },
         {
@@ -133,17 +133,17 @@ export function annios_personas(context:TableContext):TableDefinition {
         },
         {
             "name": "eder0195_3",
-            "typeName": "bigint",
+            "typeName": "text",
             "nullable": true
         },
         {
             "name": "eder0195_4",
-            "typeName": "bigint",
+            "typeName": "text",
             "nullable": true
         },
         {
             "name": "eder0195_5",
-            "typeName": "bigint",
+            "typeName": "text",
             "nullable": true
         },
         {

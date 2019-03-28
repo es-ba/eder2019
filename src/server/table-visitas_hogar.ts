@@ -28,12 +28,12 @@ export function visitas_hogar(context:TableContext):TableDefinition {
         },
         {
             "name": "visita_fecha",
-            "typeName": "bigint",
+            "typeName": "date",
             "nullable": true
         },
         {
             "name": "visita_hora",
-            "typeName": "bigint",
+            "typeName": "interval",
             "nullable": true
         }
     ],

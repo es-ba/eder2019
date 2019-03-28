@@ -33,7 +33,7 @@ export function hijos(context:TableContext):TableDefinition {
         },
         {
             "name": "eder01910_2a",
-            "typeName": "bigint",
+            "typeName": "text",
             "nullable": true
         },
         {

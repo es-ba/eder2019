@@ -43,10 +43,10 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
     constructor(...args:any[]){ 
         super(args); 
         var be=this;
-        var procedimientoAReemplazar=["caso_guardar","caso_traer"];
+        /*var procedimientoAReemplazar=["caso_guardar","caso_traer"];
         be.allProcedures = be.allProcedures.filter(function(procedure:any){
             return !procedimientoAReemplazar.includes(procedure.action);
-        }).concat(ProceduresEder);
+        }).concat(ProceduresEder);*/
     }
 
     async controlLoggedOrTokenDevolverRecorrido(req:Request):Promise<number>{
@@ -174,8 +174,12 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
                     {menuType:'table', name:'parametros'},
                 ]},*/
                 {menuType:'menu', name:'metadatos', menuContent:[
+                    {menuType:'menu', name:'encuestas de prueba', menuContent:[
+                        {menuType:'proc', name:'caso_traer', proc:'caso_traer', label:'traer caso'  },
+                        {menuType:'proc', name:'caso_nuevo' , proc:'caso_nuevo' , label:'nuevo caso'   },
+                    ]},
                     {menuType:'table', name:'operativos'},
-                    {menuType:'proc', name:'generate_tabledef', proc:'generate/tabledef', label:'generar tablas'  },
+                    {menuType:'proc', name:'tabledef_generate', proc:'tabledef_generate', label:'generar tablas'  },
                     {menuType:'table', name:'formularios' , table:'casilleros_principales'},
                     {menuType:'table', name:'plano'       , table:'casilleros'},
                     {menuType:'table', name:'tipoc'       , label:'tipos de celdas'},

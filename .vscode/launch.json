@@ -9,7 +9,7 @@
             "request": "launch",
             "name": "Launch Program",
             "preLaunchTask": "build-all",
-            "program": "${workspaceFolder}/server/server-eder.js",
+            "program": "${workspaceFolder}/dist/server/server-eder.js",
             "outFiles": [
                 "${workspaceFolder}/**/*.js"
             ]
@@ -19,7 +19,7 @@
             "request": "launch",
             "name": "dumpDb",
             "preLaunchTask": "tsc-server",
-            "program": "${workspaceFolder}/server/server-eder.js",
+            "program": "${workspaceFolder}/dist/server/server-eder.js",
             "args": [
                 "--dump-db"
             ],
