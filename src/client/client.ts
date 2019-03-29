@@ -173,14 +173,14 @@ myOwn.wScreens.ingresarFormulario = async function(addrParams:myOwn.AddrParams){
     let casoAnterior=sessionStorage.getItem('surveyId');
     let resultDiv=html.div({id:'result-div'}).create();
     var consistirFun=async function consistirFun(id_caso){
-        resultDiv.textContent='consistiendo...';
+        /*resultDiv.textContent='consistiendo...';
         my.ajax.consistir_encuesta({
             operativo: my.config.config.operativo,
             id_caso: id_caso
         }).then(function(result){
             resultDiv.textContent='abriendo '+result+' consistencias.';
             my.tableGrid('inconsistencias',resultDiv,{fixedFields:[{fieldName:'operativo', value:my.config.config.operativo},{fieldName:'id_caso', value:id_caso}]});
-        })
+        })*/
     }
     if(addrParams.consistir){
         consistirFun(addrParams.consistir);
@@ -211,7 +211,7 @@ myOwn.wScreens.ingresarFormulario = async function(addrParams:myOwn.AddrParams){
         var cargarFun=async function cargarFun(idCaso:string){
             resultDiv.textContent='leyendo...'
             let result = await my.ajax.caso_traer({operativo:my.config.config.operativo, id_caso:idCaso})
-            var opts = {buttons:{guardar:false,devolver:true}};
+            var opts = {buttons:{guardar:true,devolver:true}};
             myOwn.wScreens.proc.result.goToEnc(result, resultDiv, opts)
         }
         inputIdCaso.addEventListener('keypress',function(event){
@@ -255,7 +255,7 @@ myOwn.clientSides.verCaso={
         boton.addEventListener('click', function(){
             my.ajax.caso_traer({operativo:my.config.config.operativo, id_caso:depot.row.id_caso}).then(function(row){
                 var div = document.getElementById('main_layout');
-                var opts = {buttons:{guardar:false,devolver:true}};
+                var opts = {buttons:{guardar:true,devolver:true}};
                 myOwn.wScreens.proc.result.goToEnc(row, div, opts);
             });
         });
