@@ -1,6 +1,6 @@
 operativo|unidad_analisis|nombre|pk_agregada|padre|orden|principal
-eder2019|tem||id_caso||1|true
-eder2019|hogares||hogar|tem|10|
+eder2019|tem||id_caso||1|
+eder2019|hogares||hogar|tem|10|true
 eder2019|personas||p0|hogares|20|
 eder2019|conyuges||conyuge|personas|30|
 eder2019|hijos||hijo|personas|40|
