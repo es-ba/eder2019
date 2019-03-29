@@ -70,6 +70,7 @@ login:
     lockedFail: el usuario se encuentra bloqueado
     inactiveFail: es usuario está marcado como inactivo
 client-setup:
+  title: EDER 2019
   cursors: true
   lang: es
   menu: true
