@@ -21,7 +21,7 @@ formStructure.SurveyManager.prototype.saveSurvey = function saveSurvey(){
     });
 }
 
-formStructure.FormManager.prototype.validateDepot = function validateDepot(){
+/*formStructure.FormManager.prototype.validateDepot = function validateDepot(){
     if(!this.variablesAdaptadas){
         if(this.variables.r8){
             this.variables.r8.opciones["2"].salto='r10_1';
@@ -46,55 +46,14 @@ formStructure.FormManager.prototype.validateDepot = function validateDepot(){
         this.variablesAdaptadas=true;
     }
     savesClientEder.validateDepot.call(this);
-}
+}*/
 
 
-formStructure.FormManager.prototype.completeCalculatedVars = function completeCalculatedVars(){
+/*formStructure.FormManager.prototype.completeCalculatedVars = function completeCalculatedVars(){
     var fm:formStructure.FormManager=this;
     var row=fm.formData;
     var controls=fm.controls;
     var calculatedVars:string[]=[];
-    if(fm.formId=='F:F1'){
-        var recordables=[
-            /*
-            {variable: 'u3' },
-            {variable: 'u4' },
-            {variable: 'u21', previa:'u8'},
-            */
-            {variable: 'u22', previa:'u8'},
-        ];
-        recordables.forEach(function(recordableDef){
-            var varName=recordableDef.variable;
-            var recordableStorage = localStorage.getItem('recordable_'+varName);
-            if(recordableStorage && !row[varName] && (!recordableDef.previa || row[recordableDef.previa])){
-                row[varName] = JSON.parse(recordableStorage);
-            }
-            controls[varName].addEventListener('update',function(){
-                localStorage.setItem('recordable_'+varName, JSON.stringify(this.getTypedValue()));
-            });
-        });
-        // row.cant14 = Number(row.cant11)+Number(row.cant12)+Number(row.cant13)||null;
-        // row.cant24 = Number(row.cant21)+Number(row.cant22)+Number(row.cant23)||null;
-        // row.cant34 = Number(row.cant31)+Number(row.cant32)+Number(row.cant33)||null;
-        // row.cant44 = Number(row.cant41)+Number(row.cant42)+Number(row.cant43)||null;
-        // row.cant54 = Number(row.cant51)+Number(row.cant52)+Number(row.cant53)||null;
-        // row.cant61 = Number(row.cant11)+Number(row.cant21)+Number(row.cant31)+Number(row.cant41)+Number(row.cant51)||null;
-        // row.cant62 = Number(row.cant12)+Number(row.cant22)+Number(row.cant32)+Number(row.cant42)+Number(row.cant52)||null;
-        // row.cant63 = Number(row.cant13)+Number(row.cant23)+Number(row.cant33)+Number(row.cant43)+Number(row.cant53)||null;
-        // row.cant64 = Number(row.cant61)+Number(row.cant62)+Number(row.cant63)||null;
-        calculatedVars = [
-            // 'cant14',
-            // 'cant24',
-            // 'cant34',
-            // 'cant44',
-            // 'cant54',
-            // 'cant61',
-            // 'cant62',
-            // 'cant63',
-            // 'cant64',
-            'u22'
-        ];
-    }
     if(fm.formId=='F:F2'){
         row.p0 = fm.iPosition;
         calculatedVars = [ 'p0' ];
@@ -106,7 +65,7 @@ formStructure.FormManager.prototype.completeCalculatedVars = function completeCa
     calculatedVars.forEach(function(varName){
         this.controls[varName].setTypedValue(row[varName]);
     },this)
-}
+}*/
 
 myOwn.clientSides.generarRelevamiento={
     update:function(depot:myOwn.Depot, fieldName:string){
