@@ -15,8 +15,7 @@
   "dependencies": {
     "yazl": "~2.5.1",
     "backend-plus": "~0.29.26",
-    "guijarro": "~0.2.15",
-    "meta-enc": "~0.5.14",
+    "meta-enc": "~0.5.15",
     "pg-promise-strict": "~1.0.4",
     "procesamiento": "~0.5.4",
     "sql-tools": "~0.0.14"
