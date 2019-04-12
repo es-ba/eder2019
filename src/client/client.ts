@@ -1,4 +1,4 @@
-import * as formStructure from "rel-enc/client/form-structure";
+import * as formStructure from "rel-enc/dist/client/form-structure";
 import {html} from "js-to-html";
 import * as myOwn from "myOwn";
 import * as TypedControls from "typed-controls";
@@ -6,6 +6,10 @@ import * as TypedControls from "typed-controls";
 var savesClientEder={
     validateDepot:formStructure.FormManager.prototype.validateDepot
 }
+
+formStructure.SurveyManager.performCustomActionForLoadedFormManager = function performCustomActionForNewFormManager(formManager:formStructure.FormManager){
+}
+
 formStructure.SurveyManager.prototype.saveSurvey = function saveSurvey(){
     var self = this;
     return Promise.resolve().then(function(){
