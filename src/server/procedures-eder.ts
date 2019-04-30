@@ -39,8 +39,8 @@ function createStructure(context, tableName){
         tableName:mainTableDef.name,
         pkFields:getPkFromTableDef(mainTableDef),
     };
+    struct.childTables=[];
     if(mainTableDef.detailTables && mainTableDef.detailTables.length){
-        struct.childTables=[];
         mainTableDef.detailTables.forEach(function(detailTable){
             struct.childTables.push(
                 changing(
