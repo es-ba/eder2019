@@ -18,7 +18,7 @@
             "type": "node",
             "request": "launch",
             "name": "dumpDb",
-            "preLaunchTask": "tsc-server",
+            "preLaunchTask": "build-all",
             "program": "${workspaceFolder}/dist/server/server-eder.js",
             "args": [
                 "--dump-db"
