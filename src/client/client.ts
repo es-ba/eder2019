@@ -7,8 +7,67 @@ var savesClientEder={
     validateDepot:formStructure.FormManager.prototype.validateDepot
 }
 
+openOrCreateForm(formManager:formStructure.FormManager, formId:string ,analysisUnit:string, annio:number, edad:number){
+
+}
+
 formStructure.SurveyManager.performCustomActionForLoadedFormManager = function performCustomActionForNewFormManager(formManager:formStructure.FormManager){
     console.log("myForm:", formManager)
+    var bloqueTablaDiv:HTMLDivElement = formManager.elementsByIdCasillero['tabla-annio-edad'];
+    if(bloqueTablaDiv){
+        /*var div = html.div().create();
+        bloqueTablaDiv.appendChild(div);
+        var grid=my.tableGrid('usuarios',div,{});*/
+        var tablaResumen = html.table({id:'serie-tiempo'},[
+            html.tr({},[
+                html.th('año'),
+                html.th('edad'),
+                html.th('res'),
+                html.th('viv'),
+                html.th('edu'),
+                html.th('tra'),
+                html.th('tnr'),
+                html.th('fam'),
+                html.th('con'),
+                html.th('2'),
+                html.th('pol'),
+                html.th('hij'),
+                html.th('2'),
+                html.th('3'),
+                html.th('ant'),
+                html.th('dis'),
+            ])
+        ]).create();
+        //poner año ingresado por el usuario
+        var annio = 1986;
+        var edad = 0;
+        var toYear = bestGlobals.datetime.now().parts.year;
+        while(annio<=toYear){
+            tablaResumen.appendChild(
+                html.tr({},[
+                    html.td(annio.toString()),
+                    html.td(edad.toString()),
+                    html.td(),
+                    html.td(),
+                    html.td(),
+                    html.td(),
+                    html.td(),
+                    html.td(),
+                    html.td(),
+                    html.td(),
+                    html.td(),
+                    html.td(),
+                    html.td(),
+                    html.td(),
+                    html.td(),
+                    html.td(),
+                ]).create()
+            );
+            annio++;
+            edad++;
+        }
+        bloqueTablaDiv.appendChild(tablaResumen);
+    }
 }
 
 formStructure.SurveyManager.prototype.saveSurvey = function saveSurvey(){

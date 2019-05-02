@@ -131,6 +131,7 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
         var be = this;
         return super.clientIncludes(req, hideBEPlusInclusions).concat([
             {type:'js' , src:'client/client.js' },
+            {type:'css', file:'serie-tiempo.css'},
         ])
     }
     getContext(req:Request):Context{
