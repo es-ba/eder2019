@@ -8,6 +8,7 @@ var savesClientEder={
 }
 
 formStructure.SurveyManager.performCustomActionForLoadedFormManager = function performCustomActionForNewFormManager(formManager:formStructure.FormManager){
+    console.log("myForm:", formManager)
 }
 
 formStructure.SurveyManager.prototype.saveSurvey = function saveSurvey(){

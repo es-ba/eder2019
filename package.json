@@ -14,7 +14,7 @@
   ],
   "dependencies": {
     "yazl": "~2.5.1",
-    "meta-enc": "~0.5.29",
+    "meta-enc": "~0.5.30",
     "pg-promise-strict": "~1.0.4",
     "procesamiento": "~0.5.4",
     "sql-tools": "~0.0.14"
