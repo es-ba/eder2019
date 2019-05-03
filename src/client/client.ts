@@ -3,17 +3,115 @@ import {html} from "js-to-html";
 import * as myOwn from "myOwn";
 import * as TypedControls from "typed-controls";
 
+const F_Lug_R ='F:Lug-R';
+const F_Viv_P ='F:Viv-P';
+const F_Edu ='F:Edu';
+const F_Mer_T ='F:Mer-T';
+const F_Tra_NR ='F:Tra-NR';
+const F_Fam_O ='F:Fam-O';
+const F_F_Cony ='F:F-Cony';
+const F_Fam_P ='F:Fam-P';
+const F_F_Hijos ='F:F-Hijos';
+const F_Antic ='F:Antic';
+const F_Disc ='F:Disc';
+
 var savesClientEder={
     validateDepot:formStructure.FormManager.prototype.validateDepot
 }
 
-openOrCreateForm(formManager:formStructure.FormManager, formId:string ,analysisUnit:string, annio:number, edad:number){
+function loadFormFor(formManager:formStructure.FormManager, formId:string ,analysisUnit:string, annio:number, edad:number, callerElement):number|undefined{
+    var casilleroIdAnnio:string;
+    var casilleroIdEdad:string;
+    switch(formId) { 
+        case F_Lug_R: {
+            casilleroIdAnnio='2a';
+            casilleroIdEdad='2b';
+            break;
+        }
+        case F_Viv_P: {
+            casilleroIdAnnio='3a';
+            casilleroIdEdad='3b';
+            break;
+        }
+        case F_Edu: {
+            casilleroIdAnnio='4a';
+            casilleroIdEdad='4b';
+            break;
+        }
+        case F_Mer_T: {
+            casilleroIdAnnio='5a';
+            casilleroIdEdad='5b';
+            break;
+        }
+        case F_Tra_NR: {
+            casilleroIdAnnio='6a';
+            casilleroIdEdad='6b';
+            break;
+        }
+        case F_Fam_O: {
+            casilleroIdAnnio='7a';
+            casilleroIdEdad='7b';
+            break;
+        }
+        case F_F_Cony: {
+            casilleroIdAnnio='8a';
+            casilleroIdEdad='8b';
+            break;
+        }
+        case F_Fam_P: {
+            casilleroIdAnnio='9a';
+            casilleroIdEdad='9b';
+            break;
+        }
+        case F_F_Hijos: {
+            casilleroIdAnnio='10a';
+            casilleroIdEdad='10b';
+            break;
+        }
+        case F_Antic: {
+            casilleroIdAnnio='11a';
+            casilleroIdEdad='11b';
+            break;
+        }
+        case F_Disc: {
+            casilleroIdAnnio='12a';
+            casilleroIdEdad='12b';
+            break;
+        }
+        default: {
+           throw new Error('el id de formulario no existe')
+        }
+    }
+    try{
+        var varnameAnnio = formManager.searchCasilleroByIdCasillero(casilleroIdAnnio).data.var_name;
+        var varnameEdad = formManager.searchCasilleroByIdCasillero(casilleroIdEdad).data.var_name;
+        var index = formManager.formData[analysisUnit].findIndex(function(annioPersona){
+            return annioPersona[varnameAnnio] == annio || annioPersona[varnameEdad] == edad
+        });
+        if(!index){
+            //Creo elemento
+            formManager.createAndAddAnalysisUnit(analysisUnit);
+            index = formManager.formData[analysisUnit].length-1;
+        }
+        var nombreFormulario = formManager.searchCasilleroByIdCasillero(formId).data.casillero;
+        formStructure.FormManager.loadForm(nombreFormulario, formManager.formData[analysisUnit][index],analysisUnit, index+1,  formManager, callerElement, null);
+        
+    }catch(err){
+        throw new Error('Error al buscar el varname. ' + err.message);
+    }
+}
 
+function createButtonForOpenOrCreateForm(formManager:formStructure.FormManager, formId:string ,analysisUnit:string, annio:number, edad:number):HTMLButtonElement{
+    var button = html.button().create();
+    button.onclick=function(){
+        loadFormFor(formManager,formId,analysisUnit,annio,edad, this);
+    }
+    return button;
 }
 
 formStructure.SurveyManager.performCustomActionForLoadedFormManager = function performCustomActionForNewFormManager(formManager:formStructure.FormManager){
     console.log("myForm:", formManager)
-    var bloqueTablaDiv:HTMLDivElement = formManager.elementsByIdCasillero['tabla-annio-edad'];
+    var bloqueTablaDiv:HTMLDivElement = formManager.elementsByIdCasillero['tabla-annio-edad']
     if(bloqueTablaDiv){
         /*var div = html.div().create();
         bloqueTablaDiv.appendChild(div);
@@ -38,29 +136,31 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
                 html.th('dis'),
             ])
         ]).create();
-        //poner año ingresado por el usuario
+        /*QUITAR GENERALIZACION*/
         var annio = 1986;
         var edad = 0;
+        /* FIN QUITAR GENERALIZACION*/
         var toYear = bestGlobals.datetime.now().parts.year;
+        var analysisUnit = 'annios_personas'
         while(annio<=toYear){
             tablaResumen.appendChild(
                 html.tr({},[
                     html.td(annio.toString()),
                     html.td(edad.toString()),
-                    html.td(),
-                    html.td(),
-                    html.td(),
-                    html.td(),
-                    html.td(),
-                    html.td(),
-                    html.td(),
-                    html.td(),
-                    html.td(),
-                    html.td(),
-                    html.td(),
-                    html.td(),
-                    html.td(),
-                    html.td(),
+                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_Lug_R,analysisUnit,annio,edad)]),
+                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_Viv_P,analysisUnit,annio,edad)]),
+                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_Edu,analysisUnit,annio,edad)]),
+                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_Mer_T,analysisUnit,annio,edad)]),
+                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_Tra_NR,analysisUnit,annio,edad)]),
+                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_Fam_O,analysisUnit,annio,edad)]),
+                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_F_Cony,analysisUnit,annio,edad)]),
+                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_F_Cony,analysisUnit,annio,edad)]),
+                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_Fam_P,analysisUnit,annio,edad)]),
+                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_F_Hijos,analysisUnit,annio,edad)]),
+                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_F_Hijos,analysisUnit,annio,edad)]),
+                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_F_Hijos,analysisUnit,annio,edad)]),
+                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_Antic,analysisUnit,annio,edad)]),
+                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_Disc,analysisUnit,annio,edad)]),
                 ]).create()
             );
             annio++;
