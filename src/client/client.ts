@@ -19,7 +19,7 @@ var savesClientEder={
     validateDepot:formStructure.FormManager.prototype.validateDepot
 }
 
-function loadFormFor(formManager:formStructure.FormManager, formId:string ,analysisUnit:string, annio:number, edad:number, callerElement):number|undefined{
+function loadFormFor(formManager:formStructure.FormManager, formId:string ,analysisUnit:string, annio:number, edad:number, callerElement:HTMLButtonElement):number|undefined{
     var casilleroIdAnnio:string;
     var casilleroIdEdad:string;
     switch(formId) { 
@@ -83,26 +83,37 @@ function loadFormFor(formManager:formStructure.FormManager, formId:string ,analy
         }
     }
     try{
-        var varnameAnnio = formManager.searchCasilleroByIdCasillero(casilleroIdAnnio).data.var_name;
-        var varnameEdad = formManager.searchCasilleroByIdCasillero(casilleroIdEdad).data.var_name;
-        var index = formManager.formData[analysisUnit].findIndex(function(annioPersona){
+        //buscar varnames annio y edad en subform
+        var infoCasillero = formManager.surveyManager.surveyMetadata.structure[formId];
+        var varnameAnnio = formManager.searchCasilleroByIdCasillero(casilleroIdAnnio, true, infoCasillero).data.var_name;
+        var varnameEdad = formManager.searchCasilleroByIdCasillero(casilleroIdEdad, true, infoCasillero).data.var_name;
+        if(!varnameAnnio || !varnameEdad){
+            throw new Error("Casillero annio debe ser: " + casilleroIdAnnio + " y casillero edad debe ser: " + casilleroIdEdad +  " dentro del formulario " + infoCasillero.data.casillero);   
+        }
+        //busco si existe elemento
+        var index:number = formManager.formData[analysisUnit].findIndex(function(annioPersona:any){
+            //@ts-ignore porque varnameAnnio y varnameEdad existen
             return annioPersona[varnameAnnio] == annio || annioPersona[varnameEdad] == edad
         });
-        if(!index){
-            //Creo elemento
-            formManager.createAndAddAnalysisUnit(analysisUnit);
+        if(index<0){
+            //Creo elemento y precargo annio y edad
+            var newData = formManager.createAndAddAnalysisUnit(analysisUnit);
+            newData[varnameAnnio]=annio;
+            newData[varnameEdad]=edad;
             index = formManager.formData[analysisUnit].length-1;
         }
-        var nombreFormulario = formManager.searchCasilleroByIdCasillero(formId).data.casillero;
+        //levanto form
+        var nombreFormulario = infoCasillero.data.casillero;
         formStructure.FormManager.loadForm(nombreFormulario, formManager.formData[analysisUnit][index],analysisUnit, index+1,  formManager, callerElement, null);
         
     }catch(err){
+        window.scrollTo(0,0);
         throw new Error('Error al buscar el varname. ' + err.message);
     }
 }
 
 function createButtonForOpenOrCreateForm(formManager:formStructure.FormManager, formId:string ,analysisUnit:string, annio:number, edad:number):HTMLButtonElement{
-    var button = html.button().create();
+    var button = html.button('ir').create();
     button.onclick=function(){
         loadFormFor(formManager,formId,analysisUnit,annio,edad, this);
     }
