@@ -3,17 +3,17 @@ import {html} from "js-to-html";
 import * as myOwn from "myOwn";
 import * as TypedControls from "typed-controls";
 
-const F_Lug_R ='F:Lug-R';
-const F_Viv_P ='F:Viv-P';
-const F_Edu ='F:Edu';
-const F_Mer_T ='F:Mer-T';
-const F_Tra_NR ='F:Tra-NR';
-const F_Fam_O ='F:Fam-O';
-const F_F_Cony ='F:F-Cony';
-const F_Fam_P ='F:Fam-P';
-const F_F_Hijos ='F:F-Hijos';
-const F_Antic ='F:Antic';
-const F_Disc ='F:Disc';
+const F_Lug_R =   {formId:'F:Lug-R'  ,annio:'2a' , edad:'2b'}
+const F_Viv_P =   {formId:'F:Viv-P'  ,annio:'3a' , edad:'3b'};
+const F_Edu =     {formId:'F:Edu'    ,annio:'4a' , edad:'4b'};
+const F_Mer_T =   {formId:'F:Mer-T'  ,annio:'5a' , edad:'5b'};
+const F_Tra_NR =  {formId:'F:Tra-NR' ,annio:'6a' , edad:'6b'};
+const F_Fam_O =   {formId:'F:Fam-O'  ,annio:'7a' , edad:'7b'};
+const F_F_Cony =  {formId:'F:F-Cony' ,annio:'8a' , edad:'8b'};
+const F_Fam_P =   {formId:'F:Fam-P'  ,annio:'9a' , edad:'9b'};
+const F_F_Hijos = {formId:'F:F-Hijos',annio:'10a', edad:'10b'};
+const F_Antic =   {formId:'F:Antic'  ,annio:'11a', edad:'11b'};
+const F_Disc =    {formId:'F:Disc'   ,annio:'12a', edad:'12b'};
 
 var savesClientEder={
     validateDepot:formStructure.FormManager.prototype.validateDepot
@@ -23,59 +23,59 @@ function loadFormFor(formManager:formStructure.FormManager, formId:string ,analy
     var casilleroIdAnnio:string;
     var casilleroIdEdad:string;
     switch(formId) { 
-        case F_Lug_R: {
-            casilleroIdAnnio='2a';
-            casilleroIdEdad='2b';
+        case F_Lug_R.formId: {
+            casilleroIdAnnio=F_Lug_R.annio;
+            casilleroIdEdad =F_Lug_R.edad;
             break;
         }
-        case F_Viv_P: {
-            casilleroIdAnnio='3a';
-            casilleroIdEdad='3b';
+        case F_Viv_P.formId: {
+            casilleroIdAnnio=F_Viv_P.annio;
+            casilleroIdEdad=F_Viv_P.edad;
             break;
         }
-        case F_Edu: {
-            casilleroIdAnnio='4a';
-            casilleroIdEdad='4b';
+        case F_Edu.formId: {
+            casilleroIdAnnio=F_Edu.annio;
+            casilleroIdEdad=F_Edu.edad;
             break;
         }
-        case F_Mer_T: {
-            casilleroIdAnnio='5a';
-            casilleroIdEdad='5b';
+        case F_Mer_T.id: {
+            casilleroIdAnnio=F_Lug_R.annio;
+            casilleroIdEdad=F_Lug_R.edad;
             break;
         }
-        case F_Tra_NR: {
-            casilleroIdAnnio='6a';
-            casilleroIdEdad='6b';
+        case F_Tra_NR.formId: {
+            casilleroIdAnnio=F_Tra_NR.annio;
+            casilleroIdEdad=F_Tra_NR.edad;
             break;
         }
-        case F_Fam_O: {
-            casilleroIdAnnio='7a';
-            casilleroIdEdad='7b';
+        case F_Fam_O.formId: {
+            casilleroIdAnnio=F_Fam_O.annio;
+            casilleroIdEdad=F_Fam_O.edad;
             break;
         }
-        case F_F_Cony: {
-            casilleroIdAnnio='8a';
-            casilleroIdEdad='8b';
+        case F_F_Cony.formId: {
+            casilleroIdAnnio=F_F_Cony.annio;
+            casilleroIdEdad=F_F_Cony.edad;
             break;
         }
-        case F_Fam_P: {
-            casilleroIdAnnio='9a';
-            casilleroIdEdad='9b';
+        case F_Fam_P.formId: {
+            casilleroIdAnnio=F_Fam_P.annio;
+            casilleroIdEdad=F_Fam_P.edad;
             break;
         }
-        case F_F_Hijos: {
-            casilleroIdAnnio='10a';
-            casilleroIdEdad='10b';
+        case F_F_Hijos.formId: {
+            casilleroIdAnnio=F_F_Hijos.annio;
+            casilleroIdEdad=F_F_Hijos.edad;
             break;
         }
-        case F_Antic: {
-            casilleroIdAnnio='11a';
-            casilleroIdEdad='11b';
+        case F_Antic.formId: {
+            casilleroIdAnnio=F_Antic.annio;
+            casilleroIdEdad=F_Antic.edad;
             break;
         }
-        case F_Disc: {
-            casilleroIdAnnio='12a';
-            casilleroIdEdad='12b';
+        case F_Disc.formId: {
+            casilleroIdAnnio=F_Disc.annio;
+            casilleroIdEdad=F_Disc.edad;
             break;
         }
         default: {
@@ -158,20 +158,20 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
                 html.tr({},[
                     html.td(annio.toString()),
                     html.td(edad.toString()),
-                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_Lug_R,analysisUnit,annio,edad)]),
-                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_Viv_P,analysisUnit,annio,edad)]),
-                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_Edu,analysisUnit,annio,edad)]),
-                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_Mer_T,analysisUnit,annio,edad)]),
-                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_Tra_NR,analysisUnit,annio,edad)]),
-                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_Fam_O,analysisUnit,annio,edad)]),
-                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_F_Cony,analysisUnit,annio,edad)]),
-                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_F_Cony,analysisUnit,annio,edad)]),
-                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_Fam_P,analysisUnit,annio,edad)]),
-                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_F_Hijos,analysisUnit,annio,edad)]),
-                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_F_Hijos,analysisUnit,annio,edad)]),
-                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_F_Hijos,analysisUnit,annio,edad)]),
-                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_Antic,analysisUnit,annio,edad)]),
-                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_Disc,analysisUnit,annio,edad)]),
+                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_Lug_R.formId,analysisUnit,annio,edad)]),
+                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_Viv_P.formId,analysisUnit,annio,edad)]),
+                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_Edu.formId,analysisUnit,annio,edad)]),
+                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_Mer_T.id,analysisUnit,annio,edad)]),
+                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_Tra_NR.formId,analysisUnit,annio,edad)]),
+                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_Fam_O.formId,analysisUnit,annio,edad)]),
+                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_F_Cony.formId,analysisUnit,annio,edad)]),
+                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_F_Cony.formId,analysisUnit,annio,edad)]),
+                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_Fam_P.formId,analysisUnit,annio,edad)]),
+                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_F_Hijos.formId,analysisUnit,annio,edad)]),
+                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_F_Hijos.formId,analysisUnit,annio,edad)]),
+                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_F_Hijos.formId,analysisUnit,annio,edad)]),
+                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_Antic.formId,analysisUnit,annio,edad)]),
+                    html.td({},[createButtonForOpenOrCreateForm(formManager,F_Disc.formId,analysisUnit,annio,edad)]),
                 ]).create()
             );
             annio++;
