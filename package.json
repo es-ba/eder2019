@@ -1,7 +1,7 @@
 {
   "name": "eder2019",
   "description": "Encuesta Demográfica Retrospectiva (EDER)",
-  "version": "0.1.0",
+  "version": "0.6.0",
   "private": true,
   "author": "Codenautas <codenautas@googlegroups.com>",
   "license": "MIT",
@@ -14,9 +14,9 @@
   ],
   "dependencies": {
     "yazl": "~2.5.1",
-    "meta-enc": "~0.5.31",
-    "pg-promise-strict": "~1.0.4",
-    "procesamiento": "~0.5.4",
+    "meta-enc": "~0.6.0",
+    "pg-promise-strict": "~1.0.9",
+    "procesamiento": "~0.6.0",
     "sql-tools": "~0.0.14"
   },
   "devDependencies": {
