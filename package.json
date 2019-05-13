@@ -14,7 +14,7 @@
   ],
   "dependencies": {
     "yazl": "~2.5.1",
-    "meta-enc": "~0.6.0",
+    "meta-enc": "~0.6.3",
     "pg-promise-strict": "~1.0.9",
     "procesamiento": "~0.6.0",
     "sql-tools": "~0.0.14"
@@ -25,15 +25,14 @@
     "discrepances": "~0.2.4",
     "pg-triggers": "~0.2.3",
     "types.d.ts": "~0.4.1",
-    "cpy-cli": "~2.0.0"
+    "mixin-patch": "~0.2.0"
   },
   "engines": {
     "node": ">= 8.0.0"
   },
   "scripts": {
-    "cp": "cpy **/**/*.* ../dist --cwd=src --parents",
     "prepublish": "npm run build",
-    "build": "(tsc -p tsconfig-client.json || echo \"continue w/error\") && (tsc -p tsconfig-tests.json || echo \"continue w/error\") && (tsc -p tsconfig-server.json  || echo \"continue w/error\") && npm run cp",
+    "build": "(tsc -p tsconfig-client.json || echo \"continue w/error\") && (tsc -p tsconfig-tests.json || echo \"continue w/error\") && (tsc -p tsconfig-server.json  || echo \"continue w/error\") && mixin-patch",
     "test": "mocha --reporter spec --bail --check-leaks test/",
     "start": "node dist/server/server-eder.js"
   },
