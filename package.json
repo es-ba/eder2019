@@ -14,10 +14,11 @@
   ],
   "dependencies": {
     "yazl": "~2.5.1",
-    "meta-enc": "~0.6.3",
+    "meta-enc": "~0.6.4",
     "pg-promise-strict": "~1.0.9",
     "procesamiento": "~0.6.0",
-    "sql-tools": "~0.0.14"
+    "sql-tools": "~0.0.14",
+    "typed-controls": "~0.8.14"
   },
   "devDependencies": {
     "@types/mocha": "~5.2.6",

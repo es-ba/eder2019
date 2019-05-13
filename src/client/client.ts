@@ -2,8 +2,21 @@ import * as formStructure from "rel-enc/dist/client/form-structure";
 import {html} from "js-to-html";
 import * as myOwn from "myOwn";
 import * as TypedControls from "typed-controls";
+import * as bestGlobals from "best-globals";
 
-const F_Lug_R =   {formId:'F:Lug-R'  ,annio:'2a' , edad:'2b'}
+const F_2 =  {formId:'F:F2' , iconFileName:'01_residencia.png'};
+const F_3 =  {formId:'F:F3' , iconFileName:'02_vivienda.png'};
+const F_4 =  {formId:'F:F4' , iconFileName:'03_educacion.png'};
+const F_5 =  {formId:'F:F5' , iconFileName:'04_trabajo.png'};
+const F_6 =  {formId:'F:F6' , iconFileName:'05_trabajo_no_remu.png'};
+const F_7 =  {formId:'F:F7' , iconFileName:'06_familia_origen.png'};
+const F_8 =  {formId:'F:F8' , iconFileName:'07_conyuge.png'};
+const F_9 =  {formId:'F:F9' , iconFileName:'08_familia_politica.png'};
+const F_10 = {formId:'F:F10', iconFileName:'09_hijos.png'};
+const F_11 = {formId:'F:F11', iconFileName:'10_anticonceptivos.png'};
+const F_12 = {formId:'F:F12', iconFileName:'11_discapacidad.png'};
+
+const F_Lug_R =   {formId:'F:Lug-R'  ,annio:'2a' , edad:'2b'};
 const F_Viv_P =   {formId:'F:Viv-P'  ,annio:'3a' , edad:'3b'};
 const F_Edu =     {formId:'F:Edu'    ,annio:'4a' , edad:'4b'};
 const F_Mer_T =   {formId:'F:Mer-T'  ,annio:'5a' , edad:'5b'};
@@ -98,7 +111,7 @@ function getCasillerosVarnamesForAnnioAndEdad(formManager:formStructure.FormMana
     return {varnameAnnio, varnameEdad}
 }
 
-function loadFormFor(formManager:formStructure.FormManager, formId:string ,analysisUnit:string, annio:number, edad:number, callerElement:HTMLImageElement|HTMLButtonElement):number|undefined{    var casilleroIdAnnio:string;
+function loadFormFor(formManager:formStructure.FormManager, formId:string ,analysisUnit:string, annio:number, edad:number, callerElement:HTMLElement):number|undefined{
     var {varnameAnnio, varnameEdad} = getCasillerosVarnamesForAnnioAndEdad(formManager, formId)
     try{
         var index:number = getElementIndex(formManager,analysisUnit,annio,edad,varnameAnnio,varnameEdad);
@@ -113,24 +126,50 @@ function loadFormFor(formManager:formStructure.FormManager, formId:string ,analy
         var infoCasillero = formManager.surveyManager.surveyMetadata.structure[formId];
         var nombreFormulario = infoCasillero.data.casillero;
         formStructure.FormManager.loadForm(nombreFormulario, formManager.formData[analysisUnit][index],analysisUnit, index+1,  formManager, callerElement, null);
-        
     }catch(err){
         window.scrollTo(0,0);
         throw new Error('Error al buscar el varname. ' + err.message);
     }
 }
+function createImgForLoadHeaderForm(formManager:formStructure.FormManager, formId:string, iconFileName:string):HTMLImageElement{
+    var infoCasillero = formManager.surveyManager.surveyMetadata.structure[formId];
+    var nombreFormulario = infoCasillero.data.casillero;
+    var img = html.img({width:"44", height:'44'}).create();
+    img.src = my.path.img + iconFileName;
+    img.onclick=function(){
+        formStructure.FormManager.loadForm(
+            nombreFormulario,
+            formManager.formData, 
+            formManager.content.data.unidad_analisis, 
+            formManager.iPosition,  
+            formManager, 
+            img, 
+            null, 
+            true
+        );
+    }
+    return img
+}
 
-function createImgForOpenOrCreateForm(formManager:formStructure.FormManager, formId:string ,analysisUnit:string, annio:number, edad:number):HTMLImageElement{
+function createImgForOpenOrCreateForm(formManager:formStructure.FormManager, formId:string ,analysisUnit:string, annio:number, edad:number, stack?:{analysisUnit:string, position:number}[]):HTMLImageElement{
     try{
-        var {varnameAnnio, varnameEdad} = getCasillerosVarnamesForAnnioAndEdad(formManager, formId)
+        if(stack){
+            var newFormData=formManager.formData;
+            stack.forEach(function(stackElement){
+                newFormData=newFormData[stackElement.analysisUnit][stackElement.position];
+            })
+            var formManagerForSon = new formStructure.FormManager(formManager.surveyManager,formId,newFormData,formManager.stack);
+            //loadFormFor(formManagerForSon,formId,analysisUnit,annio,edad, img);
+        }
+        var {varnameAnnio, varnameEdad} = getCasillerosVarnamesForAnnioAndEdad(stack?formManagerForSon:formManager, formId)
         //busco si existe elemento
-        var index:number = getElementIndex(formManager,analysisUnit,annio,edad,varnameAnnio,varnameEdad);
+        var index:number = getElementIndex(stack?formManagerForSon:formManager,analysisUnit,annio,edad,varnameAnnio,varnameEdad);
         var img = html.img({width:"44", height:'44'}).create();
         if(index>=0){
             img.src = my.path.img + '01_residencia.png';
         }
         img.onclick=function(){
-            loadFormFor(formManager,formId,analysisUnit,annio,edad, img);
+            loadFormFor(stack?formManagerForSon:formManager,formId,analysisUnit,annio,edad, img);
         }
         return img
     }catch(err){
@@ -143,27 +182,21 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
     console.log("myForm:", formManager)
     var bloqueTablaDiv:HTMLDivElement = formManager.elementsByIdCasillero['tabla-annio-edad']
     if(bloqueTablaDiv){
-        /*var div = html.div().create();
-        bloqueTablaDiv.appendChild(div);
-        var grid=my.tableGrid('usuarios',div,{});*/
         var tablaResumen = html.table({id:'serie-tiempo'},[
             html.tr({},[
                 html.th('año'),
                 html.th('edad'),
-                html.th('res'),
-                html.th('viv'),
-                html.th('edu'),
-                html.th('tra'),
-                html.th('tnr'),
-                html.th('fam'),
-                html.th('con'),
-                html.th('2'),
-                html.th('pol'),
-                html.th('hij'),
-                html.th('2'),
-                html.th('3'),
-                html.th('ant'),
-                html.th('dis'),
+                html.th([createImgForLoadHeaderForm(formManager,F_2.formId,F_2.iconFileName)]),
+                html.th([createImgForLoadHeaderForm(formManager,F_3.formId,F_3.iconFileName)]),
+                html.th([createImgForLoadHeaderForm(formManager,F_4.formId,F_4.iconFileName)]),
+                html.th([createImgForLoadHeaderForm(formManager,F_5.formId,F_5.iconFileName)]),
+                html.th([createImgForLoadHeaderForm(formManager,F_6.formId,F_6.iconFileName)]),
+                html.th([createImgForLoadHeaderForm(formManager,F_7.formId,F_7.iconFileName)]),
+                //html.th([createImgForLoadHeaderForm(formManager,F_8.formId,F_8.iconFileName)]),
+                html.th([createImgForLoadHeaderForm(formManager,F_9.formId,F_9.iconFileName)]),
+                //html.th([createImgForLoadHeaderForm(formManager,F_10.formId,F_10.iconFileName)]),
+                html.th([createImgForLoadHeaderForm(formManager,F_11.formId,F_11.iconFileName)]),
+                html.th([createImgForLoadHeaderForm(formManager,F_12.formId,F_12.iconFileName)]),
             ])
         ]).create();
         /*QUITAR GENERALIZACION*/
@@ -171,27 +204,32 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
         var edad = 0;
         /* FIN QUITAR GENERALIZACION*/
         var toYear = bestGlobals.datetime.now().parts.year;
-        var analysisUnit = 'annios_personas'
+        var analysisUnitAnniosPersonas = 'annios_personas'
+        var analysisUnitAnniosConyuges = 'annios_conyuges'
+        var analysisUnitAnniosHijos = 'annios_hijos'
+        var cantCon=2;
+        var cantHijos=1;
         while(annio<=toYear){
             tablaResumen.appendChild(
                 html.tr({},[
                     html.td(annio.toString()),
                     html.td(edad.toString()),
-                    html.td({},[createImgForOpenOrCreateForm(formManager,F_Lug_R.formId,analysisUnit,annio,edad)]),
-                    html.td({},[createImgForOpenOrCreateForm(formManager,F_Viv_P.formId,analysisUnit,annio,edad)]),
-                    html.td({},[createImgForOpenOrCreateForm(formManager,F_Edu.formId,analysisUnit,annio,edad)]),
-                    html.td({},[createImgForOpenOrCreateForm(formManager,F_Mer_T.formId,analysisUnit,annio,edad)]),
-                    html.td({},[createImgForOpenOrCreateForm(formManager,F_Tra_NR.formId,analysisUnit,annio,edad)]),
-                    html.td({},[createImgForOpenOrCreateForm(formManager,F_Fam_O.formId,analysisUnit,annio,edad)]),
-                    html.td({},[createImgForOpenOrCreateForm(formManager,F_T_Cony.formId,analysisUnit,annio,edad)]),
-                    html.td({},[createImgForOpenOrCreateForm(formManager,F_T_Cony.formId,analysisUnit,annio,edad)]),
-                    html.td({},[createImgForOpenOrCreateForm(formManager,F_Fam_P.formId,analysisUnit,annio,edad)]),
-                    html.td({},[createImgForOpenOrCreateForm(formManager,F_H_Hijos.formId,analysisUnit,annio,edad)]),
-                    html.td({},[createImgForOpenOrCreateForm(formManager,F_H_Hijos.formId,analysisUnit,annio,edad)]),
-                    html.td({},[createImgForOpenOrCreateForm(formManager,F_H_Hijos.formId,analysisUnit,annio,edad)]),
-                    html.td({},[createImgForOpenOrCreateForm(formManager,F_Antic.formId,analysisUnit,annio,edad)]),
-                    html.td({},[createImgForOpenOrCreateForm(formManager,F_Disc.formId,analysisUnit,annio,edad)]),
-                ]).create()
+                    html.td({},[createImgForOpenOrCreateForm(formManager,F_Lug_R.formId,analysisUnitAnniosPersonas,annio,edad)]),
+                    html.td({},[createImgForOpenOrCreateForm(formManager,F_Viv_P.formId,analysisUnitAnniosPersonas,annio,edad)]),
+                    html.td({},[createImgForOpenOrCreateForm(formManager,F_Edu.formId,analysisUnitAnniosPersonas,annio,edad)]),
+                    html.td({},[createImgForOpenOrCreateForm(formManager,F_Mer_T.formId,analysisUnitAnniosPersonas,annio,edad)]),
+                    html.td({},[createImgForOpenOrCreateForm(formManager,F_Tra_NR.formId,analysisUnitAnniosPersonas,annio,edad)]),
+                    html.td({},[createImgForOpenOrCreateForm(formManager,F_Fam_O.formId,analysisUnitAnniosPersonas,annio,edad)]),
+                /*].concat(bestGlobals.serie(1,cantCon).map(n=>
+                    html.td({},[createImgForOpenOrCreateForm(formManager,F_T_Cony.formId,analysisUnitAnniosConyuges,annio,edad,[{analysisUnit:'conyuges', position:n}])]),
+                )).concat([*/
+                    html.td({},[createImgForOpenOrCreateForm(formManager,F_Fam_P.formId,analysisUnitAnniosPersonas,annio,edad)]),
+                /*]).concat(bestGlobals.serie(1,cantHijos).map(n=>
+                    html.td({},[createImgForOpenOrCreateForm(formManager,F_H_Hijos.formId,analysisUnitAnniosHijos,annio,edad,[{analysisUnit:'hijos', position:n}])])
+                )).concat([*/
+                    html.td({},[createImgForOpenOrCreateForm(formManager,F_Antic.formId,analysisUnitAnniosPersonas,annio,edad)]),
+                    html.td({},[createImgForOpenOrCreateForm(formManager,F_Disc.formId,analysisUnitAnniosPersonas,annio,edad)]),
+                ])/*)*/.create()
             );
             annio++;
             edad++;
