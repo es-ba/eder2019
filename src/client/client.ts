@@ -4,6 +4,7 @@ import * as myOwn from "myOwn";
 import * as TypedControls from "typed-controls";
 import * as bestGlobals from "best-globals";
 
+//encabezados
 const F_2 =  {formId:'F:F2' , iconFileName:'01_residencia.png'};
 const F_3 =  {formId:'F:F3' , iconFileName:'02_vivienda.png'};
 const F_4 =  {formId:'F:F4' , iconFileName:'03_educacion.png'};
@@ -16,17 +17,35 @@ const F_10 = {formId:'F:F10', iconFileName:'09_hijos.png'};
 const F_11 = {formId:'F:F11', iconFileName:'10_anticonceptivos.png'};
 const F_12 = {formId:'F:F12', iconFileName:'11_discapacidad.png'};
 
-const F_Lug_R =   {formId:'F:Lug-R'  ,annio:'2a' , edad:'2b'};
-const F_Viv_P =   {formId:'F:Viv-P'  ,annio:'3a' , edad:'3b'};
-const F_Edu =     {formId:'F:Edu'    ,annio:'4a' , edad:'4b'};
-const F_Mer_T =   {formId:'F:Mer-T'  ,annio:'5a' , edad:'5b'};
-const F_Tra_NR =  {formId:'F:Tra-NR' ,annio:'6a' , edad:'6b'};
-const F_Fam_O =   {formId:'F:Fam-O'  ,annio:'7a' , edad:'7b'};
-const F_T_Cony =  {formId:'F:T-Cony' ,annio:'8a' , edad:'8b'};
-const F_Fam_P =   {formId:'F:Fam-P'  ,annio:'9a' , edad:'9b'};
-const F_H_Hijos = {formId:'F:H-Hijos',annio:'10a', edad:'10b'};
-const F_Antic =   {formId:'F:Antic'  ,annio:'11a', edad:'11b'};
-const F_Disc =    {formId:'F:Disc'   ,annio:'12a', edad:'12b'};
+//resto celdas
+const F_Lug_R =   {formId:'F:Lug-R'  ,annio:'2a' , edad:'2b' , casilleroForIcon:'2_3'};
+const F_Viv_P =   {formId:'F:Viv-P'  ,annio:'3a' , edad:'3b' , casilleroForIcon:null};
+const F_Edu =     {formId:'F:Edu'    ,annio:'4a' , edad:'4b' , casilleroForIcon:'4_2'};
+const F_Mer_T =   {formId:'F:Mer-T'  ,annio:'5a' , edad:'5b' , casilleroForIcon:null};
+const F_Tra_NR =  {formId:'F:Tra-NR' ,annio:'6a' , edad:'6b' , casilleroForIcon:null};
+const F_Fam_O =   {formId:'F:Fam-O'  ,annio:'7a' , edad:'7b' , casilleroForIcon:''};
+const F_T_Cony =  {formId:'F:T-Cony' ,annio:'8a' , edad:'8b' , casilleroForIcon:''};
+const F_Fam_P =   {formId:'F:Fam-P'  ,annio:'9a' , edad:'9b' , casilleroForIcon:''};
+const F_H_Hijos = {formId:'F:H-Hijos',annio:'10a', edad:'10b', casilleroForIcon:''};
+const F_Antic =   {formId:'F:Antic'  ,annio:'11a', edad:'11b', casilleroForIcon:'11_1'};//en el pdf dice 11_3
+const F_Disc =    {formId:'F:Disc'   ,annio:'12a', edad:'12b', casilleroForIcon:''};
+
+const F_F_Cony =  {formId:'F:F-Cony' };
+const F_F_Hijos = {formId:'F:F-Hijos'};
+
+var TODAVIA_NO:{[key:string]:HTMLImageElement[]}={
+    [F_Lug_R.formId]:[],
+    [F_Viv_P.formId]:[],
+    [F_Edu.formId]:[],
+    [F_Mer_T.formId]:[],
+    [F_Tra_NR.formId]:[],
+    [F_Fam_O.formId]:[],
+    [F_T_Cony.formId]:[],
+    [F_Fam_P.formId]:[],
+    [F_H_Hijos.formId]:[],
+    [F_Antic.formId]:[],
+    [F_Disc.formId]:[]
+}
 
 var savesClientEder={
     validateDepot:formStructure.FormManager.prototype.validateDepot
@@ -35,6 +54,12 @@ var savesClientEder={
 function getElementIndex(formManager:formStructure.FormManager,analysisUnit:string,annio:number,edad:number, varnameAnnio:string, varnameEdad:string):number{
     var index:number = formManager.formData[analysisUnit].findIndex(function(annioPersona:any){
         return annioPersona[varnameAnnio] == annio || annioPersona[varnameEdad] == edad
+    });
+    return index
+}
+function getElementIndexAfter(formManager:formStructure.FormManager,analysisUnit:string,annio:number,edad:number, varnameAnnio:string, varnameEdad:string):number{
+    var index:number = formManager.formData[analysisUnit].findIndex(function(annioPersona:any){
+        return annioPersona[varnameAnnio] > annio || annioPersona[varnameEdad] > edad
     });
     return index
 }
@@ -136,6 +161,7 @@ function createImgForLoadHeaderForm(formManager:formStructure.FormManager, formI
     var nombreFormulario = infoCasillero.data.casillero;
     var img = html.img({width:"44", height:'44'}).create();
     img.src = my.path.img + iconFileName;
+    img.alt = iconFileName;
     img.onclick=function(){
         formStructure.FormManager.loadForm(
             nombreFormulario,
@@ -150,23 +176,158 @@ function createImgForLoadHeaderForm(formManager:formStructure.FormManager, formI
     }
     return img
 }
-
-function createImgForOpenOrCreateForm(formManager:formStructure.FormManager, formId:string ,analysisUnit:string, annio:number, edad:number, stack?:{analysisUnit:string, position:number}[]):HTMLImageElement{
+function getRespuesta(formManager:formStructure.FormManager, formData:any, idCasilleroRespuesta:string, infoCasillero:formStructure.InfoCasillero){
+    var varnameRespuesta = formManager.searchCasilleroByIdCasillero(idCasilleroRespuesta,true,infoCasillero).data.var_name;
+    if(!varnameRespuesta){
+        throw new Error('no se encuentra varname para casillero ' + idCasilleroRespuesta + 'dentro del form ' + infoCasillero.data.casillero)
+    }
+    return formData[varnameRespuesta];
+}
+function getIconForAnswer(formManager:formStructure.FormManager, formId: string, index:number, analysisUnit: string):string{
+    var path=my.path.img;
+    var infoCasilleroForFormId = formManager.surveyManager.surveyMetadata.structure[formId];
+    switch(formId) { 
+        case F_Lug_R.formId: {
+            var respuesta = getRespuesta(formManager, formManager.formData[analysisUnit][index], F_Lug_R.casilleroForIcon,infoCasilleroForFormId);
+            switch(respuesta){
+                case '1': {
+                    return path+= '01_caba.png';
+                }
+                case '2': {
+                    return path+= '01_bsas.png';
+                }
+                case '3': {
+                    return path+= '01_otra_prov.png';
+                }
+                case '4': {
+                    return path+= '01_otro_pais.png';
+                }
+                case '88': {
+                    return path+= 'ns.png';
+                }
+                case '99': {
+                    return path+= 'nc.png';
+                }
+                default:{
+                    return path+= 'inc.png';
+                }
+            }
+        }
+        case F_Viv_P.formId: {
+            return path+='02_mudanza.png';
+        }
+        case F_Edu.formId: {
+            var respuesta = getRespuesta(formManager, formManager.formData[analysisUnit][index], F_Edu.casilleroForIcon,infoCasilleroForFormId);
+            switch(respuesta){
+                case '1': {
+                    return path+= '03_jardin_maternal.png';
+                }
+                case '2': {
+                    return path+= '03_jardin.png';
+                }
+                case '3': {
+                    return path+= '03_primaria.png';
+                }
+                case '4': {
+                    return path+= '03_secundaria.png';
+                }
+                case '5': {
+                    return path+= '03_terciario.png';
+                }
+                case '6': {
+                    return path+= '03_universitario.png';
+                }
+                case '7': {
+                    return path+= '03_postgrado.png';
+                }
+                case '8': {
+                    return path+= '03_especial.png';
+                }
+                default:{
+                    return path+= 'inc.png';
+                }
+            }
+        }
+        case F_Mer_T.formId: {
+            return path+='04_cambio_trabajo.png';
+        }
+        case F_Tra_NR.formId: {
+            return path+= '01_residencia.png';
+        }
+        case F_Fam_O.formId: {
+            return path+= '01_residencia.png';
+        }
+        case F_T_Cony.formId: {
+            return path+= '01_residencia.png';
+        }
+        case F_Fam_P.formId: {
+            return path+= '01_residencia.png';
+        }
+        case F_H_Hijos.formId: {
+            return path+= '01_residencia.png';
+        }
+        case F_Antic.formId: {
+            var respuesta = getRespuesta(formManager, formManager.formData[analysisUnit][index], F_Antic.casilleroForIcon,infoCasilleroForFormId);
+            switch(respuesta){
+                case '0': {
+                    return path+= '10_no_usa.png';
+                }
+                case '1':
+                case '2':
+                case '3':
+                case '4':
+                case '5':
+                case '6':
+                case '7':
+                case '8':
+                case '9':
+                case '10':
+                case '11': {
+                    return path+= '10_usa.png';
+                }
+                case '88': {
+                    return path+= 'ns.png';
+                }
+                case '99': {
+                    return path+= 'nc.png';
+                }
+                default:{
+                    return path+= 'inc.png';
+                }
+            }
+        }
+        case F_Disc.formId: {
+            return path+= '01_residencia.png';            
+        }
+    }
+}
+function createImgForOpenOrCreateForm(formManager:formStructure.FormManager, formId:string ,analysisUnit:string, annio:number, edad:number, stack?:{analysisUnit:string, position:number, formId:string}[]):HTMLImageElement{
     try{
         if(stack){
             var newFormData=formManager.formData;
             stack.forEach(function(stackElement){
-                newFormData=newFormData[stackElement.analysisUnit][stackElement.position];
+                newFormData=newFormData[stackElement.analysisUnit][stackElement.position-1];
+                var infoCasillero = formManager.surveyManager.surveyMetadata.structure[formId];
+                var nombreFormulario = infoCasillero.data.casillero;
+                //formManager.addToStack({analysisUnit:stackElement.analysisUnit, callerElement:null, formData: newFormData, formId:stackElement.formId, formName:nombreFormulario,iPosition: stackElement.position,scrollY:0, varname:null})
             })
             var formManagerForSon = new formStructure.FormManager(formManager.surveyManager,formId,newFormData,formManager.stack);
-            //loadFormFor(formManagerForSon,formId,analysisUnit,annio,edad, img);
         }
         var {varnameAnnio, varnameEdad} = getCasillerosVarnamesForAnnioAndEdad(stack?formManagerForSon:formManager, formId)
         //busco si existe elemento
         var index:number = getElementIndex(stack?formManagerForSon:formManager,analysisUnit,annio,edad,varnameAnnio,varnameEdad);
         var img = html.img({width:"44", height:'44'}).create();
         if(index>=0){
-            img.src = my.path.img + '01_residencia.png';
+            var iconPath = getIconForAnswer(stack?formManagerForSon:formManager, formId, index, analysisUnit)
+            img.src = iconPath;
+        }else{
+            var indexAfter:number = getElementIndexAfter(stack?formManagerForSon:formManager,analysisUnit,annio,edad,varnameAnnio,varnameEdad);
+            var formIdListo = !!sessionStorage.getItem('survey-'+formManager.surveyManager.surveyId+'form-id-'+formId+'-ready');
+            if(indexAfter>=0 || formIdListo){
+                img.src = my.path.img + '00_relleno.png';
+            }else{
+                TODAVIA_NO[formId].push(img);
+            }
         }
         img.onclick=function(){
             loadFormFor(stack?formManagerForSon:formManager,formId,analysisUnit,annio,edad, img);
@@ -177,11 +338,41 @@ function createImgForOpenOrCreateForm(formManager:formStructure.FormManager, for
         throw new Error('Error al buscar el varname. ' + err.message);
     }
 }
-
+function createReadyButtonOrEndImage(formManager: formStructure.FormManager, formId:string):HTMLButtonElement|HTMLImageElement{
+    var formIdListo = sessionStorage.getItem('survey-'+formManager.surveyManager.surveyId+'form-id-'+formId+'-ready');
+    var buttonOrImg;
+    var createImg = function createImg(){
+        var img=html.img({width:"44", height:'44'}).create();
+        img.src=my.path.img+'00_fin.png';
+        return img;
+    }
+    if(formIdListo){
+        buttonOrImg=createImg();
+    }else{
+        buttonOrImg=html.button('Listo').create();
+        buttonOrImg.onclick=function(){
+            sessionStorage.setItem('survey-'+formManager.surveyManager.surveyId+'form-id-'+formId+'-ready','1');
+            var img=createImg();
+            this.style.display='none';
+            var parentTh=document.getElementById(formId+'-ready');
+            parentTh.appendChild(img);
+            TODAVIA_NO[formId].forEach(function(img:HTMLImageElement){
+                img.src=my.path.img+'00_relleno.png';
+            })
+        }
+    }
+    return buttonOrImg;
+}
 formStructure.SurveyManager.performCustomActionForLoadedFormManager = function performCustomActionForNewFormManager(formManager:formStructure.FormManager){
     console.log("myForm:", formManager)
     var bloqueTablaDiv:HTMLDivElement = formManager.elementsByIdCasillero['tabla-annio-edad']
     if(bloqueTablaDiv){
+        /*QUITAR GENERALIZACION*/
+        var annio = 1986;
+        var edad = 0;
+        var cantCon=2;
+        var cantHijos=2;
+        /* FIN QUITAR GENERALIZACION*/
         var tablaResumen = html.table({id:'serie-tiempo'},[
             html.tr({},[
                 html.th('año'),
@@ -192,23 +383,21 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
                 html.th([createImgForLoadHeaderForm(formManager,F_5.formId,F_5.iconFileName)]),
                 html.th([createImgForLoadHeaderForm(formManager,F_6.formId,F_6.iconFileName)]),
                 html.th([createImgForLoadHeaderForm(formManager,F_7.formId,F_7.iconFileName)]),
-                //html.th([createImgForLoadHeaderForm(formManager,F_8.formId,F_8.iconFileName)]),
-                html.th([createImgForLoadHeaderForm(formManager,F_9.formId,F_9.iconFileName)]),
-                //html.th([createImgForLoadHeaderForm(formManager,F_10.formId,F_10.iconFileName)]),
+            ].concat(bestGlobals.serie(1,cantCon).map(n=>
+                html.th([createImgForLoadHeaderForm(formManager,F_8.formId,F_8.iconFileName)]),
+            )).concat([
+                html.th([createImgForLoadHeaderForm(formManager,F_9.formId,F_9.iconFileName)]),                
+            ]).concat(bestGlobals.serie(1,cantHijos).map(n=>
+                html.th([createImgForLoadHeaderForm(formManager,F_10.formId,F_10.iconFileName)]),
+            )).concat([
                 html.th([createImgForLoadHeaderForm(formManager,F_11.formId,F_11.iconFileName)]),
                 html.th([createImgForLoadHeaderForm(formManager,F_12.formId,F_12.iconFileName)]),
-            ])
+            ])).create()
         ]).create();
-        /*QUITAR GENERALIZACION*/
-        var annio = 1986;
-        var edad = 0;
-        /* FIN QUITAR GENERALIZACION*/
         var toYear = bestGlobals.datetime.now().parts.year;
         var analysisUnitAnniosPersonas = 'annios_personas'
         var analysisUnitAnniosConyuges = 'annios_conyuges'
         var analysisUnitAnniosHijos = 'annios_hijos'
-        var cantCon=2;
-        var cantHijos=1;
         while(annio<=toYear){
             tablaResumen.appendChild(
                 html.tr({},[
@@ -220,21 +409,42 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
                     html.td({},[createImgForOpenOrCreateForm(formManager,F_Mer_T.formId,analysisUnitAnniosPersonas,annio,edad)]),
                     html.td({},[createImgForOpenOrCreateForm(formManager,F_Tra_NR.formId,analysisUnitAnniosPersonas,annio,edad)]),
                     html.td({},[createImgForOpenOrCreateForm(formManager,F_Fam_O.formId,analysisUnitAnniosPersonas,annio,edad)]),
-                /*].concat(bestGlobals.serie(1,cantCon).map(n=>
-                    html.td({},[createImgForOpenOrCreateForm(formManager,F_T_Cony.formId,analysisUnitAnniosConyuges,annio,edad,[{analysisUnit:'conyuges', position:n}])]),
-                )).concat([*/
+                ].concat(bestGlobals.serie(1,cantCon).map(n=>
+                    html.td({},[createImgForOpenOrCreateForm(formManager,F_T_Cony.formId,analysisUnitAnniosConyuges,annio,edad,[{analysisUnit:'conyuges', position:n, formId:F_F_Cony.formId}])]),
+                )).concat([
                     html.td({},[createImgForOpenOrCreateForm(formManager,F_Fam_P.formId,analysisUnitAnniosPersonas,annio,edad)]),
-                /*]).concat(bestGlobals.serie(1,cantHijos).map(n=>
-                    html.td({},[createImgForOpenOrCreateForm(formManager,F_H_Hijos.formId,analysisUnitAnniosHijos,annio,edad,[{analysisUnit:'hijos', position:n}])])
-                )).concat([*/
+                ]).concat(bestGlobals.serie(1,cantHijos).map(n=>
+                    html.td({},[createImgForOpenOrCreateForm(formManager,F_H_Hijos.formId,analysisUnitAnniosHijos,annio,edad,[{analysisUnit:'hijos', position:n, formId:F_F_Hijos.formId}])])
+                )).concat([
                     html.td({},[createImgForOpenOrCreateForm(formManager,F_Antic.formId,analysisUnitAnniosPersonas,annio,edad)]),
                     html.td({},[createImgForOpenOrCreateForm(formManager,F_Disc.formId,analysisUnitAnniosPersonas,annio,edad)]),
-                ])/*)*/.create()
+                ])).create()
             );
             annio++;
             edad++;
         }
         bloqueTablaDiv.appendChild(tablaResumen);
+        //row final
+        tablaResumen.appendChild(
+            html.tr({},[
+                html.td({colspan:2},'FIN'),
+                html.td({id:F_Lug_R.formId+'-ready'},[createReadyButtonOrEndImage(formManager,F_Lug_R.formId)]),
+                html.td({id:F_Viv_P.formId+'-ready'},[createReadyButtonOrEndImage(formManager,F_Viv_P.formId)]),
+                html.td({id:F_Edu.formId+'-ready'},[createReadyButtonOrEndImage(formManager,F_Edu.formId)]),
+                html.td({id:F_Mer_T.formId+'-ready'},[createReadyButtonOrEndImage(formManager,F_Mer_T.formId)]),
+                html.td({id:F_Tra_NR.formId+'-ready'},[createReadyButtonOrEndImage(formManager,F_Tra_NR.formId)]),
+                html.td({id:F_Fam_O.formId+'-ready'},[createReadyButtonOrEndImage(formManager,F_Fam_O.formId)]),
+            ].concat(bestGlobals.serie(1,cantCon).map(n=>
+                html.td(),
+            )).concat([
+                html.td(),
+            ]).concat(bestGlobals.serie(1,cantHijos).map(n=>
+                html.td()
+            )).concat([
+                html.td(),
+                html.td(),
+            ])).create()
+        );
     }
 }
 
