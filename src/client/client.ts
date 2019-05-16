@@ -349,15 +349,15 @@ function createReadyButtonOrEndImage(formManager: formStructure.FormManager, for
     if(formIdListo){
         buttonOrImg=createImg();
     }else{
-        buttonOrImg=html.button('Listo').create();
+        buttonOrImg=html.button({class:'boton-listo'},'Listo').create();
         buttonOrImg.onclick=function(){
             sessionStorage.setItem('survey-'+formManager.surveyManager.surveyId+'form-id-'+formId+'-ready','1');
             var img=createImg();
             this.style.display='none';
             var parentTh=document.getElementById(formId+'-ready');
             parentTh.appendChild(img);
-            TODAVIA_NO[formId].forEach(function(img:HTMLImageElement){
-                img.src=my.path.img+'00_relleno.png';
+            TODAVIA_NO[formId].forEach(function(todaviaNoImg:HTMLImageElement){
+                todaviaNoImg.src=my.path.img+'00_relleno.png';
             })
         }
     }
