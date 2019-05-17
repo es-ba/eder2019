@@ -439,7 +439,7 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
         /*QUITAR GENERALIZACION*/
         var annio = 1986;
         var edad = 0;
-        var cantCon=2;
+        var cantCon=1;
         var cantHijos=2;
         /* FIN QUITAR GENERALIZACION*/
         var tablaResumen = html.table({id:'serie-tiempo'},[
