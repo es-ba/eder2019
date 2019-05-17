@@ -429,6 +429,12 @@ function ocultarBotonera(formManager:formStructure.FormManager){
         document.getElementById("guardar-bottom-button").style.display='none';
         document.getElementById("devolver-bottom-button").style.display='none';
         document.getElementById("idCaso").style.display='none';
+    }else{
+        document.getElementById("guardar-top-button").style.display='block';
+        document.getElementById("devolver-top-button").style.display='block';
+        document.getElementById("guardar-bottom-button").style.display='block';
+        document.getElementById("devolver-bottom-button").style.display='block';
+        document.getElementById("idCaso").style.display='block';
     }
 }
 formStructure.SurveyManager.performCustomActionForLoadedFormManager = function performCustomActionForNewFormManager(formManager:formStructure.FormManager){
