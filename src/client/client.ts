@@ -35,7 +35,7 @@ const F_Disc =    {formId:'F:Disc'   ,annio:'12a', edad:'12b', casilleroForIcon:
 const F_F_Cony =  {formId:'F:F-Cony' };
 const F_F_Hijos = {formId:'F:F-Hijos'};
 
-const IMAGE_SIZE = "55";
+const IMAGE_SIZE = "60";
 
 var TODAVIA_NO:{[key:string]:HTMLImageElement[]}={
     [F_Lug_R.formId]:[],
