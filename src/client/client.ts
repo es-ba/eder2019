@@ -35,6 +35,8 @@ const F_Disc =    {formId:'F:Disc'   ,annio:'12a', edad:'12b', casilleroForIcon:
 const F_F_Cony =  {formId:'F:F-Cony' };
 const F_F_Hijos = {formId:'F:F-Hijos'};
 
+const IMAGE_SIZE = "55";
+
 var TODAVIA_NO:{[key:string]:HTMLImageElement[]}={
     [F_Lug_R.formId]:[],
     [F_Viv_P.formId]:[],
@@ -162,7 +164,7 @@ function loadFormFor(formManager:formStructure.FormManager, formId:string ,analy
 function createImgForLoadHeaderForm(formManager:formStructure.FormManager, formId:string, iconFileName:string):HTMLImageElement{
     var infoCasillero = formManager.surveyManager.surveyMetadata.structure[formId];
     var nombreFormulario = infoCasillero.data.casillero;
-    var img = html.img({width:"44", height:'44'}).create();
+    var img = html.img({width:IMAGE_SIZE, height:IMAGE_SIZE}).create();
     img.src = my.path.img + iconFileName;
     img.alt = iconFileName;
     img.onclick=function(){
@@ -322,7 +324,7 @@ function createImgForOpenOrCreateForm(formManager:formStructure.FormManager, for
         var {varnameAnnio, varnameEdad} = getCasillerosVarnamesForAnnioAndEdad(stack?formManagerForSon:formManager, formId)
         //busco si existe elemento
         var index:number = getElementIndex(stack?formManagerForSon:formManager,analysisUnit,annio,edad,varnameAnnio,varnameEdad);
-        var img = html.img({width:"44", height:'44'}).create();
+        var img = html.img({width:IMAGE_SIZE, height:IMAGE_SIZE}).create();
         colorearColumna(formManager);
         if(index>=0){
             var iconPath = getIconForAnswer(stack?formManagerForSon:formManager, formId, index, analysisUnit)
@@ -372,14 +374,14 @@ function createReadyOrEndImage(formManager: formStructure.FormManager, formId:st
     var formIdListo = sessionStorage.getItem('survey-'+formManager.surveyManager.surveyId+'form-id-'+formId+'-ready');
     var readyOrEndImg;
     var createImg = function createImg(){
-        var img=html.img({width:"44", height:'44'}).create();
+        var img=html.img({width:IMAGE_SIZE, height:IMAGE_SIZE}).create();
         img.src=my.path.img+'00_fin.png';
         return img;
     }
     if(formIdListo){
         readyOrEndImg=createImg();
     }else{
-        readyOrEndImg=html.img({class:'boton-listo',width:"44", height:'44',src:my.path.img+'00_listo.png'}).create();
+        readyOrEndImg=html.img({class:'boton-listo',width:IMAGE_SIZE, height:IMAGE_SIZE,src:my.path.img+'00_listo.png'}).create();
         readyOrEndImg.onclick=function(){
             sessionStorage.setItem('survey-'+formManager.surveyManager.surveyId+'form-id-'+formId+'-ready','1');
             var img=createImg();
