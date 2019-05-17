@@ -396,8 +396,44 @@ function createReadyOrEndImage(formManager: formStructure.FormManager, formId:st
     }
     return readyOrEndImg;
 }
+function ocultarBotonera(formManager:formStructure.FormManager){
+    var formsToHide=[
+        F_2.formId,
+        F_3.formId,
+        F_4.formId,
+        F_5.formId,
+        F_6.formId,
+        F_7.formId,
+        F_8.formId,
+        F_9.formId,
+        F_10.formId,
+        F_11.formId,
+        F_12.formId,
+        F_Lug_R.formId,
+        F_Viv_P.formId,
+        F_Edu.formId,
+        F_Mer_T.formId,
+        F_Tra_NR.formId,
+        F_Fam_O.formId,
+        F_T_Cony.formId,
+        F_Fam_P.formId,
+        F_H_Hijos.formId,
+        F_Antic.formId,
+        F_Disc.formId,
+        F_F_Cony.formId,
+        F_F_Hijos.formId
+    ];
+    if(formsToHide.includes(formManager.formId)){
+        document.getElementById("guardar-top-button").style.display='none';
+        document.getElementById("devolver-top-button").style.display='none';
+        document.getElementById("guardar-bottom-button").style.display='none';
+        document.getElementById("devolver-bottom-button").style.display='none';
+        document.getElementById("idCaso").style.display='none';
+    }
+}
 formStructure.SurveyManager.performCustomActionForLoadedFormManager = function performCustomActionForNewFormManager(formManager:formStructure.FormManager){
     console.log("myForm:", formManager)
+    ocultarBotonera(formManager)
     var bloqueTablaDiv:HTMLDivElement = formManager.elementsByIdCasillero['tabla-annio-edad']
     if(bloqueTablaDiv){
         /*QUITAR GENERALIZACION*/
