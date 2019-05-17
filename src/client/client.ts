@@ -167,6 +167,7 @@ function createImgForLoadHeaderForm(formManager:formStructure.FormManager, formI
     var img = html.img({width:IMAGE_SIZE, height:IMAGE_SIZE}).create();
     img.src = my.path.img + iconFileName;
     img.alt = iconFileName;
+    var addToNavigationStack = true;
     img.onclick=function(){
         formManager.surveyManager.iluminarEncabezados = false;
         formManager.surveyManager.headerName = infoCasillero.data.nombre;
@@ -178,7 +179,7 @@ function createImgForLoadHeaderForm(formManager:formStructure.FormManager, formI
             formManager, 
             img, 
             null, 
-            true,
+            addToNavigationStack,
             false
         );
     }
