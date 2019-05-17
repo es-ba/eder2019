@@ -4,6 +4,8 @@ import * as myOwn from "myOwn";
 import * as TypedControls from "typed-controls";
 import * as bestGlobals from "best-globals";
 
+var FIRST_TIME_LOADED=true;
+
 //encabezados
 const F_2 =  {formId:'F:F2' , iconFileName:'01_residencia.png'};
 const F_3 =  {formId:'F:F3' , iconFileName:'02_vivienda.png'};
@@ -150,7 +152,8 @@ function loadFormFor(formManager:formStructure.FormManager, formId:string ,analy
         //levanto form
         var infoCasillero = formManager.surveyManager.surveyMetadata.structure[formId];
         var nombreFormulario = infoCasillero.data.casillero;
-        formStructure.FormManager.loadForm(nombreFormulario, formManager.formData[analysisUnit][index],analysisUnit, index+1,  formManager, callerElement, null);
+        var agregarOtroIgual=false;
+        formStructure.FormManager.loadForm(nombreFormulario, formManager.formData[analysisUnit][index],analysisUnit, index+1,  formManager, callerElement, null,true, agregarOtroIgual);
     }catch(err){
         window.scrollTo(0,0);
         throw new Error('Error al buscar el varname. ' + err.message);
@@ -163,6 +166,8 @@ function createImgForLoadHeaderForm(formManager:formStructure.FormManager, formI
     img.src = my.path.img + iconFileName;
     img.alt = iconFileName;
     img.onclick=function(){
+        formManager.surveyManager.iluminarEncabezados = false;
+        formManager.surveyManager.headerName = infoCasillero.data.nombre;
         formStructure.FormManager.loadForm(
             nombreFormulario,
             formManager.formData, 
@@ -171,7 +176,8 @@ function createImgForLoadHeaderForm(formManager:formStructure.FormManager, formI
             formManager, 
             img, 
             null, 
-            true
+            true,
+            false
         );
     }
     return img
@@ -317,6 +323,7 @@ function createImgForOpenOrCreateForm(formManager:formStructure.FormManager, for
         //busco si existe elemento
         var index:number = getElementIndex(stack?formManagerForSon:formManager,analysisUnit,annio,edad,varnameAnnio,varnameEdad);
         var img = html.img({width:"44", height:'44'}).create();
+        colorearColumna(formManager);
         if(index>=0){
             var iconPath = getIconForAnswer(stack?formManagerForSon:formManager, formId, index, analysisUnit)
             img.src = iconPath;
@@ -338,19 +345,42 @@ function createImgForOpenOrCreateForm(formManager:formStructure.FormManager, for
         throw new Error('Error al buscar el varname. ' + err.message);
     }
 }
-function createReadyButtonOrEndImage(formManager: formStructure.FormManager, formId:string):HTMLButtonElement|HTMLImageElement{
+function colorearColumna(formManager: formStructure.FormManager){
+    var surveyManager=formManager.surveyManager;
+    var styleElement = document.getElementById('serie-tiempo-style');
+    if(!styleElement){
+        styleElement = html.style({id:'serie-tiempo-style'}).create();
+        document.head.appendChild(styleElement);
+    }
+    if(!surveyManager.columnaAIluminar){
+        surveyManager.columnaAIluminar=3;
+        surveyManager.iluminarEncabezados=true;
+    }
+    var queElemento=surveyManager.iluminarEncabezados?'th':'td';
+    styleElement.textContent='table#serie-tiempo tr '+queElemento+':nth-child('+surveyManager.columnaAIluminar+') { background-color: #FFF }';
+    var div=formManager.elements['tabla-annio-edad'].children[0]
+    if(surveyManager.iluminarEncabezados){
+        div.textContent='EDER'
+    }else{
+        div.textContent=formManager.surveyManager.headerName;
+    }
+}
+function createReadyOrEndImage(formManager: formStructure.FormManager, formId:string):HTMLImageElement{
+    if(FIRST_TIME_LOADED){
+        sessionStorage.removeItem('survey-'+formManager.surveyManager.surveyId+'form-id-'+formId+'-ready');//REVISAR para que se borre al recargar
+    }
     var formIdListo = sessionStorage.getItem('survey-'+formManager.surveyManager.surveyId+'form-id-'+formId+'-ready');
-    var buttonOrImg;
+    var readyOrEndImg;
     var createImg = function createImg(){
         var img=html.img({width:"44", height:'44'}).create();
         img.src=my.path.img+'00_fin.png';
         return img;
     }
     if(formIdListo){
-        buttonOrImg=createImg();
+        readyOrEndImg=createImg();
     }else{
-        buttonOrImg=html.button({class:'boton-listo'},'Listo').create();
-        buttonOrImg.onclick=function(){
+        readyOrEndImg=html.img({class:'boton-listo',width:"44", height:'44',src:my.path.img+'00_listo.png'}).create();
+        readyOrEndImg.onclick=function(){
             sessionStorage.setItem('survey-'+formManager.surveyManager.surveyId+'form-id-'+formId+'-ready','1');
             var img=createImg();
             this.style.display='none';
@@ -359,16 +389,12 @@ function createReadyButtonOrEndImage(formManager: formStructure.FormManager, for
             TODAVIA_NO[formId].forEach(function(todaviaNoImg:HTMLImageElement){
                 todaviaNoImg.src=my.path.img+'00_relleno.png';
             })
-            var columnaAIluminar = parentTh.cellIndex+2;
-            var styleElement = document.getElementById('serie-tiempo-style');
-            if(!styleElement){
-                styleElement = html.style({id:'serie-tiempo-style'}).create();
-                document.head.appendChild(styleElement);
-            }
-            styleElement.textContent='table#serie-tiempo tr *:nth-child('+columnaAIluminar+') { background-color: #AEF }';
+            formManager.surveyManager.columnaAIluminar = parentTh.cellIndex+2;
+            formManager.surveyManager.iluminarEncabezados = true;
+            colorearColumna(formManager);
         }
     }
-    return buttonOrImg;
+    return readyOrEndImg;
 }
 formStructure.SurveyManager.performCustomActionForLoadedFormManager = function performCustomActionForNewFormManager(formManager:formStructure.FormManager){
     console.log("myForm:", formManager)
@@ -436,12 +462,12 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
             html.tr({},[
                 html.td({},'FIN'),
                 html.td(),
-                html.td({id:F_Lug_R.formId+'-ready'},[createReadyButtonOrEndImage(formManager,F_Lug_R.formId)]),
-                html.td({id:F_Viv_P.formId+'-ready'},[createReadyButtonOrEndImage(formManager,F_Viv_P.formId)]),
-                html.td({id:F_Edu.formId+'-ready'},[createReadyButtonOrEndImage(formManager,F_Edu.formId)]),
-                html.td({id:F_Mer_T.formId+'-ready'},[createReadyButtonOrEndImage(formManager,F_Mer_T.formId)]),
-                html.td({id:F_Tra_NR.formId+'-ready'},[createReadyButtonOrEndImage(formManager,F_Tra_NR.formId)]),
-                html.td({id:F_Fam_O.formId+'-ready'},[createReadyButtonOrEndImage(formManager,F_Fam_O.formId)]),
+                html.td({id:F_Lug_R.formId+'-ready'},[createReadyOrEndImage(formManager,F_Lug_R.formId)]),
+                html.td({id:F_Viv_P.formId+'-ready'},[createReadyOrEndImage(formManager,F_Viv_P.formId)]),
+                html.td({id:F_Edu.formId+'-ready'},[createReadyOrEndImage(formManager,F_Edu.formId)]),
+                html.td({id:F_Mer_T.formId+'-ready'},[createReadyOrEndImage(formManager,F_Mer_T.formId)]),
+                html.td({id:F_Tra_NR.formId+'-ready'},[createReadyOrEndImage(formManager,F_Tra_NR.formId)]),
+                html.td({id:F_Fam_O.formId+'-ready'},[createReadyOrEndImage(formManager,F_Fam_O.formId)]),
             ].concat(bestGlobals.serie(1,cantCon).map(n=>
                 html.td(),
             )).concat([
@@ -454,6 +480,7 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
             ])).create()
         );
     }
+    FIRST_TIME_LOADED=false;
 }
 
 formStructure.SurveyManager.prototype.saveSurvey = function saveSurvey(){
