@@ -17,7 +17,7 @@
     "meta-enc": "~0.6.5",
     "pg-promise-strict": "~1.0.9",
     "procesamiento": "~0.6.0",
-    "sql-tools": "~0.0.14",
+    "sql-tools": "~0.0.15",
     "typed-controls": "~0.8.14"
   },
   "devDependencies": {

@@ -22,7 +22,7 @@ const F_Lug_R =   {formId:'F:Lug-R'  ,annio:'2a' , edad:'2b' , casilleroForIcon:
 const F_Viv_P =   {formId:'F:Viv-P'  ,annio:'3a' , edad:'3b' , casilleroForIcon:null};
 const F_Edu =     {formId:'F:Edu'    ,annio:'4a' , edad:'4b' , casilleroForIcon:'4_2'};
 const F_Mer_T =   {formId:'F:Mer-T'  ,annio:'5a' , edad:'5b' , casilleroForIcon:null};
-const F_Tra_NR =  {formId:'F:Tra-NR' ,annio:'6a' , edad:'6b' , casilleroForIcon:null};
+const F_Tra_NR =  {formId:'F:Tra-NR' ,annio:'6a' , edad:'6b' , casilleroForIcon:['6_2A','6_2B','6_2C','6_2D','6_2E','6_3']};
 const F_Fam_O =   {formId:'F:Fam-O'  ,annio:'7a' , edad:'7b' , casilleroForIcon:''};
 const F_T_Cony =  {formId:'F:T-Cony' ,annio:'8a' , edad:'8b' , casilleroForIcon:''};
 const F_Fam_P =   {formId:'F:Fam-P'  ,annio:'9a' , edad:'9b' , casilleroForIcon:''};
@@ -354,11 +354,18 @@ function createReadyButtonOrEndImage(formManager: formStructure.FormManager, for
             sessionStorage.setItem('survey-'+formManager.surveyManager.surveyId+'form-id-'+formId+'-ready','1');
             var img=createImg();
             this.style.display='none';
-            var parentTh=document.getElementById(formId+'-ready');
+            var parentTh=document.getElementById(formId+'-ready') as HTMLTableDataCellElement;
             parentTh.appendChild(img);
             TODAVIA_NO[formId].forEach(function(todaviaNoImg:HTMLImageElement){
                 todaviaNoImg.src=my.path.img+'00_relleno.png';
             })
+            var columnaAIluminar = parentTh.cellIndex+2;
+            var styleElement = document.getElementById('serie-tiempo-style');
+            if(!styleElement){
+                styleElement = html.style({id:'serie-tiempo-style'}).create();
+                document.head.appendChild(styleElement);
+            }
+            styleElement.textContent='table#serie-tiempo tr *:nth-child('+columnaAIluminar+') { background-color: #AEF }';
         }
     }
     return buttonOrImg;
@@ -427,7 +434,8 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
         //row final
         tablaResumen.appendChild(
             html.tr({},[
-                html.td({colspan:2},'FIN'),
+                html.td({},'FIN'),
+                html.td(),
                 html.td({id:F_Lug_R.formId+'-ready'},[createReadyButtonOrEndImage(formManager,F_Lug_R.formId)]),
                 html.td({id:F_Viv_P.formId+'-ready'},[createReadyButtonOrEndImage(formManager,F_Viv_P.formId)]),
                 html.td({id:F_Edu.formId+'-ready'},[createReadyButtonOrEndImage(formManager,F_Edu.formId)]),
