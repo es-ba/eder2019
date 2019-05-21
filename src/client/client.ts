@@ -7,17 +7,17 @@ import * as bestGlobals from "best-globals";
 var FIRST_TIME_LOADED=true;
 
 //encabezados
-const F_2 =  {formId:'F:F2' , iconFileName:'01_residencia.png'};
-const F_3 =  {formId:'F:F3' , iconFileName:'02_vivienda.png'};
-const F_4 =  {formId:'F:F4' , iconFileName:'03_educacion.png'};
-const F_5 =  {formId:'F:F5' , iconFileName:'04_trabajo.png'};
-const F_6 =  {formId:'F:F6' , iconFileName:'05_trabajo_no_remu.png'};
-const F_7 =  {formId:'F:F7' , iconFileName:'06_familia_origen.png'};
-const F_8 =  {formId:'F:F8' , iconFileName:'07_conyuge.png'};
-const F_9 =  {formId:'F:F9' , iconFileName:'08_familia_politica.png'};
-const F_10 = {formId:'F:F10', iconFileName:'09_hijos.png'};
-const F_11 = {formId:'F:F11', iconFileName:'10_anticonceptivos.png'};
-const F_12 = {formId:'F:F12', iconFileName:'11_discapacidad.png'};
+const F_2 =  {formId:'F:F2' ,primerEdad:1 , iconFileName:'01_residencia.png'     , soloSi:'2_2', copiaElPrimero:true};
+const F_3 =  {formId:'F:F3' ,primerEdad:0 , iconFileName:'02_vivienda.png'       , soloSi:'3_1'};
+const F_4 =  {formId:'F:F4' ,primerEdad:0 , iconFileName:'03_educacion.png'      , soloSi:'4_1'};
+const F_5 =  {formId:'F:F5' ,primerEdad:10, iconFileName:'04_trabajo.png'        , soloSi:'5_1'};
+const F_6 =  {formId:'F:F6' ,primerEdad:10, iconFileName:'05_trabajo_no_remu.png', soloSi:'6_1'};
+const F_7 =  {formId:'F:F7' ,primerEdad:0 , iconFileName:'06_familia_origen.png'};
+const F_8 =  {formId:'F:F8' ,primerEdad:0 , iconFileName:'07_conyuge.png'};
+const F_9 =  {formId:'F:F9' ,primerEdad:0 , iconFileName:'08_familia_politica.png'};
+const F_10 = {formId:'F:F10',primerEdad:0 , iconFileName:'09_hijos.png'};
+const F_11 = {formId:'F:F11',primerEdad:0 , iconFileName:'10_anticonceptivos.png'};
+const F_12 = {formId:'F:F12',primerEdad:0 , iconFileName:'11_discapacidad.png'};
 
 //resto celdas
 const F_Lug_R =   {formId:'F:Lug-R'  ,annio:'2a' , edad:'2b' , casilleroForIcon:'2_3'};
@@ -474,9 +474,9 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
         /*QUITAR GENERALIZACION*/
         var annio = 1986;
         var edad = 0;
-        var cantCon=1;
-        var cantHijos=2;
         /* FIN QUITAR GENERALIZACION*/
+        var cantCon=formManager.formData.conyuges.length||1;
+        var cantHijos=formManager.formData.hijos.length||1;
         var tablaResumen = html.table({id:'serie-tiempo'},[
             html.tr({},[
                 html.th('año'),
@@ -514,11 +514,11 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
                     html.td({},[createImgForOpenOrCreateForm(formManager,F_Tra_NR.formId,analysisUnitAnniosPersonas,annio,edad)]),
                     html.td({},[createImgForOpenOrCreateForm(formManager,F_Fam_O.formId,analysisUnitAnniosPersonas,annio,edad)]),
                 ].concat(bestGlobals.serie(1,cantCon).map(n=>
-                    html.td({},[createImgForOpenOrCreateForm(formManager,F_T_Cony.formId,analysisUnitAnniosConyuges,annio,edad,[{formId:F_8.formId}, {analysisUnit:'conyuges', position:n, formId:F_F_Cony.formId}],n)]),
+                    html.td({},[formManager.formData.conyuges.length?createImgForOpenOrCreateForm(formManager,F_T_Cony.formId,analysisUnitAnniosConyuges,annio,edad,[{formId:F_8.formId}, {analysisUnit:'conyuges', position:n, formId:F_F_Cony.formId}],n):null]),
                 )).concat([
                     html.td({},[createImgForOpenOrCreateForm(formManager,F_Fam_P.formId,analysisUnitAnniosPersonas,annio,edad)]),
                 ]).concat(bestGlobals.serie(1,cantHijos).map(n=>
-                    html.td({},[createImgForOpenOrCreateForm(formManager,F_H_Hijos.formId,analysisUnitAnniosHijos,annio,edad,[{formId:F_10.formId},{analysisUnit:'hijos', position:n, formId:F_F_Hijos.formId}],n)])
+                    html.td({},[formManager.formData.hijos.length?createImgForOpenOrCreateForm(formManager,F_H_Hijos.formId,analysisUnitAnniosHijos,annio,edad,[{formId:F_10.formId},{analysisUnit:'hijos', position:n, formId:F_F_Hijos.formId}],n):null])
                 )).concat([
                     html.td({},[createImgForOpenOrCreateForm(formManager,F_Antic.formId,analysisUnitAnniosPersonas,annio,edad)]),
                     html.td({},[createImgForOpenOrCreateForm(formManager,F_Disc.formId,analysisUnitAnniosPersonas,annio,edad)]),
