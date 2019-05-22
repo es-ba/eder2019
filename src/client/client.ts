@@ -64,6 +64,43 @@ const dataColumn:{
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
+/*            
+    F7_3     :{head:{
+                formId:'F:F7' ,primerEdad:0 , iconFileName:'06_familia_origen.png'
+            },detail:{
+                formId:"F:F7det" ,annio:'7a' , edad:'7b' , casilleroForIcon:''
+            },repite: _=>1,
+            unidad_analisis:'annios_personas',
+            },
+    F7_4     :{head:{
+                formId:'F:F7' ,primerEdad:0 , iconFileName:'06_familia_origen.png'
+            },detail:{
+                formId:"F:F7det" ,annio:'7a' , edad:'7b' , casilleroForIcon:''
+            },repite: _=>1,
+            unidad_analisis:'annios_personas',
+            },
+    F7_5     :{head:{
+                formId:'F:F7' ,primerEdad:0 , iconFileName:'06_familia_origen.png'
+            },detail:{
+                formId:"F:F7det" ,annio:'7a' , edad:'7b' , casilleroForIcon:''
+            },repite: _=>1,
+            unidad_analisis:'annios_personas',
+            },
+    F7_6     :{head:{
+                formId:'F:F7' ,primerEdad:0 , iconFileName:'06_familia_origen.png'
+            },detail:{
+                formId:"F:F7det" ,annio:'7a' , edad:'7b' , casilleroForIcon:''
+            },repite: _=>1,
+            unidad_analisis:'annios_personas',
+            },
+    F7_7     :{head:{
+                formId:'F:F7' ,primerEdad:0 , iconFileName:'06_familia_origen.png'
+            },detail:{
+                formId:"F:F7det" ,annio:'7a' , edad:'7b' , casilleroForIcon:''
+            },repite: _=>1,
+            unidad_analisis:'annios_personas',
+            },
+*/
     F8      :{head:{
                 formId:'F:F8' ,primerEdad:0 , iconFileName:'07_conyuge.png'
             },detail:{
@@ -536,25 +573,7 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
                                 html.td([createImgForOpenOrCreateForm(formManager,columnDef.detail.formId,columnDef.unidad_analisis,annio,edad,n)])
                             )
                         ).array())
-                    ))
-    
-
-                        html.td({},[),
-                        html.td({},[createImgForOpenOrCreateForm(formManager,F_Viv_P.formId,analysisUnitAnniosPersonas,annio,edad)]),
-                        html.td({},[createImgForOpenOrCreateForm(formManager,F_Edu.formId,analysisUnitAnniosPersonas,annio,edad)]),
-                        html.td({},[createImgForOpenOrCreateForm(formManager,F_Mer_T.formId,analysisUnitAnniosPersonas,annio,edad)]),
-                        html.td({},[createImgForOpenOrCreateForm(formManager,F_Tra_NR.formId,analysisUnitAnniosPersonas,annio,edad)]),
-                        html.td({},[createImgForOpenOrCreateForm(formManager,F_Fam_O.formId,analysisUnitAnniosPersonas,annio,edad)]),
-                    ].concat(bestGlobals.serie(1,cantCon).map(n=>
-                        html.td({},[formManager.formData.conyuges.length?createImgForOpenOrCreateForm(formManager,F_T_Cony.formId,analysisUnitAnniosConyuges,annio,edad,[{formId:F_8.formId}, {analysisUnit:'conyuges', position:n, formId:F_F_Cony.formId}],n):null]),
-                    )).concat([
-                        html.td({},[createImgForOpenOrCreateForm(formManager,F_Fam_P.formId,analysisUnitAnniosPersonas,annio,edad)]),
-                    ]).concat(bestGlobals.serie(1,cantHijos).map(n=>
-                        html.td({},[formManager.formData.hijos.length?createImgForOpenOrCreateForm(formManager,F_H_Hijos.formId,analysisUnitAnniosHijos,annio,edad,[{formId:F_10.formId},{analysisUnit:'hijos', position:n, formId:F_F_Hijos.formId}],n):null])
-                    )).concat([
-                        html.td({},[createImgForOpenOrCreateForm(formManager,F_Antic.formId,analysisUnitAnniosPersonas,annio,edad)]),
-                        html.td({},[createImgForOpenOrCreateForm(formManager,F_Disc.formId,analysisUnitAnniosPersonas,annio,edad)]),
-                    ])).create()
+                    )).create()
                 );
                 bloqueTablaDiv.appendChild(tablaResumen);
                 //row final
