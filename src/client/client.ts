@@ -50,13 +50,48 @@ const dataColumn:{
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
-    /*F6      :{head:{
-                formId:'F:F6' ,primerEdad:10, iconFileName:'05_trabajo_no_remu.png', soloSi:'6_1'
+    F6_2A   :{head:{
+                formId:'F:F6_2A' ,primerEdad:10, iconFileName:'05_trabajo_no_remu.png', soloSi:'6_1'
             },detail:{
-                formId:"F:F6det" ,annio:'annio' , edad:'edad' , casilleroForIcon:null
+                formId:"F:F6_2Adet" ,annio:'annio' , edad:'edad' , casilleroForIcon:null
             },repite: _=>1,
             unidad_analisis:'annios_personas',
-            },*/
+            },
+    F6_2B   :{head:{
+                formId:'F:F6_2B' ,primerEdad:10, iconFileName:'05_trabajo_no_remu.png', soloSi:'6_1'
+            },detail:{
+                formId:"F:F6_2Bdet" ,annio:'annio' , edad:'edad' , casilleroForIcon:null
+            },repite: _=>1,
+            unidad_analisis:'annios_personas',
+            },
+    F6_2C   :{head:{
+                formId:'F:F6_2C' ,primerEdad:10, iconFileName:'05_trabajo_no_remu.png', soloSi:'6_1'
+            },detail:{
+                formId:"F:F6_2Cdet" ,annio:'annio' , edad:'edad' , casilleroForIcon:null
+            },repite: _=>1,
+            unidad_analisis:'annios_personas',
+            },
+    F6_2D   :{head:{
+                formId:'F:F6_2D' ,primerEdad:10, iconFileName:'05_trabajo_no_remu.png', soloSi:'6_1'
+            },detail:{
+                formId:"F:F6_2Ddet" ,annio:'annio' , edad:'edad' , casilleroForIcon:null
+            },repite: _=>1,
+            unidad_analisis:'annios_personas',
+            },
+    F6_2E   :{head:{
+                formId:'F:F6_2E' ,primerEdad:10, iconFileName:'05_trabajo_no_remu.png', soloSi:'6_1'
+            },detail:{
+                formId:"F:F6_2Edet" ,annio:'annio' , edad:'edad' , casilleroForIcon:null
+            },repite: _=>1,
+            unidad_analisis:'annios_personas',
+            },
+    F6_3    :{head:{
+                formId:'F:F6_3' ,primerEdad:10, iconFileName:'05_trabajo_no_remu.png', soloSi:'6_1'
+            },detail:{
+                formId:"F:F6_3det" ,annio:'annio' , edad:'edad' , casilleroForIcon:null
+            },repite: _=>1,
+            unidad_analisis:'annios_personas',
+            },   
     F7      :{head:{
                 formId:'F:F7' ,primerEdad:0 , iconFileName:'06_familia_origen.png'
             },detail:{
