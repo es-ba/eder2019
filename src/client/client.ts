@@ -25,42 +25,42 @@ const dataColumn:{
     F2      :{head:{
                 formId:'F:F2' ,primerEdad:1 , iconFileName:'01_residencia.png'     , soloSi:'2_2'
             },detail:{
-                formId:"F:F2det" ,annio:'2a' , edad:'2b' , casilleroForIcon:'2_3', instruccion:'Indique cada vez que cambió el lugar de residencia (que haya durado al menos un año)'
+                formId:"F:F2det" ,annio:'annio' , edad:'edad' , casilleroForIcon:'2_3', instruccion:'Indique cada vez que cambió el lugar de residencia (que haya durado al menos un año)'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F3      :{head:{
                 formId:'F:F3' ,primerEdad:0 , iconFileName:'02_vivienda.png'       , soloSi:'3_1'
             },detail:{
-                formId:"F:F3det" ,annio:'3a' , edad:'3b' , casilleroForIcon:null, instruccion:'Indique cada vez que se mudó de vivienda'
+                formId:"F:F3det" ,annio:'annio' , edad:'edad' , casilleroForIcon:null, instruccion:'Indique cada vez que se mudó de vivienda'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F4      :{head:{
                 formId:'F:F4' ,primerEdad:0 , iconFileName:'03_educacion.png'      , soloSi:'4_1'
             },detail:{
-                formId:"F:F4det" ,annio:'4a' , edad:'4b' , casilleroForIcon:'4_2'
+                formId:"F:F4det" ,annio:'annio' , edad:'edad' , casilleroForIcon:'4_2'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F5      :{head:{
                 formId:'F:F5' ,primerEdad:10, iconFileName:'04_trabajo.png'        , soloSi:'5_1'
             },detail:{
-                formId:"F:F5det" ,annio:'5a' , edad:'5b' , casilleroForIcon:null
+                formId:"F:F5det" ,annio:'annio' , edad:'edad' , casilleroForIcon:null
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
-    F6      :{head:{
+    /*F6      :{head:{
                 formId:'F:F6' ,primerEdad:10, iconFileName:'05_trabajo_no_remu.png', soloSi:'6_1'
             },detail:{
-                formId:"F:F6det" ,annio:'6a' , edad:'6b' , casilleroForIcon:null
+                formId:"F:F6det" ,annio:'annio' , edad:'edad' , casilleroForIcon:null
             },repite: _=>1,
             unidad_analisis:'annios_personas',
-            },
+            },*/
     F7      :{head:{
                 formId:'F:F7' ,primerEdad:0 , iconFileName:'06_familia_origen.png'
             },detail:{
-                formId:"F:F7det" ,annio:'7a' , edad:'7b' , casilleroForIcon:''
+                formId:"F:F7det" ,annio:'annio' , edad:'edad' , casilleroForIcon:null
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
@@ -104,35 +104,35 @@ const dataColumn:{
     F8      :{head:{
                 formId:'F:F8' ,primerEdad:0 , iconFileName:'07_conyuge.png'
             },detail:{
-                formId:"F:F8det" ,annio:'8a' , edad:'8b' , casilleroForIcon:''
-            },repite: row=>row.eder8_1,
+                formId:"F:F8det" ,annio:'annio_c' , edad:'edad_c' , casilleroForIcon:''
+            },repite: row=>row.conyuges.length || 1 ,
             unidad_analisis:'annios_conyuges',
             },
     F9      :{head:{
                 formId:'F:F9' ,primerEdad:0 , iconFileName:'08_familia_politica.png'
             },detail:{
-                formId:"F:F9det" ,annio:'9a' , edad:'9b' , casilleroForIcon:''
+                formId:"F:F9det" ,annio:'annio' , edad:'edad' , casilleroForIcon:''
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F10     :{head:{
                 formId:'F:F10',primerEdad:0 , iconFileName:'09_hijos.png'
             },detail:{
-                formId:"F:F10det",annio:'10a', edad:'10b', casilleroForIcon:''
-            },repite: row=>row.eder10_1,
+                formId:"F:F10det",annio:'annio_h' , edad:'edad_h', casilleroForIcon:''
+            },repite: row=>row.hijos.length || 1,
             unidad_analisis:'annios_hijos',
             },
     F11     :{head:{
                 formId:'F:F11',primerEdad:0 , iconFileName:'10_anticonceptivos.png'
             },detail:{
-                formId:"F:F11det",annio:'11a', edad:'11b', casilleroForIcon:'11_1'
+                formId:"F:F11det",annio:'annio' , edad:'edad', casilleroForIcon:'11_1'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F12     :{head:{
                 formId:'F:F12',primerEdad:0 , iconFileName:'11_discapacidad.png'
             },detail:{
-                formId:"F:F12det",annio:'12a', edad:'12b', casilleroForIcon:''
+                formId:"F:F12det",annio:'annio' , edad:'edad', casilleroForIcon:''
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
@@ -152,28 +152,23 @@ function getElementIndexAfter(formManager:formStructure.FormManager,analysisUnit
     });
     return index
 }
-function getCasillerosVarnamesForAnnioAndEdad(formManager:formStructure.FormManager, formId:string){
-    var casilleroIdAnnio:string;
-    var casilleroIdEdad:string;
-    if(dataFormIdD[formId]){
-        casilleroIdAnnio=dataFormIdD[formId].annio;
-        casilleroIdEdad=dataFormIdD[formId].edad;
+function getCasillerosVarnamesForAnnioAndEdad(formId:string){
+    var detail = likeAr(dataColumn).map(columnDef=>
+        columnDef.detail
+    ).array().find(detail=>
+        detail.formId == formId
+    );
+    if(detail){
+        var varnameAnnio=detail.annio;
+        var varnameEdad=detail.edad;
     }else{
         throw new Error('el id de formulario no existe')
-    }
-    //buscar varnames annio y edad en subform
-    var infoCasillero = formManager.surveyManager.surveyMetadata.structure[formId];
-    var varnameAnnio = formManager.searchCasilleroByIdCasillero(casilleroIdAnnio, true, infoCasillero).data.var_name;
-    var varnameEdad = formManager.searchCasilleroByIdCasillero(casilleroIdEdad, true, infoCasillero).data.var_name;
-    if(!varnameAnnio || !varnameEdad){
-        throw new Error("Casillero annio debe ser: " + casilleroIdAnnio + " y casillero edad debe ser: " + casilleroIdEdad +  " dentro del formulario " + infoCasillero.data.casillero);   
     }
     return {varnameAnnio, varnameEdad}
 }
 
 function loadFormFor(formManager:formStructure.FormManager, formId:string ,analysisUnit:string, annio:number, edad:number, callerElement:HTMLElement, stack?:{analysisUnit?:string, position?:number, formId:string}[]):number|undefined{
-    var varnameAnnio = 'annio'
-    var varnameEdad = 'edad';//getCasillerosVarnamesForAnnioAndEdad(formManager, formId)
+    var {varnameAnnio, varnameEdad} = getCasillerosVarnamesForAnnioAndEdad(formId)
     try{
         var newFormData = formManager.formData;
         if(stack){
@@ -297,7 +292,8 @@ function getIconForAnswer(formManager:formStructure.FormManager, formId: string,
         case dataColumn.F5.detail.formId: {
             return path+='04_cambio_trabajo.png';
         }
-        case dataColumn.F6.detail.formId: {
+        /*case dataColumn.F6.detail.formId: {
+            return path+= '01_residencia.png';
             var incompleto=true;
             /*var respuesta = getRespuesta(formManager, formManager.formData[analysisUnit][index], dataColumn.F6.detail.casilleroForIcon,infoCasilleroForFormId);
                 if(respuesta){
@@ -325,7 +321,6 @@ function getIconForAnswer(formManager:formStructure.FormManager, formId: string,
             if(incompleto){
                 return path+= 'inc.png';
             }*/
-        }
         case dataColumn.F7.detail.formId: {
             return path+= '01_residencia.png';
         }
@@ -391,9 +386,7 @@ function createImgForOpenOrCreateForm(formManager:formStructure.FormManager, for
         if(stack){
             var formManagerForSon = getFormManagerForStack(formManager, formId, stack)
         }
-        //var {varnameAnnio, varnameEdad} = getCasillerosVarnamesForAnnioAndEdad(stack?formManagerForSon:formManager, formId)
-        var varnameAnnio = 'annio'
-        var varnameEdad = 'edad';
+        var {varnameAnnio, varnameEdad} = getCasillerosVarnamesForAnnioAndEdad(formId)
         //busco si existe elemento
         var index:number = getElementIndex(stack?formManagerForSon:formManager,analysisUnit,annio,edad,varnameAnnio,varnameEdad);
         var img = html.img({width:IMAGE_SIZE, height:IMAGE_SIZE}).create();
@@ -471,8 +464,8 @@ function createReadyOrEndImage(formManager: formStructure.FormManager, formId:st
             sessionStorage.setItem('survey-'+formManager.surveyManager.surveyId+'form-id-'+formId+(index?('-'+index):'')+'-ready','1');
             var img=createImg();
             this.style.display='none';
-            var parentTh=document.getElementById(formId+(index?('-'+index):'')+'-ready') as HTMLTableDataCellElement;
-            parentTh.appendChild(img);
+            var parentTd=document.getElementById(formId+(index?('-'+index):'')+'-ready') as HTMLTableDataCellElement;
+            parentTd.appendChild(img);
             /*if(index){
                 TODAVIA_NO_MULTIPLE[formId][index-1].forEach(function(todaviaNoImg:HTMLImageElement){
                     todaviaNoImg.src=my.path.img+'00_relleno.png';
@@ -482,7 +475,7 @@ function createReadyOrEndImage(formManager: formStructure.FormManager, formId:st
                     todaviaNoImg.src=my.path.img+'00_relleno.png';
                 })
             }*/
-            formManager.surveyManager.columnaAIluminar = parentTh.cellIndex+2;
+            formManager.surveyManager.columnaAIluminar = parentTd.cellIndex+2;
             formManager.surveyManager.columnaFormId = formId;
             formManager.surveyManager.iluminarEncabezados = true;
             colorearColumna(formManager);
@@ -508,10 +501,11 @@ function ocultarBotonera(formManager:formStructure.FormManager){
         document.getElementById("idCaso").style.display='block';
     }
 }
-function asegurarRenglon(formManager:formStructure.FormManager, lista:any[], unidadAnalisis:string, annio:number, edad:number){
+function asegurarRenglon(formManager:formStructure.FormManager, lista:any[], unidadAnalisis:string, annio:number, edad:number, formId){
     var row = lista[edad]||formManager.createAndAddAnalysisUnit(unidadAnalisis);
-    row.annio=annio;
-    row.edad=edad;
+    var {varnameAnnio, varnameEdad} = getCasillerosVarnamesForAnnioAndEdad(formId)
+    row[varnameAnnio]=annio;
+    row[varnameEdad]=edad;
 }
 formStructure.SurveyManager.performCustomActionForLoadedFormManager = function performCustomActionForNewFormManager(formManager:formStructure.FormManager){
     console.log("myForm:", formManager)
@@ -527,23 +521,27 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
             bestGlobals.serie(0,hastaEdad).forEach(edad=>{
                 var edad=edad;
                 var annio = annioInicial+edad;
-                asegurarRenglon(formManager, formData.annios_personas, 'annios_personas', annio, edad)
+                asegurarRenglon(formManager, formData.annios_personas, 'annios_personas', annio, edad, dataColumn.F2.detail.formId)
                 // TODO: recalcular conyuges e hijos si hubieran. 
-                //var formManagerForConyuges = getFormManagerForStack(formManager,dataColumn.F8.detail.formId,[]);
-                //var formManagerForHijos = getFormManagerForStack(formManager,dataColumn.F10.detail.formId,[]);
-                //formData.conyuges.forEach(conyuge=>asegurarRenglon(formManagerForConyuges, conyuge.annios_conyuges, 'annios_conyuges', annio, edad))
-                //formData.hijos.forEach(hijo=>asegurarRenglon(formManagerForHijos, hijo.annios_hijos, 'annios_hijos', annio, edad))
+                formData.conyuges.forEach(function(conyuge:any, position: number){
+                    var stack=[{formId:dataColumn.F8.head.formId}, {analysisUnit:'conyuges', position:position+1, formId:'F:F-Cony'}];
+                    var formManagerForConyuges = getFormManagerForStack(formManager,dataColumn.F8.detail.formId,stack);
+                    asegurarRenglon(formManagerForConyuges, conyuge.annios_conyuges, 'annios_conyuges', annio, edad,dataColumn.F8.detail.formId);
+                });
+                formData.hijos.forEach(function(hijo:any, position: number){
+                    var stack=[{formId:dataColumn.F10.head.formId}, {analysisUnit:'hijos', position:position+1, formId:'F:F-Hijo'}];
+                    var formManagerForHijos = getFormManagerForStack(formManager,dataColumn.F10.detail.formId,stack);
+                    asegurarRenglon(formManagerForHijos, hijo.annios_hijos, 'annios_hijos', annio, edad,dataColumn.F10.detail.formId);
+                });
             })
             // DESPLIEGUE
-            var cantCon=formData.conyuges.length||1;
-            var cantHijos=formData.hijos.length||1;
             var tablaResumen = html.table({id:'serie-tiempo'},[
                 html.tr({},[
                     html.th('año'),
                     html.th('edad'),
                 ].concat(
                     arrayFlat(likeAr(dataColumn).map(columnDef=>
-                        bestGlobals.serie(1,columnDef.repite(1,formData)).map(numero=>
+                        bestGlobals.serie(1,columnDef.repite(formData)).map(numero=>
                             html.th([createImgForLoadHeaderForm(formManager,columnDef.head.formId,columnDef.head.iconFileName)])
                         )
                     ).array())
@@ -557,11 +555,20 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
                         html.td(edad.toString()),
                     ].concat(
                         arrayFlat(likeAr(dataColumn).map(columnDef=>
-                            bestGlobals.serie(1,columnDef.repite(1,formData)).map(n=>{
-                                if(columnDef.unidad_analisis=='annios_personas'){
+                            bestGlobals.serie(1,columnDef.repite(formData)).map(n=>{
+                                var unidadAnalisis=columnDef.unidad_analisis;
+                                if(unidadAnalisis=='annios_personas'){
                                     return html.td([createImgForOpenOrCreateForm(formManager,columnDef.detail.formId,columnDef.unidad_analisis,annio,edad)])
                                 }else{
-                                    return html.td()
+                                    if(unidadAnalisis=='annios_conyuges' && formData.conyuges.length){
+                                        var stack=[{formId:dataColumn.F8.head.formId}, {analysisUnit:'conyuges', position:n, formId:'F:F-Cony'}];
+                                        return html.td([createImgForOpenOrCreateForm(formManager,dataColumn.F8.detail.formId,columnDef.unidad_analisis,annio,edad,stack,n)])
+                                    }else if(unidadAnalisis=='annios_hijos' && formData.hijos.length){
+                                        var stack=[{formId:dataColumn.F10.head.formId}, {analysisUnit:'hijos', position:n, formId:'F:F-Hijo'}];
+                                        return html.td([createImgForOpenOrCreateForm(formManager,dataColumn.F10.detail.formId,columnDef.unidad_analisis,annio,edad,stack,n)])
+                                    }else{
+                                        return html.td();
+                                    }
                                 }
                             })
                         ).array())
@@ -593,11 +600,18 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
                     html.td(),
                 ].concat(
                     arrayFlat(likeAr(dataColumn).map(columnDef=>
-                        bestGlobals.serie(1,columnDef.repite(1,formData)).map(n=>{
-                            if(columnDef.unidad_analisis=='annios_personas'){
+                        bestGlobals.serie(1,columnDef.repite(formData)).map(n=>{
+                            var unidadAnalisis=columnDef.unidad_analisis;
+                            if(unidadAnalisis=='annios_personas'){
                                 return html.td({id:columnDef.detail.formId+'-ready'},[createReadyOrEndImage(formManager,columnDef.detail.formId)]);
                             }else{
-                                return html.td()
+                                if(unidadAnalisis=='annios_conyuges' && formData.conyuges.length){
+                                    return html.td({id:dataColumn.F8.detail.formId+'-'+n+'-ready'},[createReadyOrEndImage(formManager,dataColumn.F8.detail.formId,n)])
+                                }else if(unidadAnalisis=='annios_hijos' && formData.hijos.length){
+                                    return html.td({id:dataColumn.F10.detail.formId+'-'+n+'-ready'},[createReadyOrEndImage(formManager,dataColumn.F10.detail.formId,n)])
+                                }else{
+                                    return html.td();
+                                }
                             }
                         })
                     ).array())
