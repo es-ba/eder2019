@@ -16,7 +16,7 @@ function arrayFlat<T>(arrays:T[][]):T[]{
 const dataColumn:{
     [key:string]:{
         head:{formId:string, primerEdad:number, iconFileName:string, soloSi?:string},
-        detail:{formId:string, annio:string, edad:string, casilleroForIcon:string|null, instruccion?:string},
+        detail:{formId:string, annio:string, edad:string, variablesRespuestas:string[], casilleroForIcon:string|null, instruccion?:string},
         repite: (row: any) => number
         unidad_analisis:string
 
@@ -25,105 +25,105 @@ const dataColumn:{
     F2      :{head:{
                 formId:'F:F2' ,primerEdad:1 , iconFileName:'01_residencia.png'     , soloSi:'2_2'
             },detail:{
-                formId:"F:F2det" ,annio:'annio' , edad:'edad' , casilleroForIcon:'2_3', instruccion:'Indique cada vez que cambió el lugar de residencia (que haya durado al menos un año)'
+                formId:"F:F2det" ,annio:'annio' , edad:'edad', variablesRespuestas:['2_3'], casilleroForIcon:'2_3', instruccion:'Indique cada vez que cambió el lugar de residencia (que haya durado al menos un año)'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F3      :{head:{
                 formId:'F:F3' ,primerEdad:0 , iconFileName:'02_vivienda.png'       , soloSi:'3_1'
             },detail:{
-                formId:"F:F3det" ,annio:'annio' , edad:'edad' , casilleroForIcon:null, instruccion:'Indique cada vez que se mudó de vivienda'
+                formId:"F:F3det" ,annio:'annio' , edad:'edad', variablesRespuestas:['3_3','3_4','3_5','3_6','3_7'], casilleroForIcon:null, instruccion:'Indique cada vez que se mudó de vivienda'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F4      :{head:{
                 formId:'F:F4' ,primerEdad:0 , iconFileName:'03_educacion.png'      , soloSi:'4_1'
             },detail:{
-                formId:"F:F4det" ,annio:'annio' , edad:'edad' , casilleroForIcon:'4_2'
+                formId:"F:F4det" ,annio:'annio' , edad:'edad', variablesRespuestas:['4_2','4_3','4_4'], casilleroForIcon:'4_2'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F5      :{head:{
                 formId:'F:F5' ,primerEdad:10, iconFileName:'04_trabajo.png'        , soloSi:'5_1'
             },detail:{
-                formId:"F:F5det" ,annio:'annio' , edad:'edad' , casilleroForIcon:null
+                formId:"F:F5det" ,annio:'annio' , edad:'edad', variablesRespuestas:['5_3','5_4','5_5','5_6','5_7','5_8','5_9','5_10'], casilleroForIcon:null
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F6_2A   :{head:{
                 formId:'F:F6_2A' ,primerEdad:10, iconFileName:'05_trabajo_no_remu.png', soloSi:'6_1'
             },detail:{
-                formId:"F:F6_2Adet" ,annio:'annio' , edad:'edad' , casilleroForIcon:null
+                formId:"F:F6_2Adet" ,annio:'annio' , edad:'edad', variablesRespuestas:['6_2A'], casilleroForIcon:null
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F6_2B   :{head:{
                 formId:'F:F6_2B' ,primerEdad:10, iconFileName:'05_trabajo_no_remu.png', soloSi:'6_1'
             },detail:{
-                formId:"F:F6_2Bdet" ,annio:'annio' , edad:'edad' , casilleroForIcon:null
+                formId:"F:F6_2Bdet" ,annio:'annio' , edad:'edad', variablesRespuestas:['6_2B'], casilleroForIcon:null
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F6_2C   :{head:{
                 formId:'F:F6_2C' ,primerEdad:10, iconFileName:'05_trabajo_no_remu.png', soloSi:'6_1'
             },detail:{
-                formId:"F:F6_2Cdet" ,annio:'annio' , edad:'edad' , casilleroForIcon:null
+                formId:"F:F6_2Cdet" ,annio:'annio' , edad:'edad', variablesRespuestas:['6_2C'], casilleroForIcon:null
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F6_2D   :{head:{
                 formId:'F:F6_2D' ,primerEdad:10, iconFileName:'05_trabajo_no_remu.png', soloSi:'6_1'
             },detail:{
-                formId:"F:F6_2Ddet" ,annio:'annio' , edad:'edad' , casilleroForIcon:null
+                formId:"F:F6_2Ddet" ,annio:'annio' , edad:'edad', variablesRespuestas:['6_2D'], casilleroForIcon:null
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F6_2E   :{head:{
                 formId:'F:F6_2E' ,primerEdad:10, iconFileName:'05_trabajo_no_remu.png', soloSi:'6_1'
             },detail:{
-                formId:"F:F6_2Edet" ,annio:'annio' , edad:'edad' , casilleroForIcon:null
+                formId:"F:F6_2Edet" ,annio:'annio' , edad:'edad', variablesRespuestas:['6_2E'], casilleroForIcon:null
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F6_3    :{head:{
                 formId:'F:F6_3' ,primerEdad:10, iconFileName:'05_trabajo_no_remu.png', soloSi:'6_1'
             },detail:{
-                formId:"F:F6_3det" ,annio:'annio' , edad:'edad' , casilleroForIcon:null
+                formId:"F:F6_3det" ,annio:'annio' , edad:'edad', variablesRespuestas:['6_3'], casilleroForIcon:null
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },   
     F7_3     :{head:{
                 formId:'F:F7_3' ,primerEdad:0 , iconFileName:'06_familia_origen.png'
             },detail:{
-                formId:"F:F7_3det" ,annio:'annio' , edad:'edad' , casilleroForIcon:''
+                formId:"F:F7_3det" ,annio:'annio' , edad:'edad', variablesRespuestas:['7_3'], casilleroForIcon:''
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F7_4     :{head:{
                 formId:'F:F7_4' ,primerEdad:0 , iconFileName:'06_familia_origen.png'
             },detail:{
-                formId:"F:F7_4det" ,annio:'annio' , edad:'edad' , casilleroForIcon:''
+                formId:"F:F7_4det" ,annio:'annio' , edad:'edad', variablesRespuestas:['7_4'], casilleroForIcon:''
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F7_5     :{head:{
                 formId:'F:F7_5' ,primerEdad:0 , iconFileName:'06_familia_origen.png'
             },detail:{
-                formId:"F:F7_5det" ,annio:'annio' , edad:'edad' , casilleroForIcon:''
+                formId:"F:F7_5det" ,annio:'annio' , edad:'edad', variablesRespuestas:['7_5'], casilleroForIcon:''
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F7_6     :{head:{
-                formId:'F:F7_7' ,primerEdad:0 , iconFileName:'06_familia_origen.png'
+                formId:'F:F7_6' ,primerEdad:0 , iconFileName:'06_familia_origen.png'
             },detail:{
-                formId:"F:F7_7det" ,annio:'annio' , edad:'edad' , casilleroForIcon:''
+                formId:"F:F7_6det" ,annio:'annio' , edad:'edad', variablesRespuestas:['7_6'], casilleroForIcon:''
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F7_7     :{head:{
                 formId:'F:F7_7' ,primerEdad:0 , iconFileName:'06_familia_origen.png'
             },detail:{
-                formId:"F:F7_7det" ,annio:'annio' , edad:'edad' , casilleroForIcon:''
+                formId:"F:F7_7det" ,annio:'annio' , edad:'edad', variablesRespuestas:['7_7'], casilleroForIcon:''
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
@@ -137,7 +137,7 @@ const dataColumn:{
     F9      :{head:{
                 formId:'F:F9' ,primerEdad:0 , iconFileName:'08_familia_politica.png'
             },detail:{
-                formId:"F:F9det" ,annio:'annio' , edad:'edad' , casilleroForIcon:''
+                formId:"F:F9det" ,annio:'annio' , edad:'edad', variablesRespuestas:[], casilleroForIcon:''
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
