@@ -164,16 +164,9 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
             ]},*/
             //{menuType:'mapa', name:'mapa'},
             {menuType:'menu', name:'configurar', menuContent:[
-                /*{menuType:'menu', name:'carto', label:'recorridos y cartografía', menuContent:[
-                    {menuType:'table', name:'comunas'},
-                    {menuType:'table', name:'barrios'},
-                    {menuType:'table', name:'recorridos'},
-                    {menuType:'table', name:'recorridos_barrios'},
-                    {menuType:'table', name:'tipos_recorrido'},
-                    {menuType:'table', name:'lugares'},
-                    {menuType:'table', name:'tipos_lugar'},
-                    {menuType:'table', name:'parametros'},
-                ]},*/
+               // {menuType:'menu', name:'muestra', label:'muestra', menuContent:[
+               //     {menuType:'table', name:'tem', label: 'TEM'} ,
+               // ]},
                 {menuType:'menu', name:'metadatos', menuContent:[
                     {menuType:'menu', name:'encuestas de prueba', menuContent:[
                         {menuType:'proc', name:'caso_traer', proc:'caso_traer', label:'traer caso'  },
