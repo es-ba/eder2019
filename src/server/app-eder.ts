@@ -1,13 +1,12 @@
 "use strict";
 
 import * as procesamiento from "procesamiento";
-import {ProceduresEder} from "./procedures-eder";
+//import {ProceduresEder} from "./procedures-eder";
+//
+//import * as pg from "pg-promise-strict";
+//import * as miniTools from "mini-tools";
+//import * as fs from "fs-extra";
 
-import * as pg from "pg-promise-strict";
-import * as miniTools from "mini-tools";
-import * as fs from "fs-extra";
-
-import * as yazl from "yazl";
 import { NextFunction } from "express-serve-static-core";
 
 import "./types-eder";

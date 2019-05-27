@@ -22,9 +22,11 @@ install:
     skip-content: true
     scripts:
       prepare:
+      - ../node_modules/operativos/install/rel_tabla_relacionada.sql
       - esquema_comun.sql
       - ../node_modules/meta-enc/install/prepare.sql
       - ../node_modules/varcal/install/wrappers.sql
+      - ../node_modules/operativos/install/sql2tabla_datos.sql
       post-adapt: 
       - para-install.sql
       - ../node_modules/pg-triggers/lib/recreate-his.sql
@@ -35,7 +37,6 @@ install:
       - ../node_modules/varcal/install/wrappers.sql
       - ../node_modules/meta-enc/install/casilleros_orden_total_fun.sql
       - ../node_modules/meta-enc/install/casilleros_jerarquizados_fun.sql
-      - ../node_modules/operativos/install/sql2tabla_datos.sql
       - ../node_modules/consistencias/install/try_sql.sql
       - esquema_dbo.sql 
       - varcal_provisorio.sql
