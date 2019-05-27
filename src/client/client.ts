@@ -92,50 +92,41 @@ const dataColumn:{
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },   
-    F7      :{head:{
-                formId:'F:F7' ,primerEdad:0 , iconFileName:'06_familia_origen.png'
-            },detail:{
-                formId:"F:F7det" ,annio:'annio' , edad:'edad' , casilleroForIcon:null
-            },repite: _=>1,
-            unidad_analisis:'annios_personas',
-            },
-/*            
     F7_3     :{head:{
-                formId:'F:F7' ,primerEdad:0 , iconFileName:'06_familia_origen.png'
+                formId:'F:F7_3' ,primerEdad:0 , iconFileName:'06_familia_origen.png'
             },detail:{
-                formId:"F:F7det" ,annio:'7a' , edad:'7b' , casilleroForIcon:''
+                formId:"F:F7_3det" ,annio:'annio' , edad:'edad' , casilleroForIcon:''
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F7_4     :{head:{
-                formId:'F:F7' ,primerEdad:0 , iconFileName:'06_familia_origen.png'
+                formId:'F:F7_4' ,primerEdad:0 , iconFileName:'06_familia_origen.png'
             },detail:{
-                formId:"F:F7det" ,annio:'7a' , edad:'7b' , casilleroForIcon:''
+                formId:"F:F7_4det" ,annio:'annio' , edad:'edad' , casilleroForIcon:''
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F7_5     :{head:{
-                formId:'F:F7' ,primerEdad:0 , iconFileName:'06_familia_origen.png'
+                formId:'F:F7_5' ,primerEdad:0 , iconFileName:'06_familia_origen.png'
             },detail:{
-                formId:"F:F7det" ,annio:'7a' , edad:'7b' , casilleroForIcon:''
+                formId:"F:F7_5det" ,annio:'annio' , edad:'edad' , casilleroForIcon:''
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F7_6     :{head:{
-                formId:'F:F7' ,primerEdad:0 , iconFileName:'06_familia_origen.png'
+                formId:'F:F7_7' ,primerEdad:0 , iconFileName:'06_familia_origen.png'
             },detail:{
-                formId:"F:F7det" ,annio:'7a' , edad:'7b' , casilleroForIcon:''
+                formId:"F:F7_7det" ,annio:'annio' , edad:'edad' , casilleroForIcon:''
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F7_7     :{head:{
-                formId:'F:F7' ,primerEdad:0 , iconFileName:'06_familia_origen.png'
+                formId:'F:F7_7' ,primerEdad:0 , iconFileName:'06_familia_origen.png'
             },detail:{
-                formId:"F:F7det" ,annio:'7a' , edad:'7b' , casilleroForIcon:''
+                formId:"F:F7_7det" ,annio:'annio' , edad:'edad' , casilleroForIcon:''
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
-*/
     F8      :{head:{
                 formId:'F:F8' ,primerEdad:0 , iconFileName:'07_conyuge.png'
             },detail:{
@@ -327,37 +318,38 @@ function getIconForAnswer(formManager:formStructure.FormManager, formId: string,
         case dataColumn.F5.detail.formId: {
             return path+='04_cambio_trabajo.png';
         }
-        /*case dataColumn.F6.detail.formId: {
-            return path+= '01_residencia.png';
-            var incompleto=true;
-            /*var respuesta = getRespuesta(formManager, formManager.formData[analysisUnit][index], dataColumn.F6.detail.casilleroForIcon,infoCasilleroForFormId);
-                if(respuesta){
-                    incompleto=false;
-                    switch(casilleroId){
-                        case '6_2A': {
-                            return path+= '05_discapacitado.png';
-                        }
-                        case '6_2B': 
-                        case '6_2C': {
-                            return path+= '05_niños.png';
-                        }
-                        case '6_2D': {
-                            return path+= '05_adultos.png';
-                        }
-                        case '6_2E': {
-                            return path+= '05_adultos_mayores.png';
-                        }
-                        case '6_3': {
-                            return path+= '05_tareas_domesticas.png';
-                        }
-                    }
-                }
-            });
-            if(incompleto){
-                return path+= 'inc.png';
-            }*/
-        case dataColumn.F7.detail.formId: {
-            return path+= '01_residencia.png';
+        case dataColumn.F6_2A.detail.formId:{
+            return path+=''
+        }
+        case dataColumn.F6_2B.detail.formId:{
+            return path+=''
+        }
+        case dataColumn.F6_2C.detail.formId:{
+            return path+=''
+        }
+        case dataColumn.F6_2D.detail.formId:{
+            return path+=''
+        }
+        case dataColumn.F6_2E.detail.formId:{
+            return path+=''
+        }
+        case dataColumn.F6_3.detail.formId:{
+            return path+=''
+        }
+        case dataColumn.F7_3.detail.formId:{
+            return path+=''
+        }
+        case dataColumn.F7_4.detail.formId:{
+            return path+=''
+        }
+        case dataColumn.F7_5.detail.formId:{
+            return path+=''
+        }
+        case dataColumn.F7_6.detail.formId:{
+            return path+=''
+        }
+        case dataColumn.F7_7.detail.formId:{
+            return path+=''
         }
         case dataColumn.F8.detail.formId: {
             return path+= '01_residencia.png';
@@ -400,6 +392,9 @@ function getIconForAnswer(formManager:formStructure.FormManager, formId: string,
         }
         case dataColumn.F12.detail.formId: {
             return path+= '01_residencia.png';            
+        }
+        default:{
+            throw new Error('No se definieron íconos para el formulario ' + formId);
         }
     }
 }
