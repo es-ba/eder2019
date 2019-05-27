@@ -12,160 +12,205 @@ var FIRST_TIME_LOADED=true;
 function arrayFlat<T>(arrays:T[][]):T[]{
     return [].concat.apply([], arrays);
 }
-
-const dataColumn:{
+export type Detail={formId:string, annio:string, edad:string, variablesRespuestas:string[], icons: {variable:string,respuestas:{valor:number,icon:string}[]}[], instruccion?:string};
+export type Head={formId:string, primerEdad:number, iconFileName:string, soloSi?:string};
+export type DataColumn={
     [key:string]:{
-        head:{formId:string, primerEdad:number, iconFileName:string, soloSi?:string},
-        detail:{formId:string, annio:string, edad:string, variablesRespuestas:string[], casilleroForIcon:string|null, instruccion?:string},
+        head:Head
+        detail:Detail
         repite: (row: any) => number
         unidad_analisis:string
-
     }
-}={
+};
+const dataColumn:DataColumn={
     F2      :{head:{
                 formId:'F:F2' ,primerEdad:1 , iconFileName:'01_residencia.png'     , soloSi:'2_2'
             },detail:{
-                formId:"F:F2det" ,annio:'annio' , edad:'edad', variablesRespuestas:['2_3'], casilleroForIcon:'2_3', instruccion:'Indique cada vez que cambió el lugar de residencia (que haya durado al menos un año)'
+                formId:"F:F2det" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder2_3'],
+                icons:[
+                    {
+                        variable: 'eder2_2',
+                        respuestas:[
+                            {valor:1,icon: '01_caba.png'},
+                            {valor:2,icon: '01_bsas.png'},
+                            {valor:3,icon: '01_otra_prov.png'},
+                            {valor:4,icon: '01_otro_pais.png'},
+                            {valor:88,icon: 'ns.png'},
+                            {valor:99,icon: 'nc.png'},
+                        ]
+                    }
+                ], 
+                instruccion:'Indique cada vez que cambió el lugar de residencia (que haya durado al menos un año)'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F3      :{head:{
                 formId:'F:F3' ,primerEdad:0 , iconFileName:'02_vivienda.png'       , soloSi:'3_1'
             },detail:{
-                formId:"F:F3det" ,annio:'annio' , edad:'edad', variablesRespuestas:['3_3','3_4','3_5','3_6','3_7'], casilleroForIcon:null, instruccion:'Indique cada vez que se mudó de vivienda'
+                formId:"F:F3det" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder3_3','eder3_4','eder3_5','eder3_6','eder3_7'], 
+                icons:[], 
+                instruccion:'Indique cada vez que se mudó de vivienda'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F4      :{head:{
                 formId:'F:F4' ,primerEdad:0 , iconFileName:'03_educacion.png'      , soloSi:'4_1'
             },detail:{
-                formId:"F:F4det" ,annio:'annio' , edad:'edad', variablesRespuestas:['4_2','4_3','4_4'], casilleroForIcon:'4_2'
+                formId:"F:F4det" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder4_2','eder4_3','eder4_4'],
+                icons:[], 
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F5      :{head:{
                 formId:'F:F5' ,primerEdad:10, iconFileName:'04_trabajo.png'        , soloSi:'5_1'
             },detail:{
-                formId:"F:F5det" ,annio:'annio' , edad:'edad', variablesRespuestas:['5_3','5_4','5_5','5_6','5_7','5_8','5_9','5_10'], casilleroForIcon:null
+                formId:"F:F5det" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder5_3','eder5_4','eder5_5','eder5_6','eder5_7','eder5_8','eder5_9','eder5_10'],
+                icons:[],
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F6_2A   :{head:{
                 formId:'F:F6_2A' ,primerEdad:10, iconFileName:'05_trabajo_no_remu.png', soloSi:'6_1'
             },detail:{
-                formId:"F:F6_2Adet" ,annio:'annio' , edad:'edad', variablesRespuestas:['6_2A'], casilleroForIcon:null
+                formId:"F:F6_2Adet" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder6_2A'],
+                icons:[],
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F6_2B   :{head:{
                 formId:'F:F6_2B' ,primerEdad:10, iconFileName:'05_trabajo_no_remu.png', soloSi:'6_1'
             },detail:{
-                formId:"F:F6_2Bdet" ,annio:'annio' , edad:'edad', variablesRespuestas:['6_2B'], casilleroForIcon:null
+                formId:"F:F6_2Bdet" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder6_2B'],
+                icons:[],
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F6_2C   :{head:{
                 formId:'F:F6_2C' ,primerEdad:10, iconFileName:'05_trabajo_no_remu.png', soloSi:'6_1'
             },detail:{
-                formId:"F:F6_2Cdet" ,annio:'annio' , edad:'edad', variablesRespuestas:['6_2C'], casilleroForIcon:null
+                formId:"F:F6_2Cdet" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder6_2C'],
+                icons:[],
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F6_2D   :{head:{
                 formId:'F:F6_2D' ,primerEdad:10, iconFileName:'05_trabajo_no_remu.png', soloSi:'6_1'
             },detail:{
-                formId:"F:F6_2Ddet" ,annio:'annio' , edad:'edad', variablesRespuestas:['6_2D'], casilleroForIcon:null
+                formId:"F:F6_2Ddet" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder6_2D'],
+                icons:[],
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F6_2E   :{head:{
                 formId:'F:F6_2E' ,primerEdad:10, iconFileName:'05_trabajo_no_remu.png', soloSi:'6_1'
             },detail:{
-                formId:"F:F6_2Edet" ,annio:'annio' , edad:'edad', variablesRespuestas:['6_2E'], casilleroForIcon:null
+                formId:"F:F6_2Edet" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder6_2E'],
+                icons:[],
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F6_3    :{head:{
                 formId:'F:F6_3' ,primerEdad:10, iconFileName:'05_trabajo_no_remu.png', soloSi:'6_1'
             },detail:{
-                formId:"F:F6_3det" ,annio:'annio' , edad:'edad', variablesRespuestas:['6_3'], casilleroForIcon:null
+                formId:"F:F6_3det" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder6_3'],
+                icons:[],
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },   
     F7_3     :{head:{
                 formId:'F:F7_3' ,primerEdad:0 , iconFileName:'06_familia_origen.png'
             },detail:{
-                formId:"F:F7_3det" ,annio:'annio' , edad:'edad', variablesRespuestas:['7_3'], casilleroForIcon:''
+                formId:"F:F7_3det" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder7_3'],
+                icons:[],
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F7_4     :{head:{
                 formId:'F:F7_4' ,primerEdad:0 , iconFileName:'06_familia_origen.png'
             },detail:{
-                formId:"F:F7_4det" ,annio:'annio' , edad:'edad', variablesRespuestas:['7_4'], casilleroForIcon:''
+                formId:"F:F7_4det" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder7_4'],
+                icons:[],
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F7_5     :{head:{
                 formId:'F:F7_5' ,primerEdad:0 , iconFileName:'06_familia_origen.png'
             },detail:{
-                formId:"F:F7_5det" ,annio:'annio' , edad:'edad', variablesRespuestas:['7_5'], casilleroForIcon:''
+                formId:"F:F7_5det" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder7_5'],
+                icons:[],
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F7_6     :{head:{
                 formId:'F:F7_6' ,primerEdad:0 , iconFileName:'06_familia_origen.png'
             },detail:{
-                formId:"F:F7_6det" ,annio:'annio' , edad:'edad', variablesRespuestas:['7_6'], casilleroForIcon:''
+                formId:"F:F7_6det" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder7_6'],
+                icons:[],
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F7_7     :{head:{
                 formId:'F:F7_7' ,primerEdad:0 , iconFileName:'06_familia_origen.png'
             },detail:{
-                formId:"F:F7_7det" ,annio:'annio' , edad:'edad', variablesRespuestas:['7_7'], casilleroForIcon:''
+                formId:"F:F7_7det" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder7_7'],
+                icons:[],
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F8      :{head:{
                 formId:'F:F8' ,primerEdad:0 , iconFileName:'07_conyuge.png'
             },detail:{
-                formId:"F:F8det" ,annio:'annio_c' , edad:'edad_c' , casilleroForIcon:''
+                formId:"F:F8det" ,annio:'annio_c' , edad:'edad_c', variablesRespuestas:[],
+                icons:[],
             },repite: row=>row.conyuges.length || 1 ,
             unidad_analisis:'annios_conyuges',
             },
     F9      :{head:{
                 formId:'F:F9' ,primerEdad:0 , iconFileName:'08_familia_politica.png'
             },detail:{
-                formId:"F:F9det" ,annio:'annio' , edad:'edad', variablesRespuestas:[], casilleroForIcon:''
+                formId:"F:F9det" ,annio:'annio' , edad:'edad', variablesRespuestas:[],
+                icons:[],
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F10     :{head:{
                 formId:'F:F10',primerEdad:0 , iconFileName:'09_hijos.png'
             },detail:{
-                formId:"F:F10det",annio:'annio_h' , edad:'edad_h', casilleroForIcon:''
+                formId:"F:F10det",annio:'annio_h' , edad:'edad_h', variablesRespuestas:[],
+                icons:[],
             },repite: row=>row.hijos.length || 1,
             unidad_analisis:'annios_hijos',
             },
     F11     :{head:{
                 formId:'F:F11',primerEdad:0 , iconFileName:'10_anticonceptivos.png'
             },detail:{
-                formId:"F:F11det",annio:'annio' , edad:'edad', casilleroForIcon:'11_1'
+                formId:"F:F11det",annio:'annio' , edad:'edad', variablesRespuestas:[],
+                icons:[],
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F12     :{head:{
                 formId:'F:F12',primerEdad:0 , iconFileName:'11_discapacidad.png'
             },detail:{
-                formId:"F:F12det",annio:'annio' , edad:'edad', casilleroForIcon:''
+                formId:"F:F12det",annio:'annio' , edad:'edad', variablesRespuestas:[],
+                icons:[],
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
 };
 
 const IMAGE_SIZE = "60";
-
+function getDetailForFormId(formId:string):Detail{
+    var detail = likeAr(dataColumn).map(columnDef=>
+        columnDef.detail
+    ).array().find(detail=>
+        detail.formId == formId
+    );
+    if(!detail){
+        throw new Error('error al buscar detalle del formulario');
+    }
+    return detail;
+}
 function getElementIndex(formManager:formStructure.FormManager,analysisUnit:string,annio:number,edad:number, varnameAnnio:string, varnameEdad:string):number{
     var index:number = formManager.formData[analysisUnit].findIndex(function(annioPersona:any){
         return annioPersona[varnameAnnio] == annio || annioPersona[varnameEdad] == edad
@@ -179,17 +224,9 @@ function getElementIndexAfter(formManager:formStructure.FormManager,analysisUnit
     return index
 }
 function getCasillerosVarnamesForAnnioAndEdad(formId:string){
-    var detail = likeAr(dataColumn).map(columnDef=>
-        columnDef.detail
-    ).array().find(detail=>
-        detail.formId == formId
-    );
-    if(detail){
-        var varnameAnnio=detail.annio;
-        var varnameEdad=detail.edad;
-    }else{
-        throw new Error('el id de formulario no existe')
-    }
+    var detail = getDetailForFormId(formId);
+    var varnameAnnio=detail.annio;
+    var varnameEdad=detail.edad;
     return {varnameAnnio, varnameEdad}
 }
 
@@ -243,160 +280,185 @@ function createImgForLoadHeaderForm(formManager:formStructure.FormManager, formI
     }
     return img
 }
-function getRespuesta(formManager:formStructure.FormManager, formData:any, idCasilleroRespuesta:string, infoCasillero:formStructure.InfoCasillero){
-    var varnameRespuesta = formManager.searchCasilleroByIdCasillero(idCasilleroRespuesta,true,infoCasillero).data.var_name;
-    if(!varnameRespuesta){
-        throw new Error('no se encuentra varname para casillero ' + idCasilleroRespuesta + 'dentro del form ' + infoCasillero.data.casillero)
-    }
-    return formData[varnameRespuesta];
-}
-function getIconForAnswer(formManager:formStructure.FormManager, formId: string, index:number, analysisUnit: string):string{
+function getIconForAnswer(formManager:formStructure.FormManager, formId: string, index:number, analysisUnit: string):string|null{
     var path=my.path.img;
-    var infoCasilleroForFormId = formManager.surveyManager.surveyMetadata.structure[formId];
-    switch(formId) { 
-        case dataColumn.F2.detail.formId: {
-            var respuesta = getRespuesta(formManager, formManager.formData[analysisUnit][index], dataColumn.F2.detail.casilleroForIcon,infoCasilleroForFormId);
-            switch(respuesta){
-                case '1': {
-                    return path+= '01_caba.png';
-                }
-                case '2': {
-                    return path+= '01_bsas.png';
-                }
-                case '3': {
-                    return path+= '01_otra_prov.png';
-                }
-                case '4': {
-                    return path+= '01_otro_pais.png';
-                }
-                case '88': {
-                    return path+= 'ns.png';
-                }
-                case '99': {
-                    return path+= 'nc.png';
-                }
-                default:{
-                    return path+= 'inc.png';
-                }
-            }
+    var getIconForDataColumnDetail = function getIconForDataColumnDetail(dataColumnDetail:Detail, formData:any){
+        var estaRespondida = function estaRespondida(formData:any, variablesAObservar:string[]):boolean{
+            return variablesAObservar.find(variable=>formData[variable]!=null) != undefined
         }
-        case dataColumn.F3.detail.formId: {
-            return path+='02_mudanza.png';
-        }
-        case dataColumn.F4.detail.formId: {
-            var respuesta = getRespuesta(formManager, formManager.formData[analysisUnit][index], dataColumn.F4.detail.casilleroForIcon,infoCasilleroForFormId);
-            switch(respuesta){
-                case '1': {
-                    return path+= '03_jardin_maternal.png';
-                }
-                case '2': {
-                    return path+= '03_jardin.png';
-                }
-                case '3': {
-                    return path+= '03_primaria.png';
-                }
-                case '4': {
-                    return path+= '03_secundaria.png';
-                }
-                case '5': {
-                    return path+= '03_terciario.png';
-                }
-                case '6': {
-                    return path+= '03_universitario.png';
-                }
-                case '7': {
-                    return path+= '03_postgrado.png';
-                }
-                case '8': {
-                    return path+= '03_especial.png';
-                }
-                default:{
-                    return path+= 'inc.png';
-                }
-            }
-        }
-        case dataColumn.F5.detail.formId: {
-            return path+='04_cambio_trabajo.png';
-        }
-        case dataColumn.F6_2A.detail.formId:{
-            return path+=''
-        }
-        case dataColumn.F6_2B.detail.formId:{
-            return path+=''
-        }
-        case dataColumn.F6_2C.detail.formId:{
-            return path+=''
-        }
-        case dataColumn.F6_2D.detail.formId:{
-            return path+=''
-        }
-        case dataColumn.F6_2E.detail.formId:{
-            return path+=''
-        }
-        case dataColumn.F6_3.detail.formId:{
-            return path+=''
-        }
-        case dataColumn.F7_3.detail.formId:{
-            return path+=''
-        }
-        case dataColumn.F7_4.detail.formId:{
-            return path+=''
-        }
-        case dataColumn.F7_5.detail.formId:{
-            return path+=''
-        }
-        case dataColumn.F7_6.detail.formId:{
-            return path+=''
-        }
-        case dataColumn.F7_7.detail.formId:{
-            return path+=''
-        }
-        case dataColumn.F8.detail.formId: {
-            return path+= '01_residencia.png';
-        }
-        case dataColumn.F9.detail.formId: {
-            return path+= '01_residencia.png';
-        }
-        case dataColumn.F10.detail.formId: {
-            return path+= '01_residencia.png';
-        }
-        case dataColumn.F11.detail.formId: {
-            var respuesta = getRespuesta(formManager, formManager.formData[analysisUnit][index], dataColumn.F11.detail.casilleroForIcon,infoCasilleroForFormId);
-            switch(respuesta){
-                case '0': {
-                    return path+= '10_no_usa.png';
-                }
-                case '1':
-                case '2':
-                case '3':
-                case '4':
-                case '5':
-                case '6':
-                case '7':
-                case '8':
-                case '9':
-                case '10':
-                case '11': {
-                    return path+= '10_usa.png';
-                }
-                case '88': {
-                    return path+= 'ns.png';
-                }
-                case '99': {
-                    return path+= 'nc.png';
-                }
-                default:{
-                    return path+= 'inc.png';
-                }
-            }
-        }
-        case dataColumn.F12.detail.formId: {
-            return path+= '01_residencia.png';            
-        }
-        default:{
-            throw new Error('No se definieron íconos para el formulario ' + formId);
+        if(estaRespondida(formData,dataColumnDetail.variablesRespuestas)){
+            //busco respuesta según especificacion
+            //var result = dataColumnDetail.variablesRespuestas.map(function(variableRespuesta){
+            //    return dataColumnDetail.icons.map(function(icon){
+            //        return icon.respuestas.find(function(respuesta){
+            //            return respuesta.valor == formData[variableRespuesta];
+            //        })
+            //    })
+            //})
+            //if(result){
+            //    return path+=result[0][0].icon;
+            //}else{
+              return path+='inc.png';
+            //}
+        }else{
+            return null
         }
     }
+    var detail:Detail = getDetailForFormId(formId);
+    var formData=formManager.formData[analysisUnit][index];
+    return getIconForDataColumnDetail(detail,formData);
+    //var infoCasilleroForFormId = formManager.surveyManager.surveyMetadata.structure[formId];
+    
+
+    //switch(formId) { 
+        
+        //case dataColumn.F2.detail.formId: {
+        //    if(estaRespondida(formData,dataColumn.F2.detail.variablesRespuestas)){
+        //        var respuesta = getRespuesta(formManager, formData, dataColumn.F2.detail.casilleroForIcon,infoCasilleroForFormId);
+        //        switch(respuesta){
+        //            case 1:{
+        //                return path+= '01_caba.png';
+        //            }
+        //            case 2:{
+        //                return path+= '01_bsas.png';
+        //            }
+        //            case 3:{
+        //                return path+= '01_otra_prov.png';
+        //            }
+        //            case 4:{
+        //                return path+= '01_otro_pais.png';
+        //            }
+        //            case 88:{
+        //                return path+= 'ns.png';
+        //            }
+        //            case 99:{
+        //                return path+= 'nc.png';
+        //            }
+        //            default:{
+        //                return path+= 'inc.png';
+        //            }
+        //        }
+        //    }else{
+        //        return '';
+        //    }
+        //}
+        //case dataColumn.F3.detail.formId: {
+        //    return path+='02_mudanza.png';
+        //}
+        //case dataColumn.F4.detail.formId: {
+        //    var respuesta = getRespuesta(formManager, formManager.formData[analysisUnit][index], dataColumn.F4.detail.casilleroForIcon,infoCasilleroForFormId);
+        //    switch(respuesta){
+        //        case 1:{
+        //            return path+= '03_jardin_maternal.png';
+        //        }
+        //        case 2:{
+        //            return path+= '03_jardin.png';
+        //        }
+        //        case 3:{
+        //            return path+= '03_primaria.png';
+        //        }
+        //        case 4:{
+        //            return path+= '03_secundaria.png';
+        //        }
+        //        case 5:{
+        //            return path+= '03_terciario.png';
+        //        }
+        //        case 6:{
+        //            return path+= '03_universitario.png';
+        //        }
+        //        case 7:{
+        //            return path+= '03_postgrado.png';
+        //        }
+        //        case 8:{
+        //            return path+= '03_especial.png';
+        //        }
+        //        default:{
+        //            return path+= 'inc.png';
+        //        }
+        //    }
+        //}
+        //case dataColumn.F5.detail.formId: {
+        //    return path+='04_cambio_trabajo.png';
+        //}
+        //case dataColumn.F6_2A.detail.formId:{
+        //    return path+=''
+        //}
+        //case dataColumn.F6_2B.detail.formId:{
+        //    return path+=''
+        //}
+        //case dataColumn.F6_2C.detail.formId:{
+        //    return path+=''
+        //}
+        //case dataColumn.F6_2D.detail.formId:{
+        //    return path+=''
+        //}
+        //case dataColumn.F6_2E.detail.formId:{
+        //    return path+=''
+        //}
+        //case dataColumn.F6_3.detail.formId:{
+        //    return path+=''
+        //}
+        //case dataColumn.F7_3.detail.formId:{
+        //    return path+=''
+        //}
+        //case dataColumn.F7_4.detail.formId:{
+        //    return path+=''
+        //}
+        //case dataColumn.F7_5.detail.formId:{
+        //    return path+=''
+        //}
+        //case dataColumn.F7_6.detail.formId:{
+        //    return path+=''
+        //}
+        //case dataColumn.F7_7.detail.formId:{
+        //    return path+=''
+        //}
+        //case dataColumn.F8.detail.formId: {
+        //    return path+= '01_residencia.png';
+        //}
+        //case dataColumn.F9.detail.formId: {
+        //    return path+= '01_residencia.png';
+        //}
+        //case dataColumn.F10.detail.formId: {
+        //    return path+= '01_residencia.png';
+        //}
+        //case dataColumn.F11.detail.formId: {
+        //    var respuesta = getRespuesta(formManager, formManager.formData[analysisUnit][index], dataColumn.F11.detail.casilleroForIcon,infoCasilleroForFormId);
+        //    switch(respuesta){
+        //        case 0:{
+        //            return path+= '10_no_usa.png';
+        //        }
+        //        case 1:
+        //        case 2:
+        //        case 3:
+        //        case 4:
+        //        case 5:
+        //        case 6:
+        //        case 7:
+        //        case 8:
+        //        case 9:
+        //        case 10:
+        //        case 11:{
+        //            return path+= '10_usa.png';
+        //        }
+        //        case 88:{
+        //            return path+= 'ns.png';
+        //        }
+        //        case 99:{
+        //            return path+= 'nc.png';
+        //        }
+        //        default:{
+        //            return path+= 'inc.png';
+        //        }
+        //    }
+        //}
+        //case dataColumn.F12.detail.formId: {
+        //    return path+= '01_residencia.png';            
+        //}
+        //default:{
+        //    throw new Error('No se definieron íconos para el formulario ' + formId);
+        //}
+    //}
 }
 function getFormManagerForStack(formManager: formStructure.FormManager, formId: string, stack:{analysisUnit?:string, position?:number, formId:string}[]):formStructure.FormManager{
     var newFormData=formManager.formData;
@@ -423,7 +485,11 @@ function createImgForOpenOrCreateForm(formManager:formStructure.FormManager, for
         colorearColumna(formManager);
         if(index>=0){
             var iconPath = getIconForAnswer(stack?formManagerForSon:formManager, formId, index, analysisUnit)
-            img.src = iconPath;
+            if(iconPath){
+                img.src = iconPath;
+            }else{
+                img.removeAttribute('src');
+            }
         }else{
             var indexAfter:number = getElementIndexAfter(stack?formManagerForSon:formManager,analysisUnit,annio,edad,varnameAnnio,varnameEdad);
             var formIdListo = !!sessionStorage.getItem('survey-'+formManager.surveyManager.surveyId+'form-id-'+formId+'-ready');
