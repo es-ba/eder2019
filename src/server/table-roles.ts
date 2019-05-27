@@ -14,7 +14,7 @@ export function roles(context:TableContext):TableDefinition {
         ],
         primaryKey:['rol'],
         detailTables:[
-            {table:'roles_permisos'     , fields:['rol'], abr:'R', title:'Permisos para el rol'},
+            {table:'roles_permisos'     , fields:['rol'], abr:'R', label:'Permisos para el rol'},
             {table:'usuarios'           , fields:['rol'], abr:'U'},
             {table:'estados_roles'      , fields:['rol'], abr:'E'}
         ],
