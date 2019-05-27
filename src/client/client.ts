@@ -29,7 +29,7 @@ const dataColumn:DataColumn={
                 formId:"F:F2det" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder2_3'],
                 icons:[
                     {
-                        variable: 'eder2_2',
+                        variable: 'eder2_3',
                         respuestas:[
                             {valor:1,icon: '01_caba.png'},
                             {valor:2,icon: '01_bsas.png'},
@@ -288,6 +288,18 @@ function getIconForAnswer(formManager:formStructure.FormManager, formId: string,
         }
         if(estaRespondida(formData,dataColumnDetail.variablesRespuestas)){
             //busco respuesta según especificacion
+            var resultIcon:string|undefined;
+            dataColumnDetail.icons.find(function(iconDef){
+                var valor = formData[iconDef.variable];
+                var resultRta = iconDef.respuestas.find(function(rtaDef){
+                    return rtaDef.valor===valor;
+                });
+                if(resultRta!=null){
+                    resultIcon=resultRta.icon;
+                    return true;
+                }
+                return false;
+            });
             //var result = dataColumnDetail.variablesRespuestas.map(function(variableRespuesta){
             //    return dataColumnDetail.icons.map(function(icon){
             //        return icon.respuestas.find(function(respuesta){
@@ -295,11 +307,11 @@ function getIconForAnswer(formManager:formStructure.FormManager, formId: string,
             //        })
             //    })
             //})
-            //if(result){
-            //    return path+=result[0][0].icon;
-            //}else{
-              return path+='inc.png';
-            //}
+            if(resultIcon!=null){
+                return path+=resultIcon;
+            }else{
+                return path+='inc.png';
+            }
         }else{
             return null
         }
