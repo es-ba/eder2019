@@ -18,6 +18,11 @@ export function hogares(context:TableContext):TableDefinition {
             "nullable": false
         },
         {
+            "name": "vh",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
             "name": "hogar",
             "typeName": "bigint",
             "nullable": false
@@ -49,11 +54,6 @@ export function hogares(context:TableContext):TableDefinition {
         },
         {
             "name": "total_h",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "vh",
             "typeName": "bigint",
             "nullable": true
         },
