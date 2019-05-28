@@ -9,7 +9,8 @@ export function sexo(context:TableContext):TableDefinition {
         elementName: 'sexo',
         editable: admin,
         fields: [
-            { name: "sexo"      , typeName: "text" },
+            { name: "sexo"        , typeName: "text" },
+            { name: "descripcion" , typeName: "text" },
         ],
         primaryKey: ['sexo'],
         detailTables: [

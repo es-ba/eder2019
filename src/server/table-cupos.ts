@@ -9,8 +9,8 @@ export function cupos(context:TableContext):TableDefinition {
         elementName: 'cupo',
         editable: admin,
         fields: [
-            { name: "cohorte"      , typeName: "text" },
             { name: "zona"         , typeName: "text" },
+            { name: "cohorte"      , typeName: "text" },
             { name: "sexo"         , typeName: "text" },
             { name: "cupo"         , typeName: "integer" },
             { name: "realizado"    , typeName: "integer" },

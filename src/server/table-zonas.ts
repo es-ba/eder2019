@@ -10,6 +10,7 @@ export function zonas(context:TableContext):TableDefinition {
         editable: admin,
         fields: [
             { name: "zona"      , typeName: "text" },
+            { name: "nombre"    , typeName: "text" },
         ],
         primaryKey: ['zona'],
         detailTables: [

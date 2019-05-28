@@ -2,7 +2,7 @@
 
 import {TableDefinition, TableContext} from "./types-eder";
 
-export function cupos(context:TableContext):TableDefinition {
+export function comunas(context:TableContext):TableDefinition {
     var admin = context.user.rol === 'admin';
     return {
         name: 'comunas',

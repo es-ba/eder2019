@@ -12,8 +12,11 @@ import { NextFunction } from "express-serve-static-core";
 import "./types-eder";
 import {defConfig} from "./def-config"
 
+import {cohortes} from "./table-cohortes";
+import {sexo} from "./table-sexo";
 import {zonas} from "./table-zonas";
 import {cupos} from "./table-cupos";
+import {comunas} from "./table-comunas";
 import {personal} from "./table-personal";
 import {tem} from "./table-tem";
 import {hogares} from "./table-hogares";
@@ -117,9 +120,17 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
             ]},
             //{menuType:'mapa', name:'mapa'},
             {menuType:'menu', name:'configurar', menuContent:[
-               // {menuType:'menu', name:'muestra', label:'muestra', menuContent:[
-               //     {menuType:'table', name:'tem', label: 'TEM'} ,
-               // ]},
+                {menuType:'menu', name:'muestra', label:'muestra', menuContent:[
+                    {menuType:'table', name:'tem', label: 'TEM'} ,
+                    {menuType:'table', name:'cupos'} ,
+                    {menuType:'table', name:'personal'} ,
+                    {menuType:'table', name:'comunas'} ,
+                    {menuType:'menu', name:'referenciales', menuContent:[
+                        {menuType:'table', name:'sexo'} ,
+                        {menuType:'table', name:'zonas'} ,
+                        {menuType:'table', name:'cohortes'} ,
+                    ]} ,
+                ]},
                 {menuType:'menu', name:'metadatos', menuContent:[
                     {menuType:'menu', name:'encuestas de prueba', menuContent:[
                         {menuType:'proc', name:'caso_traer', proc:'caso_traer', label:'traer caso'  },
