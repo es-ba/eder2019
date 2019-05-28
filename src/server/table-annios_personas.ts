@@ -27,302 +27,277 @@ export function annios_personas(context:TableContext):TableDefinition {
             "nullable": false
         },
         {
+            "name": "annio",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "edad",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
             "name": "annio_p",
             "typeName": "bigint",
             "nullable": false
         },
         {
-            "name": "eder0192b",
+            "name": "eder2b",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0192_3",
+            "name": "eder2_3",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0192_3_2_esp",
+            "name": "eder2_3_2_esp",
             "typeName": "text",
             "nullable": true
         },
         {
-            "name": "eder0192_3_3_esp",
+            "name": "eder2_3_3_esp",
             "typeName": "text",
             "nullable": true
         },
         {
-            "name": "eder0192_3_4_esp",
+            "name": "eder2_3_4_esp",
             "typeName": "text",
             "nullable": true
         },
         {
-            "name": "eder0193a",
+            "name": "eder3a",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0193b",
+            "name": "eder3b",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0193_2",
+            "name": "eder3_2",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0193_3",
+            "name": "eder3_3",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0193_4",
+            "name": "eder3_4",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0193_5",
+            "name": "eder3_5",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0193_6",
+            "name": "eder3_6",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0193_7",
+            "name": "eder3_7",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0194a",
+            "name": "eder4_2",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0194b",
+            "name": "eder4_3",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0194_2",
+            "name": "eder5a",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0194_3",
+            "name": "eder5b",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0194_4",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder0195_2a",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder0195_2b",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder0195_3",
+            "name": "eder5_3",
             "typeName": "text",
             "nullable": true
         },
         {
-            "name": "eder0195_4",
+            "name": "eder5_3h",
             "typeName": "text",
             "nullable": true
         },
         {
-            "name": "eder0195_5",
+            "name": "eder5_4",
             "typeName": "text",
             "nullable": true
         },
         {
-            "name": "eder0195_6",
+            "name": "eder5_5",
+            "typeName": "text",
+            "nullable": true
+        },
+        {
+            "name": "eder5_6",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0195_7",
+            "name": "eder5_7",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0195_8",
+            "name": "eder5_8",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0195_9",
+            "name": "eder5_9",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0195_10",
+            "name": "eder5_10",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0196a",
+            "name": "eder6_2a",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0196b",
+            "name": "eder6_2b",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0196_2a",
+            "name": "eder6_2c",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0196_2b",
+            "name": "eder6_2d",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0196_2c",
+            "name": "eder6_2e",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0196_2d",
+            "name": "eder6_3",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0196_2e",
+            "name": "eder7_3",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0196_3",
+            "name": "eder7_4",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0197a",
+            "name": "eder7_5",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0197b",
+            "name": "eder7_6",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0197_3",
+            "name": "eder7_7",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0197_4",
+            "name": "eder9_1",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0197_5",
+            "name": "eder9_2",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0197_6",
+            "name": "eder9_3",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0199a",
+            "name": "eder11a",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0199b",
+            "name": "eder11b",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0199_1",
+            "name": "eder11_1",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0199_2",
+            "name": "eder12a",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0199_3",
+            "name": "eder12b",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder01911a",
+            "name": "eder12_2a",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder01911b",
+            "name": "eder12_2b",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder01911_1",
+            "name": "eder12_2c",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder01912a",
+            "name": "eder12_2d",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder01912b",
+            "name": "eder12_2e",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder01912_2a",
+            "name": "eder12_2f",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder01912_2b",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder01912_2c",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder01912_2d",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder01912_2e",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder01912_2f",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder01912_4",
+            "name": "eder12_4",
             "typeName": "bigint",
             "nullable": true
         }

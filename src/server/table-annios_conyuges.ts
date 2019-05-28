@@ -37,27 +37,27 @@ export function annios_conyuges(context:TableContext):TableDefinition {
             "nullable": false
         },
         {
-            "name": "eder0198b",
+            "name": "edad_c",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0198_3",
+            "name": "eder8_3",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0198_4",
+            "name": "eder8_4",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0198_5",
+            "name": "eder8_5",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0198_6",
+            "name": "eder8_6",
             "typeName": "bigint",
             "nullable": true
         }

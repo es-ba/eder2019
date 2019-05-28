@@ -32,17 +32,12 @@ export function conyuges(context:TableContext):TableDefinition {
             "nullable": false
         },
         {
-            "name": "eder0198_2a",
+            "name": "eder8_2a",
             "typeName": "text",
             "nullable": true
         },
         {
-            "name": "eder0198_2b",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "t_cony",
+            "name": "eder8_2b",
             "typeName": "bigint",
             "nullable": true
         }

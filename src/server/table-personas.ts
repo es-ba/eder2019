@@ -112,202 +112,22 @@ export function personas(context:TableContext):TableDefinition {
             "nullable": true
         },
         {
-            "name": "eder0191_1mes",
+            "name": "eder1_1mes",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0191_1annio",
+            "name": "eder1_1annio",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0192_1",
+            "name": "retro",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0192_1_2_esp",
-            "typeName": "text",
-            "nullable": true
-        },
-        {
-            "name": "eder0192_1_3_esp",
-            "typeName": "text",
-            "nullable": true
-        },
-        {
-            "name": "eder0192_1_4_esp",
-            "typeName": "text",
-            "nullable": true
-        },
-        {
-            "name": "eder0192_2",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "lug_r",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder0193_1",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "viv_p",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder0194_1",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder0194_3b",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder0194_6",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder0194_7",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "edu",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder0195_1",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "mer_t",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder0196_1",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "tra_nr",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder0197_1",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder0197_1a",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder0197_2",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder0197_2b",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "fam_o",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder0198_1",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "f_cony",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "fam_p",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder01910_1",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder01910_1a",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "f_hijos",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "antic",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder01912_1/1",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder01912_1/2",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder01912_1/3",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder01912_1/4",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder01912_1/5",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder01912_1/6",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder01912_3",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "disc",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder01913_1",
+            "name": "eder13_1",
             "typeName": "bigint",
             "nullable": true
         },
@@ -327,47 +147,47 @@ export function personas(context:TableContext):TableDefinition {
             "nullable": true
         },
         {
-            "name": "eder01913_2",
+            "name": "eder13_2",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder01913_3",
+            "name": "eder13_3",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder01913_4",
+            "name": "eder13_4",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder01913_5",
+            "name": "eder13_5",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder01913_6",
+            "name": "eder13_6",
             "typeName": "text",
             "nullable": true
         },
         {
-            "name": "eder01913_7",
+            "name": "eder13_7",
             "typeName": "text",
             "nullable": true
         },
         {
-            "name": "eder01913_8",
+            "name": "eder13_8",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder01913_9",
+            "name": "eder13_9",
             "typeName": "text",
             "nullable": true
         },
         {
-            "name": "eder01914_1",
+            "name": "eder14_1",
             "typeName": "bigint",
             "nullable": true
         },
@@ -387,57 +207,57 @@ export function personas(context:TableContext):TableDefinition {
             "nullable": true
         },
         {
-            "name": "eder01914_2",
+            "name": "eder14_2",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder01914_3",
+            "name": "eder14_3",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder01914_4",
+            "name": "eder14_4",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder01914_5",
+            "name": "eder14_5",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder01914_6",
+            "name": "eder14_6",
             "typeName": "text",
             "nullable": true
         },
         {
-            "name": "eder01914_7",
+            "name": "eder14_7",
             "typeName": "text",
             "nullable": true
         },
         {
-            "name": "eder01914_8",
+            "name": "eder14_8",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder01914_9",
+            "name": "eder14_9",
             "typeName": "text",
             "nullable": true
         },
         {
-            "name": "eder01914_10",
+            "name": "eder14_10",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder01914_11",
+            "name": "eder14_11",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder01914_12",
+            "name": "eder14_12",
             "typeName": "bigint",
             "nullable": true
         },
@@ -449,6 +269,201 @@ export function personas(context:TableContext):TableDefinition {
         {
             "name": "ti5",
             "typeName": "interval",
+            "nullable": true
+        },
+        {
+            "name": "eder2_1",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder2_1_2_esp",
+            "typeName": "text",
+            "nullable": true
+        },
+        {
+            "name": "eder2_1_3_esp",
+            "typeName": "text",
+            "nullable": true
+        },
+        {
+            "name": "eder2_1_4_esp",
+            "typeName": "text",
+            "nullable": true
+        },
+        {
+            "name": "eder2_2",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder3_1",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder4_1",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder4_3b",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder4_6",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder4_7",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder5_1",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder6_1",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder6_2a_dis",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder6_2b_dis",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder6_2c_dis",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder6_2d_dis",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder6_2e_dis",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder6_3_dis",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder7_1",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder7_1a",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder7_2",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder7_2b",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder7_3_dis",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder7_4_dis",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder7_5_dis",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder7_6_dis",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder7_7_dis",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder8_1",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "f_cony",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder10_1",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder10_1a",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "f_hijos",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder12_1/1",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder12_1/2",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder12_1/3",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder12_1/4",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder12_1/5",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder12_1/6",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder12_3",
+            "typeName": "bigint",
             "nullable": true
         }
     ],

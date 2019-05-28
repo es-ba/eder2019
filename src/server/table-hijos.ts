@@ -32,42 +32,37 @@ export function hijos(context:TableContext):TableDefinition {
             "nullable": false
         },
         {
-            "name": "eder01910_2a",
+            "name": "eder10_2a",
             "typeName": "text",
             "nullable": true
         },
         {
-            "name": "eder01910_2b",
+            "name": "eder10_2b",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder01910_3",
+            "name": "eder10_3",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder01910_4",
+            "name": "eder10_4",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder01910_5",
+            "name": "eder10_5",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder01910_6",
+            "name": "eder10_6",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder0192_esp",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "h_hijos",
+            "name": "eder2_esp",
             "typeName": "bigint",
             "nullable": true
         }

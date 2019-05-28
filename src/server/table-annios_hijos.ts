@@ -37,12 +37,12 @@ export function annios_hijos(context:TableContext):TableDefinition {
             "nullable": false
         },
         {
-            "name": "eder01910b",
+            "name": "edad_h",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder01910_7",
+            "name": "eder10_7",
             "typeName": "bigint",
             "nullable": true
         }
