@@ -13,7 +13,7 @@ export function hogares(context:TableContext):TableDefinition {
             "nullable": false
         },
         {
-            "name": "hogar",
+            "name": "id_caso",
             "typeName": "text",
             "nullable": false
         },
