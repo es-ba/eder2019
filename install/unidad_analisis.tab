@@ -6,6 +6,6 @@ eder2019|conyuges||conyuge|personas|30|
 eder2019|hijos||hijo|personas|40|
 eder2019|visitas_hogar||visita|hogares|50|
 eder2019|visitas_personas||visita_p|personas|60|
-eder2019|annios_personas||annio_p|personas|70|
-eder2019|annios_conyuges||annio_c|conyuges|80|
-eder2019|annios_hijos||annio_h|hijos|90|
+eder2019|annios_personas||edad|personas|70|
+eder2019|annios_conyuges||edad_c|conyuges|80|
+eder2019|annios_hijos||edad_h|hijos|90|

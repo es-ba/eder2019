@@ -34,12 +34,12 @@ export function annios_conyuges(context:TableContext):TableDefinition {
         {
             "name": "annio_c",
             "typeName": "bigint",
-            "nullable": false
+            "nullable": true
         },
         {
             "name": "edad_c",
             "typeName": "bigint",
-            "nullable": true
+            "nullable": false
         },
         {
             "name": "eder8_3",
@@ -68,7 +68,7 @@ export function annios_conyuges(context:TableContext):TableDefinition {
         "hogar",
         "p0",
         "conyuge",
-        "annio_c"
+        "edad_c"
     ],
     "detailTables": [],
     "foreignKeys": [

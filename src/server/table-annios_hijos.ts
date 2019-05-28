@@ -34,12 +34,12 @@ export function annios_hijos(context:TableContext):TableDefinition {
         {
             "name": "annio_h",
             "typeName": "bigint",
-            "nullable": false
+            "nullable": true
         },
         {
             "name": "edad_h",
             "typeName": "bigint",
-            "nullable": true
+            "nullable": false
         },
         {
             "name": "eder10_7",
@@ -53,7 +53,7 @@ export function annios_hijos(context:TableContext):TableDefinition {
         "hogar",
         "p0",
         "hijo",
-        "annio_h"
+        "edad_h"
     ],
     "detailTables": [],
     "foreignKeys": [
