@@ -37,16 +37,6 @@ export function annios_personas(context:TableContext):TableDefinition {
             "nullable": true
         },
         {
-            "name": "annio_p",
-            "typeName": "bigint",
-            "nullable": false
-        },
-        {
-            "name": "eder2b",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
             "name": "eder2_3",
             "typeName": "bigint",
             "nullable": true
@@ -64,16 +54,6 @@ export function annios_personas(context:TableContext):TableDefinition {
         {
             "name": "eder2_3_4_esp",
             "typeName": "text",
-            "nullable": true
-        },
-        {
-            "name": "eder3a",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder3b",
-            "typeName": "bigint",
             "nullable": true
         },
         {
@@ -113,16 +93,6 @@ export function annios_personas(context:TableContext):TableDefinition {
         },
         {
             "name": "eder4_3",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder5a",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder5b",
             "typeName": "bigint",
             "nullable": true
         },
