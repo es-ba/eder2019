@@ -12,5 +12,8 @@ export function cohortes(context:TableContext):TableDefinition {
             { name: "cohorte"      , typeName: "text" },
         ],
         primaryKey: ['cohorte'],
+        detailTables: [
+            {table:'cupos', fields:['cohorte'], abr:'C'}
+        ],
     };
 }

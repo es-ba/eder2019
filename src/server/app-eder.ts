@@ -12,6 +12,9 @@ import { NextFunction } from "express-serve-static-core";
 import "./types-eder";
 import {defConfig} from "./def-config"
 
+import {zonas} from "./table-zonas";
+import {cupos} from "./table-cupos";
+import {personal} from "./table-personal";
 import {tem} from "./table-tem";
 import {hogares} from "./table-hogares";
 import {personas} from "./table-personas";
@@ -41,11 +44,6 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
   return class AppEder extends Base{
     constructor(...args:any[]){ 
         super(args); 
-        var be=this;
-        /*var procedimientoAReemplazar=["caso_guardar","caso_traer"];
-        be.allProcedures = be.allProcedures.filter(function(procedure:any){
-            return !procedimientoAReemplazar.includes(procedure.action);
-        }).concat(ProceduresEder);*/
     }
 
     async controlLoggedOrTokenDevolverRecorrido(req:Request):Promise<number>{
@@ -79,48 +77,6 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
     postConfig(){
         super.postConfig();
         var be=this;
-        /*return be.inTransaction(null,function(client:pg.Client){
-            return Promise.all([
-                client.query(`
-                    SELECT jsonb_object_agg(r.rol,jsonb_build_object('superuser',r.superuser,'puede',(
-                          SELECT jsonb_object_agg(rp.permiso,(
-                                SELECT jsonb_object_agg(rpa.accion,rpa.habilitado)
-                                  FROM roles_permisos rpa
-                                  WHERE rpa.rol=rp.rol AND rpa.permiso=rp.permiso
-                            ))
-                            FROM roles_permisos rp
-                            WHERE rp.rol=r.rol
-                      )))
-                      FROM roles r
-                `).fetchUniqueValue(),
-                client.query(`
-                    SELECT jsonb_object_agg(r.rol,jsonb_build_object('superuser',r.superuser,'puede',(
-                          SELECT jsonb_object_agg(rp.permiso,(
-                                SELECT jsonb_object_agg(rpa.accion,rpa.habilitado)
-                                  FROM roles_permisos rpa
-                                  WHERE rpa.rol=rp.rol AND rpa.permiso=rp.permiso AND rpa.habilitado
-                            ))
-                            FROM roles_permisos rp
-                            WHERE rp.rol=r.rol AND rp.habilitado
-                      )))
-                      FROM roles r
-                `).fetchUniqueValue(),
-                client.query(`
-                    SELECT jsonb_object_agg(permiso,(
-                        SELECT jsonb_object_agg(accion,true)
-                          FROM permisos pa
-                          WHERE pa.permiso=p.permiso
-                      ))
-                      FROM permisos p
-                `).fetchUniqueValue()
-            ]).then(function(results){
-                be.permisosRol=results[0].value;
-                be.permisosRolSoloTrue=results[1].value;
-                be.permisosSuperuser=results[2].value;
-                console.dir(be.permisosRolSoloTrue,{depth:9});
-                console.dir(be.permisosSuperuser,{depth:9});
-            });
-        });*/
     }
     configStaticConfig(){
         super.configStaticConfig();
@@ -200,6 +156,12 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
         super.prepareGetTables();
         this.getTableDefinition={
             ...this.getTableDefinition,
+            zonas,
+            sexo,
+            cohortes,
+            cupos,
+            comunas,
+            personal,
             tem,
             hogares,
             personas,

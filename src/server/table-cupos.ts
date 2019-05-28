@@ -18,10 +18,10 @@ export function cupos(context:TableContext):TableDefinition {
             { name: "autorizado"   , typeName: "integer" },
         ],
         primaryKey: ['cohorte','zona','sexo'],
-        detailTables:[
-            {table:'cohortes',fields:['cohorte'], abr:'C'}
-            {table:'zonas',fields:['zona'], abr:'Z'}
-            {table:'sexo',fields:['sexo'], abr:'S'}
+        foreignKeys:[
+            {references:'cohortes', fields:['cohorte']},
+            {references:'zonas'   , fields:['zona'   ]},
+            {references:'sexo'    , fields:['sexo'   ]},
         ],
     };
 }

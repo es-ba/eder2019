@@ -76,8 +76,7 @@ export function tem(context:TableContext):TableDefinition {
         },
         {
             "name": "codpos",
-            "typeName": "integer",
-            "nullable": false  
+            "typeName": "integer"
         },
         {
             "name": "area",
@@ -138,8 +137,7 @@ export function tem(context:TableContext):TableDefinition {
         },
         {
             "name": "piso",
-            "typeName": "text",
-            "nullable": false  
+            "typeName": "text" 
         },
         {
             "name": "cuerpo",
@@ -155,8 +153,7 @@ export function tem(context:TableContext):TableDefinition {
         },
         {
             "name": "barrio",
-            "typeName": "text",
-            "nullable": false 
+            "typeName": "text"
         },
         {
             "name": "obs",

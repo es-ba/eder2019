@@ -12,5 +12,8 @@ export function sexo(context:TableContext):TableDefinition {
             { name: "sexo"      , typeName: "text" },
         ],
         primaryKey: ['sexo'],
+        detailTables: [
+            {table:'cupos', fields:['sexo'], abr:'C'}
+        ],
     };
 }
