@@ -34,7 +34,7 @@ export function annios_personas(context:TableContext):TableDefinition {
         {
             "name": "edad",
             "typeName": "bigint",
-            "nullable": true
+            "nullable": false
         },
         {
             "name": "eder2_3",
@@ -277,7 +277,7 @@ export function annios_personas(context:TableContext):TableDefinition {
         "id_caso",
         "hogar",
         "p0",
-        "annio_p"
+        "edad"
     ],
     "detailTables": [],
     "foreignKeys": [
