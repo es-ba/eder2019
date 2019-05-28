@@ -1,5 +1,5 @@
 import * as formStructure from "rel-enc/dist/client/form-structure";
-import {html} from "js-to-html";
+import {html, direct} from "js-to-html";
 import * as myOwn from "myOwn";
 import * as TypedControls from "typed-controls";
 import * as bestGlobals from "best-globals";
@@ -1020,3 +1020,41 @@ myOwn.clientSides.cambiarEstados={
     prepare:function(depot:myOwn.Depot, fieldName:string){
     }
 };
+
+myOwn.wScreens.proc.result.ls_hdr_cargar=function(result, divResult){
+    localStorage.set('eder2019_hdr', result);
+    divResult.innerText='cargado... armando hoja de ruta';
+    setTimeout(function(){
+        location.replace(location.href.replace(/\/[^/#]+($|#.*$)/,'#w=hdr'))
+    },1000)
+}
+
+myOwn.wScreens.hdr=function(addrParams){
+    let layout = document.getElementById('main_layout')!;
+    layout.innerHTML="";
+    var hdrContent = localStorage.get('eder2019_hdr');
+    if(!hdrContent){
+        layout.textContent='No hay hoja de ruta';
+    }
+    var hdr:{encuestas:{[key:string]:string}[]} = JSON.parse(hdrContent);
+    if(hdr.encuestas.length){
+        var tabla = html.table(
+            [html.tr(
+                likeAr(hdr.encuestas[0]).map(function(_,name){
+                    return html.th(name);
+                }).array()
+            )].concat(
+                hdr.encuestas.map(function(encuesta){
+                    return html.tr(
+                        likeAr(encuesta).map(function(value){
+                            return html.th(value);
+                        }).array()
+                    )
+                })
+            )
+        ).create();
+        layout.appendChild(tabla);
+    }else{
+        layout.textContent='No hay encuestas en la hoja de ruta';
+    }
+}

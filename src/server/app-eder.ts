@@ -104,18 +104,16 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
     }
     getMenu(){
         let menu:MenuDefinition = {menu:[
-            /*{menuType:'menu', name:'ingresar', menuContent:[
-                {menuType:'table'             , name:'supervision'        , label:'supervisión'              },
-                {menuType:'ingresarFormulario', name:'cargar_enc'         , label:'relevamiento'             },
-                // {menuType:'table'             , name:'hoja_ruta_paradores', label:'hoja de ruta de paradores'},
-            ]},*/
+            {menuType:'hdr', name:'hoja_de_ruta'},
+            {menuType:'menu', name:'recepcion', label:'recepción' ,menuContent:[
+                {menuType:'proc', name:'cargar', proc:'dispositivo_cargar'}
+            ]},
             {menuType:'menu', name:'procesar', menuContent:[
-                {menuType:'table', name:'variables'    },
-                {menuType:'table', name:'consistencias'},
+                {menuType:'table', name:'variables'      },
+                {menuType:'table', name:'consistencias'  },
                 {menuType:'table', name:'inconsistencias'},
-                {menuType:'table', name:'tabla_datos'  },
-                {menuType:'table', name:'diccionario'  , label:'diccionarios' },
-                // {menuType:'proc' , name:'gen_varcal'   , label:'regenerar', proc:'calculadas_generar'},
+                {menuType:'table', name:'tabla_datos'    },
+                {menuType:'table', name:'diccionario'    },
             ]},
             //{menuType:'mapa', name:'mapa'},
             {menuType:'menu', name:'configurar', menuContent:[

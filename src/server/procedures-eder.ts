@@ -441,5 +441,24 @@ export const ProceduresEder : ProcedureDef[] = [
             ).execute();
             return 'estado_cambiado';
         }
+    },
+    {
+        action:'dispositivo_cargar',
+        parameters:[
+            {name:'operativo', typeName:'text'   , defaultValue:'eder2019'},
+            {name:'fecha'    , typeName:'date'   , specialDefaultValue:'current_date'},
+            {name:'persona'  , typeName:'integer', references:'personas'},
+        ],
+        resultOk:'ls_hdr_cargar',
+        coreFunction:async function(context, parameters){
+            let be=context.be;
+            var resultEncuestas = await context.client.query(`
+                select id_caso, comuna, zona, cnombre, nrocatastral, piso, cuerpo, departamento, habitacion, barrio, obs
+                    from tem
+                    where operativo=$1 and carga_persona=$2 and carga_fecha=$3`,
+                [parameters.operativo, parameters.persona, parameters.fecha]
+            ).fetchAll();
+            return {encuetas:resultEncuestas.rows};
+        }
     }
 ];

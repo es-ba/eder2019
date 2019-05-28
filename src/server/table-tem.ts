@@ -27,52 +27,72 @@ export function tem(context:TableContext):TableDefinition {
             "typeName": "integer"
         },
         {
+            "name": "carga_persona",
+            "typeName": "integer"
+        },
+        {
+            "name": "carga_fecha",
+            "typeName": "date"
+        },
+        {
             "name": "periodicidad",
             "typeName": "text"
+            ,visible: false
         },
         {
             "name": "participacion",
             "typeName": "integer"
+            ,visible: false
         },
         {
             "name": "reserva",
             "typeName": "text"
+            ,visible: false
         },
         {
             "name": "areaup",
             "typeName": "text"  //nullable por dominio 5
+            ,visible: false
         },
         {
             "name": "rotacion_etoi",
             "typeName": "integer" 
+            ,visible: false
         },
         {
             "name": "rotacion_eah",
             "typeName": "integer"
+            ,visible: false
         },
         {
             "name": "trimestre",
             "typeName": "integer"
+            ,visible: false
         },
         {
             "name": "procedencia",
             "typeName": "text" 
+            ,visible: false
         },
         {
             "name": "tipoviviendaparticular",
             "typeName": "text"
+            ,visible: false
         },
         {
             "name": "sel_etoi_villa",
             "typeName": "integer"
+            ,visible: false
         },
         {
             "name": "marco",
             "typeName": "integer"
+            ,visible: false
         },
         {
             "name": "zona",
             "typeName": "integer"
+            ,visible: false
         },
         {
             "name": "codpos",
@@ -81,6 +101,7 @@ export function tem(context:TableContext):TableDefinition {
         {
             "name": "area",
             "typeName": "integer"
+            ,visible: false
         },
         {
             "name": "comuna",
@@ -90,10 +111,12 @@ export function tem(context:TableContext):TableDefinition {
         {
             "name": "dominio",
             "typeName": "integer"
+            ,visible: false
         },
         {
             "name": "estrato_ing",
             "typeName": "integer"
+            ,visible: false
         },
         {
             "name": "fraccion",
