@@ -35,6 +35,18 @@ export function tem(context:TableContext):TableDefinition {
             "typeName": "date"
         },
         {
+            "name": "cohorte",
+            "typeName": "text"
+        },
+        {
+            "name": "sexo",
+            "typeName": "text"
+        },
+        {
+            "name": "zona",
+            "typeName": "text"
+        },
+        {
             "name": "periodicidad",
             "typeName": "text"
             ,visible: false
@@ -86,11 +98,6 @@ export function tem(context:TableContext):TableDefinition {
         },
         {
             "name": "marco",
-            "typeName": "integer"
-            ,visible: false
-        },
-        {
-            "name": "zona",
             "typeName": "integer"
             ,visible: false
         },
@@ -187,7 +194,11 @@ export function tem(context:TableContext):TableDefinition {
         "operativo",
         "id_caso"
     ],
-    
+    foreignKeys:[
+        {references:'cohortes', fields:['cohorte']},
+        {references:'zonas'   , fields:['zona'   ]},
+        {references:'sexo'    , fields:['sexo'   ]},
+    ], 
     "detailTables": [
         {
             "table": "hogares",

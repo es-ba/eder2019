@@ -453,12 +453,14 @@ export const ProceduresEder : ProcedureDef[] = [
         coreFunction:async function(context, parameters){
             let be=context.be;
             var resultEncuestas = await context.client.query(`
-                select id_caso, comuna, zona, cnombre, nrocatastral, piso, cuerpo, departamento, habitacion, barrio, obs
+                select id_caso as "enc", zona as "z", rango_edad as "cohorte", sexo as "sx", 
+                        cnombre as "calle", nrocatastral as "N°", piso, cuerpo, departamento as "dto", habitacion as "hab"
                     from tem
+                        left join cohortes using (cohorte)
                     where operativo=$1 and carga_persona=$2 and carga_fecha=$3`,
                 [parameters.operativo, parameters.persona, parameters.fecha]
             ).fetchAll();
-            return {encuetas:resultEncuestas.rows};
+            return {encuestas:resultEncuestas.rows};
         }
     }
 ];

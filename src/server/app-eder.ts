@@ -1,7 +1,7 @@
 "use strict";
 
 import * as procesamiento from "procesamiento";
-//import {ProceduresEder} from "./procedures-eder";
+import {ProceduresEder} from "./procedures-eder";
 //
 //import * as pg from "pg-promise-strict";
 //import * as miniTools from "mini-tools";
@@ -90,6 +90,7 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
         return super.clientIncludes(req, hideBEPlusInclusions).concat([
             {type:'js' , src:'client/client.js' },
             {type:'css', file:'serie-tiempo.css'},
+            {type:'css', file:'eder.css'},
         ])
     }
     getContext(req:Request):Context{
@@ -104,6 +105,12 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
             }
         }
         return {puede:{}, ...fatherContext};*/
+    }
+    getProcedures(){
+        var be = this;
+        return super.getProcedures().then(function(procedures){
+            return procedures.concat(ProceduresEder);
+        });
     }
     getMenu(){
         let menu:MenuDefinition = {menu:[

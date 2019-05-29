@@ -1022,7 +1022,7 @@ myOwn.clientSides.cambiarEstados={
 };
 
 myOwn.wScreens.proc.result.ls_hdr_cargar=function(result, divResult){
-    localStorage.set('eder2019_hdr', result);
+    localStorage.setItem('eder2019_hdr', JSON.stringify(result));
     divResult.innerText='cargado... armando hoja de ruta';
     setTimeout(function(){
         location.replace(location.href.replace(/\/[^/#]+($|#.*$)/,'#w=hdr'))
@@ -1030,31 +1030,34 @@ myOwn.wScreens.proc.result.ls_hdr_cargar=function(result, divResult){
 }
 
 myOwn.wScreens.hdr=function(addrParams){
-    let layout = document.getElementById('main_layout')!;
-    layout.innerHTML="";
-    var hdrContent = localStorage.get('eder2019_hdr');
+    let mainLayout = document.getElementById('main_layout')!;
+    mainLayout.innerHTML="";
+    var layout=html.div({class:"hdr-eder"}).create();
+    mainLayout.appendChild(layout);
+    var hdrContent = localStorage.getItem('eder2019_hdr');
     if(!hdrContent){
         layout.textContent='No hay hoja de ruta';
-    }
-    var hdr:{encuestas:{[key:string]:string}[]} = JSON.parse(hdrContent);
-    if(hdr.encuestas.length){
-        var tabla = html.table(
-            [html.tr(
-                likeAr(hdr.encuestas[0]).map(function(_,name){
-                    return html.th(name);
-                }).array()
-            )].concat(
-                hdr.encuestas.map(function(encuesta){
-                    return html.tr(
-                        likeAr(encuesta).map(function(value){
-                            return html.th(value);
-                        }).array()
-                    )
-                })
-            )
-        ).create();
-        layout.appendChild(tabla);
     }else{
-        layout.textContent='No hay encuestas en la hoja de ruta';
+        var hdr:{encuestas:{[key:string]:string}[]} = JSON.parse(hdrContent);
+        if(hdr.encuestas.length){
+            var tabla = html.table(
+                [html.tr(
+                    likeAr(hdr.encuestas[0]).map(function(_,name){
+                        return html.th(name);
+                    }).array()
+                )].concat(
+                    hdr.encuestas.map(function(encuesta){
+                        return html.tr(
+                            likeAr(encuesta).map(function(value){
+                                return html.td(value);
+                            }).array()
+                        )
+                    })
+                )
+            ).create();
+            layout.appendChild(tabla);
+        }else{
+            layout.textContent='No hay encuestas en la hoja de ruta';
+        }
     }
 }
