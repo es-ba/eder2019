@@ -1,0 +1,11 @@
+operativo|id_caso|lote|semana|carga_persona|carga_fecha|cohorte|sexo|zona|periodicidad|participacion|reserva|areaup|rotacion_etoi|rotacion_eah|trimestre|procedencia|tipoviviendaparticular|sel_etoi_villa|marco|codpos|area|comuna|dominio|estrato_ing|fraccion|radio|manzana|clado|id_marco|ccodigo|cnombre|nrocatastral|piso|cuerpo|departamento|habitacion|barrio|obs
+eder2019|400101|1||1|2019-05-29|jovenes|V|C||||||||||||||1|||5|1|1|4|1389766|3850|ESMERALDA|1183|12||0||Retiro|
+eder2019|400102|1||1|2019-05-29|jovenes|M|C||||||||||||||1|||5|1|1|5|1389817|3850|ESMERALDA|1365|2||0||Retiro|
+eder2019|400103|1||1|2019-05-29|adultos|M|C||||||||||||||1|||6|4|5|4|1391685|980|BASAVILBASO|1319|6||0||Retiro|
+eder2019|400104|1||1|2019-05-29|mayores|M|C||||||||||||||1|||6|4|5|4|1391700|5295|JUNCAL|1355|3||5||Retiro|
+eder2019|400105|1||1|2019-05-29|jovenes|V|C||||||||||||||1|||6|4|5|4|1391991|9095|SUIPACHA|1385|7||0||Retiro|CON PUERTA SECUNDARIA A LA IZQUIERDA.
+eder2019|400106|1||1|2019-05-29|jovenes|V|C||||||||||||||1|||6|4|5|4|1392091|4165|FLORIDA|1385|6||0||Retiro|CON PUERTA SECUNDARIA A LA IZQUIERDA.
+eder2019|400107|1||1|2019-05-29|adultos|M|C||||||||||||||1|||6|6|7|4|1392879|5295|JUNCAL|1219|0||0||Retiro|CON PUERTA SECUNDARIA EN 1223.
+eder2019|400108|1||1|2019-05-29|adultos|V|C||||||||||||||1|||6|9|10|1|1393584|5865|LIBERTAD|922|8||0||Retiro|CON PUERTA SECUNDARIA Y GARAGE EN 924.
+eder2019|400109|1||||||||||||||||||||1|||6|9|10|2|1393907|3850|ESMERALDA|1254|1||0||Retiro|CON GARAGE EN 1260.
+eder2019|400110|1||||||||||||||||||||1|||7|2|13|4|1405683|3850|ESMERALDA|1065|2||0||Retiro|

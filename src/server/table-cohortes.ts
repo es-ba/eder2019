@@ -14,7 +14,7 @@ export function cohortes(context:TableContext):TableDefinition {
         ],
         primaryKey: ['cohorte'],
         detailTables: [
-            {table:'cupos', fields:['cohorte'], abr:'C'}
+            {table:'cuotas', fields:['cohorte'], abr:'C'}
         ],
     };
 }

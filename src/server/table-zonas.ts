@@ -14,7 +14,7 @@ export function zonas(context:TableContext):TableDefinition {
         ],
         primaryKey: ['zona'],
         detailTables: [
-            {table:'cupos', fields:['zona'], abr:'C'}
+            {table:'cuotas', fields:['zona'], abr:'C'}
         ],
     };
 }

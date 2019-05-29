@@ -14,7 +14,7 @@ export function sexo(context:TableContext):TableDefinition {
         ],
         primaryKey: ['sexo'],
         detailTables: [
-            {table:'cupos', fields:['sexo'], abr:'C'}
+            {table:'cuotas', fields:['sexo'], abr:'C'}
         ],
     };
 }
