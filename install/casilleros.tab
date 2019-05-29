@@ -16,13 +16,13 @@ eder2019|V1/2|V1|O|2|20|No|||||||||||||||||
 eder2019|total_h|CHo-S1|P|total_h|60|Total de hogares|numero|1||||||true||-|||total_h||||
 eder2019|CHo-cohortes|F:CHo-S|B|CHo-cohortes|200|Cohortes||||||||true||-|||||||
 eder2019|F1|CHo-cohortes|P|F1|10|¿Alguna de las personas de este hogar tiene entre...||||||||true|||||||||
-eder2019|F1/f1_1|F1|OM|f1_1|10|35 y 39 años?|si_no|||||||||-|||f1_f1_1||||
+eder2019|F1/f1_1|F1|OM|f1_1|10|36 a 41 años?|si_no|||||||||-|||f1_f1_1||||
 eder2019|F1/f1_1/1|F1/f1_1|O|1|10|Sí|||||||||||||||||
 eder2019|F1/f1_1/2|F1/f1_1|O|2|20|No|||||||||||||||||
-eder2019|F1/f1_2|F1|OM|f1_2|20|45 y 49 años?|si_no|||||||||-|||f1_f1_2||||
+eder2019|F1/f1_2|F1|OM|f1_2|20|46 a 51 años?|si_no|||||||||-|||f1_f1_2||||
 eder2019|F1/f1_2/1|F1/f1_2|O|1|10|Sí|||||||||||||||||
 eder2019|F1/f1_2/2|F1/f1_2|O|2|20|No|||||||||||||||||
-eder2019|F1/f1_3|F1|OM|f1_3|30|65 y 69 años?|si_no|||||||||-|||f1_f1_3||||
+eder2019|F1/f1_3|F1|OM|f1_3|30|66 a 71 años?|si_no|||||||||-|||f1_f1_3||||
 eder2019|F1/f1_3/1|F1/f1_3|O|1|10|SÍ|||||||||||||||||
 eder2019|F1/f1_3/2|F1/f1_3|O|2|20|No|||||||||||||||||
 eder2019|CHo-M|F:CHo-S|BF|CHo-M|250|Componentes del hogar|numero|1|||||10|true|||||cho_m||||
@@ -32,7 +32,7 @@ eder2019|m_selec|CHo-S2|P|m_selec|20|Total de miembros seleccionados|numero|2||s
 eder2019|T1-A|F:CHo-S|BF|T1-A|350||numero|1|||||5|true|||||t1_a||||
 eder2019|CHo-S3|F:CHo-S|B|CHo-S3|400|Si ningún miembro del hogar se encuentra comprendido entre los grupos de edad indagados, finalice la entrevista.||||||||true||-|||||||
 eder2019|RAZON|F:CHo-S|B|RAZON|500|RAZONES DE NO ENTREVISTA||||||||true||-|||||||
-eder2019|razon|RAZON|P|razon|10|RAZÓN POR LA CUAL NO SE REALIZÓ LA ENTREVISTA|opciones|||||||true||-|||razon||||
+eder2019|razon|RAZON|P|razon|10|RAZÓN POR LA CUAL NO SE REALIZÓ LA ENTREVISTA|opciones|||||||true||-|||razon||entrea=2||
 eder2019|razon/1|razon|O|1|10|Deshabitada|||||razon_1||||||||||||
 eder2019|razon/2|razon|O|2|20|Demolida|||||razon_2||||||||||||
 eder2019|razon/3|razon|O|3|30|Fin de Semana|||||razon_3||||||||||||
@@ -42,45 +42,48 @@ eder2019|razon/6|razon|O|6|60|Variaciones en el listado|||||razon_6||||||||||||
 eder2019|razon/7|razon|O|7|70|Ausencia|||||razon_7||||||||||||
 eder2019|razon/8|razon|O|8|80|Rechazo|||||razon_8||||||||||||
 eder2019|razon/9|razon|O|9|90|Otras causas|||||razon_9||||||||||||
-eder2019|razon_1|RAZON|P|razon_1|20|Razón 1|opciones|||||||true||-|||razon_1||||
+eder2019|razon_1|RAZON|P|razon_1|20|Razón 1|opciones|||||||true||-|||razon_1||entrea=2||
 eder2019|razon_1/1|razon_1|O|1|10|Venta o alquiler|||||||||||||||||
 eder2019|razon_1/2|razon_1|O|2|20|Sucesión o remate|||||||||||||||||
 eder2019|razon_1/3|razon_1|O|3|30|Construcción reciente|||||||||||||||||
 eder2019|razon_1/4|razon_1|O|4|40|Sin causa conocida|||||||||||||||||
-eder2019|razon_2|RAZON|P|razon_2|30|Razón 2|opciones|||||||true||-|||razon_2||||
+eder2019|razon_2|RAZON|P|razon_2|30|Razón 2|opciones|||||||true||-|||razon_2||entrea=2||
 eder2019|razon_2/1|razon_2|O|1|10|Fue demolida|||||||||||||||||
 eder2019|razon_2/2|razon_2|O|2|20|En demolición|||||||||||||||||
 eder2019|razon_2/3|razon_2|O|3|30|Levantada|||||||||||||||||
 eder2019|razon_2/4|razon_2|O|4|40|Tapiada|||||||||||||||||
-eder2019|razon_3|RAZON|P|razon_3|40|Razón 3: Viven en otra vivienda la mayor parte...|opciones|||||||true||-|||razon_3||||
+eder2019|razon_3|RAZON|P|razon_3|40|Razón 3: Viven en otra vivienda la mayor parte...|opciones|||||||true||-|||razon_3||entrea=2||
 eder2019|razon_3/1|razon_3|O|1|10|de la semana|||||||||||||||||
 eder2019|razon_3/2|razon_3|O|2|20|del mes|||||||||||||||||
 eder2019|razon_3/3|razon_3|O|3|30|del año|||||||||||||||||
-eder2019|razon_4|RAZON|P|razon_4|50|Razón 4|opciones|||||||true||-|||razon_4||||
+eder2019|razon_4|RAZON|P|razon_4|50|Razón 4|opciones|||||||true||-|||razon_4||entrea=2||
 eder2019|razon_4/1|razon_4|O|1|10|Se está construyendo|||||||||||||||||
 eder2019|razon_4/2|razon_4|O|2|20|Construcción paralizada|||||||||||||||||
 eder2019|razon_4/3|razon_4|O|3|30|Refacción|||||||||||||||||
-eder2019|razon_5|RAZON|P|razon_5|60|Razón 5|opciones|||||||true||-|||razon_5||||
+eder2019|razon_5|RAZON|P|razon_5|60|Razón 5|opciones|||||||true||-|||razon_5||entrea=2||
 eder2019|razon_5/1|razon_5|O|1|10|Conserva comodidad de vivienda|||||||||||||||||
-eder2019|razon_6|RAZON|P|razon_6|70|Razón 6|opciones|||||||true||-|||razon_6||||
+eder2019|razon_6|RAZON|P|razon_6|70|Razón 6|opciones|||||||true||-|||razon_6||entrea=2||
 eder2019|razon_6/1|razon_6|O|1|10|No existe lugar físico|||||||||||||||||
 eder2019|razon_6/2|razon_6|O|2|20|No es vivienda|||||||||||||||||
 eder2019|razon_6/3|razon_6|O|3|30|Existen otras viviendas|||||||||||||||||
 eder2019|razon_6/4|razon_6|O|4|40|Otro||||Especificar|||||||||||||
 eder2019|esp6_4|razon_6/4|P|esp6_4|10||texto|pagina||||||true||-|||esp6_4||||
-eder2019|razon_7|RAZON|P|razon_7|80|Razón 7|opciones|||||||true||-|||razon_7||||
+eder2019|razon_7|RAZON|P|razon_7|80|Razón 7|opciones|||||||true||-|||razon_7||entrea=2||
 eder2019|razon_7/1|razon_7|O|1|10|No se pudo contactar en 3 visitas|||||||||||||||||
 eder2019|razon_7/2|razon_7|O|2|20|Por causas circunstanciales|||||||||||||||||
 eder2019|razon_7/3|razon_7|O|3|30|Viaje|||||||||||||||||
 eder2019|razon_7/4|razon_7|O|4|40|Vacaciones|||||||||||||||||
-eder2019|razon_8|RAZON|P|razon_8|90|Razón 8|opciones|||||||true||-|||razon_8||||
+eder2019|razon_8|RAZON|P|razon_8|90|Razón 8|opciones|||||||true||-|||razon_8||entrea=2||
 eder2019|razon_8/1|razon_8|O|1|10|Negativa rotunda|||||||||||||||||
 eder2019|razon_8/2|razon_8|O|2|20|Rechazo por portero eléctrico|||||||||||||||||
 eder2019|razon_8/3|razon_8|O|3|30|Se acordaron entrevistas que no se concretaron|||||||||||||||||
-eder2019|razon_9|RAZON|P|razon_9|100|Razón 9|opciones|||||||true||-|||razon_9||||
+eder2019|razon_9|RAZON|P|razon_9|100|Razón 9|opciones|||||||true||-|||razon_9||entrea=2||
 eder2019|razon_9/2|razon_9|O|2|10|Duelo, alcoholismo, discapacidad, idioma extranjero|||||||||||||||||
 eder2019|razon_9/3|razon_9|O|3|20|Problemas de seguridad|||||||||||||||||
 eder2019|razon_9/4|razon_9|O|4|30|Inaccesible||||Problemas climáticos u otros|||||||||||||
+eder2019|razon_9/5|razon_9|O|5|40|Fuera del rango de edad|||||||||||||||||
+eder2019|razon_9/7|razon_9|O|7|50|No salió a campo|||||||||||||||||
+eder2019|razon_9/8|razon_9|O|8|60|Reservado|||||||||||||||||
 eder2019|DATOS|F:CHo-S|B|DATOS|600|¿Podría Ud. proveer un teléfono de contacto de su hogar por si necesitamos confirmar o clarificar alguna de las preguntas?||||||||true||-|||||||
 eder2019|telefono_fijo|DATOS|P|telefono_fijo|10|Teléfono fijo|texto|medio||del hogar||||true||-|||telefono_fijo||||
 eder2019|telefono_movil|DATOS|P|telefono_movil|20|Teléfono móvil|texto|medio||||||true||-|||telefono_movil||||
@@ -90,6 +93,7 @@ eder2019|F:VH||F|VH|50|Visitas para completar los cuestionarios||||||visitas_hog
 eder2019|visita|F:VH|P|visita|1|Visita|numero|1||||||true|calculada|-|||visita||||
 eder2019|visita_fecha|F:VH|P|visita_fecha|10|Fecha|fecha|||||||true||-|||visita_fecha||||
 eder2019|visita_hora|F:VH|P|visita_hora|20|Hora|hora|||||||true||-|||visita_hora||||
+eder2019|visita_obs|F:VH|P|visita_obs|30|Observaciones|texto|largo||||||true||-|||visita_obs||||
 eder2019|F:CHo-M||F|CHo-M|120|Componentes del hogar||||||personas|||||||||||
 eder2019|P0|F:CHo-M|P|P0|1|N°|numero|||||||true|calculada||||p0||||
 eder2019|P1|F:CHo-M|P|P1|10|Por favor, nombre todas las personas que componen este hogar, empezando por el jefe.|texto|medio||No se olvide de usted ni de los bebés y niños||||true|||||p1||||
@@ -147,7 +151,7 @@ eder2019|E12A/14|E12A|O|14|120|Postgrado|||||||||||||||||
 eder2019|E13|F:CHo-M|P|E13|100|¿Completó ese nivel?|si_no|||||||true|||||e13||||
 eder2019|E13/1|E13|O|1|10|SÍ|||||||||||||||||
 eder2019|E13/2|E13|O|2|20|No|||||||||||||||||
-eder2019|E16A|F:CHo-M|P|E16A|110|¿Cuál es el último grado o año que aprobó en ese nivel?|opciones|||||||true|||||e16a||||
+eder2019|E16A|F:CHo-M|P|E16A|110|¿Cuál es el último grado o año que aprobó en ese nivel?|opciones|||||||true|||||e16a||e13!=1||
 eder2019|E16A/0|E16A|O|0|10|Ninguno|||||||||||||||||
 eder2019|E16A/1|E16A|O|1|20|Primero|||||||||||||||||
 eder2019|E16A/2|E16A|O|2|30|Segundo|||||||||||||||||
@@ -314,7 +318,7 @@ eder2019|3_3/2|3_3|O|2|20|alquilada|||||||||||||||||
 eder2019|3_3/3|3_3|O|3|30|prestada|||||||||||||||||
 eder2019|3_3/4|3_3|O|4|40|cedida por trabajo|||||||||||||||||
 eder2019|3_3/5|3_3|O|5|50|otra situación|||||||||||||||||
-eder2019|3_4|Grilla_3P|P|3_4|30|¿Era vivienda con...|opciones|||"Anote la situación de tenencia de cada una de las viviendas donde residió por lo menos un año en forma continua. Si no hubo mudanza pero durante el período cambió el régimen de tenencia utilice el código correspondiente Para cada una de esas viviendas, podría decirme… "||||true|||||eder3_4||||
+eder2019|3_4|Grilla_3P|P|3_4|30|¿Era vivienda con...|opciones|||"""Anote la situación de tenencia de cada una de las viviendas donde residió por lo menos un año en forma continua. Si no hubo mudanza pero durante el período cambió el régimen de tenencia utilice el código correspondiente Para cada una de esas viviendas, podría decirme… """||||true|||||eder3_4||||
 eder2019|3_4/1|3_4|O|1|10|cerámica, baldosa, mosaico,  mármol, madera o alfombrado?|||||||||||||||||
 eder2019|3_4/2|3_4|O|2|20|cemento o ladrillo fijo?|||||||||||||||||
 eder2019|3_4/3|3_4|O|3|30|tierra o ladrillo suelto?|||||||||||||||||
@@ -395,11 +399,16 @@ eder2019|5_9|Grilla_5P|P|5_9|70|En ese trabajo …|opciones|||||||true|||||eder5
 eder2019|5_9/1|5_9|O|1|20|le descontaban para la jubilación?|||||||||||||||||
 eder2019|5_9/2|5_9|O|2|30|aportaba por sí mismo para la jubilación?|||||||||||||||||
 eder2019|5_9/3|5_9|O|3|40|no le descontaban ni aportaba?|||||||||||||||||
-eder2019|5_10|Grilla_5P|P|5_10|80|"¿Podría decirme los periodos de al menos un año durante los cuales usted..."|opciones|||||||true|||||eder5_10||||
-eder2019|5_10/1|5_10|O|1|10|era el único sostén económico del hogar?|||||||||||||||||
-eder2019|5_10/2|5_10|O|2|20|compartió el sostén económico con otros miembros del hogar?|||||||||||||||||
-eder2019|5_10/3|5_10|O|3|30|compartió el sostén económico con otros miembros y/o no miembros del hogar?|||||||||||||||||
-eder2019|5_10/0|5_10|O|0|40|no aportó al sostenimiento del hogar?|||||||||||||||||
+eder2019|F:F5_10||F|F5_10|820|MT- Sostén Económico del Hogar||||||personas|||||||||||
+eder2019|5_10_dis|F:F5_10|P|5_10_dis|10|¿Podría decirme los periodos de al menos un año durante los cuales usted...|si_no|||||||true|||||eder5_10_dis||||
+eder2019|5_10_dis/1|5_10_dis|O|1|20|Sí|||||||||||||||||
+eder2019|5_10_dis/2|5_10_dis|O|2|30|No|||||||||||||||||
+eder2019|F:F5_10det||F|F5_10det|840|Sostén Económico del Hogar||||||annios_personas|||||||||||
+eder2019|5_10|F:F5_10det|P|5_10|10|¿Podría decirme los periodos de al menos un año durante los cuales usted...|opciones|||||||true|||||eder5_10||||
+eder2019|5_10/1|5_10|O|1|20|era el único sostén económico del hogar?|||||||||||||||||
+eder2019|5_10/2|5_10|O|2|30|compartió el sostén económico con otros miembros del hogar?|||||||||||||||||
+eder2019|5_10/3|5_10|O|3|40|compartió el sostén económico con otros miembros y/o no miembros del hogar?|||||||||||||||||
+eder2019|5_10/0|5_10|O|0|50|no aportó al sostenimiento del hogar?|||||||||||||||||
 eder2019|F:F6_2A||F|F6_2A|900|TRABAJO NO REMUNERADO||||||personas|||||||||||
 eder2019|B6|F:F6_2A|B|B6|1100|6 Discapacitados||||||||true|||||||||
 eder2019|6_1|B6|P|6_1|10|¿Alguna vez cuidó por lo menos durante un año a alguna persona dependiente?|si_no|||||||true|||||eder6_1||||
@@ -594,21 +603,21 @@ eder2019|FECHA|F:TI7|P|FECHA|20|Fecha de la primera visita|fecha|||||||true||-||
 eder2019|HORA|F:TI7|P|HORA|30|Hora de la primera visita|hora|||||||true||-|||hora||||
 eder2019|obs_TI7|F:TI7|P|obs_TI7|40|Observaciones|texto|medio||||||true||-|||obs_ti7||||
 eder2019|B11|F:F11|B|B11|2100|11 ANTICONCEPCIÓN||||||||true||-|||||||
-eder2019|11_0|B11|P|11_0|10|"Indique los períodos de al menos un año en que usted o su pareja hicieron algo para no tener hijos o retrasar un embarazo, utilizando..."||||||||true|||||||||
+eder2019|11_0|B11|P|11_0|10|"""Indique los períodos de al menos un año en que usted o su pareja hicieron algo para no tener hijos o retrasar un embarazo, utilizando..."""||||||||true|||||||||
 eder2019|F:F11det||F|F11det|1410|Anticoncepción||||||annios_personas|||||||||||
 eder2019|Grilla_11P|F:F11det|B|Grilla_11P|2200|Grilla Preguntas||||||||true||-|||||||
 eder2019|11a|Grilla_11P|P|11a|1|Año|numero|4||||||true|calculada||||eder11a||||
 eder2019|11b|Grilla_11P|P|11b|5|Año|numero|2||||||true|calculada||||eder11b||||
-eder2019|11_1|Grilla_11P|P|11_1|10|"Indique los períodos de al menos un año en que usted o su pareja hicieron algo para no tener hijos o retrasar un embarazo, utilizando..."|opciones|||||||true|||||eder11_1||||
+eder2019|11_1|Grilla_11P|P|11_1|10|"""Indique los períodos de al menos un año en que usted o su pareja hicieron algo para no tener hijos o retrasar un embarazo, utilizando..."""|opciones|||||||true|||||eder11_1||||
 eder2019|11_1/1|11_1|O|1|10|Pastilla anticonceptiva|||||||||||||||||
 eder2019|11_1/2|11_1|O|2|20|DIU, espiral, T de cobre|||||||||||||||||
 eder2019|11_1/3|11_1|O|3|30|Preservativo, condón, forro|||||||||||||||||
 eder2019|11_1/4|11_1|O|4|40|Diafragma|||||||||||||||||
 eder2019|11_1/5|11_1|O|5|50|Anticonceptivo inyectable|||||||||||||||||
-eder2019|11_1/6|11_1|O|6|60|"Ligadura de trompas (esterilización femenina)"|||||||||||||||||
+eder2019|11_1/6|11_1|O|6|60|"""Ligadura de trompas (esterilización femenina)"""|||||||||||||||||
 eder2019|11_1/7|11_1|O|7|70|Vasectomía (esterilización masculina)|||||||||||||||||
 eder2019|11_1/8|11_1|O|8|80|Métodos naturales|||||||||||||||||
-eder2019|11_1/9|11_1|O|9|90|"Pastilla del día después / anticoncepción de emergencia"|||||||||||||||||
+eder2019|11_1/9|11_1|O|9|90|"""Pastilla del día después / anticoncepción de emergencia"""|||||||||||||||||
 eder2019|11_1/10|11_1|O|10|100|Retiro|||||||||||||||||
 eder2019|11_1/11|11_1|O|11|110|Otros métodos|||||||||||||||||
 eder2019|11_1/0|11_1|O|0|120|No utilizó ningún método|||||||||||||||||
@@ -672,7 +681,7 @@ eder2019|12_2F/1|12_2F|O|1|10|alguna dificultad?|||||||||||||||||
 eder2019|12_2F/2|12_2F|O|2|20|mucha dificultad?|||||||||||||||||
 eder2019|12_2F/3|12_2F|O|3|30|no podía hacerlo?|||||||||||||||||
 eder2019|12_2F/0|12_2F|O|0|40|interrumpió o finalizó su dificultad|||||||||||||||||
-eder2019|12_4|Grilla_12P|P|12_4|70|"Digame todos los períodos de al menos un año durante los cuales usted tuvo certificado de discapacidad …"|numero|1||||||true|||||eder12_4||||
+eder2019|12_4|Grilla_12P|P|12_4|70|"""Digame todos los períodos de al menos un año durante los cuales usted tuvo certificado de discapacidad …"""|numero|1||||||true|||||eder12_4||||
 eder2019|F:F8det||F|F8det|11350|Cónyuge o pareja||||||annios_conyuges|||||||||||
 eder2019|Grilla_8_Cony|F:F8det|B|Grilla_8_Cony|1|Conyuge/Pareja||||||||true|||||||||
 eder2019|8a|Grilla_8_Cony|P|8a|10|Año|numero|4||||||true|calculada||||annio_c|annio_c|||
