@@ -35,6 +35,11 @@ export function visitas_hogar(context:TableContext):TableDefinition {
             "name": "visita_hora",
             "typeName": "interval",
             "nullable": true
+        },
+        {
+            "name": "visita_obs",
+            "typeName": "text",
+            "nullable": true
         }
     ],
     "primaryKey": [
