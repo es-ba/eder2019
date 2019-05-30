@@ -7,7 +7,7 @@ eder2019|CHo-S1|F:CHo-S|B|CHo-S1|100|Datos de la entrevista||||||||true|||||||||
 eder2019|entrea|CHo-S1|P|entrea|10|Entrevista Realizada|si_no|||||||true||-|||entrea||||
 eder2019|entrea/1|entrea|O|1|10|Sí|||||||||||||||||
 eder2019|entrea/2|entrea|O|2|20|No|||||razon||||||||||||
-eder2019|respond|CHo-S1|P|respond|20|Número de miembro respondiente|numero|2||||||true||-|||respond||||
+eder2019|respond|CHo-S1|P|respond|20|Número de miembro respondiente|numero|2||||||true||-|true||respond||||
 eder2019|nombrer|CHo-S1|P|nombrer|30|Nombre|texto|medio||||||true||-|||nombrer||||
 eder2019|f_realiz_o|CHo-S1|P|f_realiz_o|40|Fecha de realización|fecha|||||||true||-|||f_realiz_o||||
 eder2019|V1|CHo-S1|P|V1|50|¿Todas las personas que residen en esta vivienda comparten los gastos de comida?|si_no|||||||true|||||v1||||
@@ -342,14 +342,6 @@ eder2019|B4|F:F4|B|B4|700|4 EDUCACIÓN||||||||true|||||||||
 eder2019|4_1|B4|P|4_1|10|¿Ud. se escolarizó o cursó estudios por lo menos durante un año lectivo?|si_no|||||||true|||||eder4_1||||
 eder2019|4_1/1|4_1|O|1|10|Sí|||||||||||||||||
 eder2019|4_1/2|4_1|O|2|20|No|||||6_1||||||||||||
-eder2019|4_3b|B4|P|4_3b|20|Aprobó algún año, grado o nivel sin asistir a un establecimiento educativo|si_no|||Marque con 1 en el año y la edad en la que aprobó algún año o nivel sin asistencia y especifique en el espacio||||true|||||eder4_3b||||
-eder2019|4_3b/1|4_3b|O|1|10|Sí|||||||||||||||||
-eder2019|4_3b/2|4_3b|O|2|20|No|||||5_1||||||||||||
-eder2019|4_5|B4|P|4_5|30|Cuál es el nivel más alto que curso (con o sin asistencia)?||||Utilicie los códigos de nivel educativo 4_2||||true|||||||||
-eder2019|4_6|B4|P|4_6|40|Completó ese nivel?|si_no|||||||true|||||eder4_6||||
-eder2019|4_6/1|4_6|O|1|10|Sí|||||5_1||||||||||||
-eder2019|4_6/2|4_6|O|2|20|No|||||||||||||||||
-eder2019|4_7|B4|P|4_7|50|¿Cuál fue el último año/grado que aprobó en ese nivel?|numero|2||||||true|||||eder4_7||||
 eder2019|F:F4det||F|F4det|710|Educación||||||annios_personas|||||||||||
 eder2019|Grilla_4P|F:F4det|B|Grilla_4P|1|Grilla Preguntas||||||||true||-|||||||
 eder2019|4_2|Grilla_4P|P|4_2|10|Dígame todos los periodos de por lo menos un año lectivo durante los cuales asistió a un establecimiento educativo|opciones|||recuerde para finalizó la asistencia utilice el código 0||||true|||||eder4_2||||
@@ -365,6 +357,13 @@ eder2019|4_2/0|4_2|O|0|80|Interrumpió o finalizó la asistencia||||||||||||||||
 eder2019|4_3|Grilla_4P|P|4_3|30|Para cada año de asistencia/cursada, ¿el establecimiento era público o privado?|opciones|||Anote el código en columna 4.4||||true|||||eder4_3||||
 eder2019|4_3/1|4_3|O|1|10|Público|||||||||||||||||
 eder2019|4_3/2|4_3|O|2|20|Privado|||||||||||||||||
+eder2019|F:F4b||F|F4b|710|EDUCACIÓN||||||personas|||||||||||
+eder2019|B4b|F:F4b|B|B4|710|4 EDUCACIÓN||||||||true|||||||||
+eder2019|4_5|B4b|P|4_5|30|Cuál es el nivel más alto que curso (con o sin asistencia)?||||Utilicie los códigos de nivel educativo 4_2||||true|||||||||
+eder2019|4_6|B4b|P|4_6|40|Completó ese nivel?|si_no|||||||true|||||eder4_6||||
+eder2019|4_6/1|4_6|O|1|10|Sí|||||5_1||||||||||||
+eder2019|4_6/2|4_6|O|2|20|No|||||||||||||||||
+eder2019|4_7|B4b|P|4_7|50|¿Cuál fue el último año/grado que aprobó en ese nivel?|numero|2||||||true|||||eder4_7||||
 eder2019|F:F5||F|F5|800|MERCADO DE TRABAJO||||||personas|||||||||||
 eder2019|B5|F:F5|B|B5|900|5 MERCADO DE TRABAJO||||||||true|||||||||
 eder2019|5_1|B5|P|5_1|10|¿Alguna vez ha trabajado por lo menos un año, en forma continua, durante su vida?|si_no|||Las preguntas 5.1 a 5.9 refieren a la ocupación principal||||true|||||eder5_1||||
@@ -372,6 +371,10 @@ eder2019|5_1/1|5_1|O|1|10|Sí|||||||||||||||||
 eder2019|5_1/2|5_1|O|2|20|No|||||6_1||||||||||||
 eder2019|F:F5det||F|F5det|810|Mercado de Trabajo||||||annios_personas|||||||||||
 eder2019|Grilla_5P|F:F5det|B|Grilla_5P|1|Grilla Preguntas||||||||true||-|||||||
+eder2019|5_2|Grilla_5P|P|5_2|10|Información sobre trabajo|opciones|pagina||||||true|||||eder5_2||||
+eder2019|5_2/1|5_2|O|1|10|comienzo en un trabajo nuevo|||||||||||||||||
+eder2019|5_2/2|5_2|O|2|20|cambios dentro del mismo trabajo|||||||||||||||||
+eder2019|5_2/0|5_2|O|0|30|no trabaja o dejó de trabajar|||||||||||||||||
 eder2019|5_3|Grilla_5P|P|5_3|10|¿Cuáles eran las tareas que desempeñó en este trabajo?|texto|pagina||||||true|||||eder5_3||||
 eder2019|5_3h|Grilla_5P|P|5_3h|15|¿Cuáles eran las herramientas utilizaba?|texto|pagina||||||true|||||eder5_3h||||
 eder2019|5_4|Grilla_5P|P|5_4|20|¿Podría decirme el nombre de la ocupación en este trabajo?|texto|pagina||||||true|||||eder5_4||||
