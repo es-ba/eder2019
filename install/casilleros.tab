@@ -344,7 +344,7 @@ eder2019|3_3/2|3_3|O|2|20|alquilada|||||||||||||||||
 eder2019|3_3/3|3_3|O|3|30|prestada|||||||||||||||||
 eder2019|3_3/4|3_3|O|4|40|cedida por trabajo|||||||||||||||||
 eder2019|3_3/5|3_3|O|5|50|otra situación|||||||||||||||||
-eder2019|3_4|Grilla_3P|P|3_4|30|¿Era vivienda con...|opciones|||Anote la situación de tenencia de cada una de las viviendas donde residió por lo menos un año en forma continua. Si no hubo mudanza pero durante el período cambió el régimen de tenencia utilice el código correspondiente Para cada una de esas viviendas, podría decirme… ||||true|||||eder3_4||||
+eder2019|3_4|Grilla_3P|P|3_4|30|¿Era vivienda con...|opciones|||Anote la situación de tenencia de cada una de las viviendas donde residió por lo menos un año en forma continua. Si no hubo mudanza pero durante el período cambió el régimen de tenencia utilice el código correspondiente Para cada una de esas viviendas, podría decirme…||||true|||||eder3_4||||
 eder2019|3_4/1|3_4|O|1|10|cerámica, baldosa, mosaico,  mármol, madera o alfombrado?|||||||||||||||||
 eder2019|3_4/2|3_4|O|2|20|cemento o ladrillo fijo?|||||||||||||||||
 eder2019|3_4/3|3_4|O|3|30|tierra o ladrillo suelto?|||||||||||||||||
@@ -648,16 +648,19 @@ eder2019|11_3/11|11_3|O|11|110|Otros métodos|||||||||||||||||
 eder2019|11_3/0|11_3|O|0|120|No utilizó ningún método|||||||||||||||||
 eder2019|11_3/88|11_3|O|88|130|No sabe|||||||||||||||||
 eder2019|11_3/99|11_3|O|99|140|No contesta|||||||||||||||||
-eder2019|F:F12||F|F12|1500|DISCAPACIDAD||||||personas|||||||||||
-eder2019|B12|F:F12|B|B12|2300|12 DISCAPACIDAD||||||||true||-|||||||
+eder2019|F:F12_1a||F|F12_1a|1500|DISCAPACIDAD ||||||personas|||||||||||
+eder2019|B12|F:F12_1a|B|B12|1510|12 DISCAPACIDAD||||||||true||-|||||||
 eder2019|12_1|B12|P|12_1|10|A lo largo de su vida, ¿usted tuvo dificultad durante al menos un año, para …||||||||true|||||||||
+eder2019|12_1_dis|B12|P|12_1_dis|10|A lo largo de su vida, ¿usted tuvo dificultad durante al menos un año, para …|si_no|||||||true|||||eder12_1_dis||||
 eder2019|12_1/1|12_1|OM|1|10| ver, aun cuando usó anteojos?|si_no||||||||||||eder12_1/1||||
 eder2019|12_1/1/1|12_1/1|O|1|10|Sí|||||||||||||||||
 eder2019|12_1/1/2|12_1/1|O|2|20|No|||||||||||||||||
 eder2019|12_1/2|12_1|OM|2|20|oir, aun cuando usó audífonos puestos?|si_no||||||||||||eder12_1/2||||
+eder2019|12_1_dis/1|12_1_dis|O|1|20|Sí|||||||||||||||||
 eder2019|12_1/2/1|12_1/2|O|1|10|Sí|||||||||||||||||
 eder2019|12_1/2/2|12_1/2|O|2|20|No|||||||||||||||||
 eder2019|12_1/3|12_1|OM|3|30|caminar o subir escaleras?|si_no||||||||||||eder12_1/3||||
+eder2019|12_1_dis/2|12_1_dis|O|2|30|No|||||||||||||||||
 eder2019|12_1/3/1|12_1/3|O|1|10|Sí|||||||||||||||||
 eder2019|12_1/3/2|12_1/3|O|2|20|No|||||||||||||||||
 eder2019|12_1/4|12_1|OM|4|40|recordar o concentrarse?|si_no||||||||||||eder12_1/4||||
@@ -672,15 +675,20 @@ eder2019|12_1/6/2|12_1/6|O|2|20|No|||||||||||||||||
 eder2019|12_3|B12|P|12_3|20|¿Le otorgaron alguna vez el certificado de Discapacidad?|si_no|||||||true|||||eder12_3||||
 eder2019|12_3/1|12_3|O|1|10|Sí|||||||||||||||||
 eder2019|12_3/2|12_3|O|2|20|No|||||13_1||||||||||||
-eder2019|F:F12det||F|F12det|1510|Discapacidad||||||annios_personas|||||||||||
+eder2019|F:F12_1adet||F|F12_1adet|1505|DISCAPACIDAD -Visión||||||annios_personas|||||||||||
+eder2019|12_1a|F:F12_1adet|P|12_1a|10|ver, aún cuando usó anteojos|si_no|||||||true|||||eder12_1a||||
+eder2019|12_1a/1|12_1a|O|1|20|Sí|||||||||||||||||
+eder2019|12_1a/2|12_1a|O|2|30|No|||||||||||||||||
+eder2019|F:F12_1bdet||F|F12_1bdet|1515|Oír||||||annios_personas|||||||||||
+eder2019|F:F12_1b||F|F12_1b|1520|DS- Oir||||||personas|||||||||||
+eder2019|F:F12_1c||F|F12_1c|1520|DS -Subir Escaleras||||||personas|||||||||||
+eder2019|12_1b_dis|F:F12_1b|P|12_1b_dis|10|oír, aun con audífono puesto?|si_no|||||||true|||||eder12_1b_dis||||
+eder2019|12_1b_dis/1|12_1b_dis|O|1|20|Sí|||||||||||||||||
+eder2019|12_1b_dis/2|12_1b_dis|O|2|30|No|||||||||||||||||
+eder2019|F:F12_1d||F|F12_1d|1530|DS- Recordar o Concentrarse||||||personas|||||||||||
+eder2019|F:F12||F|F12|1590|DISCAPACIDAD -FORMULARIO ANTERIOR||||||personas|||||||||||
+eder2019|F:F12det||F|F12det|1595|Discapacidad -formulario anterior||||||annios_personas|||||||||||
 eder2019|Grilla_12P|F:F12det|B|Grilla_12P|2400|Grilla Preguntas||||||||true||-|||||||
-eder2019|12a|Grilla_12P|P|12a|1|Año|numero|4||||||true|calculada||||eder12a||||
-eder2019|12b|Grilla_12P|P|12b|5|Edad|numero|2||||||true|calculada||||eder12b||||
-eder2019|12_2A|Grilla_12P|P|12_2A|10|VER|opciones|||||||true|||||eder12_2a||||
-eder2019|12_2A/1|12_2A|O|1|10|alguna dificultad?|||||||||||||||||
-eder2019|12_2A/2|12_2A|O|2|20|mucha dificultad?|||||||||||||||||
-eder2019|12_2A/3|12_2A|O|3|30|no podía hacerlo?|||||||||||||||||
-eder2019|12_2A/0|12_2A|O|0|40|interrumpió o finalizó su dificultad|||||||||||||||||
 eder2019|12_2B|Grilla_12P|P|12_2B|20|OIR|opciones|||||||true|||||eder12_2b||||
 eder2019|12_2B/1|12_2B|O|1|10|alguna dificultad?|||||||||||||||||
 eder2019|12_2B/2|12_2B|O|2|20|mucha dificultad?|||||||||||||||||
@@ -739,3 +747,7 @@ eder2019|10_7|Grilla_10P_Hijo|P|10_7|60|Corresidencia|opciones|||||||true|||||ed
 eder2019|10_7/1|10_7|O|1|10|Convivió|||||||||||||||||
 eder2019|10_7/0|10_7|O|0|20|Interrumpió la convivencia|||||||||||||||||
 eder2019|10_7/3|10_7|O|3|30|Nunca convivió|||||||||||||||||
+eder2019|F:F-Cony-pies||F|F-Cony-pies|310|||||||conyuges|||||||||||
+eder2019|F8_fin|F:F-Cony-pies|P|F8_fin|10||numero|1||||||true|||||f8_fin||||
+eder2019|F:F-Hijos-pies||F|F-Hijos-pies|320|||||||hijos|||||||||||
+eder2019|F10_fin|F:F-Hijos-pies|P|F10_fin|10||numero|1||||||true|||||f10_fin||||
