@@ -342,14 +342,6 @@ eder2019|B4|F:F4|B|B4|700|4 EDUCACIÓN||||||||true|||||||||
 eder2019|4_1|B4|P|4_1|10|¿Ud. se escolarizó o cursó estudios por lo menos durante un año lectivo?|si_no|||||||true|||||eder4_1||||
 eder2019|4_1/1|4_1|O|1|10|Sí|||||||||||||||||
 eder2019|4_1/2|4_1|O|2|20|No|||||6_1||||||||||||
-eder2019|4_3b|B4|P|4_3b|20|Aprobó algún año, grado o nivel sin asistir a un establecimiento educativo|si_no|||Marque con 1 en el año y la edad en la que aprobó algún año o nivel sin asistencia y especifique en el espacio||||true|||||eder4_3b||||
-eder2019|4_3b/1|4_3b|O|1|10|Sí|||||||||||||||||
-eder2019|4_3b/2|4_3b|O|2|20|No|||||5_1||||||||||||
-eder2019|4_5|B4|P|4_5|30|Cuál es el nivel más alto que curso (con o sin asistencia)?||||Utilicie los códigos de nivel educativo 4_2||||true|||||||||
-eder2019|4_6|B4|P|4_6|40|Completó ese nivel?|si_no|||||||true|||||eder4_6||||
-eder2019|4_6/1|4_6|O|1|10|Sí|||||5_1||||||||||||
-eder2019|4_6/2|4_6|O|2|20|No|||||||||||||||||
-eder2019|4_7|B4|P|4_7|50|¿Cuál fue el último año/grado que aprobó en ese nivel?|numero|2||||||true|||||eder4_7||||
 eder2019|F:F4det||F|F4det|710|Educación||||||annios_personas|||||||||||
 eder2019|Grilla_4P|F:F4det|B|Grilla_4P|1|Grilla Preguntas||||||||true||-|||||||
 eder2019|4_2|Grilla_4P|P|4_2|10|Dígame todos los periodos de por lo menos un año lectivo durante los cuales asistió a un establecimiento educativo|opciones|||recuerde para finalizó la asistencia utilice el código 0||||true|||||eder4_2||||
@@ -365,6 +357,13 @@ eder2019|4_2/0|4_2|O|0|80|Interrumpió o finalizó la asistencia||||||||||||||||
 eder2019|4_3|Grilla_4P|P|4_3|30|Para cada año de asistencia/cursada, ¿el establecimiento era público o privado?|opciones|||Anote el código en columna 4.4||||true|||||eder4_3||||
 eder2019|4_3/1|4_3|O|1|10|Público|||||||||||||||||
 eder2019|4_3/2|4_3|O|2|20|Privado|||||||||||||||||
+eder2019|F:F4b||F|F4b|710|EDUCACIÓN||||||personas|||||||||||
+eder2019|B4b|F:F4b|B|B4|710|4 EDUCACIÓN||||||||true|||||||||
+eder2019|4_5|B4b|P|4_5|30|Cuál es el nivel más alto que curso (con o sin asistencia)?||||Utilicie los códigos de nivel educativo 4_2||||true|||||||||
+eder2019|4_6|B4b|P|4_6|40|Completó ese nivel?|si_no|||||||true|||||eder4_6||||
+eder2019|4_6/1|4_6|O|1|10|Sí|||||5_1||||||||||||
+eder2019|4_6/2|4_6|O|2|20|No|||||||||||||||||
+eder2019|4_7|B4b|P|4_7|50|¿Cuál fue el último año/grado que aprobó en ese nivel?|numero|2||||||true|||||eder4_7||||
 eder2019|F:F5||F|F5|800|MERCADO DE TRABAJO||||||personas|||||||||||
 eder2019|B5|F:F5|B|B5|900|5 MERCADO DE TRABAJO||||||||true|||||||||
 eder2019|5_1|B5|P|5_1|10|¿Alguna vez ha trabajado por lo menos un año, en forma continua, durante su vida?|si_no|||Las preguntas 5.1 a 5.9 refieren a la ocupación principal||||true|||||eder5_1||||
