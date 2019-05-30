@@ -1,7 +1,7 @@
 drop schema if exists "comun" cascade;
 create schema "comun";
-grant usage on schema "comun" to "eder2019_admin";
-grant create on schema "comun" to "eder2019_admin";
+grant usage on schema "comun" to "eder_admin";
+grant create on schema "comun" to "eder_admin";
 
 CREATE OR REPLACE FUNCTION comun.informado("P_valor" anyelement)
   RETURNS boolean AS

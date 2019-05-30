@@ -261,7 +261,7 @@ eder2019|14_8/6|14_8|O|6|60|otro|||||||||||||||||
 eder2019|14_9|B14|P|14_9|90|¿A qué se dedicaba o producía el negocio, empresa o institución en la que trabajaba su madre?|texto|pagina||||||true|||||eder14_9||||
 eder2019|14_10|B14|P|14_10|100|¿Me podría decir cuántos hijos e hijas nacidos vivos tuvo su madre?|numero|2||||||true|||||eder14_10||||
 eder2019|14_11|B14|P|14_11|110|¿Cuántos de estos hijos e hijas nacidos vivos, nacieron antes que Ud.?|numero|2||||||true|||||eder14_11||||
-eder2019|14_12|B14|P|14_12|120|Cuando Ud. Tenía 14 años de edad, ¿ el principal sostén económico del hogar era …|opciones|||||||true|||||eder14_12||||
+eder2019|14_12|B14|P|14_12|120|Cuando Ud. Tenía 14 años de edad, ¿el principal sostén económico del hogar era …|opciones|||||||true|||||eder14_12||||
 eder2019|14_12/1|14_12|O|1|10|solo su padre?|||||||||||||||||
 eder2019|14_12/2|14_12|O|2|20|solo su madre?|||||||||||||||||
 eder2019|14_12/3|14_12|O|3|30|su madre y su padre?|||||||||||||||||
@@ -400,15 +400,15 @@ eder2019|5_9/1|5_9|O|1|20|le descontaban para la jubilación?|||||||||||||||||
 eder2019|5_9/2|5_9|O|2|30|aportaba por sí mismo para la jubilación?|||||||||||||||||
 eder2019|5_9/3|5_9|O|3|40|no le descontaban ni aportaba?|||||||||||||||||
 eder2019|F:F5_10||F|F5_10|820|MT- Sostén Económico del Hogar||||||personas|||||||||||
-eder2019|5_10_dis|F:F5_10|P|5_10_dis|10|¿Podría decirme los periodos de al menos un año durante los cuales usted...|si_no|||||||true|||||eder5_10_dis||||
-eder2019|5_10_dis/1|5_10_dis|O|1|20|Sí|||||||||||||||||
-eder2019|5_10_dis/2|5_10_dis|O|2|30|No|||||||||||||||||
+eder2019|5_10_dis|F:F5_10|P|5_10_dis|10|¿Podría decirme los periodos de al menos un año durante los cuales usted fue sostén económico del hogar||||||||true|||||||||
+eder2019|5_10_dis/1|5_10_dis|O|1|20|Sí !!!! |||||||||||||||||
+eder2019|5_10_dis/2|5_10_dis|O|2|30|No !!!! |||||||||||||||||
 eder2019|F:F5_10det||F|F5_10det|840|Sostén Económico del Hogar||||||annios_personas|||||||||||
-eder2019|5_10|F:F5_10det|P|5_10|10|¿Podría decirme los periodos de al menos un año durante los cuales usted...|opciones|||||||true|||||eder5_10||||
+eder2019|5_10|F:F5_10det|P|5_10|10|¿En ese periodo usted usted...|opciones|||||||true|||||eder5_10||||
 eder2019|5_10/1|5_10|O|1|20|era el único sostén económico del hogar?|||||||||||||||||
 eder2019|5_10/2|5_10|O|2|30|compartió el sostén económico con otros miembros del hogar?|||||||||||||||||
 eder2019|5_10/3|5_10|O|3|40|compartió el sostén económico con otros miembros y/o no miembros del hogar?|||||||||||||||||
-eder2019|5_10/0|5_10|O|0|50|no aportó al sostenimiento del hogar?|||||||||||||||||
+eder2019|5_10/0|5_10|O|0|50|no aportó al sostenimiento del hogar? (o dejó de aportar)|||||||||||||||||
 eder2019|F:F6_2A||F|F6_2A|900|TRABAJO NO REMUNERADO||||||personas|||||||||||
 eder2019|B6|F:F6_2A|B|B6|1100|6 Discapacitados||||||||true|||||||||
 eder2019|6_1|B6|P|6_1|10|¿Alguna vez cuidó por lo menos durante un año a alguna persona dependiente?|si_no|||||||true|||||eder6_1||||

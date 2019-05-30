@@ -17,6 +17,8 @@ install:
     db:
       owner: eder_owner
       apply-generic-user-replaces: true
+      user4special-scripts: eder_admin
+      owner4special-scripts: eder_owner
     admin-can-create-tables: true
     enances: inline
     skip-content: true

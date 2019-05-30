@@ -94,12 +94,12 @@ const dataColumn:DataColumn={
     F5      :{head:{
                 formId:'F:F5' ,primerEdad:10, iconFileName:'04_trabajo.png'        , soloSi:'5_1'
             },detail:{
-                formId:"F:F5det" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder5_3','eder5_4','eder5_5','eder5_6','eder5_7','eder5_8','eder5_9','eder5_10'],
+                formId:"F:F5det" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder5_3','eder5_4','eder5_5','eder5_6','eder5_7','eder5_8','eder5_9'],
                 icons:[
                     {
                         variable: 'eder5_6', //// TODO /////// ATENCIÓN CORRESPONDE 5_2i cuando esté
                         respuestas:[
-                            {valor:1,icon: '04_trabajo'},
+                            {valor:1,icon: '04_trabajo.png'},
                             {valor:2,icon: '04_cambio_trabajo.png'},
                             {valor:0,icon: '00_interrumpe.png', status:'inte'},
                         ]
@@ -108,10 +108,23 @@ const dataColumn:DataColumn={
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
+    F5_10   :{head:{
+                formId:'F:F5_10' ,primerEdad:10, iconFileName:'f5_10.png'        , soloSi:'eder1_1annio' // en realidad vale para todos
+            },detail:{
+                formId:"F:F5_10det" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder5_10'],
+                icons:[
+                    {
+                        variable: 'eder5_10', //// TODO /////// ATENCIÓN CORRESPONDE 5_2i cuando esté
+                        respuestas:respuestasCuidado // que tenga una respuesta de más no molesta, simplemente no se muestra
+                    }
+                ],
+            },repite: _=>1,
+            unidad_analisis:'annios_personas',
+            },
     F6_2A   :{head:{
                 formId:'F:F6_2A' ,primerEdad:10, iconFileName:'05_discapacitado.png', soloSi:'6_1'
             },detail:{
-                formId:"F:F6_2Adet" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder6_2A'],
+                formId:"F:F6_2Adet" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder6_2a'],
                 icons:[
                     {
                         variable: 'eder6_2a',
@@ -124,7 +137,7 @@ const dataColumn:DataColumn={
     F6_2B   :{head:{
                 formId:'F:F6_2B' ,primerEdad:10, iconFileName:'iconosEDER_v3-63.png', soloSi:'6_1'
             },detail:{
-                formId:"F:F6_2Bdet" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder6_2B'],
+                formId:"F:F6_2Bdet" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder6_2b'],
                 icons:[
                     {
                         variable: 'eder6_2b',
@@ -137,7 +150,7 @@ const dataColumn:DataColumn={
     F6_2C   :{head:{
                 formId:'F:F6_2C' ,primerEdad:10, iconFileName:'iconosEDER_v3-65.png', soloSi:'6_1'
             },detail:{
-                formId:"F:F6_2Cdet" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder6_2C'],
+                formId:"F:F6_2Cdet" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder6_2c'],
                 icons:[
                     {
                         variable: 'eder6_2c',
@@ -150,7 +163,7 @@ const dataColumn:DataColumn={
     F6_2D   :{head:{
                 formId:'F:F6_2D' ,primerEdad:10, iconFileName:'iconosEDER_v3-64.png', soloSi:'6_1'
             },detail:{
-                formId:"F:F6_2Ddet" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder6_2D'],
+                formId:"F:F6_2Ddet" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder6_2d'],
                 icons:[
                     {
                         variable: 'eder6_2d',
@@ -163,7 +176,7 @@ const dataColumn:DataColumn={
     F6_2E   :{head:{
                 formId:'F:F6_2E' ,primerEdad:10, iconFileName:'f2_6e.png', soloSi:'6_1'
             },detail:{
-                formId:"F:F6_2Edet" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder6_2E'],
+                formId:"F:F6_2Edet" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder6_2e'],
                 icons:[
                     {
                         variable: 'eder6_2e',
@@ -180,7 +193,7 @@ const dataColumn:DataColumn={
                 icons:[
                     {
                         variable: 'eder6_3',
-                        respuestas:respuestasCuidado
+                        respuestas:respuestasCuidado // que tenga una respuesta de más no molesta, simplemente no se muestra
                     }
                 ],
             },repite: _=>1,
@@ -195,7 +208,7 @@ const dataColumn:DataColumn={
                         variable: 'eder7_3',
                         respuestas:[
                             {valor:1,icon: '06_padre.png'},
-                            {valor:0,icon: '00_interrumpe.png'},
+                            {valor:0,icon: '00_interrumpe.png', status:'inte'},
                         ]
                     }
                 ],
@@ -211,7 +224,7 @@ const dataColumn:DataColumn={
                         variable: 'eder7_4',
                         respuestas:[
                             {valor:1,icon: '06_madre.png'},
-                            {valor:0,icon: '00_interrumpe.png'},
+                            {valor:0,icon: '00_interrumpe.png', status:'inte'},
                         ]
                     }
                 ],
@@ -227,7 +240,7 @@ const dataColumn:DataColumn={
                         variable: 'eder7_5',
                         respuestas:[
                             {valor:1,icon: 'f7_5.png'},
-                            {valor:0,icon: '00_interrumpe.png'},
+                            {valor:0,icon: '00_interrumpe.png', status:'inte'},
                         ]
                     }
                 ],
@@ -243,7 +256,7 @@ const dataColumn:DataColumn={
                         variable: 'eder7_6',
                         respuestas:[
                             {valor:1,icon: 'f7_6.png'},
-                            {valor:0,icon: '00_interrumpe.png'},
+                            {valor:0,icon: '00_interrumpe.png', status:'inte'},
                         ]
                     }
                 ],
@@ -259,7 +272,7 @@ const dataColumn:DataColumn={
                         variable: 'eder7_7',
                         respuestas:[
                             {valor:1,icon: 'f7_7.png'},
-                            {valor:0,icon: '00_interrumpe.png'},
+                            {valor:0,icon: '00_interrumpe.png', status:'inte'},
                         ]
                     }
                 ],
@@ -283,7 +296,7 @@ const dataColumn:DataColumn={
                         variable: 'eder9_1',
                         respuestas:[
                             {valor:1,icon: '08_suegros.png'},
-                            {valor:0,icon: '00_interrumpe.png'},
+                            {valor:0,icon: '00_interrumpe.png', status:'inte'},
                         ]
                     }
                 ],
@@ -299,7 +312,7 @@ const dataColumn:DataColumn={
                         variable: 'eder9_2',
                         respuestas:[
                             {valor:1,icon: '08_hijos.png'},
-                            {valor:0,icon: '00_interrumpe.png'},
+                            {valor:0,icon: '00_interrumpe.png', status:'inte'},
                         ]
                     }
                 ],
@@ -315,7 +328,7 @@ const dataColumn:DataColumn={
                         variable: 'eder9_3',
                         respuestas:[
                             {valor:1,icon: '08_otros.png'},
-                            {valor:0,icon: '00_interrumpe.png'},
+                            {valor:0,icon: '00_interrumpe.png', status:'inte'},
                         ]
                     }
                 ],
@@ -331,7 +344,7 @@ const dataColumn:DataColumn={
                         variable: 'eder10_8',
                         respuestas:[
                             {valor:1,icon: '09_hijos.png'},
-                            {valor:0,icon: '00_interrumpe.png'},
+                            {valor:0,icon: '00_interrumpe.png', status:'inte'},
                         ]
                     }
                 ],
@@ -498,7 +511,7 @@ function getFormManagerForStack(formManager: formStructure.FormManager, formId: 
     var formManagerForSon = new formStructure.FormManager(formManager.surveyManager,formId,newFormData,formManager.stack);
     return formManagerForSon
 }
-function createImgForOpenOrCreateForm(formManager:formStructure.FormManager, formId:string ,analysisUnit:string, annio:number, edad:number, stack?:{analysisUnit?:string, position?:number, formId:string}[],colIndex?:number):HTMLImageElement{
+function createImgForOpenOrCreateForm(formManager:formStructure.FormManager, formId:string ,analysisUnit:string, annio:number, edad:number, habilitado:boolean, stack?:{analysisUnit?:string, position?:number, formId:string}[],colIndex?:number):HTMLImageElement{
     try{
         if(stack){
             var formManagerForSon = getFormManagerForStack(formManager, formId, stack)
@@ -513,7 +526,11 @@ function createImgForOpenOrCreateForm(formManager:formStructure.FormManager, for
             if(iconPath){
                 img.src = iconPath;
             }else{
-                img.removeAttribute('src');
+                if(habilitado){
+                    img.removeAttribute('src'); 
+                }else{
+                    img.src = 'img/menor_edad.png'
+                }
             }
         }else{
             var indexAfter:number = getElementIndexAfter(stack?formManagerForSon:formManager,analysisUnit,annio,edad,varnameAnnio,varnameEdad);
@@ -531,8 +548,10 @@ function createImgForOpenOrCreateForm(formManager:formStructure.FormManager, for
                 }*/
             }
         }
-        img.onclick=function(){
-            loadFormFor(formManager,formId,analysisUnit,annio,edad, img, stack);
+        if(habilitado){
+            img.onclick=function(){
+                loadFormFor(formManager,formId,analysisUnit,annio,edad, img, stack);
+            }
         }
         return img
     }catch(err){
@@ -627,6 +646,9 @@ function asegurarRenglon(formManager:formStructure.FormManager, lista:any[], uni
     var {varnameAnnio, varnameEdad} = getCasillerosVarnamesForAnnioAndEdad(formId)
     row[varnameAnnio]=annio;
     row[varnameEdad]=edad;
+    if(edad==0){
+        row.eder2_3 = formManager.formData.eder2_1;
+    }
 }
 formStructure.SurveyManager.performCustomActionForLoadedFormManager = function performCustomActionForNewFormManager(formManager:formStructure.FormManager){
     console.log("myForm:", formManager)
@@ -679,15 +701,16 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
                         arrayFlat(likeAr(dataColumn).map(columnDef=>
                             bestGlobals.serie(1,columnDef.repite(formData)).map(n=>{
                                 var unidadAnalisis=columnDef.unidad_analisis;
+                                var habilitado = edad>=columnDef.head.primerEdad;
                                 if(unidadAnalisis=='annios_personas'){
-                                    return html.td([createImgForOpenOrCreateForm(formManager,columnDef.detail.formId,columnDef.unidad_analisis,annio,edad)])
+                                    return html.td([createImgForOpenOrCreateForm(formManager,columnDef.detail.formId,columnDef.unidad_analisis,annio,edad,habilitado)])
                                 }else{
                                     if(unidadAnalisis=='annios_conyuges' && formData.conyuges.length){
                                         var stack=[{formId:dataColumn.F8.head.formId}, {analysisUnit:'conyuges', position:n, formId:'F:F-Cony'}];
-                                        return html.td([createImgForOpenOrCreateForm(formManager,dataColumn.F8.detail.formId,columnDef.unidad_analisis,annio,edad,stack,n)])
+                                        return html.td([createImgForOpenOrCreateForm(formManager,dataColumn.F8.detail.formId,columnDef.unidad_analisis,annio,edad,habilitado,stack,n)])
                                     }else if(unidadAnalisis=='annios_hijos' && formData.hijos.length){
                                         var stack=[{formId:dataColumn.F10.head.formId}, {analysisUnit:'hijos', position:n, formId:'F:F-Hijo'}];
-                                        return html.td([createImgForOpenOrCreateForm(formManager,dataColumn.F10.detail.formId,columnDef.unidad_analisis,annio,edad,stack,n)])
+                                        return html.td([createImgForOpenOrCreateForm(formManager,dataColumn.F10.detail.formId,columnDef.unidad_analisis,annio,edad,habilitado,stack,n)])
                                     }else{
                                         return html.td();
                                     }
