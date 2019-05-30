@@ -94,6 +94,11 @@ eder2019|visita|F:VH|P|visita|1|Visita|numero|1||||||true|calculada|-|||visita||
 eder2019|visita_fecha|F:VH|P|visita_fecha|10|Fecha|fecha|||||||true||-|||visita_fecha||||
 eder2019|visita_hora|F:VH|P|visita_hora|20|Hora|hora|||||||true||-|||visita_hora||||
 eder2019|visita_obs|F:VH|P|visita_obs|30|Observaciones|texto|largo||||||true||-|||visita_obs||||
+eder2019|F:TI7||F|TI7|90|Visitas||||||visitas_personas|||||||||||
+eder2019|visita_p|F:TI7|P|visita_p|10|Visita|numero|1||||||true|calculada|-|||visita_p||||
+eder2019|FECHA|F:TI7|P|FECHA|20|Fecha de la primera visita|fecha|||||||true||-|||fecha||||
+eder2019|HORA|F:TI7|P|HORA|30|Hora de la primera visita|hora|||||||true||-|||hora||||
+eder2019|obs_TI7|F:TI7|P|obs_TI7|40|Observaciones|texto|medio||||||true||-|||obs_ti7||||
 eder2019|F:CHo-M||F|CHo-M|120|Componentes del hogar||||||personas|||||||||||
 eder2019|P0|F:CHo-M|P|P0|1|N°|numero|||||||true|calculada||||p0||||
 eder2019|P1|F:CHo-M|P|P1|10|Por favor, nombre todas las personas que componen este hogar, empezando por el jefe.|texto|medio||No se olvide de usted ni de los bebés y niños||||true|||||p1||||
@@ -275,6 +280,27 @@ eder2019|tabla-annio-edad|F:RETRO|B|tabla-annio-edad|250|TABLA EDER||||||||true|
 eder2019|F:F-oculto-annios-personas||F|F-oculto-annios-personas|200|||||||annios_personas|||||||||||
 eder2019|annio|F:F-oculto-annios-personas|P|annio|1||numero|4||||||true|||||annio||||
 eder2019|edad|F:F-oculto-annios-personas|P|edad|2||numero|2||||||true|||||edad||||
+eder2019|F:F-pies||F|F-pies|300|||||||personas|||||||||||
+eder2019|F2_fin|F:F-pies|P|F2_fin|10||numero|1||||||true|||||f2_fin||||
+eder2019|F3_fin|F:F-pies|P|F3_fin|20||numero|1||||||true|||||f3_fin||||
+eder2019|F4_fin|F:F-pies|P|F4_fin|30||numero|1||||||true|||||f4_fin||||
+eder2019|F5_fin|F:F-pies|P|F5_fin|40||numero|1||||||true|||||f5_fin||||
+eder2019|F5_10_fin|F:F-pies|P|F5_10_fin|50||numero|1||||||true|||||f5_10_fin||||
+eder2019|F6_2A_fin|F:F-pies|P|F6_2A_fin|60||numero|1||||||true|||||f6_2a_fin||||
+eder2019|F6_2B_fin|F:F-pies|P|F6_2B_fin|70||numero|1||||||true|||||f6_2b_fin||||
+eder2019|F6_2C_fin|F:F-pies|P|F6_2C_fin|80||numero|1||||||true|||||f6_2c_fin||||
+eder2019|F6_2D_fin|F:F-pies|P|F6_2D_fin|90||numero|1||||||true|||||f6_2d_fin||||
+eder2019|F6_2E_fin|F:F-pies|P|F6_2E_fin|100||numero|1||||||true|||||f6_2e_fin||||
+eder2019|F6_3_fin|F:F-pies|P|F6_3_fin|110||numero|1||||||true|||||f6_3_fin||||
+eder2019|F7_3_fin|F:F-pies|P|F7_3_fin|120||numero|1||||||true|||||f7_3_fin||||
+eder2019|F7_4_fin|F:F-pies|P|F7_4_fin|130||numero|1||||||true|||||f7_4_fin||||
+eder2019|F7_5_fin|F:F-pies|P|F7_5_fin|140||numero|1||||||true|||||f7_5_fin||||
+eder2019|F7_6_fin|F:F-pies|P|F7_6_fin|150||numero|1||||||true|||||f7_6_fin||||
+eder2019|F7_7_fin|F:F-pies|P|F7_7_fin|160||numero|1||||||true|||||f7_7_fin||||
+eder2019|F9_1_fin|F:F-pies|P|F9_1_fin|180||numero|1||||||true|||||f9_1_fin||||
+eder2019|F9_2_fin|F:F-pies|P|F9_2_fin|190||numero|1||||||true|||||f9_2_fin||||
+eder2019|F9_3_fin|F:F-pies|P|F9_3_fin|200||numero|1||||||true|||||f9_3_fin||||
+eder2019|F11_fin|F:F-pies|P|F11_fin|210||numero|1||||||true|||||f11_fin||||
 eder2019|F:F2||F|F2|500|LUGAR DE RESIDENCIA||||||personas|||||||||||
 eder2019|B2|F:F2|B|B2|300| 2 LUGAR DE RESIDENCIA||||||||true||-|||||||
 eder2019|2_1|B2|P|2_1|10|¿Dónde vivía su madre cuando usted nació?|opciones|||Anote el código en columnas 2_1 y 2_3||||true|||||eder2_1||||
@@ -318,7 +344,7 @@ eder2019|3_3/2|3_3|O|2|20|alquilada|||||||||||||||||
 eder2019|3_3/3|3_3|O|3|30|prestada|||||||||||||||||
 eder2019|3_3/4|3_3|O|4|40|cedida por trabajo|||||||||||||||||
 eder2019|3_3/5|3_3|O|5|50|otra situación|||||||||||||||||
-eder2019|3_4|Grilla_3P|P|3_4|30|¿Era vivienda con...|opciones|||"""Anote la situación de tenencia de cada una de las viviendas donde residió por lo menos un año en forma continua. Si no hubo mudanza pero durante el período cambió el régimen de tenencia utilice el código correspondiente Para cada una de esas viviendas, podría decirme… """||||true|||||eder3_4||||
+eder2019|3_4|Grilla_3P|P|3_4|30|¿Era vivienda con...|opciones|||Anote la situación de tenencia de cada una de las viviendas donde residió por lo menos un año en forma continua. Si no hubo mudanza pero durante el período cambió el régimen de tenencia utilice el código correspondiente Para cada una de esas viviendas, podría decirme… ||||true|||||eder3_4||||
 eder2019|3_4/1|3_4|O|1|10|cerámica, baldosa, mosaico,  mármol, madera o alfombrado?|||||||||||||||||
 eder2019|3_4/2|3_4|O|2|20|cemento o ladrillo fijo?|||||||||||||||||
 eder2019|3_4/3|3_4|O|3|30|tierra o ladrillo suelto?|||||||||||||||||
@@ -342,6 +368,7 @@ eder2019|B4|F:F4|B|B4|700|4 EDUCACIÓN||||||||true|||||||||
 eder2019|4_1|B4|P|4_1|10|¿Ud. se escolarizó o cursó estudios por lo menos durante un año lectivo?|si_no|||||||true|||||eder4_1||||
 eder2019|4_1/1|4_1|O|1|10|Sí|||||||||||||||||
 eder2019|4_1/2|4_1|O|2|20|No|||||6_1||||||||||||
+eder2019|F:F4b||F|F4b|710|EDUCACIÓN||||||personas|||||||||||
 eder2019|F:F4det||F|F4det|710|Educación||||||annios_personas|||||||||||
 eder2019|Grilla_4P|F:F4det|B|Grilla_4P|1|Grilla Preguntas||||||||true||-|||||||
 eder2019|4_2|Grilla_4P|P|4_2|10|Dígame todos los periodos de por lo menos un año lectivo durante los cuales asistió a un establecimiento educativo|opciones|||recuerde para finalizó la asistencia utilice el código 0||||true|||||eder4_2||||
@@ -357,7 +384,6 @@ eder2019|4_2/0|4_2|O|0|80|Interrumpió o finalizó la asistencia||||||||||||||||
 eder2019|4_3|Grilla_4P|P|4_3|30|Para cada año de asistencia/cursada, ¿el establecimiento era público o privado?|opciones|||Anote el código en columna 4.4||||true|||||eder4_3||||
 eder2019|4_3/1|4_3|O|1|10|Público|||||||||||||||||
 eder2019|4_3/2|4_3|O|2|20|Privado|||||||||||||||||
-eder2019|F:F4b||F|F4b|710|EDUCACIÓN||||||personas|||||||||||
 eder2019|B4b|F:F4b|B|B4b|710|4 EDUCACIÓN||||||||true|||||||||
 eder2019|4_5|B4b|P|4_5|30|Cuál es el nivel más alto que curso (con o sin asistencia)?||||Utilicie los códigos de nivel educativo 4_2||||true|||||||||
 eder2019|4_6|B4b|P|4_6|40|Completó ese nivel?|si_no|||||||true|||||eder4_6||||
@@ -372,10 +398,10 @@ eder2019|5_1/2|5_1|O|2|20|No|||||6_1||||||||||||
 eder2019|F:F5det||F|F5det|810|Mercado de Trabajo||||||annios_personas|||||||||||
 eder2019|Grilla_5P|F:F5det|B|Grilla_5P|1|Grilla Preguntas||||||||true||-|||||||
 eder2019|5_2|Grilla_5P|P|5_2|10|Información sobre trabajo|opciones|pagina||||||true|||||eder5_2||||
+eder2019|5_3|Grilla_5P|P|5_3|10|¿Cuáles eran las tareas que desempeñó en este trabajo?|texto|pagina||||||true|||||eder5_3||||
 eder2019|5_2/1|5_2|O|1|10|comienzo en un trabajo nuevo|||||||||||||||||
 eder2019|5_2/2|5_2|O|2|20|cambios dentro del mismo trabajo|||||||||||||||||
 eder2019|5_2/0|5_2|O|0|30|no trabaja o dejó de trabajar|||||||||||||||||
-eder2019|5_3|Grilla_5P|P|5_3|10|¿Cuáles eran las tareas que desempeñó en este trabajo?|texto|pagina||||||true|||||eder5_3||||
 eder2019|5_3h|Grilla_5P|P|5_3h|15|¿Cuáles eran las herramientas utilizaba?|texto|pagina||||||true|||||eder5_3h||||
 eder2019|5_4|Grilla_5P|P|5_4|20|¿Podría decirme el nombre de la ocupación en este trabajo?|texto|pagina||||||true|||||eder5_4||||
 eder2019|5_5|Grilla_5P|P|5_5|30|¿A qué se dedicaba o producía el negocio, empresa o institución en la que trabajaba?|texto|pagina||||||true|||||eder5_5||||
@@ -404,8 +430,8 @@ eder2019|5_9/2|5_9|O|2|30|aportaba por sí mismo para la jubilación?|||||||||||
 eder2019|5_9/3|5_9|O|3|40|no le descontaban ni aportaba?|||||||||||||||||
 eder2019|F:F5_10||F|F5_10|820|MT- Sostén Económico del Hogar||||||personas|||||||||||
 eder2019|5_10_dis|F:F5_10|P|5_10_dis|10|¿Podría decirme los periodos de al menos un año durante los cuales usted fue sostén económico del hogar||||||||true|||||||||
-eder2019|5_10_dis/1|5_10_dis|O|1|20|Sí !!!! |||||||||||||||||
-eder2019|5_10_dis/2|5_10_dis|O|2|30|No !!!! |||||||||||||||||
+eder2019|5_10_dis/1|5_10_dis|O|1|20|Sí !!!!|||||||||||||||||
+eder2019|5_10_dis/2|5_10_dis|O|2|30|No !!!!|||||||||||||||||
 eder2019|F:F5_10det||F|F5_10det|840|Sostén Económico del Hogar||||||annios_personas|||||||||||
 eder2019|5_10|F:F5_10det|P|5_10|10|¿En ese periodo usted usted...|opciones|||||||true|||||eder5_10||||
 eder2019|5_10/1|5_10|O|1|20|era el único sostén económico del hogar?|||||||||||||||||
@@ -421,7 +447,7 @@ eder2019|6_2A_dis|B6|P|6_2A_dis|20|¿Alguna vez cuidó por lo menos durante un a
 eder2019|6_2A_dis/1|6_2A_dis|O|1|10|Sí|||||||||||||||||
 eder2019|6_2A_dis/2|6_2A_dis|O|2|20|No|||||||||||||||||
 eder2019|F:F6_2Adet||F|F6_2Adet|920|Cuidado-Discapacidad||||||annios_personas|||||||||||
-eder2019|6_2A|F:F6_2Adet|P|6_2A|10|¿El cuidado de la persona con discapacidad |opciones|||||||true|||||eder6_2a||||
+eder2019|6_2A|F:F6_2Adet|P|6_2A|10|¿El cuidado de la persona con discapacidad|opciones|||||||true|||||eder6_2a||||
 eder2019|6_2A/1|6_2A|O|1|20|siendo el único miembro del hogar a cargo?|||||||||||||||||
 eder2019|6_2A/2|6_2A|O|2|30|compartiendo el cuidado solo con otros miembros del hogar?|||||||||||||||||
 eder2019|6_2A/3|6_2A|O|3|40|compartiendo el cuidado con otros miembros del hogar y/o no miembros del hogar?|||||||||||||||||
@@ -486,7 +512,7 @@ eder2019|B7|F:F7_3|B|B7|1005|7 FAMILIA DE ORIGEN||||||||true|||||||||
 eder2019|7_1|B7|P|7_1|10|¿Su padre aún vive?|opciones|||||||true|||||eder7_1||||
 eder2019|7_1/1|7_1|O|1|10|Sí|||||||||||||||||
 eder2019|7_1/2|7_1|O|2|20|No|||||||||||||||||
-eder2019|7_1/88|7_1|O|88|30|No sabe |||||||||||||||||
+eder2019|7_1/88|7_1|O|88|30|No sabe|||||||||||||||||
 eder2019|7_1/99|7_1|O|99|40|No lo conoció|||||||||||||||||
 eder2019|7_1A|B7|P|7_1A|20|¿En qué año falleció su padre?|numero|4||||||true|||||eder7_1a||eder7_1=2||
 eder2019|7_2|B7|P|7_2|30|¿Su madre aún vive?|opciones|||||||true|||||eder7_2||||
@@ -548,8 +574,8 @@ eder2019|B9|F:F9_1|B|B9|1260|9 FAMILIA POLÍTICA||||Dígame los periodos de al m
 eder2019|9_1_dis|B9|P|9_1_dis|10|Dígame los periodos de al menos un año durante los cuales Ud convivió con su/suegro y /o suegra|si_no|||||||true|||||eder9_1_dis||||
 eder2019|9_1_dis/1|9_1_dis|O|1|20|Sí|||||||||||||||||
 eder2019|9_1_dis/2|9_1_dis|O|2|30|No|||||||||||||||||
-eder2019|F:F9_1det||F|F9_1det|1240|Convivencia con su/s  suegro y/o suegra ||||||annios_personas|||||||||||
-eder2019|9_1|F:F9_1det|P|9_1|10|Convivió con su/s  suegro y/o suegra |opciones|||||||true|||||eder9_1||||
+eder2019|F:F9_1det||F|F9_1det|1240|Convivencia con su/s  suegro y/o suegra||||||annios_personas|||||||||||
+eder2019|9_1|F:F9_1det|P|9_1|10|Convivió con su/s  suegro y/o suegra|opciones|||||||true|||||eder9_1||||
 eder2019|9_1/1|9_1|O|1|20|convivió|||||||||||||||||
 eder2019|9_1/0|9_1|O|0|30|nunca convivió o interrumpió la convivencia|||||||||||||||||
 eder2019|F:F9_2||F|F9_2|1250|FO- Convivencia con hijos/as de su cónyuge||||||personas|||||||||||
@@ -600,32 +626,28 @@ eder2019|10_6/1|10_6|O|1|10|Sí|||||||||||||||||
 eder2019|10_6/2|10_6|O|2|20|No|||||||||||||||||
 eder2019|2_esp|10_6/2|P|2_esp|1|año del fallecimiento|numero|4||||||true||-|||eder2_esp||||
 eder2019|F:F11||F|F11|1400|ANTICONCEPCIÓN||||||personas|||||||||||
-eder2019|F:TI7||F|TI7|1400|Visitas||||||visitas_personas|||||||||||
-eder2019|visita_p|F:TI7|P|visita_p|10|Visita|numero|1||||||true|calculada|-|||visita_p||||
-eder2019|FECHA|F:TI7|P|FECHA|20|Fecha de la primera visita|fecha|||||||true||-|||fecha||||
-eder2019|HORA|F:TI7|P|HORA|30|Hora de la primera visita|hora|||||||true||-|||hora||||
-eder2019|obs_TI7|F:TI7|P|obs_TI7|40|Observaciones|texto|medio||||||true||-|||obs_ti7||||
-eder2019|B11|F:F11|B|B11|2100|11 ANTICONCEPCIÓN||||||||true||-|||||||
-eder2019|11_0|B11|P|11_0|10|"""Indique los períodos de al menos un año en que usted o su pareja hicieron algo para no tener hijos o retrasar un embarazo, utilizando..."""||||||||true|||||||||
-eder2019|F:F11det||F|F11det|1410|Anticoncepción||||||annios_personas|||||||||||
-eder2019|Grilla_11P|F:F11det|B|Grilla_11P|2200|Grilla Preguntas||||||||true||-|||||||
-eder2019|11a|Grilla_11P|P|11a|1|Año|numero|4||||||true|calculada||||eder11a||||
-eder2019|11b|Grilla_11P|P|11b|5|Año|numero|2||||||true|calculada||||eder11b||||
-eder2019|11_1|Grilla_11P|P|11_1|10|"""Indique los períodos de al menos un año en que usted o su pareja hicieron algo para no tener hijos o retrasar un embarazo, utilizando..."""|opciones|||||||true|||||eder11_1||||
-eder2019|11_1/1|11_1|O|1|10|Pastilla anticonceptiva|||||||||||||||||
-eder2019|11_1/2|11_1|O|2|20|DIU, espiral, T de cobre|||||||||||||||||
-eder2019|11_1/3|11_1|O|3|30|Preservativo, condón, forro|||||||||||||||||
-eder2019|11_1/4|11_1|O|4|40|Diafragma|||||||||||||||||
-eder2019|11_1/5|11_1|O|5|50|Anticonceptivo inyectable|||||||||||||||||
-eder2019|11_1/6|11_1|O|6|60|"""Ligadura de trompas (esterilización femenina)"""|||||||||||||||||
-eder2019|11_1/7|11_1|O|7|70|Vasectomía (esterilización masculina)|||||||||||||||||
-eder2019|11_1/8|11_1|O|8|80|Métodos naturales|||||||||||||||||
-eder2019|11_1/9|11_1|O|9|90|"""Pastilla del día después / anticoncepción de emergencia"""|||||||||||||||||
-eder2019|11_1/10|11_1|O|10|100|Retiro|||||||||||||||||
-eder2019|11_1/11|11_1|O|11|110|Otros métodos|||||||||||||||||
-eder2019|11_1/0|11_1|O|0|120|No utilizó ningún método|||||||||||||||||
-eder2019|11_1/88|11_1|O|88|130|No sabe|||||||||||||||||
-eder2019|11_1/99|11_1|O|99|140|No contesta|||||||||||||||||
+eder2019|B11|F:F11|B|B11|1410|11 ANTICONCEPCIÓN||||||||true||-|||||||
+eder2019|11_1|B11|P|11_1|10|Usted, ¿ha tenido relaciones sexuales alguna vez?|si_no|||||||true|||||eder11_1||||
+eder2019|11_1/1|11_1|O|1|20|Sí|||||||||||||||||
+eder2019|11_1/2|11_1|O|2|30|No|||||||||||||||||
+eder2019|F:F11det||F|F11det|1420|Anticoncepción||||||annios_personas|||||||||||
+eder2019|Grilla_11P|F:F11det|B|Grilla_11P|1430|Grilla Preguntas||||||||true||-|||||||
+eder2019|11_2|Grilla_11P|P|11_2|10|¡A qué edad tuvo su primera relación sexual?|numero|2||||||true|||||eder11_2||||
+eder2019|11_3|Grilla_11P|P|11_3|20|Indique los períodos de al menos un año en que usted o su pareja hicieron algo para no tener hijos o retrasar un embarazo, utilizando...|opciones|||||||true|||||eder11_3||||
+eder2019|11_3/1|11_3|O|1|10|Pastilla anticonceptiva|||||||||||||||||
+eder2019|11_3/2|11_3|O|2|20|DIU, espiral, T de cobre|||||||||||||||||
+eder2019|11_3/3|11_3|O|3|30|Preservativo, condón, forro|||||||||||||||||
+eder2019|11_3/4|11_3|O|4|40|Diafragma|||||||||||||||||
+eder2019|11_3/5|11_3|O|5|50|Anticonceptivo inyectable|||||||||||||||||
+eder2019|11_3/6|11_3|O|6|60|Ligadura de trompas (esterilización femenina)|||||||||||||||||
+eder2019|11_3/7|11_3|O|7|70|Vasectomía (esterilización masculina)|||||||||||||||||
+eder2019|11_3/8|11_3|O|8|80|Métodos naturales|||||||||||||||||
+eder2019|11_3/9|11_3|O|9|90|Pastilla del día después / anticoncepción de emergencia|||||||||||||||||
+eder2019|11_3/10|11_3|O|10|100|Retiro|||||||||||||||||
+eder2019|11_3/11|11_3|O|11|110|Otros métodos|||||||||||||||||
+eder2019|11_3/0|11_3|O|0|120|No utilizó ningún método|||||||||||||||||
+eder2019|11_3/88|11_3|O|88|130|No sabe|||||||||||||||||
+eder2019|11_3/99|11_3|O|99|140|No contesta|||||||||||||||||
 eder2019|F:F12||F|F12|1500|DISCAPACIDAD||||||personas|||||||||||
 eder2019|B12|F:F12|B|B12|2300|12 DISCAPACIDAD||||||||true||-|||||||
 eder2019|12_1|B12|P|12_1|10|A lo largo de su vida, ¿usted tuvo dificultad durante al menos un año, para …||||||||true|||||||||
@@ -684,7 +706,7 @@ eder2019|12_2F/1|12_2F|O|1|10|alguna dificultad?|||||||||||||||||
 eder2019|12_2F/2|12_2F|O|2|20|mucha dificultad?|||||||||||||||||
 eder2019|12_2F/3|12_2F|O|3|30|no podía hacerlo?|||||||||||||||||
 eder2019|12_2F/0|12_2F|O|0|40|interrumpió o finalizó su dificultad|||||||||||||||||
-eder2019|12_4|Grilla_12P|P|12_4|70|"""Digame todos los períodos de al menos un año durante los cuales usted tuvo certificado de discapacidad …"""|numero|1||||||true|||||eder12_4||||
+eder2019|12_4|Grilla_12P|P|12_4|70|Digame todos los períodos de al menos un año durante los cuales usted tuvo certificado de discapacidad …|numero|1||||||true|||||eder12_4||||
 eder2019|F:F8det||F|F8det|11350|Cónyuge o pareja||||||annios_conyuges|||||||||||
 eder2019|Grilla_8_Cony|F:F8det|B|Grilla_8_Cony|1|Conyuge/Pareja||||||||true|||||||||
 eder2019|8a|Grilla_8_Cony|P|8a|10|Año|numero|4||||||true|calculada||||annio_c|annio_c|||
@@ -717,24 +739,3 @@ eder2019|10_7|Grilla_10P_Hijo|P|10_7|60|Corresidencia|opciones|||||||true|||||ed
 eder2019|10_7/1|10_7|O|1|10|Convivió|||||||||||||||||
 eder2019|10_7/0|10_7|O|0|20|Interrumpió la convivencia|||||||||||||||||
 eder2019|10_7/3|10_7|O|3|30|Nunca convivió|||||||||||||||||
-eder2019|F:F-pies||F|F-pies|300|||||||personas|||||||||||
-eder2019|F2_fin|F:F-pies|P|F2_fin|10||numero|1||||||true|||||f2_fin||||
-eder2019|F3_fin|F:F-pies|P|F3_fin|20||numero|1||||||true|||||f3_fin||||
-eder2019|F4_fin|F:F-pies|P|F4_fin|30||numero|1||||||true|||||f4_fin||||
-eder2019|F5_fin|F:F-pies|P|F5_fin|40||numero|1||||||true|||||f5_fin||||
-eder2019|F5_10_fin|F:F-pies|P|F5_10_fin|50||numero|1||||||true|||||f5_10_fin||||
-eder2019|F6_2A_fin|F:F-pies|P|F6_2A_fin|60||numero|1||||||true|||||f6_2a_fin||||
-eder2019|F6_2B_fin|F:F-pies|P|F6_2B_fin|70||numero|1||||||true|||||f6_2b_fin||||
-eder2019|F6_2C_fin|F:F-pies|P|F6_2C_fin|80||numero|1||||||true|||||f6_2c_fin||||
-eder2019|F6_2D_fin|F:F-pies|P|F6_2D_fin|90||numero|1||||||true|||||f6_2d_fin||||
-eder2019|F6_2E_fin|F:F-pies|P|F6_2E_fin|100||numero|1||||||true|||||f6_2e_fin||||
-eder2019|F6_3_fin|F:F-pies|P|F6_3_fin|110||numero|1||||||true|||||f6_3_fin||||
-eder2019|F7_3_fin|F:F-pies|P|F7_3_fin|120||numero|1||||||true|||||f7_3_fin||||
-eder2019|F7_4_fin|F:F-pies|P|F7_4_fin|130||numero|1||||||true|||||f7_4_fin||||
-eder2019|F7_5_fin|F:F-pies|P|F7_5_fin|140||numero|1||||||true|||||f7_5_fin||||
-eder2019|F7_6_fin|F:F-pies|P|F7_6_fin|150||numero|1||||||true|||||f7_6_fin||||
-eder2019|F7_7_fin|F:F-pies|P|F7_7_fin|160||numero|1||||||true|||||f7_7_fin||||
-eder2019|F9_1_fin|F:F-pies|P|F9_1_fin|180||numero|1||||||true|||||f9_1_fin||||
-eder2019|F9_2_fin|F:F-pies|P|F9_2_fin|190||numero|1||||||true|||||f9_2_fin||||
-eder2019|F9_3_fin|F:F-pies|P|F9_3_fin|200||numero|1||||||true|||||f9_3_fin||||
-eder2019|F11_fin|F:F-pies|P|F11_fin|210||numero|1||||||true|||||f11_fin||||
