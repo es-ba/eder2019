@@ -1,5 +1,3 @@
-set search_path = uniciv; 
-
 create or replace function desintegrarpk_trg() returns trigger
   language plpgsql as
 $body$
@@ -27,10 +25,10 @@ create trigger desintegrarpk_trg
 
 /* TESTEOS:
 delete from inconsistencias;
-insert into inconsistencias (operativo,pk_integrada,consistencia) values ('uniciv','{"id_caso":"102","p0":1}'::jsonb,'cant_per_u8_a');
+insert into inconsistencias (operativo,pk_integrada,consistencia) values ('eder','{"id_caso":"102","p0":1}'::jsonb,'cant_per_u8_a');
 select * from inconsistencias;
 update inconsistencias set pk_integrada = '{"id_caso":"103","p0":2}'::jsonb 
-  where operativo = 'uniciv' and consistencia = 'cant_per_u8_a' and pk_integrada = '{"id_caso":"102","p0":1}'::jsonb;
+  where operativo = 'eder' and consistencia = 'cant_per_u8_a' and pk_integrada = '{"id_caso":"102","p0":1}'::jsonb;
 select * from inconsistencias;
 */  
   
