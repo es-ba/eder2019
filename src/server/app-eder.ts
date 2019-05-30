@@ -28,6 +28,7 @@ import {visitas_personas} from "./table-visitas_personas";
 import {annios_personas} from "./table-annios_personas";
 import {annios_conyuges} from "./table-annios_conyuges";
 import {annios_hijos} from "./table-annios_hijos";
+import { TableContext } from "procesamiento";
 
 interface Context extends procesamiento.Context{
   puede:object
@@ -189,6 +190,30 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
             annios_conyuges,
             annios_hijos
         }
-    }
+        be.appendToTableDefinition('inconsistencias',function(tableDef, context){
+            tableDef.fields.splice(2,0,
+                {name:'id_caso'  , typeName:'text'   , label:'caso'   , editable: false},
+                {name:'hogar'    , typeName:'bigint', label:'hogar', editable: false},  
+                {name:'p0'       , typeName:'bigint', label:'persona', editable: false},
+                {name:'conyuge'  , typeName:'bigint', label:'conyuge', editable: false},    
+                {name:'hijo'     , typeName:'bigint', label:'hijo', editable: false}, 
+                {name:'visita'   , typeName:'bigint', label:'visita h', editable: false},   
+                {name:'visita_p' , typeName:'bigint', label:'visita p', editable: false},     
+                {name:'edad'     , typeName:'bigint', label:'annio p', editable: false}, 
+                {name:'edad_c'   , typeName:'bigint', label:'annio c', editable: false},   
+                {name:'edad_h'   , typeName:'bigint', label:'annio h', editable: false}   
+            );
+            tableDef.editable=tableDef.editable || (<TableContext>context).puede.encuestas.justificar;
+            tableDef.fields.forEach(function(field){
+                if(field.name=='pk_integrada'){
+                    field.visible=false;
+                }
+                if(field.name=='justificacion'){
+                    field.editable=(<TableContext>context).forDump || (<TableContext>context).puede.encuestas.justificar;
+                }
+            })
+        })
+    };
+    
   }
 }
