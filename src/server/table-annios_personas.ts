@@ -97,6 +97,11 @@ export function annios_personas(context:TableContext):TableDefinition {
             "nullable": true
         },
         {
+            "name": "eder5_2",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
             "name": "eder5_3",
             "typeName": "text",
             "nullable": true

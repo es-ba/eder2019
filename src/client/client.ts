@@ -94,10 +94,10 @@ const dataColumn:DataColumn={
     F5      :{head:{
                 formId:'F:F5' ,primerEdad:10, iconFileName:'04_trabajo.png'        , soloSi:'5_1'
             },detail:{
-                formId:"F:F5det" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder5_3','eder5_4','eder5_5','eder5_6','eder5_7','eder5_8','eder5_9'],
+                formId:"F:F5det" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder5_2','eder5_3','eder5_4','eder5_5','eder5_6','eder5_7','eder5_8','eder5_9'],
                 icons:[
                     {
-                        variable: 'eder5_6', //// TODO /////// ATENCIÓN CORRESPONDE 5_2i cuando esté
+                        variable: 'eder5_2', 
                         respuestas:[
                             {valor:1,icon: '04_trabajo.png'},
                             {valor:2,icon: '04_cambio_trabajo.png'},
@@ -114,7 +114,7 @@ const dataColumn:DataColumn={
                 formId:"F:F5_10det" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder5_10'],
                 icons:[
                     {
-                        variable: 'eder5_10', //// TODO /////// ATENCIÓN CORRESPONDE 5_2i cuando esté
+                        variable: 'eder5_10', 
                         respuestas:respuestasCuidado // que tenga una respuesta de más no molesta, simplemente no se muestra
                     }
                 ],

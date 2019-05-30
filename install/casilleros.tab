@@ -7,7 +7,7 @@ eder2019|CHo-S1|F:CHo-S|B|CHo-S1|100|Datos de la entrevista||||||||true|||||||||
 eder2019|entrea|CHo-S1|P|entrea|10|Entrevista Realizada|si_no|||||||true||-|||entrea||||
 eder2019|entrea/1|entrea|O|1|10|Sí|||||||||||||||||
 eder2019|entrea/2|entrea|O|2|20|No|||||razon||||||||||||
-eder2019|respond|CHo-S1|P|respond|20|Número de miembro respondiente|numero|2||||||true||-|||respond||||
+eder2019|respond|CHo-S1|P|respond|20|Número de miembro respondiente|numero|2||||||true||-|true||respond||||
 eder2019|nombrer|CHo-S1|P|nombrer|30|Nombre|texto|medio||||||true||-|||nombrer||||
 eder2019|f_realiz_o|CHo-S1|P|f_realiz_o|40|Fecha de realización|fecha|||||||true||-|||f_realiz_o||||
 eder2019|V1|CHo-S1|P|V1|50|¿Todas las personas que residen en esta vivienda comparten los gastos de comida?|si_no|||||||true|||||v1||||
@@ -372,6 +372,10 @@ eder2019|5_1/1|5_1|O|1|10|Sí|||||||||||||||||
 eder2019|5_1/2|5_1|O|2|20|No|||||6_1||||||||||||
 eder2019|F:F5det||F|F5det|810|Mercado de Trabajo||||||annios_personas|||||||||||
 eder2019|Grilla_5P|F:F5det|B|Grilla_5P|1|Grilla Preguntas||||||||true||-|||||||
+eder2019|5_2|Grilla_5P|P|5_2|10|Información sobre trabajo|opciones|pagina||||||true|||||eder5_2||||
+eder2019|5_2/1|5_2|O|1|10|comienzo en un trabajo nuevo|||||||||||||||||
+eder2019|5_2/2|5_2|O|2|20|cambios dentro del mismo trabajo|||||||||||||||||
+eder2019|5_2/0|5_2|O|0|30|no trabaja o dejó de trabajar|||||||||||||||||
 eder2019|5_3|Grilla_5P|P|5_3|10|¿Cuáles eran las tareas que desempeñó en este trabajo?|texto|pagina||||||true|||||eder5_3||||
 eder2019|5_3h|Grilla_5P|P|5_3h|15|¿Cuáles eran las herramientas utilizaba?|texto|pagina||||||true|||||eder5_3h||||
 eder2019|5_4|Grilla_5P|P|5_4|20|¿Podría decirme el nombre de la ocupación en este trabajo?|texto|pagina||||||true|||||eder5_4||||
