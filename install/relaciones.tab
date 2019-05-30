@@ -1,0 +1,21 @@
+operativo|tabla_datos     |tiene                     |que_es  |misma_pk|max
+eder2019 |tem             |hogares                   |        |        |           
+eder2019 |hogares         |personas                  |        |        |           
+eder2019 |hogares         |visitas_hogar             |        |        |           
+eder2019 |personas        |conyuges                  |        |        |           
+eder2019 |personas        |hijos                     |        |        |           
+eder2019 |personas        |visitas_personas          |        |        |           
+eder2019 |personas        |annios_personas           |        |        |           
+eder2019 |conyuges        |annios_conyuges           |        |        |           
+eder2019 |hijos           |annios_hijos              |        |        |           
+eder2019 |tem             |tem_calculada             |        |  true  |1  
+eder2019 |hogares         |hogares_calculada         |        |  true  |1          
+eder2019 |visitas_hogar   |visitas_hogar_calculada   |        |  true  |1  
+eder2019 |personas        |personas_calculada        |        |  true  |1  
+eder2019 |conyuges        |conyuges_calculada        |        |  true  |1  
+eder2019 |hijos           |hijos_calculada           |        |  true  |1  
+eder2019 |visitas_personas|visitas_personas_calculada|        |  true  |1  
+eder2019 |annios_personas |annios_personas_calculada |        |  true  |1  
+eder2019 |annios_conyuges |annios_conyuges_calculada |        |  true  |1  
+eder2019 |annios_hijos    |annios_hijos_calculada    |        |  true  |1  
+eder2019 |hogares         |respondiente              |personas|        |1          
