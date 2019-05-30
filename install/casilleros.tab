@@ -358,7 +358,7 @@ eder2019|4_3|Grilla_4P|P|4_3|30|Para cada año de asistencia/cursada, ¿el estab
 eder2019|4_3/1|4_3|O|1|10|Público|||||||||||||||||
 eder2019|4_3/2|4_3|O|2|20|Privado|||||||||||||||||
 eder2019|F:F4b||F|F4b|710|EDUCACIÓN||||||personas|||||||||||
-eder2019|B4b|F:F4b|B|B4|710|4 EDUCACIÓN||||||||true|||||||||
+eder2019|B4b|F:F4b|B|B4b|710|4 EDUCACIÓN||||||||true|||||||||
 eder2019|4_5|B4b|P|4_5|30|Cuál es el nivel más alto que curso (con o sin asistencia)?||||Utilicie los códigos de nivel educativo 4_2||||true|||||||||
 eder2019|4_6|B4b|P|4_6|40|Completó ese nivel?|si_no|||||||true|||||eder4_6||||
 eder2019|4_6/1|4_6|O|1|10|Sí|||||5_1||||||||||||
