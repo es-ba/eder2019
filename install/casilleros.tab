@@ -747,3 +747,7 @@ eder2019|10_7|Grilla_10P_Hijo|P|10_7|60|Corresidencia|opciones|||||||true|||||ed
 eder2019|10_7/1|10_7|O|1|10|Convivió|||||||||||||||||
 eder2019|10_7/0|10_7|O|0|20|Interrumpió la convivencia|||||||||||||||||
 eder2019|10_7/3|10_7|O|3|30|Nunca convivió|||||||||||||||||
+eder2019|F:F-Cony-pies||F|F-Cony-pies|310|||||||conyuges|||||||||||
+eder2019|F8_fin|F:F-Cony-pies|P|F8_fin|10||numero|1||||||true|||||f8_fin||||
+eder2019|F:F-Hijos-pies||F|F-Hijos-pies|320|||||||hijos|||||||||||
+eder2019|F10_fin|F:F-Hijos-pies|P|F10_fin|10||numero|1||||||true|||||f10_fin||||

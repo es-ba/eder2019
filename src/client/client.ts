@@ -188,11 +188,12 @@ const dataColumn:DataColumn={
                         respuestas:respuestasCuidado
                     }
                 ],
+                variableFin:'f6_2e_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F6_3    :{head:{
-                formId:'F:F6_3' ,primerEdad:10, iconFileName:'05_tareas_domesticas.png', soloSi:'6_1',variableFin:'f6_3_fin'
+                formId:'F:F6_3' ,primerEdad:10, iconFileName:'05_tareas_domesticas.png', soloSi:'6_1'
             },detail:{
                 formId:"F:F6_3det" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder6_3'],
                 icons:[
@@ -201,7 +202,7 @@ const dataColumn:DataColumn={
                         respuestas:respuestasCuidado // que tenga una respuesta de más no molesta, simplemente no se muestra
                     }
                 ],
-                variableFin:'f6_2e_fin'
+                variableFin:'f6_3_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },   
@@ -295,6 +296,7 @@ const dataColumn:DataColumn={
             },detail:{
                 formId:"F:F8det" ,annio:'annio_c' , edad:'edad_c', variablesRespuestas:[],
                 icons:[],
+                variableFin:'f8_fin'
             },repite: row=>row.conyuges.length || 1 ,
             unidad_analisis:'annios_conyuges',
             },
@@ -362,6 +364,7 @@ const dataColumn:DataColumn={
                         ]
                     }
                 ],
+                variableFin:'f10_fin'
             },repite: row=>row.hijos.length || 1,
             unidad_analisis:'annios_hijos',
             },
@@ -384,7 +387,7 @@ const dataColumn:DataColumn={
             },
 };
 
-const IMAGE_SIZE = "60";
+const IMAGE_SIZE = "50";
 function getDetailForFormId(formId:string):Detail{
     var detail = likeAr(dataColumn).map(columnDef=>
         columnDef.detail
@@ -422,6 +425,7 @@ function loadFormFor(formManager:formStructure.FormManager, formId:string ,analy
         if(stack){
             var formManagerForSon = getFormManagerForStack(formManager,formId,stack);
             newFormData=formManagerForSon.formData;
+            formManagerForSon.statusCasilleros={};
         }
         var index:number = getElementIndex(stack?formManagerForSon:formManager,analysisUnit,annio,edad,varnameAnnio,varnameEdad);
         if(index<0){
@@ -524,12 +528,14 @@ function getFormManagerForStack(formManager: formStructure.FormManager, formId: 
         //formManager.addToStack({analysisUnit:stackElement.analysisUnit, callerElement:null, formData: newFormData, formId:stackElement.formId, formName:nombreFormulario,iPosition: stackElement.position,scrollY:0, varname:null})
     })
     var formManagerForSon = new formStructure.FormManager(formManager.surveyManager,formId,newFormData,formManager.stack);
+    formManagerForSon.statusCasilleros={};
     return formManagerForSon
 }
 function createImgForOpenOrCreateForm(formManager:formStructure.FormManager, formId:string ,analysisUnit:string, annio:number, edad:number, habilitado:boolean, stack?:{analysisUnit?:string, position?:number, formId:string}[],colIndex?:number):HTMLImageElement{
     try{
         if(stack){
             var formManagerForSon = getFormManagerForStack(formManager, formId, stack)
+            formManagerForSon.statusCasilleros={};
         }
         var {varnameAnnio, varnameEdad} = getCasillerosVarnamesForAnnioAndEdad(formId)
         //busco si existe elemento
@@ -568,9 +574,27 @@ function colorearColumna(formManager: formStructure.FormManager){
     }
     if(!surveyManager.columnaAIluminar){
         //calcular de acuerdo a varnames
-        surveyManager.columnaFormId='F:F2det';
-        surveyManager.columnaAIluminar=3;
-        surveyManager.iluminarEncabezados=true;
+        var variablesOrdenadas = likeAr(dataColumn).map(columnDef=>
+            columnDef.detail
+        ).array().map(detail=>
+            detail.variableFin
+        );
+        var i=0;
+        var encontrada = false
+        while(variablesOrdenadas[i] && !encontrada){
+            if(variablesOrdenadas[i] && formManager.formData[variablesOrdenadas[i]]==null){
+                var detail = likeAr(dataColumn).map(columnDef=>
+                    columnDef.detail
+                ).array().find(detail=>
+                    detail.variableFin == variablesOrdenadas[i]
+                );
+                encontrada=true;
+                surveyManager.columnaFormId=detail.formId;
+                surveyManager.columnaAIluminar=3+i;
+                surveyManager.iluminarEncabezados=true;
+            }
+            i++;
+        }
     }
     var queElemento=surveyManager.iluminarEncabezados?'th':'td';
     styleElement.textContent='table#serie-tiempo tr '+queElemento+':nth-child('+surveyManager.columnaAIluminar+') { background-color: #FFF }';
@@ -591,8 +615,20 @@ function createReadyOrEndImage(formManager: formStructure.FormManager, formId:st
         img.src=my.path.img+'00_fin.png';
         return img;
     }
+    var loadFormIfF4 = function loadFormIfF4(){
+        if(formId=='F:F4det'){
+            //levanto form
+            var infoCasillero = formManager.surveyManager.surveyMetadata.structure['F:F4b'];
+            var nombreFormulario = infoCasillero.data.casillero;
+            var agregarOtroIgual=false;
+            formStructure.FormManager.loadForm(nombreFormulario, formManager.formData,'personas', formManager.iPosition,  formManager, readyOrEndImg, null,true, agregarOtroIgual);
+        }
+    }
     if(formIdListo){
         readyOrEndImg=createImg();
+        readyOrEndImg.onclick=function(){
+            loadFormIfF4();
+        }
     }else{
         readyOrEndImg=html.img({class:'boton-listo',width:IMAGE_SIZE, height:IMAGE_SIZE,src:my.path.img+'00_listo.png'}).create();
         readyOrEndImg.onclick=function(){
@@ -608,6 +644,7 @@ function createReadyOrEndImage(formManager: formStructure.FormManager, formId:st
             formManager.surveyManager.columnaFormId = formId;
             formManager.surveyManager.iluminarEncabezados = true;
             colorearColumna(formManager);
+            loadFormIfF4();
         }
     }
     return readyOrEndImg;
@@ -723,9 +760,9 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
                             if(unidadAnalisis=='annios_personas'){
                                 return html.td({id:columnDef.detail.formId+'-ready'},[createReadyOrEndImage(formManager,columnDef.detail.formId)]);
                             }else{
-                                if(unidadAnalisis=='annios_conyuges' && formData.conyuges.length){
+                                if(unidadAnalisis=='annios_conyuges'){
                                     return html.td({id:dataColumn.F8.detail.formId+'-'+n+'-ready'},[createReadyOrEndImage(formManager,dataColumn.F8.detail.formId,n)])
-                                }else if(unidadAnalisis=='annios_hijos' && formData.hijos.length){
+                                }else if(unidadAnalisis=='annios_hijos'){
                                     return html.td({id:dataColumn.F10.detail.formId+'-'+n+'-ready'},[createReadyOrEndImage(formManager,dataColumn.F10.detail.formId,n)])
                                 }else{
                                     return html.td();
