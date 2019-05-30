@@ -1,0 +1,2 @@
+operativo|consistencia|precondicion|postcondicion|activa|clausula_from|clausula_where|campos_pk|error_compilacion|valida|explicacion|falsos_positivos|momento|tipo|modulo|observaciones|variables_de_contexto|compilada
+eder2019|validTel|con_dato(telefono_movil) AND con_dato(telefono_fijo)|telefono_movil |true||||||Si ambos teléfonos (móvil y fijo) están informados, no deben ser iguales|||||||
