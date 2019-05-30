@@ -1,13 +1,14 @@
 "use strict";
 
+import { AppBackend, emergeAppMetaEnc, emergeAppOperativos, emergeAppRelEnc } from "meta-enc";
+import { emergeAppConsistencias, emergeAppDatosExt, emergeAppProcesamiento, emergeAppVarCal, OperativoGenerator } from "procesamiento";
 import { emergeAppEder } from "./app-eder";
-import { emergeAppMetaEnc, emergeAppRelEnc, emergeAppOperativos, AppBackend} from "meta-enc";
-import { emergeAppProcesamiento, emergeAppDatosExt, emergeAppConsistencias, emergeAppVarCal, Consistencia} from "procesamiento";
 
-Consistencia.mainTD = 'hogares';
-Consistencia.mainTDPK = 'id_caso'; // TODO: hacer esto dinámico en paquete consistencias
-Consistencia.orderedIngresoTDNames = [
-    Consistencia.mainTD, 'hogares_calculada', 
+OperativoGenerator.mainTD = 'tem';
+OperativoGenerator.mainTDPK = 'id_caso'; // TODO: hacer esto dinámico en paquete consistencias
+OperativoGenerator.orderedIngresoTDNames = [
+    OperativoGenerator.mainTD, 'tem_calculada',
+    'hogares','hogares_calculada', 
     'personas', 'personas_calculada', 
     'visitas_hogar', 'visitas_hogar_calculada',
     'conyuges', 'conyuges_calculada',
@@ -17,7 +18,7 @@ Consistencia.orderedIngresoTDNames = [
     'annios_conyuges', 'annios_conyuges_calculada',
     'annios_hijos', 'annios_hijos_calculada',
 ];
-Consistencia.orderedReferencialesTDNames = ['supervision', 'recorridos','supervision_calculada'];
+OperativoGenerator.orderedReferencialesTDNames = ['sexo', 'zonas', 'personal', 'cohortes', 'cuotas'];
 
 var AppEder = emergeAppEder(
     emergeAppProcesamiento(
