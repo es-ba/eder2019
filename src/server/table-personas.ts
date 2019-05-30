@@ -307,11 +307,6 @@ export function personas(context:TableContext):TableDefinition {
             "nullable": true
         },
         {
-            "name": "eder4_3b",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
             "name": "eder4_6",
             "typeName": "bigint",
             "nullable": true

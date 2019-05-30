@@ -5,15 +5,11 @@ import * as TypedControls from "typed-controls";
 import * as bestGlobals from "best-globals";
 import * as likeAr from "like-ar";
 
-var FIRST_TIME_LOADED=true;
-
-//encabezados
-
 function arrayFlat<T>(arrays:T[][]):T[]{
     return [].concat.apply([], arrays);
 }
-export type Detail={formId:string, annio:string, edad:string, variablesRespuestas:string[], icons: {variable:string,respuestas:{valor:number,icon:string,status?:'inte'|'inc'|'ok'}[]}[], instruccion?:string};
-export type Head={formId:string, primerEdad:number, iconFileName:string, soloSi?:string};
+export type Detail={formId:string, annio:string, edad:string, variablesRespuestas:string[], icons: {variable:string,respuestas:{valor:number,icon:string,status?:'inte'|'inc'|'ok'}[]}[], instruccion?:string, variableFin:string};
+export type Head={formId:string, primerEdad:number, iconFileName:string, soloSi:string};
 export type DataColumn={
     [key:string]:{
         head:Head
@@ -31,7 +27,7 @@ const respuestasCuidado=[
 ]
 const dataColumn:DataColumn={
     F2      :{head:{
-                formId:'F:F2' ,primerEdad:1 , iconFileName:'01_residencia.png'     , soloSi:'2_2'
+                formId:'F:F2' ,primerEdad:1 , iconFileName:'01_residencia.png', soloSi:'eder2_2'
             },detail:{
                 formId:"F:F2det" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder2_3'],
                 icons:[
@@ -47,12 +43,13 @@ const dataColumn:DataColumn={
                         ]
                     }
                 ], 
-                instruccion:'Indique cada vez que cambió el lugar de residencia (que haya durado al menos un año)'
+                instruccion:'Indique cada vez que cambió el lugar de residencia (que haya durado al menos un año)',
+                variableFin:'f2_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F3      :{head:{
-                formId:'F:F3' ,primerEdad:0 , iconFileName:'02_vivienda.png'       , soloSi:'3_1'
+                formId:'F:F3' ,primerEdad:0 , iconFileName:'02_vivienda.png'       , soloSi:'eder3_1'
             },detail:{
                 formId:"F:F3det" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder3_2','eder3_3','eder3_4','eder3_5','eder3_6','eder3_7'], 
                 icons:[
@@ -64,12 +61,13 @@ const dataColumn:DataColumn={
                         ]
                     }
                 ], 
-                instruccion:'Indique cada vez que se mudó de vivienda'
+                instruccion:'Indique cada vez que se mudó de vivienda',
+                variableFin:'f3_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F4      :{head:{
-                formId:'F:F4' ,primerEdad:0 , iconFileName:'03_educacion.png'      , soloSi:'4_1'
+                formId:'F:F4' ,primerEdad:0 , iconFileName:'03_educacion.png'      , soloSi:'eder4_1'
             },detail:{
                 formId:"F:F4det" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder4_2','eder4_3','eder4_4'],
                 icons:[
@@ -88,16 +86,17 @@ const dataColumn:DataColumn={
                         ]
                     }
                 ], 
+                variableFin:'f4_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F5      :{head:{
-                formId:'F:F5' ,primerEdad:10, iconFileName:'04_trabajo.png'        , soloSi:'5_1'
+                formId:'F:F5' ,primerEdad:10, iconFileName:'04_trabajo.png'        , soloSi:'eder5_1'
             },detail:{
-                formId:"F:F5det" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder5_3','eder5_4','eder5_5','eder5_6','eder5_7','eder5_8','eder5_9'],
+                formId:"F:F5det" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder5_2','eder5_3','eder5_4','eder5_5','eder5_6','eder5_7','eder5_8','eder5_9'],
                 icons:[
                     {
-                        variable: 'eder5_6', //// TODO /////// ATENCIÓN CORRESPONDE 5_2i cuando esté
+                        variable: 'eder5_2', 
                         respuestas:[
                             {valor:1,icon: '04_trabajo.png'},
                             {valor:2,icon: '04_cambio_trabajo.png'},
@@ -105,24 +104,26 @@ const dataColumn:DataColumn={
                         ]
                     }
                 ],
+                variableFin:'f5_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F5_10   :{head:{
-                formId:'F:F5_10' ,primerEdad:10, iconFileName:'f5_10.png'        , soloSi:'eder1_1annio' // en realidad vale para todos
+                formId:'F:F5_10' ,primerEdad:10, iconFileName:'f5_10.png'        , soloSi:'ti1' /*en realidad vale para todos*/
             },detail:{
                 formId:"F:F5_10det" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder5_10'],
                 icons:[
                     {
-                        variable: 'eder5_10', //// TODO /////// ATENCIÓN CORRESPONDE 5_2i cuando esté
+                        variable: 'eder5_10', 
                         respuestas:respuestasCuidado // que tenga una respuesta de más no molesta, simplemente no se muestra
                     }
                 ],
+                variableFin:'f5_10_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F6_2A   :{head:{
-                formId:'F:F6_2A' ,primerEdad:10, iconFileName:'05_discapacitado.png', soloSi:'6_1'
+                formId:'F:F6_2A' ,primerEdad:10, iconFileName:'05_discapacitado.png', soloSi:'eder6_2a_dis'
             },detail:{
                 formId:"F:F6_2Adet" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder6_2a'],
                 icons:[
@@ -131,11 +132,12 @@ const dataColumn:DataColumn={
                         respuestas:respuestasCuidado
                     }
                 ],
+                variableFin:'f6_2a_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F6_2B   :{head:{
-                formId:'F:F6_2B' ,primerEdad:10, iconFileName:'iconosEDER_v3-63.png', soloSi:'6_1'
+                formId:'F:F6_2B' ,primerEdad:10, iconFileName:'iconosEDER_v3-63.png', soloSi:'eder6_2b_dis'
             },detail:{
                 formId:"F:F6_2Bdet" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder6_2b'],
                 icons:[
@@ -144,11 +146,12 @@ const dataColumn:DataColumn={
                         respuestas:respuestasCuidado
                     }
                 ],
+                variableFin:'f6_2b_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F6_2C   :{head:{
-                formId:'F:F6_2C' ,primerEdad:10, iconFileName:'iconosEDER_v3-65.png', soloSi:'6_1'
+                formId:'F:F6_2C' ,primerEdad:10, iconFileName:'iconosEDER_v3-65.png', soloSi:'eder6_2c_dis'
             },detail:{
                 formId:"F:F6_2Cdet" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder6_2c'],
                 icons:[
@@ -157,11 +160,12 @@ const dataColumn:DataColumn={
                         respuestas:respuestasCuidado
                     }
                 ],
+                variableFin:'f6_2c_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F6_2D   :{head:{
-                formId:'F:F6_2D' ,primerEdad:10, iconFileName:'iconosEDER_v3-64.png', soloSi:'6_1'
+                formId:'F:F6_2D' ,primerEdad:10, iconFileName:'iconosEDER_v3-64.png', soloSi:'eder6_2d_dis'
             },detail:{
                 formId:"F:F6_2Ddet" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder6_2d'],
                 icons:[
@@ -170,11 +174,12 @@ const dataColumn:DataColumn={
                         respuestas:respuestasCuidado
                     }
                 ],
+                variableFin:'f6_2d_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F6_2E   :{head:{
-                formId:'F:F6_2E' ,primerEdad:10, iconFileName:'f2_6e.png', soloSi:'6_1'
+                formId:'F:F6_2E' ,primerEdad:10, iconFileName:'f2_6e.png', soloSi:'eder6_2e_dis'
             },detail:{
                 formId:"F:F6_2Edet" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder6_2e'],
                 icons:[
@@ -183,11 +188,12 @@ const dataColumn:DataColumn={
                         respuestas:respuestasCuidado
                     }
                 ],
+                variableFin:'f6_2e_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F6_3    :{head:{
-                formId:'F:F6_3' ,primerEdad:10, iconFileName:'05_tareas_domesticas.png', soloSi:'6_1'
+                formId:'F:F6_3' ,primerEdad:10, iconFileName:'05_tareas_domesticas.png', soloSi:'eder6_3_dis',variableFin:'f6_3_fin'
             },detail:{
                 formId:"F:F6_3det" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder6_3'],
                 icons:[
@@ -196,11 +202,12 @@ const dataColumn:DataColumn={
                         respuestas:respuestasCuidado // que tenga una respuesta de más no molesta, simplemente no se muestra
                     }
                 ],
+                variableFin:'f6_3_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },   
     F7_3    :{head:{
-                formId:'F:F7_3' ,primerEdad:0 , iconFileName:'06_padre.png'
+                formId:'F:F7_3' ,primerEdad:0 , iconFileName:'06_padre.png', soloSi:'eder7_3_dis'
             },detail:{
                 formId:"F:F7_3det" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder7_3'],
                 icons:[
@@ -212,11 +219,12 @@ const dataColumn:DataColumn={
                         ]
                     }
                 ],
+                variableFin:'f7_3_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F7_4    :{head:{
-                formId:'F:F7_4' ,primerEdad:0 , iconFileName:'06_madre.png'
+                formId:'F:F7_4' ,primerEdad:0 , iconFileName:'06_madre.png', soloSi:'eder7_4_dis'
             },detail:{
                 formId:"F:F7_4det" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder7_4'],
                 icons:[
@@ -228,11 +236,12 @@ const dataColumn:DataColumn={
                         ]
                     }
                 ],
+                variableFin:'f7_4_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F7_5    :{head:{
-                formId:'F:F7_5' ,primerEdad:0 , iconFileName:'f7_5.png'
+                formId:'F:F7_5' ,primerEdad:0 , iconFileName:'f7_5.png', soloSi:'eder7_5_dis'
             },detail:{
                 formId:"F:F7_5det" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder7_5'],
                 icons:[
@@ -244,11 +253,12 @@ const dataColumn:DataColumn={
                         ]
                     }
                 ],
+                variableFin:'f7_5_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F7_6    :{head:{
-                formId:'F:F7_6' ,primerEdad:0 , iconFileName:'f7_6.png'
+                formId:'F:F7_6' ,primerEdad:0 , iconFileName:'f7_6.png', soloSi:'eder7_6_dis'
             },detail:{
                 formId:"F:F7_6det" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder7_6'],
                 icons:[
@@ -260,11 +270,12 @@ const dataColumn:DataColumn={
                         ]
                     }
                 ],
+                variableFin:'f7_6_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F7_7    :{head:{
-                formId:'F:F7_7' ,primerEdad:0 , iconFileName:'f7_7.png'
+                formId:'F:F7_7' ,primerEdad:0 , iconFileName:'f7_7.png', soloSi:'eder7_7_dis'
             },detail:{
                 formId:"F:F7_7det" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder7_7'],
                 icons:[
@@ -276,19 +287,21 @@ const dataColumn:DataColumn={
                         ]
                     }
                 ],
+                variableFin:'f7_7_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F8      :{head:{
-                formId:'F:F8' ,primerEdad:0 , iconFileName:'07_conyuge.png'
+                formId:'F:F8' ,primerEdad:0 , iconFileName:'07_conyuge.png', soloSi:'ti1'
             },detail:{
                 formId:"F:F8det" ,annio:'annio_c' , edad:'edad_c', variablesRespuestas:[],
                 icons:[],
+                variableFin:'f8_fin'
             },repite: row=>row.conyuges.length || 1 ,
             unidad_analisis:'annios_conyuges',
             },
     F9_1    :{head:{
-                formId:'F:F9_1' ,primerEdad:0 , iconFileName:'08_suegros.png'
+                formId:'F:F9_1' ,primerEdad:0 , iconFileName:'08_suegros.png', soloSi:'eder9_1_dis'
             },detail:{
                 formId:"F:F9_1det" ,annio:'annio' , edad:'edad', variablesRespuestas:[],
                 icons:[
@@ -300,11 +313,12 @@ const dataColumn:DataColumn={
                         ]
                     }
                 ],
+                variableFin:'f9_1_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F9_2    :{head:{
-                formId:'F:F9_2' ,primerEdad:0 , iconFileName:'08_hijos.png'
+                formId:'F:F9_2' ,primerEdad:0 , iconFileName:'08_hijos.png', soloSi:'eder9_2_dis'
             },detail:{
                 formId:"F:F9_2det" ,annio:'annio' , edad:'edad', variablesRespuestas:[],
                 icons:[
@@ -316,11 +330,12 @@ const dataColumn:DataColumn={
                         ]
                     }
                 ],
+                variableFin:'f9_2_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F9_3    :{head:{
-                formId:'F:F9_3' ,primerEdad:0 , iconFileName:'08_otros.png'
+                formId:'F:F9_3' ,primerEdad:0 , iconFileName:'08_otros.png', soloSi:'eder9_3_dis'
             },detail:{
                 formId:"F:F9_3det" ,annio:'annio' , edad:'edad', variablesRespuestas:[],
                 icons:[
@@ -332,11 +347,12 @@ const dataColumn:DataColumn={
                         ]
                     }
                 ],
+                variableFin:'f9_3_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
     F10     :{head:{
-                formId:'F:F10',primerEdad:0 , iconFileName:'09_hijos.png'
+                formId:'F:F10',primerEdad:0 , iconFileName:'09_hijos.png', soloSi:'ti1'
             },detail:{
                 formId:"F:F10det",annio:'annio_h' , edad:'edad_h', variablesRespuestas:[],
                 icons:[
@@ -348,14 +364,16 @@ const dataColumn:DataColumn={
                         ]
                     }
                 ],
+                variableFin:'f10_fin'
             },repite: row=>row.hijos.length || 1,
             unidad_analisis:'annios_hijos',
             },
     F11     :{head:{
-                formId:'F:F11',primerEdad:0 , iconFileName:'10_anticonceptivos.png'
+                formId:'F:F11',primerEdad:0 , iconFileName:'10_anticonceptivos.png', soloSi:'ti1'
             },detail:{
                 formId:"F:F11det",annio:'annio' , edad:'edad', variablesRespuestas:[],
                 icons:[],
+                variableFin:'f11_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
@@ -369,7 +387,7 @@ const dataColumn:DataColumn={
             },
 };
 
-const IMAGE_SIZE = "60";
+const IMAGE_SIZE = "50";
 function getDetailForFormId(formId:string):Detail{
     var detail = likeAr(dataColumn).map(columnDef=>
         columnDef.detail
@@ -377,6 +395,13 @@ function getDetailForFormId(formId:string):Detail{
         detail.formId == formId
     );
     if(!detail){
+        if(dataColumn[formId]){
+            return dataColumn[formId].detail;
+        }
+        formId=formId.replace(/^F:/,'');
+        if(dataColumn[formId]){
+            return dataColumn[formId].detail;
+        }
         throw new Error('error al buscar detalle del formulario');
     }
     return detail;
@@ -387,12 +412,12 @@ function getElementIndex(formManager:formStructure.FormManager,analysisUnit:stri
     });
     return index
 }
-function getElementIndexAfter(formManager:formStructure.FormManager,analysisUnit:string,annio:number,edad:number, varnameAnnio:string, varnameEdad:string):number{
-    var index:number = formManager.formData[analysisUnit].findIndex(function(annioPersona:any){
-        return annioPersona[varnameAnnio] > annio || annioPersona[varnameEdad] > edad
-    });
-    return index
-}
+//function getElementIndexAfter(formManager:formStructure.FormManager,analysisUnit:string,annio:number,edad:number, varnameAnnio:string, varnameEdad:string):number{
+//    var index:number = formManager.formData[analysisUnit].findIndex(function(annioPersona:any){
+//        return annioPersona[varnameAnnio] > annio || annioPersona[varnameEdad] > edad
+//    });
+//    return index
+//}
 function getCasillerosVarnamesForAnnioAndEdad(formId:string){
     var detail = getDetailForFormId(formId);
     var varnameAnnio=detail.annio;
@@ -407,6 +432,7 @@ function loadFormFor(formManager:formStructure.FormManager, formId:string ,analy
         if(stack){
             var formManagerForSon = getFormManagerForStack(formManager,formId,stack);
             newFormData=formManagerForSon.formData;
+            formManagerForSon.statusCasilleros={};
         }
         var index:number = getElementIndex(stack?formManagerForSon:formManager,analysisUnit,annio,edad,varnameAnnio,varnameEdad);
         if(index<0){
@@ -509,22 +535,27 @@ function getFormManagerForStack(formManager: formStructure.FormManager, formId: 
         //formManager.addToStack({analysisUnit:stackElement.analysisUnit, callerElement:null, formData: newFormData, formId:stackElement.formId, formName:nombreFormulario,iPosition: stackElement.position,scrollY:0, varname:null})
     })
     var formManagerForSon = new formStructure.FormManager(formManager.surveyManager,formId,newFormData,formManager.stack);
+    formManagerForSon.statusCasilleros={};
     return formManagerForSon
 }
 function createImgForOpenOrCreateForm(formManager:formStructure.FormManager, formId:string ,analysisUnit:string, annio:number, edad:number, habilitado:boolean, stack?:{analysisUnit?:string, position?:number, formId:string}[],colIndex?:number):HTMLImageElement{
     try{
         if(stack){
             var formManagerForSon = getFormManagerForStack(formManager, formId, stack)
+            formManagerForSon.statusCasilleros={};
         }
         var {varnameAnnio, varnameEdad} = getCasillerosVarnamesForAnnioAndEdad(formId)
         //busco si existe elemento
         var index:number = getElementIndex(stack?formManagerForSon:formManager,analysisUnit,annio,edad,varnameAnnio,varnameEdad);
         var img = html.img({width:IMAGE_SIZE, height:IMAGE_SIZE}).create();
-        colorearColumna(formManager);
+        // colorearColumna(formManager);
         if(index>=0){
             var iconPath = getIconForAnswer(stack?formManagerForSon:formManager, formId, index, analysisUnit)
             if(iconPath){
                 img.src = iconPath;
+                if(!habilitado){
+                    img.setAttribute('casillero-inconsistente','1')
+                }
             }else{
                 if(habilitado){
                     img.removeAttribute('src'); 
@@ -532,23 +563,8 @@ function createImgForOpenOrCreateForm(formManager:formStructure.FormManager, for
                     img.src = 'img/menor_edad.png'
                 }
             }
-        }else{
-            var indexAfter:number = getElementIndexAfter(stack?formManagerForSon:formManager,analysisUnit,annio,edad,varnameAnnio,varnameEdad);
-            var formIdListo = !!sessionStorage.getItem('survey-'+formManager.surveyManager.surveyId+'form-id-'+formId+'-ready');
-            if(indexAfter>=0 || formIdListo){
-                img.src = my.path.img + '00_relleno.png';
-            }else{
-                /*if(analysisUnit!='annios_personas'){
-                    if(!TODAVIA_NO_MULTIPLE[formId][colIndex-1]){
-                        TODAVIA_NO_MULTIPLE[formId][colIndex-1]=[];
-                    }
-                    TODAVIA_NO_MULTIPLE[formId][colIndex-1].push(img);
-                }else{
-                    TODAVIA_NO[formId].push(img);
-                }*/
-            }
         }
-        if(habilitado){
+        if(habilitado || iconPath){
             img.onclick=function(){
                 loadFormFor(formManager,formId,analysisUnit,annio,edad, img, stack);
             }
@@ -567,8 +583,27 @@ function colorearColumna(formManager: formStructure.FormManager){
         document.head.appendChild(styleElement);
     }
     if(!surveyManager.columnaAIluminar){
-        surveyManager.columnaFormId='F:F2det';
-        surveyManager.columnaAIluminar=3;
+        //calcular de acuerdo a varnames
+        var variablesOrdenadas = likeAr(dataColumn).map(columnDef=>
+            columnDef.detail
+        ).array().map(detail=>
+            detail.variableFin
+        );
+        var i=0;
+        var encontrada = false
+        while(variablesOrdenadas[i] && !encontrada){
+            if(variablesOrdenadas[i] && formManager.formData[variablesOrdenadas[i]]==null){
+                var detail = likeAr(dataColumn).map(columnDef=>
+                    columnDef.detail
+                ).array().find(detail=>
+                    detail.variableFin == variablesOrdenadas[i]
+                );
+                encontrada=true;
+                surveyManager.columnaFormId=detail.formId;
+                surveyManager.columnaAIluminar=3+i;
+            }
+            i++;
+        }
         surveyManager.iluminarEncabezados=true;
     }
     var queElemento=surveyManager.iluminarEncabezados?'th':'td';
@@ -577,48 +612,52 @@ function colorearColumna(formManager: formStructure.FormManager){
     if(surveyManager.iluminarEncabezados){
         div.textContent='EDER'
     }else{
-        var detail = likeAr(dataColumn).map(columnDef=>
-            columnDef.detail
-        ).array().find(detail=>
-            detail.formId == surveyManager.columnaFormId
-        );
+        var detail = getDetailForFormId(surveyManager.columnaFormId);
         div.textContent=detail.instruccion||formManager.surveyManager.headerName;
     }
 }
 function createReadyOrEndImage(formManager: formStructure.FormManager, formId:string,index?:number):HTMLImageElement{
-    if(FIRST_TIME_LOADED){
-        sessionStorage.removeItem('survey-'+formManager.surveyManager.surveyId+'form-id-'+formId+'-ready');//REVISAR para que se borre al recargar
-    }
-    var formIdListo = sessionStorage.getItem('survey-'+formManager.surveyManager.surveyId+'form-id-'+formId+'-ready');
+    var varListo = getDetailForFormId(formId).variableFin;
+    var formIdListo = formManager.formData[varListo];
     var readyOrEndImg;
     var createImg = function createImg(){
         var img=html.img({width:IMAGE_SIZE, height:IMAGE_SIZE}).create();
         img.src=my.path.img+'00_fin.png';
         return img;
     }
+    var loadFormIfF4 = function loadFormIfF4(){
+        if(formId=='F:F4det'){
+            //levanto form
+            var infoCasillero = formManager.surveyManager.surveyMetadata.structure['F:F4b'];
+            var nombreFormulario = infoCasillero.data.casillero;
+            var agregarOtroIgual=false;
+            formStructure.FormManager.loadForm(nombreFormulario, formManager.formData,'personas', formManager.iPosition,  formManager, readyOrEndImg, null,true, agregarOtroIgual);
+        }
+    }
     if(formIdListo){
         readyOrEndImg=createImg();
+        readyOrEndImg.onclick=function(){
+            loadFormIfF4();
+        }
     }else{
         readyOrEndImg=html.img({class:'boton-listo',width:IMAGE_SIZE, height:IMAGE_SIZE,src:my.path.img+'00_listo.png'}).create();
         readyOrEndImg.onclick=function(){
-            sessionStorage.setItem('survey-'+formManager.surveyManager.surveyId+'form-id-'+formId+(index?('-'+index):'')+'-ready','1');
+            if(varListo){
+                formManager.formData[varListo]=1;
+                formManager.saveSurvey();
+            }
             var img=createImg();
             this.style.display='none';
             var parentTd=document.getElementById(formId+(index?('-'+index):'')+'-ready') as HTMLTableDataCellElement;
             parentTd.appendChild(img);
-            /*if(index){
-                TODAVIA_NO_MULTIPLE[formId][index-1].forEach(function(todaviaNoImg:HTMLImageElement){
-                    todaviaNoImg.src=my.path.img+'00_relleno.png';
-                })
-            }else{
-                TODAVIA_NO[formId].forEach(function(todaviaNoImg:HTMLImageElement){
-                    todaviaNoImg.src=my.path.img+'00_relleno.png';
-                })
-            }*/
-            formManager.surveyManager.columnaAIluminar = parentTd.cellIndex+2;
-            formManager.surveyManager.columnaFormId = formId;
-            formManager.surveyManager.iluminarEncabezados = true;
-            colorearColumna(formManager);
+            if(varListo){
+                formManager.surveyManager.columnaAIluminar++;
+                formManager.surveyManager.iluminarEncabezados=true;
+                setTimeout(function(){
+                    colorearColumna(formManager);
+                },500)
+            loadFormIfF4();
+            }
         }
     }
     return readyOrEndImg;
@@ -649,6 +688,7 @@ function asegurarRenglon(formManager:formStructure.FormManager, lista:any[], uni
     if(edad==0){
         row.eder2_3 = formManager.formData.eder2_1;
     }
+    formManager.saveSurvey();
 }
 formStructure.SurveyManager.performCustomActionForLoadedFormManager = function performCustomActionForNewFormManager(formManager:formStructure.FormManager){
     console.log("myForm:", formManager)
@@ -659,7 +699,7 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
         if(!formData.eder1_1annio || !formManager.formData.eder1_1mes){
             bloqueTablaDiv.appendChild(html.h1("falta el año y/o el mes").create());
         }else{
-            var annioInicial=formData.eder1_1annio-1;
+            var annioInicial=formData.eder1_1annio-0;
             var annioActual=bestGlobals.datetime.now().parts.year;
             var hastaEdad=annioActual-annioInicial+1;
             bestGlobals.serie(0,hastaEdad).forEach(edad=>{
@@ -679,15 +719,30 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
                 });
             })
             // DESPLIEGUE
+            var columna = 2;
+            formManager.surveyManager.columnaAIluminar = 0;
             var tablaResumen = html.table({id:'serie-tiempo'},[
                 html.tr({},[
                     html.th('año'),
                     html.th('edad'),
                 ].concat(
                     arrayFlat(likeAr(dataColumn).map(columnDef=>
-                        bestGlobals.serie(1,columnDef.repite(formData)).map(numero=>
-                            html.th([createImgForLoadHeaderForm(formManager,columnDef.head.formId,columnDef.head.iconFileName)])
-                        )
+                        bestGlobals.serie(1,columnDef.repite(formData)).map(numero=>{
+                            columna++;
+                            var formId=columnDef.head.formId;
+                            if(!formData[columnDef.detail.variableFin] && !formManager.surveyManager.columnaAIluminar){
+                                formManager.surveyManager.columnaAIluminar = columna;
+                                formManager.surveyManager.columnaFormId = formId;
+                                if(formData[columnDef.head.soloSi]==1){
+                                    formManager.surveyManager.iluminarEncabezados = false;
+                                }else if(formData[columnDef.head.soloSi]){
+                                    formManager.surveyManager.columnaAIluminar = 0;
+                                }else{
+                                    formManager.surveyManager.iluminarEncabezados = true;
+                                }
+                            }
+                            return html.th([createImgForLoadHeaderForm(formManager,formId,columnDef.head.iconFileName)])
+                        })
                     ).array())
                 ))
             ]).create();
@@ -702,6 +757,9 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
                             bestGlobals.serie(1,columnDef.repite(formData)).map(n=>{
                                 var unidadAnalisis=columnDef.unidad_analisis;
                                 var habilitado = edad>=columnDef.head.primerEdad;
+                                if(formData[columnDef.head.soloSi] && formData[columnDef.head.soloSi]!=1){
+                                    habilitado=0;
+                                }
                                 if(unidadAnalisis=='annios_personas'){
                                     return html.td([createImgForOpenOrCreateForm(formManager,columnDef.detail.formId,columnDef.unidad_analisis,annio,edad,habilitado)])
                                 }else{
@@ -720,23 +778,6 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
                     )).create()
                 );
                 bloqueTablaDiv.appendChild(tablaResumen);
-                        /*
-                        html.td({id:F_Viv_P.formId+'-ready'},[createReadyOrEndImage(formManager,F_Viv_P.formId)]),
-                        html.td({id:F_Edu.formId+'-ready'},[createReadyOrEndImage(formManager,F_Edu.formId)]),
-                        html.td({id:F_Mer_T.formId+'-ready'},[createReadyOrEndImage(formManager,F_Mer_T.formId)]),
-                        html.td({id:F_Tra_NR.formId+'-ready'},[createReadyOrEndImage(formManager,F_Tra_NR.formId)]),
-                        html.td({id:F_Fam_O.formId+'-ready'},[createReadyOrEndImage(formManager,F_Fam_O.formId)]),
-                    ].concat(bestGlobals.serie(1,cantCon).map(n=>
-                        html.td({id:F_T_Cony.formId+'-'+n+'-ready'},[createReadyOrEndImage(formManager,F_T_Cony.formId,n)])
-                    )).concat([
-                        html.td({id:F_Fam_P.formId+'-ready'},[createReadyOrEndImage(formManager,F_Fam_P.formId)])
-                    ]).concat(bestGlobals.serie(1,cantHijos).map(n=>
-                        html.td({id:F_H_Hijos.formId+'-'+n+'-ready'},[createReadyOrEndImage(formManager,F_H_Hijos.formId,n)])
-                    )).concat([
-                        html.td({id:F_Antic.formId+'-ready'},[createReadyOrEndImage(formManager,F_Antic.formId)]),
-                        html.td({id:F_Disc.formId+'-ready'},[createReadyOrEndImage(formManager,F_Disc.formId)])
-                    ])).create()
-                );*/
             });
             //row final
             tablaResumen.appendChild(
@@ -750,9 +791,9 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
                             if(unidadAnalisis=='annios_personas'){
                                 return html.td({id:columnDef.detail.formId+'-ready'},[createReadyOrEndImage(formManager,columnDef.detail.formId)]);
                             }else{
-                                if(unidadAnalisis=='annios_conyuges' && formData.conyuges.length){
+                                if(unidadAnalisis=='annios_conyuges'){
                                     return html.td({id:dataColumn.F8.detail.formId+'-'+n+'-ready'},[createReadyOrEndImage(formManager,dataColumn.F8.detail.formId,n)])
-                                }else if(unidadAnalisis=='annios_hijos' && formData.hijos.length){
+                                }else if(unidadAnalisis=='annios_hijos'){
                                     return html.td({id:dataColumn.F10.detail.formId+'-'+n+'-ready'},[createReadyOrEndImage(formManager,dataColumn.F10.detail.formId,n)])
                                 }else{
                                     return html.td();
@@ -762,8 +803,10 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
                     ).array())
                 )).create()
             );
-            FIRST_TIME_LOADED=false;
         }
+        setTimeout(function(){
+            colorearColumna(formManager);
+        },500)
     }
     ocultarBotonera(formManager)
 }
