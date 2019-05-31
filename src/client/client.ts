@@ -509,6 +509,7 @@ const dataColumn:DataColumn={
 };
 
 const IMAGE_SIZE = "50";
+
 function getDetailForFormId(formId:string):Detail|undefined{
     if(formId){
         var detail = likeAr(dataColumn).map(columnDef=>
@@ -810,8 +811,28 @@ function asegurarRenglon(formManager:formStructure.FormManager, lista:any[], uni
     }
     formManager.saveSurvey();
 }
+function autocompleteVarIfExists(formManager:formStructure.FormManager, precedent:string|null, varname:string,value:any){
+    var control = formManager.controls[varname];
+    var precedentControl=null;
+    if(control){
+        if(precedent){
+            precedentControl = formManager.controls[precedent];
+            precedentControl.addEventListener('update', function(){
+                if(precedentControl.getTypedValue() && !control.getTypedValue()){
+                    control.setTypedValue(value)
+                }
+            });
+        }else{
+            if(!control.getTypedValue()){
+                control.setTypedValue(value)
+            }
+        }
+    }
+}
 formStructure.SurveyManager.performCustomActionForLoadedFormManager = function performCustomActionForNewFormManager(formManager:formStructure.FormManager){
     console.log("myForm:", formManager)
+    autocompleteVarIfExists(formManager,'entrea','f_realiz_o',bestGlobals.date.today());
+    autocompleteVarIfExists(formManager,null,'visita_fecha',bestGlobals.date.today());
     formManager.statusCasilleros={};
     if(formManager.formId=='F:RETRO'){
         var formData=formManager.formData;
