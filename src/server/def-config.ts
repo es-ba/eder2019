@@ -78,4 +78,6 @@ client-setup:
   lang: es
   menu: true
   operativo: eder2019
+  initial-scale: 1.0
+  user-scalable: no
 `
