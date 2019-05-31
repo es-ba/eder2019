@@ -97,7 +97,7 @@ const dataColumn:DataColumn={
             unidad_analisis:'annios_personas',
             },
     F5      :{head:{
-                formId:'F:F5' ,primerEdad:10, iconFileName:'04_trabajo.png'        , soloSi:'eder5_1'
+                formId:'F:F5' ,primerEdad:0, iconFileName:'04_trabajo.png'        , soloSi:'eder5_1'
             },detail:{
                 formId:"F:F5det" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder5_2','eder5_3','eder5_4','eder5_5','eder5_6','eder5_7','eder5_8','eder5_9'],
                 icons:[
@@ -115,7 +115,7 @@ const dataColumn:DataColumn={
             unidad_analisis:'annios_personas',
             },
     F5_10   :{head:{
-                formId:'F:F5_10' ,primerEdad:10, iconFileName:'f5_10.png'        , soloSi:'ti1' /*en realidad vale para todos*/
+                formId:'F:F5_10' ,primerEdad:0, iconFileName:'f5_10.png'        , soloSi:'ti1' /*en realidad vale para todos*/
             },detail:{
                 formId:"F:F5_10det" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder5_10'],
                 icons:[
@@ -129,7 +129,7 @@ const dataColumn:DataColumn={
             unidad_analisis:'annios_personas',
             },
     F6_2A   :{head:{
-                formId:'F:F6_2A' ,primerEdad:10, iconFileName:'05_discapacitado.png', soloSi:'eder6_2a_dis'
+                formId:'F:F6_2A' ,primerEdad:0, iconFileName:'05_discapacitado.png', soloSi:'eder6_2a_dis'
             },detail:{
                 formId:"F:F6_2Adet" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder6_2a'],
                 icons:[
@@ -143,7 +143,7 @@ const dataColumn:DataColumn={
             unidad_analisis:'annios_personas',
             },
     F6_2B   :{head:{
-                formId:'F:F6_2B' ,primerEdad:10, iconFileName:'iconosEDER_v3-63.png', soloSi:'eder6_2b_dis'
+                formId:'F:F6_2B' ,primerEdad:0, iconFileName:'iconosEDER_v3-63.png', soloSi:'eder6_2b_dis'
             },detail:{
                 formId:"F:F6_2Bdet" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder6_2b'],
                 icons:[
@@ -157,7 +157,7 @@ const dataColumn:DataColumn={
             unidad_analisis:'annios_personas',
             },
     F6_2C   :{head:{
-                formId:'F:F6_2C' ,primerEdad:10, iconFileName:'iconosEDER_v3-65.png', soloSi:'eder6_2c_dis'
+                formId:'F:F6_2C' ,primerEdad:0, iconFileName:'iconosEDER_v3-65.png', soloSi:'eder6_2c_dis'
             },detail:{
                 formId:"F:F6_2Cdet" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder6_2c'],
                 icons:[
@@ -171,7 +171,7 @@ const dataColumn:DataColumn={
             unidad_analisis:'annios_personas',
             },
     F6_2D   :{head:{
-                formId:'F:F6_2D' ,primerEdad:10, iconFileName:'iconosEDER_v3-64.png', soloSi:'eder6_2d_dis'
+                formId:'F:F6_2D' ,primerEdad:0, iconFileName:'iconosEDER_v3-64.png', soloSi:'eder6_2d_dis'
             },detail:{
                 formId:"F:F6_2Ddet" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder6_2d'],
                 icons:[
@@ -185,7 +185,7 @@ const dataColumn:DataColumn={
             unidad_analisis:'annios_personas',
             },
     F6_2E   :{head:{
-                formId:'F:F6_2E' ,primerEdad:10, iconFileName:'f2_6e.png', soloSi:'eder6_2e_dis'
+                formId:'F:F6_2E' ,primerEdad:0, iconFileName:'f2_6e.png', soloSi:'eder6_2e_dis'
             },detail:{
                 formId:"F:F6_2Edet" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder6_2e'],
                 icons:[
@@ -199,7 +199,7 @@ const dataColumn:DataColumn={
             unidad_analisis:'annios_personas',
             },
     F6_3    :{head:{
-                formId:'F:F6_3' ,primerEdad:10, iconFileName:'05_tareas_domesticas.png', soloSi:'eder6_3_dis',
+                formId:'F:F6_3' ,primerEdad:0, iconFileName:'05_tareas_domesticas.png', soloSi:'eder6_3_dis',
             },detail:{
                 formId:"F:F6_3det" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder6_3'],
                 icons:[
@@ -298,7 +298,7 @@ const dataColumn:DataColumn={
             unidad_analisis:'annios_personas',
             },
     F8      :{head:{
-                formId:'F:F8' ,primerEdad:0 , iconFileName:'07_conyuge.png', soloSi:'ti1'
+                formId:'F:F8' ,primerEdad:10 , iconFileName:'07_conyuge.png', soloSi:'ti1'
             },detail:{
                 formId:"F:F8det" ,annio:'annio_c' , edad:'edad_c', variablesRespuestas:[],
                 icons:[],
@@ -307,7 +307,7 @@ const dataColumn:DataColumn={
             unidad_analisis:'annios_conyuges',
             },
     F9_1    :{head:{
-                formId:'F:F9_1' ,primerEdad:0 , iconFileName:'08_suegros.png', soloSi:'eder9_1_dis'
+                formId:'F:F9_1' ,primerEdad:10 , iconFileName:'08_suegros.png', soloSi:'eder9_1_dis'
             },detail:{
                 formId:"F:F9_1det" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder9_1'],
                 icons:[
@@ -324,7 +324,7 @@ const dataColumn:DataColumn={
             unidad_analisis:'annios_personas',
             },
     F9_2    :{head:{
-                formId:'F:F9_2' ,primerEdad:0 , iconFileName:'08_hijos.png', soloSi:'eder9_2_dis'
+                formId:'F:F9_2' ,primerEdad:10 , iconFileName:'08_hijos.png', soloSi:'eder9_2_dis'
             },detail:{
                 formId:"F:F9_2det" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder9_2'],
                 icons:[
@@ -341,7 +341,7 @@ const dataColumn:DataColumn={
             unidad_analisis:'annios_personas',
             },
     F9_3    :{head:{
-                formId:'F:F9_3' ,primerEdad:0 , iconFileName:'08_otros.png', soloSi:'eder9_3_dis'
+                formId:'F:F9_3' ,primerEdad:10 , iconFileName:'08_otros.png', soloSi:'eder9_3_dis'
             },detail:{
                 formId:"F:F9_3det" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder9_3'],
                 icons:[
@@ -358,7 +358,7 @@ const dataColumn:DataColumn={
             unidad_analisis:'annios_personas',
             },
     F10     :{head:{
-                formId:'F:F10',primerEdad:0 , iconFileName:'09_hijos.png', soloSi:'ti1'
+                formId:'F:F10',primerEdad:10 , iconFileName:'09_hijos.png', soloSi:'ti1'
             },detail:{
                 formId:"F:F10det",annio:'annio_h' , edad:'edad_h', variablesRespuestas:[],
                 icons:[
@@ -375,7 +375,7 @@ const dataColumn:DataColumn={
             unidad_analisis:'annios_hijos',
             },
     F11     :{head:{
-                formId:'F:F11',primerEdad:0 , iconFileName:'10_anticonceptivos.png', soloSi:'ti1'
+                formId:'F:F11',primerEdad:10 , iconFileName:'10_anticonceptivos.png', soloSi:'ti1'
             },detail:{
                 formId:"F:F11det",annio:'annio' , edad:'edad', variablesRespuestas:['eder11_3'],
                 icons:[
