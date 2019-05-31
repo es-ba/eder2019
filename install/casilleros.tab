@@ -243,7 +243,7 @@ eder2019|14_1/3|14_1|O|3|30|En otra provincia||||especifique provincia||||||||||
 eder2019|esp_14_1_3|14_1/3|P|esp_14_1_3|10||texto|pagina||||||true||-|||esp_14_1_3||||
 eder2019|14_1/4|14_1|O|4|40|En otro país||||especifique país|||||||||||||
 eder2019|esp_14_1_4|14_1/4|P|esp_14_1_4|10||texto|pagina||||||true||-|||esp_14_1_4||||
-eder2019|14_1/88|14_1|O|88|50|No sabe|||||||||||||||||
+eder2019|14_1/88|14_1|O|88|50|No sabe|||||16||||||||||||
 eder2019|14_2|B14|P|14_2|20|¿En qué año nació ?|numero|4||||||true|||||eder14_2||||
 eder2019|14_3|B14|P|14_3|30|¿Cuál fue el máximo nivel educativo que alcanzó?|opciones|||||||true|||||eder14_3||||
 eder2019|14_3/0|14_3|O|0|10|Ninguno|||||14_6||||||||||||
@@ -253,30 +253,33 @@ eder2019|14_3/3|14_3|O|3|40|Secundaria|||||||||||||||||
 eder2019|14_3/4|14_3|O|4|50|Terciario no universitario|||||||||||||||||
 eder2019|14_3/5|14_3|O|5|60|Universitario|||||||||||||||||
 eder2019|14_3/6|14_3|O|6|70|Postgrado|||||||||||||||||
-eder2019|14_3/7|14_3|O|7|80|Educación Especial|||||||||||||||||
+eder2019|14_3/7|14_3|O|7|80|Educación Especial|||||14_6||||||||||||
 eder2019|14_4|B14|P|14_4|40|¿Completó ese nivel?|si_no|||||||true|||||eder14_4||||
 eder2019|14_4/1|14_4|O|1|10|Sí|||||14_6||||||||||||
 eder2019|14_4/2|14_4|O|2|20|No|||||||||||||||||
 eder2019|14_5|B14|P|14_5|50|¿Cuál fue el último grado o año aprobado en ese nivel?|numero|1||||||true|||||eder14_5||||
-eder2019|14_6|B14|P|14_6|60|¿Cuáles eran las tareas, que desempeñaba su madre  tutora o responsable en su trabajo, y que herramientas utilizaba, cuando Ud. tenía 14 años de edad?|texto|pagina||ESPERE la respuesta y ANOTE con detalle las tareas que desempeñaba. Si la madre no trabajaba cuando el entrevistado tenía 14 años, pregunte por el trabajo inmediato anterior. Si no recuerda cuál era el trabajo inmediato anterior, pregunte por cualquier trabajo que el entrevistado/a recuerde. Si no trabajó para el mercado regístrelo y pase a la pregunta 14.10)||||true|||||eder14_6||||
-eder2019|14_7|B14|P|14_7|70|¿Cuál era el nombre de la ocupación de su madre en ese trabajo?|texto|medio||||||true|||||eder14_7||||
-eder2019|14_8|B14|P|14_8|80|En esa ocupación, ¿su madre era …|opciones|||||||true|||||eder14_8||||
-eder2019|14_8/1|14_8|O|1|10|patrón/a o empleador/a?|||||||||||||||||
-eder2019|14_8/2|14_8|O|2|20|trabajador/a por su cuenta?|||||||||||||||||
-eder2019|14_8/3|14_8|O|3|30|empleado/a doméstico/a?|||||||||||||||||
-eder2019|14_8/4|14_8|O|4|40|obrero/a o empleado/a?|||||||||||||||||
-eder2019|14_8/5|14_8|O|5|50|trabajador/a sin pago?|||||||||||||||||
-eder2019|14_8/6|14_8|O|6|60|otro|||||||||||||||||
-eder2019|14_9|B14|P|14_9|90|¿A qué se dedicaba o producía el negocio, empresa o institución en la que trabajaba su madre?|texto|pagina||||||true|||||eder14_9||||
-eder2019|14_10|B14|P|14_10|100|¿Me podría decir cuántos hijos e hijas nacidos vivos tuvo su madre?|numero|2||||||true|||||eder14_10||||
-eder2019|14_11|B14|P|14_11|110|¿Cuántos de estos hijos e hijas nacidos vivos, nacieron antes que Ud.?|numero|2||||||true|||||eder14_11||||
-eder2019|14_12|B14|P|14_12|120|Cuando Ud. Tenía 14 años de edad, ¿el principal sostén económico del hogar era …|opciones|||||||true|||||eder14_12||||
-eder2019|14_12/1|14_12|O|1|10|solo su padre?|||||||||||||||||
-eder2019|14_12/2|14_12|O|2|20|solo su madre?|||||||||||||||||
-eder2019|14_12/3|14_12|O|3|30|su madre y su padre?|||||||||||||||||
-eder2019|14_12/4|14_12|O|4|40|uno de sus padres con ayuda de otra persona (miembro o no del hogar)?|||||||||||||||||
-eder2019|14_12/5|14_12|O|5|50|sus dos padres con ayuda de otra persona (miembro o no del hogar)?|||||||||||||||||
-eder2019|Observaciones|B14|P|Observaciones|130|Observaciones|texto|medio||||||true|||||observaciones||||
+eder2019|14_6|B14|P|14_6|60|Cuando usted tenía 14 años de edad, ¿su madre trabajaba?|si_no|||||||true|||||eder14_6||||
+eder2019|14_6/1|14_6|O|1|10|Si|||||||||||||||||
+eder2019|14_6/2|14_6|O|2|20|No|||||15_1||||||||||||
+eder2019|14_7|B14|P|14_7|70|¿Cuáles eran las tareas, que desempeñaba su madre  tutora o responsable en su trabajo, y que herramientas utilizaba, cuando Ud. tenía 14 años de edad?|texto|pagina||ESPERE la respuesta y ANOTE con detalle las tareas que desempeñaba. Si la madre no trabajaba cuando el entrevistado tenía 14 años, pregunte por el trabajo inmediato anterior. Si no recuerda cuál era el trabajo inmediato anterior, pregunte por cualquier trabajo que el entrevistado/a recuerde. Si no trabajó para el mercado regístrelo y pase a la pregunta 14.10)||||true|||||eder14_7||||
+eder2019|14_8|B14|P|14_8|80|¿Cuál era el nombre de la ocupación de su madre, tutora o responsable  en ese trabajo?|texto|medio||||||true|||||eder14_8||||
+eder2019|14_9|B14|P|14_9|90|En esa ocupación, ¿su madre era  tutora o responsable era ...|opciones|||||||true|||||eder14_9||||
+eder2019|14_9/1|14_9|O|1|10|patrón/a o empleador/a?|||||||||||||||||
+eder2019|14_9/2|14_9|O|2|20|trabajador/a por su cuenta?|||||||||||||||||
+eder2019|14_9/3|14_9|O|3|30|empleado/a doméstico/a?|||||||||||||||||
+eder2019|14_9/4|14_9|O|4|40|obrero/a o empleado/a?|||||||||||||||||
+eder2019|14_9/5|14_9|O|5|50|trabajador/a sin pago?|||||||||||||||||
+eder2019|14_9/6|14_9|O|6|60|otro|||||||||||||||||
+eder2019|14_10|B14|P|14_10|100|¿A qué se dedicaba o producía el negocio, empresa o institución en la que trabajaba su madre?|texto|pagina||||||true|||||eder14_10||||
+eder2019|15_1|B14|P|15_1|110|¿Me podría decir cuántos hijos e hijas nacidos vivos tuvo su madre?|numero|2||||||true|||||eder15_1||||
+eder2019|15_2|B14|P|15_2|120|¿Cuántos de estos hijos e hijas nacidos vivos, nacieron antes que Ud.?|numero|2||||||true|||||eder15_2||||
+eder2019|16|B14|P|16|130|Cuando Ud. Tenía 14 años de edad, ¿el principal sostén económico del hogar era …|opciones|||||||true|||||eder16||||
+eder2019|16/1|16|O|1|10|solo su padre?|||||||||||||||||
+eder2019|16/2|16|O|2|20|solo su madre?|||||||||||||||||
+eder2019|16/3|16|O|3|30|su madre y su padre?|||||||||||||||||
+eder2019|16/4|16|O|4|40|uno de sus padres con ayuda de otra persona (miembro o no del hogar)?|||||||||||||||||
+eder2019|16/5|16|O|5|50|sus dos padres con ayuda de otra persona (miembro o no del hogar)?|||||||||||||||||
+eder2019|Observaciones|B14|P|Observaciones|140|Observaciones|texto|medio||||||true|||||observaciones||||
 eder2019|FIN-ENTREVISTA|F:T1-A|B|FIN-ENTREVISTA|2700|Datos fin entrevista||||||||true|||||||||
 eder2019|TI5|FIN-ENTREVISTA|P|TI5|50|Hora de finalización de la entrevista|hora|||||||true|||||ti5||||
 eder2019|F:RETRO||F|RETRO|150|Retrospectiva||||||personas|||||||||||
@@ -643,9 +646,9 @@ eder2019|B11|F:F11|B|B11|1410|11 ANTICONCEPCIÓN||||||||true||-|||||||
 eder2019|11_1|B11|P|11_1|10|Usted, ¿ha tenido relaciones sexuales alguna vez?|si_no|||||||true|||||eder11_1||||
 eder2019|11_1/1|11_1|O|1|20|Sí|||||||||||||||||
 eder2019|11_1/2|11_1|O|2|30|No|||||||||||||||||
+eder2019|11_2|B11|P|11_2|20|¿A qué edad tuvo su primera relación sexual?|numero|2||||||true|||||eder11_2||||
 eder2019|F:F11det||F|F11det|1420|Anticoncepción||||||annios_personas|||||||||||
 eder2019|Grilla_11P|F:F11det|B|Grilla_11P|1430|Grilla Preguntas||||||||true||-|||||||
-eder2019|11_2|Grilla_11P|P|11_2|10|¡A qué edad tuvo su primera relación sexual?|numero|2||||||true|||||eder11_2||||
 eder2019|11_3|Grilla_11P|P|11_3|20|Indique los períodos de al menos un año en que usted o su pareja hicieron algo para no tener hijos o retrasar un embarazo, utilizando...|opciones|||||||true|||||eder11_3||||
 eder2019|11_3/1|11_3|O|1|10|Pastilla anticonceptiva|||||||||||||||||
 eder2019|11_3/2|11_3|O|2|20|DIU, espiral, T de cobre|||||||||||||||||
