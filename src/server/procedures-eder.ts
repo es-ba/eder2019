@@ -236,7 +236,18 @@ export const ProceduresEder : ProcedureDef[] = [
                     where operativo=$1 and carga_persona=$2 and carga_fecha=$3`,
                 [parameters.operativo, parameters.persona, parameters.fecha]
             ).fetchAll();
-            return {encuestas:resultEncuestas.rows};
+            var result_titCol=await context.client.query(`
+                select array_agg(rango_edad||' ' order by rango_edad) as "cohorte"
+                    from cohortes `, []
+            ).fetchUniqueValue();
+            var resultCuotas=await context.client.query(`
+                select 'zona '||zona as "z", sexo as "sx", array_agg(autorizado order by zona, sexo desc,rango_edad ) as "sxrg_autorizado"
+                    from cuotas join cohortes using (cohorte)
+                    where zona='C'
+                   group by zona, sexo
+                   order by zona, sexo desc`, []
+            ).fetchAll();
+            return {encuestas:resultEncuestas.rows, cuotas:{titCol:result_titCol.value,celdas:resultCuotas.rows}};
         }
     }
 ];

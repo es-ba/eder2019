@@ -1288,8 +1288,23 @@ myOwn.wScreens.hdr=function(addrParams){
     if(!hdrContent){
         layout.textContent='No hay hoja de ruta';
     }else{
-        var hdr:{encuestas:{[key:string]:string}[]} = JSON.parse(hdrContent);
+        var hdr:{encuestas:{[key:string]:string}[], cuotas:{titCol:string[], celdas:{z:string,sx:string,sxrg_autorizado:string[] }[]}} = JSON.parse(hdrContent);
         if(hdr.encuestas.length){
+            var tablaCuotas= html.table({class:'hdr-tabCuota'},
+                [html.tr([html.th(hdr.cuotas.celdas[0].z)].concat(
+                    hdr.cuotas.titCol.map(function(tc){
+                        return html.th(tc);
+                    }) )
+                )].concat(
+                    hdr.cuotas.celdas.map(function(fila_sx){
+                        return html.tr([html.td(fila_sx.sx)].concat(
+                            fila_sx.sxrg_autorizado.map(function(tf){
+                                return html.td(tf);
+                            }))
+                        )
+                    })
+                )
+            ).create();
             var tabla = html.table(
                 [html.tr(
                     likeAr(hdr.encuestas[0]).map(function(_,name){
@@ -1305,6 +1320,7 @@ myOwn.wScreens.hdr=function(addrParams){
                     })
                 )
             ).create();
+            layout.appendChild(tablaCuotas);
             layout.appendChild(tabla);
         }else{
             layout.textContent='No hay encuestas en la hoja de ruta';
