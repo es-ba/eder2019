@@ -80,4 +80,5 @@ client-setup:
   operativo: eder2019
   initial-scale: 1.0
   user-scalable: no
+  deviceWidthForMobile: 768px
 `
