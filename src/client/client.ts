@@ -377,11 +377,65 @@ const dataColumn:DataColumn={
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
-    F12     :{head:{
-                formId:'F:F12',primerEdad:0 , iconFileName:'11_discapacidad.png'
+    F12_1   :{head:{
+                formId:'F:F12_1',primerEdad:0 , iconFileName:'11_discapacidad.png'
             },detail:{
-                formId:"F:F12det",annio:'annio' , edad:'edad', variablesRespuestas:[],
+                formId:"F:F12_1det",annio:'annio' , edad:'edad', variablesRespuestas:[],
                 icons:[],
+                variableFin:'f12_1_fin'
+            },repite: _=>1,
+            unidad_analisis:'annios_personas',
+            },
+    F12_1b   :{head:{
+                formId:'F:F12_1b',primerEdad:0 , iconFileName:'11_discapacidad.png'
+            },detail:{
+                formId:"F:F12_1bdet",annio:'annio' , edad:'edad', variablesRespuestas:[],
+                icons:[],
+                variableFin:'f12_1b_fin'
+            },repite: _=>1,
+            unidad_analisis:'annios_personas',
+            },
+    F12_1c   :{head:{
+                formId:'F:F12_1c',primerEdad:0 , iconFileName:'11_discapacidad.png'
+            },detail:{
+                formId:"F:F12_1cdet",annio:'annio' , edad:'edad', variablesRespuestas:[],
+                icons:[],
+                variableFin:'f12_1c_fin'
+            },repite: _=>1,
+            unidad_analisis:'annios_personas',
+            },
+    F12_1d   :{head:{
+                formId:'F:F12_1d',primerEdad:0 , iconFileName:'11_discapacidad.png'
+            },detail:{
+                formId:"F:F12_1ddet",annio:'annio' , edad:'edad', variablesRespuestas:[],
+                icons:[],
+                variableFin:'f12_1d_fin'
+            },repite: _=>1,
+            unidad_analisis:'annios_personas',
+            },
+    F12_1e   :{head:{
+                formId:'F:F12_1e',primerEdad:0 , iconFileName:'11_discapacidad.png'
+            },detail:{
+                formId:"F:F12_1edet",annio:'annio' , edad:'edad', variablesRespuestas:[],
+                icons:[],
+                variableFin:'f12_1e_fin'
+            },repite: _=>1,
+            unidad_analisis:'annios_personas',
+            },
+    F12_1f   :{head:{
+              formId:'F:F12_1f',primerEdad:0 , iconFileName:'11_discapacidad.png'
+            },detail:{
+                formId:"F:F12_1fdet",annio:'annio' , edad:'edad', variablesRespuestas:[],
+                icons:[],variableFin:'f12_1f_fin'
+            },repite: _=>1,
+            unidad_analisis:'annios_personas',
+            },
+    F12_3   :{head:{
+                formId:'F:F12_3',primerEdad:0 , iconFileName:'11_discapacidad.png'
+            },detail:{
+                formId:"F:F12_3det",annio:'annio' , edad:'edad', variablesRespuestas:[],
+                icons:[],
+                variableFin:'f12_3_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
