@@ -509,6 +509,7 @@ const dataColumn:DataColumn={
 };
 
 const IMAGE_SIZE = "50";
+
 function getDetailForFormId(formId:string):Detail|undefined{
     if(formId){
         var detail = likeAr(dataColumn).map(columnDef=>
@@ -810,8 +811,28 @@ function asegurarRenglon(formManager:formStructure.FormManager, lista:any[], uni
     }
     formManager.saveSurvey();
 }
+function autocompleteVarIfExists(formManager:formStructure.FormManager, precedent:string|null, varname:string,value:any){
+    var control = formManager.controls[varname];
+    var precedentControl=null;
+    if(control){
+        if(precedent){
+            precedentControl = formManager.controls[precedent];
+            precedentControl.addEventListener('update', function(){
+                if(precedentControl.getTypedValue() && !control.getTypedValue()){
+                    control.setTypedValue(value)
+                }
+            });
+        }else{
+            if(!control.getTypedValue()){
+                control.setTypedValue(value)
+            }
+        }
+    }
+}
 formStructure.SurveyManager.performCustomActionForLoadedFormManager = function performCustomActionForNewFormManager(formManager:formStructure.FormManager){
     console.log("myForm:", formManager)
+    autocompleteVarIfExists(formManager,'entrea','f_realiz_o',bestGlobals.date.today());
+    autocompleteVarIfExists(formManager,null,'visita_fecha',bestGlobals.date.today());
     formManager.statusCasilleros={};
     if(formManager.formId=='F:RETRO'){
         var formData=formManager.formData;
@@ -1267,8 +1288,23 @@ myOwn.wScreens.hdr=function(addrParams){
     if(!hdrContent){
         layout.textContent='No hay hoja de ruta';
     }else{
-        var hdr:{encuestas:{[key:string]:string}[]} = JSON.parse(hdrContent);
+        var hdr:{encuestas:{[key:string]:string}[], cuotas:{titCol:string[], celdas:{z:string,sx:string,sxrg_autorizado:string[] }[]}} = JSON.parse(hdrContent);
         if(hdr.encuestas.length){
+            var tablaCuotas= html.table({class:'hdr-tabCuota'},
+                [html.tr([html.th(hdr.cuotas.celdas[0].z)].concat(
+                    hdr.cuotas.titCol.map(function(tc){
+                        return html.th(tc);
+                    }) )
+                )].concat(
+                    hdr.cuotas.celdas.map(function(fila_sx){
+                        return html.tr([html.td(fila_sx.sx)].concat(
+                            fila_sx.sxrg_autorizado.map(function(tf){
+                                return html.td(tf);
+                            }))
+                        )
+                    })
+                )
+            ).create();
             var tabla = html.table(
                 [html.tr(
                     likeAr(hdr.encuestas[0]).map(function(_,name){
@@ -1284,6 +1320,7 @@ myOwn.wScreens.hdr=function(addrParams){
                     })
                 )
             ).create();
+            layout.appendChild(tablaCuotas);
             layout.appendChild(tabla);
         }else{
             layout.textContent='No hay encuestas en la hoja de ruta';
