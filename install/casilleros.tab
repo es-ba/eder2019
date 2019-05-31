@@ -707,8 +707,8 @@ eder2019|F:F12_1f||F|F12_1f|1550|DS- Comunicación||||||personas|||||||||||
 eder2019|12_1f_dis|F:F12_1f|P|12_1f_dis|10|comunicarse, entender o ser entendido por otros?|si_no|||||||true|||||eder12_1f_dis||||
 eder2019|12_1f_dis/1|12_1f_dis|O|1|20|SÍ|||||||||||||||||
 eder2019|12_1f_dis/2|12_1f_dis|O|2|30|No|||||||||||||||||
-eder2019|F:F12_1fedet||F|F12_1fedet|1555|Comunicación||||||annios_personas|||||||||||
-eder2019|12_1f|F:F12_1fedet|P|12_1f|10|comunicarse, por ejemplo, entender o ser entendido por otros, periodos donde tuvo dificultad|opciones|||||||true|||||eder12_1f||||
+eder2019|F:F12_1fdet||F|F12_1fdet|1555|Comunicación||||||annios_personas|||||||||||
+eder2019|12_1f|F:F12_1fdet|P|12_1f|10|comunicarse, por ejemplo, entender o ser entendido por otros, periodos donde tuvo dificultad|opciones|||||||true|||||eder12_1f||||
 eder2019|12_1f/1|12_1f|O|1|20|Alguna dificultad?|||||||||||||||||
 eder2019|12_1f/2|12_1f|O|2|30|Mucha dificultad?|||||||||||||||||
 eder2019|12_1f/3|12_1f|O|3|40|No podía hacerlo?|||||||||||||||||
