@@ -378,7 +378,7 @@ const dataColumn:DataColumn={
             unidad_analisis:'annios_personas',
             },
     F12_1   :{head:{
-                formId:'F:F12_1',primerEdad:0 , iconFileName:'11_discapacidad.png'
+                formId:'F:F12_1',primerEdad:0 , iconFileName:'11_vista.png', soloSi:'eder12_1a_dis', variableFin:'f12_1a_fin'
             },detail:{
                 formId:"F:F12_1det",annio:'annio' , edad:'edad', variablesRespuestas:[],
                 icons:[],
@@ -387,7 +387,7 @@ const dataColumn:DataColumn={
             unidad_analisis:'annios_personas',
             },
     F12_1b   :{head:{
-                formId:'F:F12_1b',primerEdad:0 , iconFileName:'11_discapacidad.png'
+                formId:'F:F12_1b',primerEdad:0 , iconFileName:'11_oido.png', soloSi:'eder12_1b_dis', variableFin:'f12_1b_fin'
             },detail:{
                 formId:"F:F12_1bdet",annio:'annio' , edad:'edad', variablesRespuestas:[],
                 icons:[],
@@ -396,7 +396,7 @@ const dataColumn:DataColumn={
             unidad_analisis:'annios_personas',
             },
     F12_1c   :{head:{
-                formId:'F:F12_1c',primerEdad:0 , iconFileName:'11_discapacidad.png'
+                formId:'F:F12_1c',primerEdad:0 , iconFileName:'caminar.png', soloSi:'eder12_1c_dis', variableFin:'f12_1c_fin'
             },detail:{
                 formId:"F:F12_1cdet",annio:'annio' , edad:'edad', variablesRespuestas:[],
                 icons:[],
@@ -405,7 +405,7 @@ const dataColumn:DataColumn={
             unidad_analisis:'annios_personas',
             },
     F12_1d   :{head:{
-                formId:'F:F12_1d',primerEdad:0 , iconFileName:'11_discapacidad.png'
+                formId:'F:F12_1d',primerEdad:0 , iconFileName:'concentrarse.png', soloSi:'eder12_1d_dis', variableFin:'f12_1d_fin'
             },detail:{
                 formId:"F:F12_1ddet",annio:'annio' , edad:'edad', variablesRespuestas:[],
                 icons:[],
@@ -414,7 +414,7 @@ const dataColumn:DataColumn={
             unidad_analisis:'annios_personas',
             },
     F12_1e   :{head:{
-                formId:'F:F12_1e',primerEdad:0 , iconFileName:'11_discapacidad.png'
+                formId:'F:F12_1e',primerEdad:0 , iconFileName:'cuidadopersonal.png', soloSi:'eder12_1e_dis', variableFin:'f12_1e_fin'
             },detail:{
                 formId:"F:F12_1edet",annio:'annio' , edad:'edad', variablesRespuestas:[],
                 icons:[],
@@ -423,7 +423,7 @@ const dataColumn:DataColumn={
             unidad_analisis:'annios_personas',
             },
     F12_1f   :{head:{
-              formId:'F:F12_1f',primerEdad:0 , iconFileName:'11_discapacidad.png'
+              formId:'F:F12_1f',primerEdad:0 , iconFileName:'comunicarse.png', soloSi:'eder12_1f_dis', variableFin:'f12_1f_fin'
             },detail:{
                 formId:"F:F12_1fdet",annio:'annio' , edad:'edad', variablesRespuestas:[],
                 icons:[],variableFin:'f12_1f_fin'
@@ -431,7 +431,7 @@ const dataColumn:DataColumn={
             unidad_analisis:'annios_personas',
             },
     F12_3   :{head:{
-                formId:'F:F12_3',primerEdad:0 , iconFileName:'11_discapacidad.png'
+                formId:'F:F12_3',primerEdad:0 , iconFileName:'11_certificado.png', soloSi:'eder12_3_dis', variableFin:'f12_3_fin'
             },detail:{
                 formId:"F:F12_3det",annio:'annio' , edad:'edad', variablesRespuestas:[],
                 icons:[],
