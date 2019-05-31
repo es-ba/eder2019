@@ -819,12 +819,12 @@ function autocompleteVarIfExists(formManager:formStructure.FormManager, preceden
             precedentControl = formManager.controls[precedent];
             precedentControl.addEventListener('update', function(){
                 if(precedentControl.getTypedValue() && !control.getTypedValue()){
-                    control.setTypedValue(value)
+                    control.setTypedValue(value,true)
                 }
             });
         }else{
             if(!control.getTypedValue()){
-                control.setTypedValue(value)
+                control.setTypedValue(value,true)
             }
         }
     }
