@@ -433,9 +433,7 @@ eder2019|5_9/1|5_9|O|1|20|le descontaban para la jubilación?|||||||||||||||||
 eder2019|5_9/2|5_9|O|2|30|aportaba por sí mismo para la jubilación?|||||||||||||||||
 eder2019|5_9/3|5_9|O|3|40|no le descontaban ni aportaba?|||||||||||||||||
 eder2019|F:F5_10||F|F5_10|820|MT- Sostén Económico del Hogar||||||personas|||||||||||
-eder2019|5_10_dis|F:F5_10|P|5_10_dis|10|¿Podría decirme los periodos de al menos un año durante los cuales usted fue sostén económico del hogar||||||||true|||||||||
-eder2019|5_10_dis/1|5_10_dis|O|1|20|Sí !!!!|||||||||||||||||
-eder2019|5_10_dis/2|5_10_dis|O|2|30|No !!!!|||||||||||||||||
+eder2019|5_10_dis|F:F5_10|B|5_10_dis|10|¿Podría decirme los periodos de al menos un año durante los cuales usted fue sostén económico del hogar||||||||true|||||||||
 eder2019|F:F5_10det||F|F5_10det|840|Sostén Económico del Hogar||||||annios_personas|||||||||||
 eder2019|5_10|F:F5_10det|P|5_10|10|¿En ese periodo usted usted...|opciones|||||||true|||||eder5_10||||
 eder2019|5_10/1|5_10|O|1|20|era el único sostén económico del hogar?|||||||||||||||||
