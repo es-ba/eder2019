@@ -7,8 +7,8 @@ eder2019|CHo-S1|F:CHo-S|B|CHo-S1|100|Datos de la entrevista||||||||true|||||||||
 eder2019|entrea|CHo-S1|P|entrea|10|Entrevista Realizada|si_no|||||||true||-|||entrea||||
 eder2019|entrea/1|entrea|O|1|10|Sí|||||||||||||||||
 eder2019|entrea/2|entrea|O|2|20|No|||||razon||||||||||||
-eder2019|nombrer|CHo-S1|P|nombrer|20|Nombre|texto|medio||||||true||-|||nombrer||||
-eder2019|f_realiz_o|CHo-S1|P|f_realiz_o|40|Fecha de realización|fecha|||||||true||-|||f_realiz_o||||
+eder2019|nombrer|CHo-S1|P|nombrer|40|Nombre|texto|medio||||||true||-|||nombrer||||
+eder2019|f_realiz_o|CHo-S1|P|f_realiz_o|30|Fecha de realización|fecha|||||||true||-|||f_realiz_o||||
 eder2019|V1|CHo-S1|P|V1|50|¿Todas las personas que residen en esta vivienda comparten los gastos de comida?|si_no|||||||true|||||v1||||
 eder2019|V1/1|V1|O|1|10|Sí|||||||||||||||||
 eder2019|V1/2|V1|O|2|20|No|||||||||||||||||
@@ -128,10 +128,10 @@ eder2019|P4/14|P4|O|14|130|Otro no familiar|||||||||||||||||
 eder2019|E2|F:CHo-M|P|E2|70|¿Asiste o asistió a algún establecimiento educativo?|opciones||G-S|||||true|||||e2||||
 eder2019|E2/1|E2|O|1|10|Asiste|||||||||||||||||
 eder2019|E2/2|E2|O|2|20|No asiste pero asistió|||||E12A||||||||||||
-eder2019|E2/3|E2|O|3|30|Nunca asistió|||||||||||||||||
+eder2019|E2/3|E2|O|3|30|Nunca asistió|||||Fin||||||||||||
 eder2019|E6A|F:CHo-M|P|E6A|80|¿Qué nivel está cursando actualmente? E-S|opciones|||||||true|||||e6a||||
-eder2019|E6A/19|E6A|O|19|10|Jardín maternal, jardín de infantes, de 45 días a 3 años|||||||||||||||||
-eder2019|E6A/20|E6A|O|20|20|Jardín de infantes. Salas de 4 y 5 años|||||||||||||||||
+eder2019|E6A/19|E6A|O|19|10|Jardín maternal, jardín de infantes, de 45 días a 3 años|||||Fin||||||||||||
+eder2019|E6A/20|E6A|O|20|20|Jardín de infantes. Salas de 4 y 5 años|||||Fin||||||||||||
 eder2019|E6A/3|E6A|O|3|30|Primario común|||||E16A||||||||||||
 eder2019|E6A/7|E6A|O|7|40|Secundario común|||||E16A||||||||||||
 eder2019|E6A/5|E6A|O|5|50|Primario especial|||||E16A||||||||||||
@@ -142,7 +142,7 @@ eder2019|E6A/12|E6A|O|12|90|Terciario/superior no universitario|||||E16A||||||||
 eder2019|E6A/13|E6A|O|13|100|Universitario|||||E16A||||||||||||
 eder2019|E6A/14|E6A|O|14|110|Postgrado|||||E16A||||||||||||
 eder2019|E12A|F:CHo-M|P|E12A|90|¿Cuál es el nivel más alto que cursó? E-S|opciones|||||||true|||||e12a||||
-eder2019|E12A/21|E12A|O|21|10|Jardín maternal, jardín de infantes, de 45 días a 5 años|||||||||||||||||
+eder2019|E12A/21|E12A|O|21|10|Jardín maternal, jardín de infantes, de 45 días a 5 años|||||Fin||||||||||||
 eder2019|E12A/3|E12A|O|3|20|Primario común|||||||||||||||||
 eder2019|E12A/4|E12A|O|4|30|EGB (1º a 9º año)|||||||||||||||||
 eder2019|E12A/7|E12A|O|7|40|Secundario/medio común|||||||||||||||||
@@ -155,7 +155,7 @@ eder2019|E12A/12|E12A|O|12|100|Terciario/superior no universitario||||||||||||||
 eder2019|E12A/13|E12A|O|13|110|Universitario|||||||||||||||||
 eder2019|E12A/14|E12A|O|14|120|Postgrado|||||||||||||||||
 eder2019|E13|F:CHo-M|P|E13|100|¿Completó ese nivel?|si_no|||||||true|||||e13||||
-eder2019|E13/1|E13|O|1|10|SÍ|||||||||||||||||
+eder2019|E13/1|E13|O|1|10|Sí|||||Fin||||||||||||
 eder2019|E13/2|E13|O|2|20|No|||||||||||||||||
 eder2019|E16A|F:CHo-M|P|E16A|110|¿Cuál es el último grado o año que aprobó en ese nivel?|opciones|||||||true|||||e16a||e13!=1||
 eder2019|E16A/0|E16A|O|0|10|Ninguno|||||||||||||||||
@@ -400,7 +400,7 @@ eder2019|4_2/5|4_2|O|5|40|Terciario no universitario|||||||||||||||||
 eder2019|4_2/6|4_2|O|6|50|Universitario|||||||||||||||||
 eder2019|4_2/7|4_2|O|7|60|Postgrado|||||||||||||||||
 eder2019|4_2/8|4_2|O|8|70|Educación Especial|||||||||||||||||
-eder2019|4_2/0|4_2|O|0|80|Interrumpió o finalizó la asistencia|||||||||||||||||
+eder2019|4_2/0|4_2|O|0|80|Interrumpió o finalizó la asistencia|||||Fin||||||||||||
 eder2019|4_3|Grilla_4P|P|4_3|30|Para cada año de asistencia/cursada, ¿el establecimiento era público o privado?|opciones|||Anote el código en columna 4.4||||true|||||eder4_3||||
 eder2019|4_3/1|4_3|O|1|10|Público|||||||||||||||||
 eder2019|4_3/2|4_3|O|2|20|Privado|||||||||||||||||
@@ -467,7 +467,7 @@ eder2019|5_10/0|5_10|O|0|50|no aportó al sostenimiento del hogar? (o dejó de a
 eder2019|F:F6_2A||F|F6_2A|900|TRABAJO NO REMUNERADO||||||personas|||||||||||
 eder2019|B6|F:F6_2A|B|B6|1100|6 Discapacitados||||||||true|||||||||
 eder2019|6_1|B6|P|6_1|10|¿Alguna vez cuidó por lo menos durante un año a alguna persona dependiente?|si_no|||||||true|||||eder6_1||||
-eder2019|6_1/1|6_1|O|1|10|Sí|||||||||||||||||
+eder2019|6_1/1|6_1|O|1|10|Sí|||||6_3||||||||||||
 eder2019|6_1/2|6_1|O|2|20|No|||||||||||||||||
 eder2019|6_2A_dis|B6|P|6_2A_dis|20|¿Alguna vez cuidó por lo menos durante un año a alguna persona con discapacidad?|si_no|||||||true|||||eder6_2a_dis||||
 eder2019|6_2A_dis/1|6_2A_dis|O|1|10|Sí|||||||||||||||||
@@ -774,3 +774,5 @@ eder2019|10_7|Grilla_10P_Hijo|P|10_7|60|Corresidencia|opciones|||||||true|||||ed
 eder2019|10_7/1|10_7|O|1|10|Convivió|||||||||||||||||
 eder2019|10_7/0|10_7|O|0|20|Interrumpió la convivencia|||||||||||||||||
 eder2019|10_7/3|10_7|O|3|30|Nunca convivió|||||||||||||||||
+eder2019|Fin||B|Fin|99999|Fin||||||||true|||||||||
+eder2019|fin|Fin|P|fin|99999|Fin|texto|||||||true|||||||||
