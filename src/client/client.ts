@@ -684,12 +684,17 @@ function createImgForOpenOrCreateForm(formManager:formStructure.FormManager, for
             var iconPath = getIconForAnswer(stack?formManagerForSon:formManager, formId, index, analysisUnit)
             if(iconPath){
                 img.src = iconPath;
-                if(!habilitado && !(formId=='F:F2det' && (edad==0 || /relleno/.test(iconPath))) && !(formId=='F:F3det' && (edad==0 || /relleno/.test(iconPath)))){
+                if(/relleno/.test(iconPath) && formId=='F:F3det' && formManager.formData.annios_personas[edad].eder2_3 && formManager.formData.eder3_1){
+                    img.src='img/03_debe_informar.png';
+                }else if(!habilitado 
+                    && !(formId=='F:F2det' && (edad==0 || /relleno/.test(iconPath))) 
+                    && !(formId=='F:F3det' && (edad==0 || /relleno/.test(iconPath) || /cambio/.test(iconPath)))
+                ){
                     img.setAttribute('casillero-inconsistente','1')
                 }
             }else{
-                if(formId=='F:F3det' && edad==0 && formManager.formData.eder3_1){
-                    img.src='img/03_edad0.png';
+                if(formId=='F:F3det' && formManager.formData.annios_personas[edad].eder2_3 && formManager.formData.eder3_1){
+                    img.src='img/03_debe_informar.png';
                 }else if(habilitado){
                     img.removeAttribute('src'); 
                 }else{
