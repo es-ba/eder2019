@@ -988,11 +988,11 @@ formStructure.SurveyManager.prototype.saveSurvey = function saveSurvey(){
             self.surveyMetadata.operative +'_survey_'+self.surveyId, 
             JSON.stringify(self.surveyData)
         );
-        myOwn.ajax.caso_guardar({
+        /*myOwn.ajax.caso_guardar({
             operativo:self.surveyMetadata.operative, 
             id_caso:self.surveyId, 
             datos_caso: self.surveyData
-        });
+        });*/
     });
 }
 
@@ -1101,11 +1101,16 @@ formStructure.globalSaltosABotones.r11_6={
 }
 
 function cargarCaso(idCaso, layout){
-    let result = JSON.parse(localStorage.getItem('eder2019_hdr')).casos.find(function(caso){
-        return caso.id_caso == idCaso
-    })
+    let datosCaso = JSON.parse(localStorage.getItem(my.config.config.operativo+'_survey_'+idCaso));
+    var formPrincipal = localStorage.getItem('formulario-principal');
     var opts = {buttons:{guardar:false,devolver:false}};
-    myOwn.wScreens.proc.result.goToEnc(result, layout, opts)
+    var params={
+        operativo:my.config.config.operativo,
+        id_caso:idCaso,
+        formulario: formPrincipal,
+        datos_caso:datosCaso
+    }
+    myOwn.wScreens.proc.result.goToEnc(params, layout, opts)
 }
 
 myOwn.wScreens.ingresarFormulario = async function(addrParams:myOwn.AddrParams){
@@ -1280,6 +1285,14 @@ myOwn.clientSides.cambiarEstados={
 };
 
 myOwn.wScreens.proc.result.ls_hdr_cargar=function(result, divResult){
+    var formPrincipal = result.casos[0]?result.casos[0].formulario:null;
+    if(formPrincipal){
+        localStorage.setItem('formulario-principal',formPrincipal);
+    }
+    result.casos.forEach(function(caso){
+        localStorage.setItem(my.config.config.operativo+'_survey_'+caso.id_caso,JSON.stringify(caso.datos_caso));
+    })
+    delete result.casos;
     localStorage.setItem('eder2019_hdr', JSON.stringify(result));
     divResult.innerText='cargado... armando hoja de ruta';
     setTimeout(function(){
@@ -1296,8 +1309,8 @@ myOwn.wScreens.hdr=function(addrParams){
     if(!hdrContent){
         layout.textContent='No hay hoja de ruta';
     }else{
-        var hdr:{encuestas:{[key:string]:string}[], cuotas:{titCol:string[], celdas:{z:string,sx:string,sxrg_autorizado:string[] }[]}} = JSON.parse(hdrContent);
-        if(hdr.encuestas.length){
+        var hdr:{muestra:{[key:string]:string}[], cuotas:{titCol:string[], celdas:{z:string,sx:string,sxrg_autorizado:string[] }[]}} = JSON.parse(hdrContent);
+        if(hdr.muestra.length){
             var tablaCuotas= html.table({class:'hdr-tabCuota'},
                 [html.tr([html.th(hdr.cuotas.celdas[0].z)].concat(
                     hdr.cuotas.titCol.map(function(tc){
@@ -1315,11 +1328,11 @@ myOwn.wScreens.hdr=function(addrParams){
             ).create();
             var tabla = html.table(
                 [html.tr(
-                    likeAr(hdr.encuestas[0]).map(function(_,name){
+                    likeAr(hdr.muestra[0]).map(function(_,name){
                         return html.th(name);
                     }).array()
                 )].concat(
-                    hdr.encuestas.map(function(encuesta){
+                    hdr.muestra.map(function(encuesta){
                         return html.tr({'id-caso':encuesta.enc},
                             likeAr(encuesta).map(function(value){
                                 return html.td(value);

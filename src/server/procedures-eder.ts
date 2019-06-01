@@ -259,7 +259,7 @@ export const ProceduresEder : ProcedureDef[] = [
                 };
             }
             await cargarCasos(resultEncuestas.rows);
-            return {encuestas:resultEncuestas.rows, cuotas:{titCol:result_titCol.value,celdas:resultCuotas.rows}, casos:casos};
+            return {muestra:resultEncuestas.rows, cuotas:{titCol:result_titCol.value,celdas:resultCuotas.rows}, casos:casos};
         }
     }
 ];
