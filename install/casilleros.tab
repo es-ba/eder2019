@@ -103,7 +103,7 @@ eder2019|obs_TI7|F:TI7|P|obs_TI7|40|Observaciones|texto|medio||||||true||-|||obs
 eder2019|F:CHo-M||F|CHo-M|120|Componentes del hogar||||||personas|||||||||||
 eder2019|P0|F:CHo-M|P|P0|1|N°|numero|||||||true|calculada||||p0||||
 eder2019|P1|F:CHo-M|P|P1|10|Por favor, nombre todas las personas que componen este hogar, empezando por el jefe.|texto|medio||No se olvide de usted ni de los bebés y niños||||true|||||p1||||
-eder2019|P2|F:CHo-M|P|P2|20|Sexo|opciones|||Lea las opciones y anote el código||||true|||||p2||||
+eder2019|P2|F:CHo-M|P|P2|20|Sexo|opciones|||||||true|||||p2||||
 eder2019|P2/1|P2|O|1|10|Varón|||||||||||||||||
 eder2019|P2/2|P2|O|2|20|Mujer|||||||||||||||||
 eder2019|P3A|F:CHo-M|P|P3A|30|Fecha de nacimiento|fecha|||||||true|||||p3a||||
@@ -183,7 +183,7 @@ eder2019|TI6/1|TI6|O|1|10|Rechazo|||||||||||||||||
 eder2019|TI6/2|TI6|O|2|20|Ausencia|||||||||||||||||
 eder2019|TI6/3|TI6|O|3|30|Incompleta|||||||||||||||||
 eder2019|B1|F:T1-A|B|B1|200| 1 Fecha y edad||||||||true||-|||||||
-eder2019|1_1|B1|CP|1_1|10|¿En qué mes y año nació usted?||||Circule el código en el recuadro del mes y anote el año en el primer renglón al lado de la edad 0||||true|||||||||
+eder2019|1_1|B1|CP|1_1|10|¿En qué mes y año nació usted?||||||||true|||||||||
 eder2019|1_1mes|1_1|P|1_1mes|10|Mes|opciones|||||||true||-|||eder1_1mes||||
 eder2019|1_1mes/1|1_1mes|O|1|10|Enero|||||||||||||||||
 eder2019|1_1mes/2|1_1mes|O|2|20|Febrero|||||||||||||||||
@@ -323,7 +323,7 @@ eder2019|F:F-Hijos-pies||F|F-Hijos-pies|320|||||||hijos|||||||||||
 eder2019|F10_fin|F:F-Hijos-pies|P|F10_fin|10||numero|1||||||true|||||f10_fin||||
 eder2019|F:F2||F|F2|500|LUGAR DE RESIDENCIA||||||personas|||||||||||
 eder2019|B2|F:F2|B|B2|300| 2 LUGAR DE RESIDENCIA||||||||true||-|||||||
-eder2019|2_1|B2|P|2_1|10|¿Dónde vivía su madre cuando usted nació?|opciones|||Anote el código en columnas 2_1 y 2_3||||true|||||eder2_1||||
+eder2019|2_1|B2|P|2_1|10|¿Dónde vivía su madre cuando usted nació?|opciones|||||||true|||||eder2_1||||
 eder2019|2_1/1|2_1|O|1|10|En esta ciudad|||||||||||||||||
 eder2019|2_1/2|2_1|O|2|20|En la provincia de Buenos Aires||||especifique el partido o localidad|||||||||||||
 eder2019|2_1_2_esp|2_1/2|P|2_1_2_esp|10||texto|medio||||||true||-|||eder2_1_2_esp||||
@@ -338,7 +338,7 @@ eder2019|2_2/1|2_2|O|1|10|Sí|||||||||||||||||
 eder2019|2_2/2|2_2|O|2|20|No|||||3_1||||||||||||
 eder2019|F:F2det||F|F2det|510|Lugar de Residencia||||||annios_personas|||||||||||
 eder2019|Grilla_2P|F:F2det|B|Grilla_2P|1|||||||||true||-|||||||
-eder2019|2_3|Grilla_2P|P|2_3|10|¿Podría decirme el nombre de todos los lugares donde vivió después de por lo menos un año en forma continua, y la edad que tenía o año de llegada?|opciones|||Anote el código en columnas 2_1 y 2_3||||true|||||eder2_3||||
+eder2019|2_3|Grilla_2P|P|2_3|10|¿Podría decirme el nombre de todos los lugares donde vivió después de por lo menos un año en forma continua, y la edad que tenía o año de llegada?|opciones|||||||true|||||eder2_3||||
 eder2019|2_3/1|2_3|O|1|10|En esta ciudad|||||||||||||||||
 eder2019|2_3/2|2_3|O|2|20|En la provincia de Buenos Aires||||especifique el partido o localidad|||||||||||||
 eder2019|2_3_2_esp|2_3/2|P|2_3_2_esp|1||texto|||||||true||-|||eder2_3_2_esp||||
@@ -364,7 +364,7 @@ eder2019|3_3/2|3_3|O|2|20|alquilada|||||||||||||||||
 eder2019|3_3/3|3_3|O|3|30|prestada|||||||||||||||||
 eder2019|3_3/4|3_3|O|4|40|cedida por trabajo|||||||||||||||||
 eder2019|3_3/5|3_3|O|5|50|otra situación|||||||||||||||||
-eder2019|3_4|Grilla_3P|P|3_4|30|¿Era vivienda con...|opciones|||Anote la situación de tenencia de cada una de las viviendas donde residió por lo menos un año en forma continua. Si no hubo mudanza pero durante el período cambió el régimen de tenencia utilice el código correspondiente Para cada una de esas viviendas, podría decirme…||||true|||||eder3_4||||
+eder2019|3_4|Grilla_3P|P|3_4|30|¿Era vivienda con...|opciones|||||||true|||||eder3_4||||
 eder2019|3_4/1|3_4|O|1|10|entrada independiente?|||||||||||||||||
 eder2019|3_4/2|3_4|O|2|20|vivienda en edificio con entrada y/o espacios comunes?|||||||||||||||||
 eder2019|3_4/3|3_4|O|3|30|pieza/s de inquilinato/conventillo|||||||||||||||||
@@ -405,11 +405,19 @@ eder2019|4_3|Grilla_4P|P|4_3|30|Para cada año de asistencia/cursada, ¿el estab
 eder2019|4_3/1|4_3|O|1|10|Público|||||||||||||||||
 eder2019|4_3/2|4_3|O|2|20|Privado|||||||||||||||||
 eder2019|B4b|F:F4b|B|B4b|710|4 EDUCACIÓN||||||||true|||||||||
-eder2019|4_5|B4b|P|4_5|30|Cuál es el nivel más alto que curso (con o sin asistencia)?||||Utilicie los códigos de nivel educativo 4_2||||true|||||||||
-eder2019|4_6|B4b|P|4_6|40|Completó ese nivel?|si_no|||||||true|||||eder4_6||||
-eder2019|4_6/1|4_6|O|1|10|Sí|||||5_1||||||||||||
-eder2019|4_6/2|4_6|O|2|20|No|||||||||||||||||
-eder2019|4_7|B4b|P|4_7|50|¿Cuál fue el último año/grado que aprobó en ese nivel?|numero|2||||||true|||||eder4_7||||
+eder2019|4_4|B4b|P|4_4|30|Cuál es el nivel más alto que curso (con o sin asistencia)?||||Utilicie los códigos de nivel educativo 4_2||||true|||||||||
+eder2019|4_4/1|4_4|O|1|5|Jardín Maternal|||||||||||||||||
+eder2019|4_4/2|4_4|O|2|10|Inicial / preprimaria|||||||||||||||||
+eder2019|4_4/3|4_4|O|3|20|Primaria|||||||||||||||||
+eder2019|4_4/4|4_4|O|4|30|Secundaria|||||||||||||||||
+eder2019|4_4/5|4_4|O|5|40|Terciario no universitario|||||||||||||||||
+eder2019|4_4/6|4_4|O|6|50|Universitario|||||||||||||||||
+eder2019|4_4/7|4_4|O|7|60|Postgrado|||||||||||||||||
+eder2019|4_4/8|4_4|O|8|70|Educación Especial|||||||||||||||||
+eder2019|4_5|B4b|P|4_5|40|Completó ese nivel?|si_no|||||||true|||||eder4_5||||
+eder2019|4_5/1|4_5|O|1|10|Sí|||||5_1||||||||||||
+eder2019|4_5/2|4_5|O|2|20|No|||||||||||||||||
+eder2019|4_6|B4b|P|4_6|50|¿Cuál fue el último año/grado que aprobó en ese nivel?|numero|2||||||true|||||eder4_6||||
 eder2019|F:F5||F|F5|800|MERCADO DE TRABAJO||||||personas|||||||||||
 eder2019|B5|F:F5|B|B5|900|5 MERCADO DE TRABAJO||||||||true|||||||||
 eder2019|5_1|B5|P|5_1|10|¿Alguna vez ha trabajado por lo menos un año, en forma continua, durante su vida?|si_no|||Las preguntas 5.1 a 5.9 refieren a la ocupación principal||||true|||||eder5_1||||
@@ -418,7 +426,7 @@ eder2019|5_1/2|5_1|O|2|20|No|||||6_1||||||||||||
 eder2019|F:F5det||F|F5det|810|Mercado de Trabajo||||||annios_personas|||||||||||
 eder2019|Grilla_5P|F:F5det|B|Grilla_5P|1|Grilla Preguntas||||||||true||-|||||||
 eder2019|5_2|Grilla_5P|P|5_2|10|Información sobre trabajo|opciones|pagina||||||true|||||eder5_2||||
-eder2019|5_3|Grilla_5P|P|5_3|10|¿Cuáles eran las tareas que desempeñó en este trabajo?|texto|pagina||||||true|||||eder5_3||||
+eder2019|5_3|Grilla_5P|P|5_3|15|¿Cuáles eran las tareas que desempeñó en este trabajo?|texto|pagina||||||true|||||eder5_3||||
 eder2019|5_2/1|5_2|O|1|10|comienzo en un trabajo nuevo|||||||||||||||||
 eder2019|5_2/2|5_2|O|2|20|cambios dentro del mismo trabajo|||||||||||||||||
 eder2019|5_2/0|5_2|O|0|30|no trabaja o dejó de trabajar|||||||||||||||||
