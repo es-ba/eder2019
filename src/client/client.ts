@@ -1113,6 +1113,14 @@ formStructure.globalSaltosABotones.r11_6={
     777:'volver-a-F1-bottom-from-F:F3'
 }
 
+function cargarCaso(idCaso, layout){
+    let result = JSON.parse(localStorage.getItem('eder2019_hdr')).casos.find(function(caso){
+        return caso.id_caso == idCaso
+    })
+    var opts = {buttons:{guardar:true,devolver:true}};
+    myOwn.wScreens.proc.result.goToEnc(result, layout, opts)
+}
+
 myOwn.wScreens.ingresarFormulario = async function(addrParams:myOwn.AddrParams){
     let my=myOwn;
     let layout = document.getElementById('main_layout');
@@ -1325,7 +1333,7 @@ myOwn.wScreens.hdr=function(addrParams){
                     }).array()
                 )].concat(
                     hdr.encuestas.map(function(encuesta){
-                        return html.tr(
+                        return html.tr({'id-caso':encuesta.enc},
                             likeAr(encuesta).map(function(value){
                                 return html.td(value);
                             }).array()
@@ -1335,6 +1343,11 @@ myOwn.wScreens.hdr=function(addrParams){
             ).create();
             layout.appendChild(tablaCuotas);
             layout.appendChild(tabla);
+            for(let tr of tabla.rows){
+                tr.onclick=function(){
+                    cargarCaso(tr.getAttribute('id-caso'), layout);
+                }
+            }
         }else{
             layout.textContent='No hay encuestas en la hoja de ruta';
         }
