@@ -830,6 +830,9 @@ function autocompleteVarIfExists(formManager:formStructure.FormManager, preceden
         }
     }
 }
+function irAHojaDeRuta(){
+    location.replace(location.href.replace(/\/[^/#]+($|#.*$)/,'#w=hdr'))
+}
 formStructure.SurveyManager.performCustomActionForLoadedFormManager = function performCustomActionForNewFormManager(formManager:formStructure.FormManager){
     console.log("myForm:", formManager)
     autocompleteVarIfExists(formManager,'entrea','f_realiz_o',bestGlobals.date.today());
@@ -979,6 +982,21 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
             colorearColumna(formManager);
         },500)
     }
+    var desdeHdr = sessionStorage.getItem('desde-hdr');
+        sessionStorage.removeItem('desde-hdr');
+        if(desdeHdr){
+            let buttonTop=html.button('volver').create();
+            buttonTop.onclick=function(){
+                irAHojaDeRuta()
+            };
+            let buttonBottom=html.button('volver').create();
+            buttonBottom.onclick=function(){
+                irAHojaDeRuta()
+            };
+            let layout = document.getElementById('main_layout');
+            layout.prepend(buttonTop);
+            layout.appendChild(buttonBottom);
+        }
 }
 
 formStructure.SurveyManager.prototype.saveSurvey = function saveSurvey(){
@@ -1110,6 +1128,7 @@ function cargarCaso(idCaso, layout){
         formulario: formPrincipal,
         datos_caso:datosCaso
     }
+    sessionStorage.setItem('desde-hdr','1');
     myOwn.wScreens.proc.result.goToEnc(params, layout, opts)
 }
 
@@ -1296,7 +1315,7 @@ myOwn.wScreens.proc.result.ls_hdr_cargar=function(result, divResult){
     localStorage.setItem('eder2019_hdr', JSON.stringify(result));
     divResult.innerText='cargado... armando hoja de ruta';
     setTimeout(function(){
-        location.replace(location.href.replace(/\/[^/#]+($|#.*$)/,'#w=hdr'))
+        irAHojaDeRuta();
     },1000)
 }
 
