@@ -247,7 +247,19 @@ export const ProceduresEder : ProcedureDef[] = [
                    group by zona, sexo
                    order by zona, sexo desc`, []
             ).fetchAll();
-            return {encuestas:resultEncuestas.rows, cuotas:{titCol:result_titCol.value,celdas:resultCuotas.rows}};
+            var casos:any[]=[];
+            async function cargarCasos(encuestas){
+                for(let encuesta of encuestas){
+                    var params={
+                        operativo:OPERATIVO,
+                        id_caso:encuesta.enc
+                    }
+                    var caso = await be.procedure['caso_traer_o_crear'].coreFunction(context, params);
+                    casos.push(caso);
+                };
+            }
+            await cargarCasos(resultEncuestas.rows);
+            return {encuestas:resultEncuestas.rows, cuotas:{titCol:result_titCol.value,celdas:resultCuotas.rows}, casos:casos};
         }
     }
 ];
