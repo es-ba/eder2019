@@ -54,7 +54,7 @@ const dataColumn:DataColumn={
             },repite: _=>1,
             unidad_analisis:'annios_personas',
             },
-    F3      :{head:{
+    F3      :{head:{ 
                 formId:'F:F3' ,primerEdad:0 , iconFileName:'02_vivienda.png'       , soloSi:'eder3_1'
             },detail:{
                 formId:"F:F3det" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder3_2','eder3_3','eder3_4','eder3_5','eder3_6','eder3_7'], 
@@ -64,6 +64,13 @@ const dataColumn:DataColumn={
                         respuestas:[
                             {valor:1,icon: '02_mudanza.png'},
                             {valor:2,icon: '02_cambio_vivienda.png'},
+                        ]
+                    },
+                    {
+                        variable: 'eder3_6',
+                        respuestas:[
+                            {valor:1,icon: 'casa.png'},
+                            {valor:2,icon: 'casa.png'},
                         ]
                     }
                 ], 
@@ -677,18 +684,20 @@ function createImgForOpenOrCreateForm(formManager:formStructure.FormManager, for
             var iconPath = getIconForAnswer(stack?formManagerForSon:formManager, formId, index, analysisUnit)
             if(iconPath){
                 img.src = iconPath;
-                if(!habilitado){
+                if(!habilitado && !(formId=='F:F2det' && (edad==0 || /relleno/.test(iconPath))) && !(formId=='F:F3det' && (edad==0 || /relleno/.test(iconPath)))){
                     img.setAttribute('casillero-inconsistente','1')
                 }
             }else{
-                if(habilitado){
+                if(formId=='F:F3det' && edad==0 && formManager.formData.eder3_1){
+                    img.src='img/03_edad0.png';
+                }else if(habilitado){
                     img.removeAttribute('src'); 
                 }else{
-                    img.src = 'img/menor_edad.png'
+                    img.src = 'img/no-habilitado.png'
                 }
             }
         }
-        if(habilitado || iconPath){
+        if((habilitado || iconPath || formId=='F:F3det' && edad==0) && !(formId=='F:F2det' && edad==0)){
             img.onclick=function(){
                 loadFormFor(formManager,formId,analysisUnit,annio,edad, img, stack);
             }
@@ -739,8 +748,12 @@ function createReadyOrEndImage(formManager: formStructure.FormManager, formId:st
     var readyOrEndImg;
     var createImg = function createImg(){
         var img=html.img({width:IMAGE_SIZE, height:IMAGE_SIZE}).create();
-        img.src=my.path.img+'00_fin.png';
+        img.src=my.path.img+'pie_ok.png';
         return img;
+    }
+    var imagenPieVacio='pie_vacio.png';
+    if(formId=='F:F4det'){
+        imagenPieVacio='pie_form.png';
     }
     var loadFormIfF4 = function loadFormIfF4(){
         if(formId=='F:F4det'){
@@ -757,7 +770,7 @@ function createReadyOrEndImage(formManager: formStructure.FormManager, formId:st
             loadFormIfF4();
         }
     }else{
-        readyOrEndImg=html.img({class:'boton-listo',width:IMAGE_SIZE, height:IMAGE_SIZE,src:my.path.img+'00_listo.png'}).create();
+        readyOrEndImg=html.img({class:'boton-listo',width:IMAGE_SIZE, height:IMAGE_SIZE,src:my.path.img+imagenPieVacio}).create();
         readyOrEndImg.onclick=function(){
             if(varListo && formManager.formData[varListo]===null){
                 formManager.formData[varListo]=1;
