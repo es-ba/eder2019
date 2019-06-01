@@ -143,6 +143,7 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
                     {menuType:'menu', name:'encuestas de prueba', menuContent:[
                         {menuType:'proc', name:'caso_traer', proc:'caso_traer', label:'traer caso'  },
                         {menuType:'proc', name:'caso_nuevo' , proc:'caso_nuevo' , label:'nuevo caso'   },
+                        {menuType:'proc', name:'caso_traer_o_crear' , proc:'caso_traer_o_crear' , label:'traer o crear caso'   },
                     ]},
                     {menuType:'table', name:'operativos'},
                     {menuType:'proc', name:'tabledef_generate', proc:'tabledef_generate', label:'generar tablas'  },
