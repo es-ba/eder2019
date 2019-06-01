@@ -796,24 +796,7 @@ function createReadyOrEndImage(formManager: formStructure.FormManager, formId:st
     }
     return readyOrEndImg;
 }
-function ocultarBotonera(formManager:formStructure.FormManager){
-    var formsToHide = likeAr(dataColumn).map(columnDef=>
-        columnDef.head.formId
-    ).array().concat('F:RETRO');
-    if(formsToHide.includes(formManager.formId)){
-        document.getElementById("guardar-top-button").style.display='none';
-        document.getElementById("devolver-top-button").style.display='none';
-        document.getElementById("guardar-bottom-button").style.display='none';
-        document.getElementById("devolver-bottom-button").style.display='none';
-        document.getElementById("idCaso").style.display='none';
-    }else{
-        document.getElementById("guardar-top-button").style.display='block';
-        document.getElementById("devolver-top-button").style.display='block';
-        document.getElementById("guardar-bottom-button").style.display='block';
-        document.getElementById("devolver-bottom-button").style.display='block';
-        document.getElementById("idCaso").style.display='block';
-    }
-}
+
 function asegurarRenglon(formManager:formStructure.FormManager, lista:any[], unidadAnalisis:string, annio:number, edad:number, formId){
     var row = lista[edad]||formManager.createAndAddAnalysisUnit(unidadAnalisis);
     var {varnameAnnio, varnameEdad} = getCasillerosVarnamesForAnnioAndEdad(formId)
@@ -991,7 +974,6 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
             colorearColumna(formManager);
         },500)
     }
-    ocultarBotonera(formManager)
 }
 
 formStructure.SurveyManager.prototype.saveSurvey = function saveSurvey(){
@@ -1117,7 +1099,7 @@ function cargarCaso(idCaso, layout){
     let result = JSON.parse(localStorage.getItem('eder2019_hdr')).casos.find(function(caso){
         return caso.id_caso == idCaso
     })
-    var opts = {buttons:{guardar:true,devolver:true}};
+    var opts = {buttons:{guardar:false,devolver:false}};
     myOwn.wScreens.proc.result.goToEnc(result, layout, opts)
 }
 
