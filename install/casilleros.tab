@@ -97,9 +97,9 @@ eder2019|visita_hora|F:VH|P|visita_hora|20|Hora|hora|||||||true||-|||visita_hora
 eder2019|visita_obs|F:VH|P|visita_obs|30|Observaciones|texto|largo||||||true||-|||visita_obs||||
 eder2019|F:TI7||F|TI7|90|Visitas||||||visitas_personas|||||||||||
 eder2019|visita_p|F:TI7|P|visita_p|10|Visita|numero|1||||||true|calculada|-|||visita_p||||
-eder2019|FECHA|F:TI7|P|FECHA|20|Fecha de la primera visita|fecha|||||||true||-|||fecha||||
-eder2019|HORA|F:TI7|P|HORA|30|Hora de la primera visita|hora|||||||true||-|||hora||||
-eder2019|obs_TI7|F:TI7|P|obs_TI7|40|Observaciones|texto|medio||||||true||-|||obs_ti7||||
+eder2019|TI7_FECHA|F:TI7|P|TI7_FECHA|20|Fecha de la visita|fecha|||||||true||-|||||||
+eder2019|TI7_HORA|F:TI7|P|TI7_HORA|30|Hora de la visita|hora|||||||true||-|||||||
+eder2019|TI7_obs|F:TI7|P|TI7_obs|40|Observaciones|texto|medio||||||true||-|||||||
 eder2019|F:CHo-M||F|CHo-M|120|Por favor, nombre todas las personas que componen este hogar, empezando por el jefe.||||||personas|||||||||||
 eder2019|P0|F:CHo-M|P|P0|1|N°|numero|||||||true|calculada||||p0||||
 eder2019|P1|F:CHo-M|P|P1|10|Nombre|texto|medio||No se olvide de usted ni de los bebés y niños||||true|||||p1||||
@@ -491,7 +491,7 @@ eder2019|6_2B/3|6_2B|O|3|40|compartiendo el cuidado con otros miembros del hogar
 eder2019|6_2B/4|6_2B|O|4|50|compartiendo el cuidado con instituciones y/u otros miembros del hogar o no miembros del hogar?|||||||||||||||||
 eder2019|6_2B/0|6_2B|O|0|90|interrumpió el evento|||||||||||||||||
 eder2019|F:F6_2C||F|F6_2C|935|TNR- Cuidado Otros Niños 0-14||||||personas|||||||||||
-eder2019|6_2C_dis|F:F6_2C|P|6_2C_dis|20|¿Alguna vez cuidó por lo menos durante un año a niños de 0-14 lo realizó ...|si_no|||||||true|||||eder6_2c_dis||||
+eder2019|6_2C_dis|F:F6_2C|P|6_2C_dis|20|¿Alguna vez cuidó por lo menos durante un año a otros niños de 0-14 lo realizó ...|si_no|||||||true|||||eder6_2c_dis||||
 eder2019|6_2C_dis/1|6_2C_dis|O|1|10|Sí|||||||||||||||||
 eder2019|6_2C_dis/2|6_2C_dis|O|2|20|No|||||||||||||||||
 eder2019|F:F6_2Cdet||F|F6_2Cdet|940|Cuidado Otros Niños 0-14||||||annios_personas|||||||||||
