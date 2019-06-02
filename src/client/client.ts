@@ -206,7 +206,7 @@ const dataColumn:DataColumn={
             unidad_analisis:'annios_personas',
             },
     F6_3    :{head:{
-                formId:'F:F6_3' ,primerEdad:0, iconFileName:'05_tareas_domesticas.png', soloSi:'eder6_3_dis',
+                formId:'F:F6_3' ,primerEdad:0, iconFileName:'05_tareas_domesticas.png', soloSi:'ti1' /*en realidad vale para todos*/
             },detail:{
                 formId:"F:F6_3det" ,annio:'annio' , edad:'edad', variablesRespuestas:['eder6_3'],
                 icons:[
@@ -232,6 +232,7 @@ const dataColumn:DataColumn={
                         ]
                     }
                 ],
+                instruccion:'Dígame los períodos de al menos un año durante los cuales convivió con su padre',
                 variableFin:'f7_3_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
@@ -249,6 +250,7 @@ const dataColumn:DataColumn={
                         ]
                     }
                 ],
+                instruccion:'Dígame los períodos de al menos un año durante los cuales convivió con su madre',
                 variableFin:'f7_4_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
@@ -266,6 +268,7 @@ const dataColumn:DataColumn={
                         ]
                     }
                 ],
+                instruccion:'Dígame los períodos de al menos un año durante los cuales convivió con su pareja de su padre o madre',
                 variableFin:'f7_5_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
@@ -283,6 +286,7 @@ const dataColumn:DataColumn={
                         ]
                     }
                 ],
+                instruccion:'Dígame los períodos de al menos un año durante los cuales convivió con algún hermano o hermana',
                 variableFin:'f7_6_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
@@ -300,6 +304,7 @@ const dataColumn:DataColumn={
                         ]
                     }
                 ],
+                instruccion:'Dígame los períodos de al menos un año durante los cuales convivió con alguna otra persona de su familia de origen (abuela, abuelo, primo, tío, etc.)',
                 variableFin:'f7_7_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
@@ -307,7 +312,7 @@ const dataColumn:DataColumn={
     F8      :{head:{
                 formId:'F:F8' ,primerEdad:10 , iconFileName:'07_conyuge.png', soloSi:'ti1'
             },detail:{
-                formId:"F:F8det" ,annio:'annio_c' , edad:'edad_c', variablesRespuestas:['eder8_3','eder8_4','eder8_6'],
+                formId:"F:F8det" ,annio:'annio_c' , edad:'edad_c', variablesRespuestas:['eder8_3'],
                 icons:[
                     {
                         variable: 'eder8_3',
@@ -324,7 +329,9 @@ const dataColumn:DataColumn={
                     }
                 ],
                 variableFin:'f8_fin',
-                variableFinPadre:'f8_padre_fin'
+                variableFinPadre:'f8_padre_fin',
+                instruccion:'Digame los períodos de al menos un año donde cambió la situación conyugal?',
+                instruccionPie:'Digame los períodos de al menos un año durante los cuales se interrumpió o cambió la corresidencia?',
             },repite: row=>row.conyuges.length || 1 ,
             unidad_analisis:'annios_conyuges',
             },
@@ -805,12 +812,14 @@ function createReadyOrEndImage(formManager: formStructure.FormManager, formId:st
             var parentTd=document.getElementById(formId+(index?('-'+index):'')+'-ready') as HTMLTableDataCellElement;
             parentTd.appendChild(img);
             if(varListo){
-                formManager.surveyManager.columnaAIluminar++;
-                formManager.surveyManager.iluminarEncabezados=true;
+                if(formManager.surveyManager.columnaAIluminar<parentTd.cellIndex+2){
+                    formManager.surveyManager.columnaAIluminar=parentTd.cellIndex+2;
+                    formManager.surveyManager.iluminarEncabezados=true;
+                }
                 setTimeout(function(){
                     colorearColumna(tablaRetroFormManager);
                 },500)
-            loadFormIfF4();
+                loadFormIfF4();
             }
         }
     }
@@ -835,7 +844,7 @@ function autocompleteVarIfExists(formManager:formStructure.FormManager, preceden
             precedentControl.addEventListener('update', function(){
                 var precedentValueGetted = precedentControl.getTypedValue();
                 if((precedentValue == null ? precedentValueGetted != null : precedentValueGetted == precedentValue) && control.getTypedValue() == null){
-                    var valueToSet = value instanceof Function ? value(formManager.controls) : value
+                    var valueToSet = value instanceof Function ? value(formManager) : value
                     control.setTypedValue(valueToSet,true)
                 }
             });
@@ -854,7 +863,7 @@ async function irAHojaDeRuta(opts){
             opts.confirmar.contenidoConfirmar=opts.confirmar.innerHTML;
         }
         opts.confirmar.style.width=opts.confirmar.offsetWidth + 'pk';
-        var textoEntrante='¿Confirmar?'.split('');
+        var textoEntrante='¿Confirma?'.split('');
         opts.confirmar.innerHTML='';
         while(textoEntrante.length){
             var letra = textoEntrante.shift();
@@ -881,10 +890,35 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
     autocompleteVarIfExists(formManager,null    ,'ti7_fecha'   ,bestGlobals.date.today(), null);
     autocompleteVarIfExists(formManager,null    ,'ti7_hora'    ,getCurrentTime          , null);
     autocompleteVarIfExists(formManager,null    ,'p0'          ,formManager.surveyManager.surveyData.personas.length , null);
+    autocompleteVarIfExists(formManager,'ti1'   ,'ti4'         ,getCurrentTime          , 1   );
+    autocompleteVarIfExists(formManager,'ti1'   ,'ti2'         ,(x:any)=>x.formData.p1  , 1   );
+    autocompleteVarIfExists(formManager,'ti1'   ,'ti3'         ,(x:any)=>x.formData.p0-0||null, 1   );
+    autocompleteVarIfExists(formManager,'v1'    ,'total_h'     ,1                       , 1   );
+    autocompleteVarIfExists(formManager,'eder8_3','eder8_6'    ,(x:any)=>x.formData.eder8_3<5?2:1,null);
     //fuerzo la carga siempre porque hay otros forms que tienen la misma UA
-    formManager.surveyManager.surveyData.personas.forEach(function(persona,i){
+    formManager.surveyManager.surveyData.personas.forEach(function(persona:any,i:number){
         if(persona.p0===null){
             persona.p0=i+1;
+        }
+        persona.visitas_personas.forEach(function(visita_p:any,i:number){
+            if(visita_p.visita_p===null){
+                visita_p.visita_p=i+1;
+            }
+        });
+        persona.conyuges.forEach(function(conyuge:any,i:number){
+            if(conyuge.conyuge===null){
+                conyuge.conyuge=i+1;
+            }
+        });
+        persona.hijos.forEach(function(hijo:any,i:number){
+            if(hijo.hijo===null){
+                hijo.hijo=i+1;
+            }
+        });
+    });
+    formManager.surveyManager.surveyData.visitas_hogar.forEach(function(visita:any,i:number){
+        if(visita.visita===null){
+            visita.visita=i+1;
         }
     });
     formManager.saveSurvey();

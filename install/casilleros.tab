@@ -101,7 +101,7 @@ eder2019|TI7_FECHA|F:TI7|P|TI7_FECHA|20|Fecha de la visita|fecha|||||||true||-||
 eder2019|TI7_HORA|F:TI7|P|TI7_HORA|30|Hora de la visita|hora|||||||true||-|||||||
 eder2019|TI7_obs|F:TI7|P|TI7_obs|40|Observaciones|texto|medio||||||true||-|||||||
 eder2019|F:CHo-M||F|CHo-M|120|Por favor, nombre todas las personas que componen este hogar, empezando por el jefe.||||||personas|||||||||||
-eder2019|P0|F:CHo-M|P|P0|1|N°|numero|||||||true|calculada||||p0||||
+eder2019|P0|F:CHo-M|P|P0|1|N°|numero|1||||||true|calculada||||p0||||
 eder2019|P1|F:CHo-M|P|P1|10|Nombre|texto|medio||No se olvide de usted ni de los bebés y niños||||true|||||p1||||
 eder2019|P2|F:CHo-M|P|P2|20|Sexo|opciones|||||||true|||||p2||||
 eder2019|P2/1|P2|O|1|10|Varón|||||||||||||||||
@@ -459,7 +459,7 @@ eder2019|5_9/3|5_9|O|3|40|no le descontaban ni aportaba?|||||||||||||||||
 eder2019|F:F5_10||F|F5_10|820|MT- Sostén Económico del Hogar||||||personas|||||||||||
 eder2019|5_10_dis|F:F5_10|B|5_10_dis|10|¿Podría decirme los periodos de al menos un año durante los cuales usted fue sostén económico del hogar||||||||true|||||||||
 eder2019|F:F5_10det||F|F5_10det|840|Sostén Económico del Hogar||||||annios_personas|||||||||||
-eder2019|5_10|F:F5_10det|P|5_10|10|¿En ese periodo usted usted...|opciones|||||||true|||||eder5_10||||
+eder2019|5_10|F:F5_10det|P|5_10|10|¿En ese periodo usted...|opciones|||||||true|||||eder5_10||||
 eder2019|5_10/1|5_10|O|1|20|era el único sostén económico del hogar?|||||||||||||||||
 eder2019|5_10/2|5_10|O|2|30|compartió el sostén económico con otros miembros del hogar?|||||||||||||||||
 eder2019|5_10/3|5_10|O|3|40|compartió el sostén económico con otros miembros y/o no miembros del hogar?|||||||||||||||||
@@ -467,7 +467,7 @@ eder2019|5_10/0|5_10|O|0|50|no aportó al sostenimiento del hogar? (o dejó de a
 eder2019|F:F6_2A||F|F6_2A|900|TRABAJO NO REMUNERADO||||||personas|||||||||||
 eder2019|B6|F:F6_2A|B|B6|1100|6 Discapacitados||||||||true|||||||||
 eder2019|6_1|B6|P|6_1|10|¿Alguna vez cuidó por lo menos durante un año a alguna persona dependiente?|si_no|||||||true|||||eder6_1||||
-eder2019|6_1/1|6_1|O|1|10|Sí|||||6_3||||||||||||
+eder2019|6_1/1|6_1|O|1|10|Sí|||||||||||||||||
 eder2019|6_1/2|6_1|O|2|20|No|||||||||||||||||
 eder2019|6_2A_dis|B6|P|6_2A_dis|20|¿Alguna vez cuidó por lo menos durante un año a alguna persona con discapacidad?|si_no|||||||true|||||eder6_2a_dis||||
 eder2019|6_2A_dis/1|6_2A_dis|O|1|10|Sí|||||||||||||||||
@@ -524,11 +524,9 @@ eder2019|6_2E/3|6_2E|O|3|40|compartiendo el cuidado con otros miembros del hogar
 eder2019|6_2E/4|6_2E|O|4|50|compartiendo el cuidado con instituciones y/u otros miembros del hogar o no miembros del hogar?|||||||||||||||||
 eder2019|6_2E/0|6_2E|O|0|90|interrumpió el evento|||||||||||||||||
 eder2019|F:F6_3||F|F6_3|965|TNR- Tareas Domésticas||||||personas|||||||||||
-eder2019|6_3_dis|F:F6_3|P|6_3_dis|20|¿Podría decirme los períodos de al menos un año durante los cuales realizó tareas domésticas...|si_no|||||||true|||||eder6_3_dis||||
-eder2019|6_3_dis/1|6_3_dis|O|1|10|Sí|||||||||||||||||
-eder2019|6_3_dis/2|6_3_dis|O|2|20|No|||||||||||||||||
+eder2019|6_3_dis|F:F6_3|B|6_3_dis|20|¿Podría decirme los períodos de al menos un año durante los cuales realizó tareas domésticas...||||||||true|||||||||
 eder2019|F:F6_3det||F|F6_3det|970|Tareas Domésticas||||||annios_personas|||||||||||
-eder2019|6_3|F:F6_3det|P|6_3|10|¿Podría decirme los períodos de al menos un año durante los cuales realizó tareas domésticas...|opciones|||||||true|||||eder6_3||||
+eder2019|6_3|F:F6_3det|P|6_3|10|¿Las tareas domésticas las realizó...|opciones|||||||true|||||eder6_3||||
 eder2019|6_3/1|6_3|O|1|20|siendo el único miembro del hogar a cargo?|||||||||||||||||
 eder2019|6_3/2|6_3|O|2|30|compartiendo las tareas solo con otros miembros del hogar?|||||||||||||||||
 eder2019|6_3/3|6_3|O|3|40|compartiendo las tareas solo con otros miembros del hogar y/o no miembros del hogar?|||||||||||||||||
@@ -551,7 +549,7 @@ eder2019|7_3_dis|B7|P|7_3_dis|50|¿Convivió con su padre?|si_no|||||||true|||||
 eder2019|7_3_dis/1|7_3_dis|O|1|1|Sí|||||||||||||||||
 eder2019|7_3_dis/2|7_3_dis|O|2|2|No|||||||||||||||||
 eder2019|F:F7_3det||F|F7_3det|1020|Familia de Origen||||||annios_personas|||||||||||
-eder2019|7_3|F:F7_3det|P|7_3|10|Dígame los períodos de al menos un año durante los cuales convivió con su padre|opciones|||||||true|||||eder7_3||||
+eder2019|7_3|F:F7_3det|P|7_3|10|¿Desde ese año convivió con su padre|opciones|||||||true|||||eder7_3||||
 eder2019|7_3/1|7_3|O|1|20|Convivió|||||||||||||||||
 eder2019|7_3/0|7_3|O|0|30|Nunca convivió o interrumpió la conviviencia|||||||||||||||||
 eder2019|F:F7_4||F|F7_4|1030|FO- Convivencia con su madre||||||personas|||||||||||
@@ -559,7 +557,7 @@ eder2019|7_4_dis|F:F7_4|P|7_4_dis|10|¿Convivió con su madre?|si_no|||||||true|
 eder2019|7_4_dis/1|7_4_dis|O|1|1|Sí|||||||||||||||||
 eder2019|7_4_dis/0|7_4_dis|O|0|2|No|||||||||||||||||
 eder2019|F:F7_4det||F|F7_4det|1035|Convivencia con su madre||||||annios_personas|||||||||||
-eder2019|7_4|F:F7_4det|P|7_4|10|Dígame los períodos de al menos un año durante los cuales convivió con su madre|opciones|||||||true|||||eder7_4||||
+eder2019|7_4|F:F7_4det|P|7_4|10|¿Desde ese año convivió con su madre|opciones|||||||true|||||eder7_4||||
 eder2019|7_4/1|7_4|O|1|20|Convivió|||||||||||||||||
 eder2019|7_4/0|7_4|O|0|30|Nunca convivió o interrumpió la conviviencia|||||||||||||||||
 eder2019|F:F7_5||F|F7_5|1040|FO- Convivencia con pareja de su padre o su madre||||||personas|||||||||||
@@ -567,7 +565,7 @@ eder2019|7_5_dis|F:F7_5|P|7_5_dis|10|¿Convivió con la pareja de su padre o mad
 eder2019|7_5_dis/1|7_5_dis|O|1|1|Sí|||||||||||||||||
 eder2019|7_5_dis/2|7_5_dis|O|2|2|No|||||||||||||||||
 eder2019|F:F7_5det||F|F7_5det|1045|Convivencia con pareja de su padre o su madre||||||annios_personas|||||||||||
-eder2019|7_5|F:F7_5det|P|7_5|10|Dígame los períodos de al menos un año durante los cuales convivió con la pareja de su padre o madre|opciones|||||||true|||||eder7_5||||
+eder2019|7_5|F:F7_5det|P|7_5|10|¿Desde ese año convivió con la pareja de su padre o madre|opciones|||||||true|||||eder7_5||||
 eder2019|7_5/1|7_5|O|1|20||||||||||||||||||
 eder2019|7_5/0|7_5|O|0|30||||||||||||||||||
 eder2019|F:F7_6||F|F7_6|1050|FO- Convivencia con algún hermano o hermana||||||personas|||||||||||
@@ -575,7 +573,7 @@ eder2019|7_6_dis|F:F7_6|P|7_6_dis|10|¿Convivió con algún hermano  o hermana?|
 eder2019|7_6_dis/1|7_6_dis|O|1|1|Sí|||||||||||||||||
 eder2019|7_6_dis/2|7_6_dis|O|2|2|No|||||||||||||||||
 eder2019|F:F7_6det||F|F7_6det|1055|Convivencia con algún hermano o hermana||||||annios_personas|||||||||||
-eder2019|7_6|F:F7_6det|P|7_6|10|Dígame los períodos de al menos un año durante los cuales convivió con algún hermano o hermana|opciones|||||||true|||||eder7_6||||
+eder2019|7_6|F:F7_6det|P|7_6|10|¿Desde ese año convivió con algún hermano o hermana|opciones|||||||true|||||eder7_6||||
 eder2019|7_6/1|7_6|O|1|20|Convivió|||||||||||||||||
 eder2019|7_6/0|7_6|O|0|30|Nunca convivió o interrumpió la conviviencia|||||||||||||||||
 eder2019|F:F7_7||F|F7_7|1060|FO- Convivencia con alguna otra persona de su familia de origen||||||personas|||||||||||
@@ -583,7 +581,7 @@ eder2019|7_7_dis|F:F7_7|P|7_7_dis|10|¿Convivió con  alguna otra persona de su 
 eder2019|7_7_dis/1|7_7_dis|O|1|1|Sí|||||||||||||||||
 eder2019|7_7_dis/2|7_7_dis|O|2|2|No|||||||||||||||||
 eder2019|F:F7_7det||F|F7_7det|1065|Convivencia con alguna otra persona de su familia de origen||||||annios_personas|||||||||||
-eder2019|7_7|F:F7_7det|P|7_7|10|Dígame los períodos de al menos un año durante los cuales convivió con alguna otra persona de su familia de origen|opciones|||||||true|||||eder7_7||||
+eder2019|7_7|F:F7_7det|P|7_7|10|¿Desde ese año convivió con alguna otra persona de su familia de origen|opciones|||||||true|||||eder7_7||||
 eder2019|7_7/1|7_7|O|1|20|Convivió|||||||||||||||||
 eder2019|7_7/0|7_7|O|0|30|Nunca convivió o interrumpió la conviviencia|||||||||||||||||
 eder2019|F:F8||F|F8|1100|TRAYECTORIA CONYUGAL||||||personas|||||||||||
@@ -757,13 +755,9 @@ eder2019|8_3/5|8_3|O|5|50|Divorcio|||||||||||||||||
 eder2019|8_3/6|8_3|O|6|60|Separación de hecho|||||||||||||||||
 eder2019|8_3/7|8_3|O|7|70|Separación legal|||||||||||||||||
 eder2019|8_3/8|8_3|O|8|80|Fallecimiento del cónyuge|||||||||||||||||
-eder2019|8_4|Grilla_8_Cony|P|8_4|40|¿Ud. sigue unido(a) o casado(a) con (nombre)?|si_no|||SI (anote el último código en edad actual y pase a preg. 8.6). NO (Complete 8.5 y 8.6 y luego repita las preguntas con los restantes cónyuges)||||true|||||eder8_4||||
-eder2019|8_4/1|8_4|O|1|10|Sí|||||8_6||||||||||||
-eder2019|8_4/2|8_4|O|2|20|No|||||||||||||||||
-eder2019|8_5|Grilla_8_Cony|B|8_5|50|Indique en el año correspondiente la causa de finalización||||||||true|||||||||
-eder2019|8_6|Grilla_8_Cony|P|8_6|60|Durante esta unión con (nombre), tuvo períodos de al menos un año durante los cuales se interrumpió la corresidencia?|si_no|||||||true|||||eder8_6||||
-eder2019|8_6/1|8_6|O|1|10|Sí|||||||||||||||||
-eder2019|8_6/2|8_6|O|2|20|No|||||||||||||||||
+eder2019|8_6|Grilla_8_Cony|P|8_6|60|En este año su situación de corresidencia fue|opciones|||||||true|||||eder8_6||||
+eder2019|8_6/1|8_6|O|1|10|Sin corresidencia|||||||||||||||||
+eder2019|8_6/2|8_6|O|2|20|Con corresidencia|||||||||||||||||
 eder2019|F:F10det||F|F10det|13450|Hijos||||||annios_hijos|||||||||||
 eder2019|Grilla_10P_Hijo|F:F10det|B|Grilla_10P_Hijo|1|Grilla Preguntas||||||||true|||||||||
 eder2019|10a|Grilla_10P_Hijo|P|10a|10|Año|numero|4||||||true|calculada||||annio_h|annio_h|||
