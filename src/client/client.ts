@@ -308,7 +308,21 @@ const dataColumn:DataColumn={
                 formId:'F:F8' ,primerEdad:10 , iconFileName:'07_conyuge.png', soloSi:'ti1'
             },detail:{
                 formId:"F:F8det" ,annio:'annio_c' , edad:'edad_c', variablesRespuestas:['eder8_3','eder8_4','eder8_6'],
-                icons:[],
+                icons:[
+                    {
+                        variable: 'eder8_3',
+                        respuestas:[
+                            {valor:1,icon: 'f8-1.png'},
+                            {valor:2,icon: 'f8-2.png'},
+                            {valor:3,icon: 'f8-3.png'},
+                            {valor:4,icon: 'f8-4.png'},
+                            {valor:5,icon: 'f8-5.png', status:'inte'},
+                            {valor:6,icon: 'f8-6.png', status:'inte'},
+                            {valor:7,icon: 'f8-7.png', status:'inte'},
+                            {valor:8,icon: 'f8-8.png', status:'inte'},
+                        ]
+                    }
+                ],
                 variableFin:'f8_fin',
                 variableFinPadre:'f8_padre_fin'
             },repite: row=>row.conyuges.length || 1 ,
@@ -368,13 +382,14 @@ const dataColumn:DataColumn={
     F10     :{head:{
                 formId:'F:F10',primerEdad:10 , iconFileName:'09_hijos.png', soloSi:'ti1'
             },detail:{
-                formId:"F:F10det",annio:'annio_h' , edad:'edad_h', variablesRespuestas:['eder10_3','eder10_4','eder10_5','eder10_6'],
+                formId:"F:F10det",annio:'annio_h' , edad:'edad_h', variablesRespuestas:['eder10_7'],
                 icons:[
                     {
-                        variable: 'eder10_8',
+                        variable: 'eder10_7',
                         respuestas:[
                             {valor:1,icon: '09_hijos.png'},
                             {valor:0,icon: '00_interrumpe.png', status:'inte'},
+                            {valor:3,icon: '00_interrumpe.png', status:'inte'},
                         ]
                     }
                 ],
@@ -865,6 +880,14 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
     autocompleteVarIfExists(formManager,null    ,'visita_hora' ,getCurrentTime          , null);
     autocompleteVarIfExists(formManager,null    ,'ti7_fecha'   ,bestGlobals.date.today(), null);
     autocompleteVarIfExists(formManager,null    ,'ti7_hora'    ,getCurrentTime          , null);
+    autocompleteVarIfExists(formManager,null    ,'p0'          ,formManager.surveyManager.surveyData.personas.length , null);
+    //fuerzo la carga siempre porque hay otros forms que tienen la misma UA
+    formManager.surveyManager.surveyData.personas.forEach(function(persona,i){
+        if(persona.p0===null){
+            persona.p0=i+1;
+        }
+    });
+    formManager.saveSurvey();
     formManager.statusCasilleros={};
     if(formManager.formId=='F:RETRO'){
         var formData=formManager.formData;
