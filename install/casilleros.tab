@@ -407,7 +407,7 @@ eder2019|4_3|Grilla_4P|P|4_3|30|Para cada año de asistencia/cursada, ¿el estab
 eder2019|4_3/1|4_3|O|1|10|Público|||||||||||||||||
 eder2019|4_3/2|4_3|O|2|20|Privado|||||||||||||||||
 eder2019|B4b|F:F4b|B|B4b|710|4 EDUCACIÓN||||||||true|||||||||
-eder2019|4_4|B4b|P|4_4|30|Cuál es el nivel más alto que curso (con o sin asistencia)?||||Utilicie los códigos de nivel educativo 4_2||||true|||||||||
+eder2019|4_4|B4b|P|4_4|30|Cuál es el nivel más alto que curso (con o sin asistencia)?|opciones|||||||true|||||||||
 eder2019|4_4/1|4_4|O|1|5|Jardín Maternal|||||||||||||||||
 eder2019|4_4/2|4_4|O|2|10|Inicial / preprimaria|||||||||||||||||
 eder2019|4_4/3|4_4|O|3|20|Primaria|||||||||||||||||
@@ -417,7 +417,7 @@ eder2019|4_4/6|4_4|O|6|50|Universitario|||||||||||||||||
 eder2019|4_4/7|4_4|O|7|60|Postgrado|||||||||||||||||
 eder2019|4_4/8|4_4|O|8|70|Educación Especial|||||||||||||||||
 eder2019|4_5|B4b|P|4_5|40|Completó ese nivel?|si_no|||||||true|||||eder4_5||||
-eder2019|4_5/1|4_5|O|1|10|Sí|||||5_1||||||||||||
+eder2019|4_5/1|4_5|O|1|10|Sí|||||Fin||||||||||||
 eder2019|4_5/2|4_5|O|2|20|No|||||||||||||||||
 eder2019|4_6|B4b|P|4_6|50|¿Cuál fue el último año/grado que aprobó en ese nivel?|numero|2||||||true|||||eder4_6||||
 eder2019|F:F5||F|F5|800|MERCADO DE TRABAJO||||||personas|||||||||||
@@ -659,9 +659,9 @@ eder2019|F:F11||F|F11|1400|ANTICONCEPCIÓN||||||personas|||||||||||
 eder2019|B11|F:F11|B|B11|1410|11 ANTICONCEPCIÓN||||||||true||-|||||||
 eder2019|11_1|B11|P|11_1|10|Usted, ¿ha tenido relaciones sexuales alguna vez?|si_no|||||||true|||||eder11_1||||
 eder2019|11_1/1|11_1|O|1|20|Sí|||||||||||||||||
-eder2019|11_1/2|11_1|O|2|30|No|||||||||||||||||
+eder2019|11_1/2|11_1|O|2|30|No|||||Fin||||||||||||
 eder2019|11_2|B11|P|11_2|20|¿A qué edad tuvo su primera relación sexual?|numero|2||||||true|||||eder11_2||||
-eder2019|11_2a|B11|P|11_2a|30|Si no recuerda la edad ¿en qué año?|numero|4||||||true|||||eder11_2a||||
+eder2019|11_2a|B11|P|11_2a|30|Si no recuerda la edad ¿en qué año?|numero|4||||||true|||||eder11_2a||eder11_2<1||
 eder2019|F:F11det||F|F11det|1420|Anticoncepción||||||annios_personas|||||||||||
 eder2019|Grilla_11P|F:F11det|B|Grilla_11P|1430|Grilla Preguntas||||||||true||-|||||||
 eder2019|11_3|Grilla_11P|P|11_3|20|Indique los períodos de al menos un año en que usted o su pareja hicieron algo para no tener hijos o retrasar un embarazo, utilizando...|opciones|||||||true|||||eder11_3||||

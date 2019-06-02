@@ -830,8 +830,21 @@ function autocompleteVarIfExists(formManager:formStructure.FormManager, preceden
         }
     }
 }
-function irAHojaDeRuta(){
-    location.replace(location.href.replace(/\/[^/#]+($|#.*$)/,'#w=hdr'))
+function irAHojaDeRuta(opts){
+    if(opts.confirmar && !opts.confirmar.confirmado){
+        opts.confirmar.disabled=true;
+        setTimeout(function(){
+            opts.confirmar.confirmado=true;
+            opts.confirmar.textContent='← H.de R.';
+            opts.confirmar.disabled=false;
+            setTimeout(function(){
+                opts.confirmar.confirmado=false;
+                opts.confirmar.textContent='Volver';
+            },6000)
+        },1000)
+    }else{
+        location.replace(location.href.replace(/\/[^/#]+($|#.*$)/,'#w=hdr'))
+    }
 }
 formStructure.SurveyManager.performCustomActionForLoadedFormManager = function performCustomActionForNewFormManager(formManager:formStructure.FormManager){
     console.log("myForm:", formManager)
@@ -985,13 +998,13 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
     var desdeHdr = sessionStorage.getItem('desde-hdr');
         sessionStorage.removeItem('desde-hdr');
         if(desdeHdr){
-            let buttonTop=html.button('volver').create();
+            let buttonTop=html.button({class:'volver-hdr'},'volver').create();
             buttonTop.onclick=function(){
-                irAHojaDeRuta()
+                irAHojaDeRuta({confirmar:this})
             };
-            let buttonBottom=html.button('volver').create();
+            let buttonBottom=html.button({class:'volver-hdr'},'volver').create();
             buttonBottom.onclick=function(){
-                irAHojaDeRuta()
+                irAHojaDeRuta({confirmar:this})
             };
             let layout = document.getElementById('main_layout');
             layout.prepend(buttonTop);
@@ -1315,7 +1328,7 @@ myOwn.wScreens.proc.result.ls_hdr_cargar=function(result, divResult){
     localStorage.setItem('eder2019_hdr', JSON.stringify(result));
     divResult.innerText='cargado... armando hoja de ruta';
     setTimeout(function(){
-        irAHojaDeRuta();
+        irAHojaDeRuta({confirmar:null});
     },1000)
 }
 
@@ -1362,9 +1375,22 @@ myOwn.wScreens.hdr=function(addrParams){
             ).create();
             layout.appendChild(tablaCuotas);
             layout.appendChild(tabla);
+            var selectedTr;
             for(let tr of tabla.rows){
                 tr.onclick=function(){
+                    if(selectedTr){
+                        return
+                    }
+                    tr.setAttribute('fila-elegida','1')
+                    selectedTr=tr;
                     cargarCaso(tr.getAttribute('id-caso'), layout);
+                    tr.parentNode.setAttribute('tiene-fila-elegida','1')
+                    var filas=document.querySelectorAll('[fila-elegida]');
+                    Array.prototype.forEach.call(filas,function(otroTr:HTMLElement){
+                        if(otroTr!==tr){
+                            otroTr.removeAttribute('fila-elegida');
+                        }
+                    })
                 }
             }
         }else{
