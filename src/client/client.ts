@@ -307,7 +307,7 @@ const dataColumn:DataColumn={
     F8      :{head:{
                 formId:'F:F8' ,primerEdad:10 , iconFileName:'07_conyuge.png', soloSi:'ti1'
             },detail:{
-                formId:"F:F8det" ,annio:'annio_c' , edad:'edad_c', variablesRespuestas:[],
+                formId:"F:F8det" ,annio:'annio_c' , edad:'edad_c', variablesRespuestas:['eder8_3','eder8_4','eder8_6'],
                 icons:[],
                 variableFin:'f8_fin',
                 variableFinPadre:'f8_padre_fin'
@@ -368,7 +368,7 @@ const dataColumn:DataColumn={
     F10     :{head:{
                 formId:'F:F10',primerEdad:10 , iconFileName:'09_hijos.png', soloSi:'ti1'
             },detail:{
-                formId:"F:F10det",annio:'annio_h' , edad:'edad_h', variablesRespuestas:[],
+                formId:"F:F10det",annio:'annio_h' , edad:'edad_h', variablesRespuestas:['eder10_3','eder10_4','eder10_5','eder10_6'],
                 icons:[
                     {
                         variable: 'eder10_8',
@@ -1336,11 +1336,19 @@ myOwn.wScreens.proc.result.ls_hdr_cargar=function(result, divResult){
     if(formPrincipal){
         localStorage.setItem('formulario-principal',formPrincipal);
     }
+    var operativo = my.config.config.operativo;
     result.casos.forEach(function(caso){
-        localStorage.setItem(my.config.config.operativo+'_survey_'+caso.id_caso,JSON.stringify(caso.datos_caso));
+        localStorage.setItem(operativo+'_survey_'+caso.id_caso,JSON.stringify(caso.datos_caso));
     })
-    delete result.casos;
     localStorage.setItem('eder2019_hdr', JSON.stringify(result));
+    //guardo cosas necesarias para que funcione el refresco de página sin ir a la base en meta-enc
+    var surveyStructure = await my.ajax.operativo_estructura({operativo:operativo});
+    localStorage.setItem('estructura-'+operativo, JSON.stringify(surveyStructure));
+    var preguntas:any = await my.ajax.preguntas_operativo_traer({operativo:result.operativo});
+    sessionStorage.setItem('UAInfo', JSON.stringify(preguntas));
+    sessionStorage.setItem('formularioPrincipal', formPrincipal);
+    //termino de guardar
+    delete result.casos;
     divResult.innerText='cargado... armando hoja de ruta';
     setTimeout(function(){
         irAHojaDeRuta({confirmar:null});
