@@ -812,20 +812,22 @@ function asegurarRenglon(formManager:formStructure.FormManager, lista:any[], uni
     }
     formManager.saveSurvey();
 }
-function autocompleteVarIfExists(formManager:formStructure.FormManager, precedent:string|null, varname:string,value:any){
+function autocompleteVarIfExists(formManager:formStructure.FormManager, precedent:string|null, varname:string,value:any,precedentValue:any){
     var control = formManager.controls[varname];
-    var precedentControl=null;
     if(control){
         if(precedent){
-            precedentControl = formManager.controls[precedent];
+            var precedentControl = formManager.controls[precedent];
             precedentControl.addEventListener('update', function(){
-                if(precedentControl.getTypedValue() && !control.getTypedValue()){
-                    control.setTypedValue(value,true)
+                var precedentValueGetted = precedentControl.getTypedValue();
+                if((precedentValue == null ? precedentValueGetted != null : precedentValueGetted == precedentValue) && control.getTypedValue() == null){
+                    var valueToSet = value instanceof Function ? value(formManager.controls) : value
+                    control.setTypedValue(valueToSet,true)
                 }
             });
         }else{
             if(!control.getTypedValue()){
-                control.setTypedValue(value,true)
+                var valueToSet = value instanceof Function ? value(formManager.controls) : value
+                control.setTypedValue(valueToSet,true)
             }
         }
     }
@@ -853,10 +855,16 @@ async function irAHojaDeRuta(opts){
         location.replace(location.href.replace(/\/[^/#]+($|#.*$)/,'#w=hdr'))
     }
 }
+function getCurrentTime(){
+    return bestGlobals.timeInterval.iso(bestGlobals.datetime.now().toHms());
+}
 formStructure.SurveyManager.performCustomActionForLoadedFormManager = function performCustomActionForNewFormManager(formManager:formStructure.FormManager){
     console.log("myForm:", formManager)
-    autocompleteVarIfExists(formManager,'entrea','f_realiz_o',bestGlobals.date.today());
-    autocompleteVarIfExists(formManager,null,'visita_fecha',bestGlobals.date.today());
+    autocompleteVarIfExists(formManager,'entrea','f_realiz_o'  ,bestGlobals.date.today(), 1   );
+    autocompleteVarIfExists(formManager,null    ,'visita_fecha',bestGlobals.date.today(), null);
+    autocompleteVarIfExists(formManager,null    ,'visita_hora' ,getCurrentTime          , null);
+    autocompleteVarIfExists(formManager,null    ,'ti7_fecha'   ,bestGlobals.date.today(), null);
+    autocompleteVarIfExists(formManager,null    ,'ti7_hora'    ,getCurrentTime          , null);
     formManager.statusCasilleros={};
     if(formManager.formId=='F:RETRO'){
         var formData=formManager.formData;
