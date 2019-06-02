@@ -1323,7 +1323,7 @@ myOwn.clientSides.cambiarEstados={
     }
 };
 
-myOwn.wScreens.proc.result.ls_hdr_cargar=function(result, divResult){
+myOwn.wScreens.proc.result.ls_hdr_cargar=async function(result, divResult){
     var formPrincipal = result.casos[0]?result.casos[0].formulario:null;
     if(formPrincipal){
         localStorage.setItem('formulario-principal',formPrincipal);
@@ -1336,7 +1336,7 @@ myOwn.wScreens.proc.result.ls_hdr_cargar=function(result, divResult){
     //guardo cosas necesarias para que funcione el refresco de página sin ir a la base en meta-enc
     var surveyStructure = await my.ajax.operativo_estructura({operativo:operativo});
     localStorage.setItem('estructura-'+operativo, JSON.stringify(surveyStructure));
-    var preguntas:any = await my.ajax.preguntas_operativo_traer({operativo:result.operativo});
+    var preguntas:any = await my.ajax.preguntas_operativo_traer({operativo:operativo});
     sessionStorage.setItem('UAInfo', JSON.stringify(preguntas));
     sessionStorage.setItem('formularioPrincipal', formPrincipal);
     //termino de guardar
