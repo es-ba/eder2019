@@ -830,18 +830,25 @@ function autocompleteVarIfExists(formManager:formStructure.FormManager, preceden
         }
     }
 }
-function irAHojaDeRuta(opts){
+async function irAHojaDeRuta(opts){
     if(opts.confirmar && !opts.confirmar.confirmado){
         opts.confirmar.disabled=true;
-        setTimeout(function(){
-            opts.confirmar.confirmado=true;
-            opts.confirmar.textContent='← H.de R.';
-            opts.confirmar.disabled=false;
-            setTimeout(function(){
-                opts.confirmar.confirmado=false;
-                opts.confirmar.textContent='Volver';
-            },6000)
-        },1000)
+        if(!opts.confirmar.contenidoConfirmar){
+            opts.confirmar.contenidoConfirmar=opts.confirmar.innerHTML;
+        }
+        opts.confirmar.style.width=opts.confirmar.offsetWidth + 'pk';
+        var textoEntrante='¿Confirmar?'.split('');
+        opts.confirmar.innerHTML='';
+        while(textoEntrante.length){
+            var letra = textoEntrante.shift();
+            opts.confirmar.textContent=opts.confirmar.textContent+letra;
+            await bestGlobals.sleep(100);
+        }
+        opts.confirmar.confirmado=true;
+        opts.confirmar.disabled=false;
+        await bestGlobals.sleep(6000);
+        opts.confirmar.confirmado=false;
+        opts.confirmar.innerHTML=opts.confirmar.contenidoConfirmar;
     }else{
         location.replace(location.href.replace(/\/[^/#]+($|#.*$)/,'#w=hdr'))
     }
@@ -998,11 +1005,11 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
     var desdeHdr = sessionStorage.getItem('desde-hdr');
         sessionStorage.removeItem('desde-hdr');
         if(desdeHdr){
-            let buttonTop=html.button({class:'volver-hdr'},'volver').create();
+            let buttonTop=html.button({class:'volver-hdr'},'← Hoja de Ruta').create();
             buttonTop.onclick=function(){
                 irAHojaDeRuta({confirmar:this})
             };
-            let buttonBottom=html.button({class:'volver-hdr'},'volver').create();
+            let buttonBottom=html.button({class:'volver-hdr'},'← Hoja de Ruta').create();
             buttonBottom.onclick=function(){
                 irAHojaDeRuta({confirmar:this})
             };

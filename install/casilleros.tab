@@ -100,9 +100,9 @@ eder2019|visita_p|F:TI7|P|visita_p|10|Visita|numero|1||||||true|calculada|-|||vi
 eder2019|FECHA|F:TI7|P|FECHA|20|Fecha de la primera visita|fecha|||||||true||-|||fecha||||
 eder2019|HORA|F:TI7|P|HORA|30|Hora de la primera visita|hora|||||||true||-|||hora||||
 eder2019|obs_TI7|F:TI7|P|obs_TI7|40|Observaciones|texto|medio||||||true||-|||obs_ti7||||
-eder2019|F:CHo-M||F|CHo-M|120|Componentes del hogar||||||personas|||||||||||
+eder2019|F:CHo-M||F|CHo-M|120|Por favor, nombre todas las personas que componen este hogar, empezando por el jefe.||||||personas|||||||||||
 eder2019|P0|F:CHo-M|P|P0|1|N°|numero|||||||true|calculada||||p0||||
-eder2019|P1|F:CHo-M|P|P1|10|Por favor, nombre todas las personas que componen este hogar, empezando por el jefe.|texto|medio||No se olvide de usted ni de los bebés y niños||||true|||||p1||||
+eder2019|P1|F:CHo-M|P|P1|10|Nombre|texto|medio||No se olvide de usted ni de los bebés y niños||||true|||||p1||||
 eder2019|P2|F:CHo-M|P|P2|20|Sexo|opciones|||||||true|||||p2||||
 eder2019|P2/1|P2|O|1|10|Varón|||||||||||||||||
 eder2019|P2/2|P2|O|2|20|Mujer|||||||||||||||||
@@ -431,7 +431,7 @@ eder2019|5_2|Grilla_5P|P|5_2|10|Información sobre trabajo|opciones|pagina||||||
 eder2019|5_3|Grilla_5P|P|5_3|15|¿Cuáles eran las tareas que desempeñó en este trabajo?|texto|pagina||||||true|||||eder5_3||||
 eder2019|5_2/1|5_2|O|1|10|comienzo en un trabajo nuevo|||||||||||||||||
 eder2019|5_2/2|5_2|O|2|20|cambios dentro del mismo trabajo|||||||||||||||||
-eder2019|5_2/0|5_2|O|0|30|no trabaja o dejó de trabajar|||||||||||||||||
+eder2019|5_2/0|5_2|O|0|30|no trabaja o dejó de trabajar|||||Fin||||||||||||
 eder2019|5_3h|Grilla_5P|P|5_3h|15|¿Cuáles eran las herramientas utilizaba?|texto|pagina||||||true|||||eder5_3h||||
 eder2019|5_4|Grilla_5P|P|5_4|20|¿Podría decirme el nombre de la ocupación en este trabajo?|texto|pagina||||||true|||||eder5_4||||
 eder2019|5_5|Grilla_5P|P|5_5|30|¿A qué se dedicaba o producía el negocio, empresa o institución en la que trabajaba?|texto|pagina||||||true|||||eder5_5||||
@@ -444,8 +444,6 @@ eder2019|5_7/1|5_7|O|1|10|Una persona|||||||||||||||||
 eder2019|5_7/2|5_7|O|2|20|De 2 a 5 personas|||||||||||||||||
 eder2019|5_7/3|5_7|O|3|30|De 6 a 40 personas|||||||||||||||||
 eder2019|5_7/4|5_7|O|4|40|Más de 40 personas|||||||||||||||||
-eder2019|5_7/6|5_7|O|6|50|Hasta 40 personas?|||||||||||||||||
-eder2019|5_7/7|5_7|O|7|60|Más de 40 personas?|||||||||||||||||
 eder2019|5_7/88|5_7|O|88|70|No sabe|||||||||||||||||
 eder2019|5_8|Grilla_5P|P|5_8|60|¿En esta ocupación, Ud. era…|opciones|||||||true|||||eder5_8||||
 eder2019|5_8/1|5_8|O|1|10|patrón/a o empleador/a?|||||||||||||||||
@@ -653,14 +651,14 @@ eder2019|10_5/5|10_5|O|5|50|No sabe|||||||||||||||||
 eder2019|10_5/6|10_5|O|6|60|No corresponde (adopción)|||||||||||||||||
 eder2019|10_6|Grilla_10P|P|10_6|50|Vive actualmente|si_no|||||||true|||||eder10_6||||
 eder2019|10_6/1|10_6|O|1|10|Sí|||||||||||||||||
-eder2019|10_6/2|10_6|O|2|20|No|||||||||||||||||
-eder2019|2_esp|10_6/2|P|2_esp|1|año del fallecimiento|numero|4||||||true||-|||eder2_esp||||
+eder2019|10_6/2|10_6|O|2|20|No||||indique año del fallecimiento|||||||||||||
+eder2019|2_esp|10_6/2|P|2_esp|1||numero|4||||||true||-|||eder2_esp||||
 eder2019|F:F11||F|F11|1400|ANTICONCEPCIÓN||||||personas|||||||||||
 eder2019|B11|F:F11|B|B11|1410|11 ANTICONCEPCIÓN||||||||true||-|||||||
 eder2019|11_1|B11|P|11_1|10|Usted, ¿ha tenido relaciones sexuales alguna vez?|si_no|||||||true|||||eder11_1||||
 eder2019|11_1/1|11_1|O|1|20|Sí|||||||||||||||||
 eder2019|11_1/2|11_1|O|2|30|No|||||Fin||||||||||||
-eder2019|11_2|B11|P|11_2|20|¿A qué edad tuvo su primera relación sexual?|numero|2||||||true|||||eder11_2||||
+eder2019|11_2|B11|P|11_2|20|¿A qué edad tuvo su primera relación sexual?|numero|2||||||true|||true||eder11_2||||
 eder2019|11_2a|B11|P|11_2a|30|Si no recuerda la edad ¿en qué año?|numero|4||||||true|||||eder11_2a||eder11_2<1||
 eder2019|F:F11det||F|F11det|1420|Anticoncepción||||||annios_personas|||||||||||
 eder2019|Grilla_11P|F:F11det|B|Grilla_11P|1430|Grilla Preguntas||||||||true||-|||||||
