@@ -1,7 +1,7 @@
 operativo|id_casillero|padre|tipoc|casillero|orden|nombre|tipovar|longitud|tipoe|aclaracion|salto|unidad_analisis|cantidad_resumen|irrepetible|despliegue|ver_id|optativo|formulario_principal|var_name|var_name_especial|expresion_habilitar|valor_ns_nc|valor_sin_dato
 eder2019|F:CHo-S||F|CHo-S|10|CHo-S||||||hogares||||||true|||||
 eder2019|O:1||O|1|10|Sí|||||||||||||||||
-eder2019|VH|F:CHo-S|BF|VH|50|Visita para completar los cuestionarios|numero|1|||||3|true|||||vh||||
+eder2019|VH|F:CHo-S|BF|VH|50|Visita para completar los cuestionarios|numero|1|||||4|true|||||vh||||
 eder2019|hogar|F:CHo-S|P|hogar|60|Hogar|numero|1||||||true|calculada||||hogar||||
 eder2019|CHo-S1|F:CHo-S|B|CHo-S1|100|Datos de la entrevista||||||||true|||||||||
 eder2019|entrea|CHo-S1|P|entrea|10|Entrevista Realizada|si_no|||||||true||-|||entrea||||

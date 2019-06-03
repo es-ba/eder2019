@@ -896,43 +896,35 @@ async function irAHojaDeRuta(opts){
 function getCurrentTime(){
     return bestGlobals.timeInterval.iso(bestGlobals.datetime.now().toHms());
 }
-formStructure.SurveyManager.performCustomActionForLoadedFormManager = function performCustomActionForNewFormManager(formManager:formStructure.FormManager){
-    console.log("myForm:", formManager)
-    autocompleteVarIfExists(formManager,'entrea','f_realiz_o'  ,bestGlobals.date.today(), 1   );
-    autocompleteVarIfExists(formManager,null    ,'visita_fecha',bestGlobals.date.today(), null);
-    autocompleteVarIfExists(formManager,null    ,'visita_hora' ,getCurrentTime          , null);
-    autocompleteVarIfExists(formManager,null    ,'ti7_fecha'   ,bestGlobals.date.today(), null);
-    autocompleteVarIfExists(formManager,null    ,'ti7_hora'    ,getCurrentTime          , null);
-    autocompleteVarIfExists(formManager,null    ,'p0'          ,formManager.surveyManager.surveyData.personas.length , null);
-    autocompleteVarIfExists(formManager,'ti1'   ,'ti4'         ,getCurrentTime          , 1   );
-    autocompleteVarIfExists(formManager,'ti1'   ,'ti2'         ,(x:any)=>x.formData.p1  , 1   );
-    autocompleteVarIfExists(formManager,'ti1'   ,'ti3'         ,(x:any)=>x.formData.p0-0||null, 1   );
-    autocompleteVarIfExists(formManager,'v1'    ,'total_h'     ,1                       , 1   );
-    autocompleteVarIfExists(formManager,'eder8_3','eder8_6'    ,(x:any)=>x.formData.eder8_3==9?null:(x.formData.eder8_3<5?2:1),null);
-    autocompleteVarIfExists(formManager,'p3a'    ,'seleccion'  ,function(x:any){
-        var fechNac = x.controls.p3a.getTypedValue();
-        if(!fechNac || x.controls.p3b.getTypedValue() == null){
-            return null;
-        }
-        var annio = fechNac.getFullYear();
-        return annio>=1948 && annio<=1952 ||
-               annio>=1968 && annio<=1972 ||
-               annio>=1978 && annio<=1982 ? 1 : 2;
-    },null, true);
-    var total_m=0;
-    var total_r=0;
+function estaEnLaCohorte(x){
+    var fechNac = x.controls.p3a.getTypedValue();
+    if(!fechNac || x.controls.p3b.getTypedValue() == null){
+        return null;
+    }
+    var annio = fechNac.getFullYear();
+    return annio>=1948 && annio<=1952 ||
+           annio>=1968 && annio<=1972 ||
+           annio>=1978 && annio<=1982 ? 1 : 2;
+}
+function rellenoPersonasYcantidades(formManager){
+    var totales={
+        total_m:0,
+        total_r:0,
+    };
     formManager.surveyManager.surveyData.personas.forEach(function(persona:any,i:number){
         if(persona.p0===null){
             persona.p0=i+1;
         }
         if(persona.p1 || persona.p2 || persona.p3a || persona.p3b){
-            total_m++;
+            totales.total_m++;
             if(persona.seleccion==1){
-                total_r++;
+                totales.total_r++;
             }
         }
-        formManager.surveyManager.surveyData.total_m = total_m||null;
-        formManager.surveyManager.surveyData.total_r = total_r||null;
+        if(formManager.surveyManager.surveyData.m_selec){
+            formManager.surveyManager.surveyData.total_m = totales.total_m||null;
+            formManager.surveyManager.surveyData.total_r = totales.total_r||null;
+        }
         persona.visitas_personas.forEach(function(visita_p:any,i:number){
             if(visita_p.visita_p===null){
                 visita_p.visita_p=i+1;
@@ -949,6 +941,33 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
             }
         });
     });
+    return totales;
+}
+function rellenarTotales(campo:"total_m"|"total_r"){
+    return function(formManager){
+        var totales=rellenoPersonasYcantidades(formManager);
+        return totales[campo];
+    }
+}
+formStructure.SurveyManager.performCustomActionForLoadedFormManager = function performCustomActionForNewFormManager(formManager:formStructure.FormManager){
+    console.log("myForm:", formManager)
+    autocompleteVarIfExists(formManager,'entrea','f_realiz_o'  ,bestGlobals.date.today(), 1   );
+    autocompleteVarIfExists(formManager,null    ,'visita_fecha',bestGlobals.date.today(), null);
+    autocompleteVarIfExists(formManager,null    ,'visita_hora' ,getCurrentTime          , null);
+    autocompleteVarIfExists(formManager,null    ,'ti7_fecha'   ,bestGlobals.date.today(), null);
+    autocompleteVarIfExists(formManager,null    ,'ti7_hora'    ,getCurrentTime          , null);
+    autocompleteVarIfExists(formManager,null    ,'p0'          ,formManager.surveyManager.surveyData.personas.length , null);
+    autocompleteVarIfExists(formManager,'ti1'   ,'ti4'         ,getCurrentTime          , 1   );
+    autocompleteVarIfExists(formManager,'ti1'   ,'ti2'         ,(x:any)=>x.formData.p1  , 1   );
+    autocompleteVarIfExists(formManager,'ti1'   ,'ti3'         ,(x:any)=>x.formData.p0-0||null, 1   );
+    autocompleteVarIfExists(formManager,'v1'    ,'total_h'     ,1                       , 1   );
+    autocompleteVarIfExists(formManager,'eder8_3','eder8_6'    ,(x:any)=>x.formData.eder8_3==9?null:(x.formData.eder8_3<5?2:1),null);
+    autocompleteVarIfExists(formManager,'p3a'    ,'seleccion'  ,estaEnLaCohorte         , null, true);
+    autocompleteVarIfExists(formManager,'p3b'    ,'seleccion'  ,estaEnLaCohorte         , null, true);
+    autocompleteVarIfExists(formManager,'p3b'    ,'p4'         ,(x:any)=>x.formData.p0==1?1:null, null);
+    autocompleteVarIfExists(formManager,'respond','total_m'    ,rellenarTotales('total_m') , null);
+    autocompleteVarIfExists(formManager,'respond','total_r'    ,rellenarTotales('total_r') , null);
+    rellenoPersonasYcantidades(formManager);
     formManager.surveyManager.surveyData.visitas_hogar.forEach(function(visita:any,i:number){
         if(visita.visita===null){
             visita.visita=i+1;
