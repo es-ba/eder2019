@@ -856,6 +856,9 @@ function autocompleteVarIfExists(formManager:formStructure.FormManager, preceden
         }
     }
 }
+async function irAConsistir(opts){
+    location.replace(location.href.replace(/\/[^/#]+($|#.*$)/,'#w=consistir&enc='+opts.enc))
+}
 async function irAHojaDeRuta(opts){
     if(opts.confirmar && !opts.confirmar.confirmado){
         opts.confirmar.disabled=true;
@@ -1388,6 +1391,14 @@ myOwn.clientSides.cambiarEstados={
     }
 };
 
+function localStorageLeerEncuesta(enc){
+    var encuestaJSON = localStorage.getItem('eder2019_survey_'+enc);
+    if(encuestaJSON != null){
+        return JSON.parse(encuestaJSON);
+    }
+    return null;
+}
+
 myOwn.wScreens.proc.result.ls_hdr_cargar=async function(result, divResult){
     var formPrincipal = result.casos[0]?result.casos[0].formulario:null;
     if(formPrincipal){
@@ -1438,17 +1449,35 @@ myOwn.wScreens.hdr=function(addrParams){
                     })
                 )
             ).create();
+            var botonDevolverTodo = html.button('Devolver Todo').create();
             var tabla = html.table(
                 [html.tr(
                     likeAr(hdr.muestra[0]).map(function(_,name){
                         return html.th(name);
-                    }).array()
+                    }).array().concat([
+                        html.th("consistir"),
+                        html.th([botonDevolverTodo])
+                    ])
                 )].concat(
-                    hdr.muestra.map(function(encuesta){
+                    hdr.muestra.map(function(encuesta,i){
+                        var botonDevolverEncuesta  = html.button('devolver').create();
+                        var botonConsistirEncuesta = html.button({disabled:true}, 'consistir').create();
+                        botonConsistirEncuesta.onclick=function(){
+                            irAConsistir({enc:encuesta.enc})
+                        }
+                        setTimeout(function(){
+                            var encuestaData = localStorageLeerEncuesta(encuesta.enc)
+                            if(encuestaData){
+                                botonConsistirEncuesta.disabled=!encuestaData.entrea;
+                            }
+                        }, i*50)
                         return html.tr({'id-caso':encuesta.enc},
                             likeAr(encuesta).map(function(value){
                                 return html.td(value);
-                            }).array()
+                            }).array().concat([
+                                html.td([botonConsistirEncuesta]),
+                                html.td([botonDevolverEncuesta ]),
+                            ])
                         )
                     })
                 )
@@ -1457,8 +1486,8 @@ myOwn.wScreens.hdr=function(addrParams){
             layout.appendChild(tabla);
             var selectedTr;
             for(let tr of tabla.rows){
-                tr.onclick=function(){
-                    if(selectedTr){
+                tr.onclick=function(event:Event){
+                    if(selectedTr || event.target.tagName=='BUTTON'){
                         return
                     }
                     tr.setAttribute('fila-elegida','1')
@@ -1477,4 +1506,102 @@ myOwn.wScreens.hdr=function(addrParams){
             layout.textContent='No hay encuestas en la hoja de ruta';
         }
     }
+}
+
+function cons(antecedente:boolean, consecuente:boolean){
+    return antecedente && !consecuente;
+}
+
+var consistenciasCliente=[{
+    label:"si no comparten los gastos de comida debe haber más de un hogar",
+    destino:'hogar',
+    fun:(h:any)=>cons(h.v1==2, h.total_h>1),
+    variables:{raiz:['v1', 'total_h']}
+},{
+    label:"si comparten los gastos de comida debe haber un hogar",
+    destino:'hogar',
+    fun:(h:any)=>cons(h.v1==1, h.total_h==1),
+    variables:{raiz:['v1', 'total_h']}
+},{
+    label:"no coincide la cantidad de personas informadas",
+    destino:'hogar',
+    fun:(h:any)=>cons(h.total_m, h.total_m==h.personas.filter(p=>p.p1 || p.p2 || p.p3a).length),
+    variables:{raiz:['total_m']}
+},{
+    label:"el último lugar de residencia debe ser esta ciudad",
+    destino:'hogar',
+    fun:(h:any)=>cons(true, h.ultimo_2_3==1),
+    variables:{raiz:['ultimo_2_3']}
+},{
+    label:"por cada cambio en el lugar de residencia debe haber una mudanza",
+    destino:'annios_personas',
+    fun:(ap:any)=>cons(ap.eder2_3>0 && ap.edad>0, ap.eder3_2==1),
+    variables:{raiz:['eder2_3','eder3_2']}
+}];
+
+var destinosConsistencias=[{
+    destino:'hogar',
+    fuentes:function(encuestaData){
+        return [{fuente:encuestaData, pk:{enc:encuestaData.id_caso||encuestaData.enc}}]
+    }
+},{
+    destino:'annios_personas',
+    fuentes:function(encuestaData):{fuente:{},pk:{}}[]{
+        return encuestaData.persona_seleccionada.annios_personas.map(function(ap){
+            ap.persona=encuestaData.persona_seleccionada;
+            ap.hogar=encuestaData;
+            return {fuente:ap, pk:{enc:encuestaData.id_caso||encuestaData.enc, persona:ap.persona.p0, edad:ap.edad, año:ap.annio}}
+        })
+    }
+}];
+
+function arrayLast<T, U>(a:T[], f:(x:T)=>U):U|null{
+    var i=a.length;
+    while(i-- ){
+        var v=f(a[i]);
+        if(v){ return v; }
+    }
+    return null;
+}
+
+myOwn.wScreens.consistir=function(addrParams){
+    let mainLayout = document.getElementById('main_layout')!;
+    mainLayout.innerHTML="";
+    var layout=html.div({class:"inconsistencias-eder"}).create();
+    mainLayout.appendChild(layout);
+    var encuestaData = localStorageLeerEncuesta(addrParams.enc)
+    var h=encuestaData;
+    h.personas_informadas = h.personas.filter(p=>p.p1 || p.p2 || p.p3a).length;
+    h.persona_seleccionada = h.personas[h.m_selec-1];
+    if(h.persona_seleccionada){
+        h.ultimo_2_3 = arrayLast(h.persona_seleccionada.annios_personas,ap=>ap.eder2_3);
+    }
+    var head = html.h2([
+        html.span("inconsistencias de encuesta "), html.span(addrParams.enc)
+    ]).create();
+    layout.appendChild(head);
+    destinosConsistencias.forEach(function(destino){
+        layout.appendChild(html.table(
+            arrayFlat(
+                destino.fuentes(encuestaData).map(function(fuente){
+                    return consistenciasCliente.map(function(pauta){
+                        if(pauta.destino == destino.destino && pauta.fun(fuente.fuente)){
+                            return html.tr(
+                                [
+                                    html.td(pauta.label), 
+                                    html.td(JSON.stringify(fuente.pk))
+                                ].concat(pauta.variables.raiz.map(n=>html.td([
+                                    html.span({class:'inconsistencia-var'},n),
+                                    html.span({class:'inconsistencia-valor'},fuente.fuente[n])
+                                ])))
+                            )
+                        }else{
+                            return null;
+                        }
+                    }).filter(x=>x)
+                })
+            )
+        ).create());
+
+    })
 }
