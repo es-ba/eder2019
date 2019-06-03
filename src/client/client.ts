@@ -1449,7 +1449,7 @@ myOwn.wScreens.hdr=function(addrParams){
                     })
                 )
             ).create();
-            var botonDevolverTodo = html.button('Devolver Todo').create();
+            var botonDevolverTodo = html.button('enviar todo').create();
             var tabla = html.table(
                 [html.tr(
                     likeAr(hdr.muestra[0]).map(function(_,name){
@@ -1460,7 +1460,7 @@ myOwn.wScreens.hdr=function(addrParams){
                     ])
                 )].concat(
                     hdr.muestra.map(function(encuesta,i){
-                        var botonDevolverEncuesta  = html.button('devolver').create();
+                        var botonDevolverEncuesta  = html.button('enviar').create();
                         var botonConsistirEncuesta = html.button({disabled:true}, 'consistir').create();
                         botonConsistirEncuesta.onclick=function(){
                             irAConsistir({enc:encuesta.enc})
