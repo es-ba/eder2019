@@ -168,7 +168,7 @@ export function personas(context:TableContext):TableDefinition {
         },
         {
             "name": "eder13_6",
-            "typeName": "text",
+            "typeName": "bigint",
             "nullable": true
         },
         {
@@ -177,12 +177,22 @@ export function personas(context:TableContext):TableDefinition {
             "nullable": true
         },
         {
+            "name": "eder13_7h",
+            "typeName": "text",
+            "nullable": true
+        },
+        {
             "name": "eder13_8",
-            "typeName": "bigint",
+            "typeName": "text",
             "nullable": true
         },
         {
             "name": "eder13_9",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder13_10",
             "typeName": "text",
             "nullable": true
         },
@@ -228,7 +238,7 @@ export function personas(context:TableContext):TableDefinition {
         },
         {
             "name": "eder14_6",
-            "typeName": "text",
+            "typeName": "bigint",
             "nullable": true
         },
         {
@@ -237,27 +247,37 @@ export function personas(context:TableContext):TableDefinition {
             "nullable": true
         },
         {
-            "name": "eder14_8",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder14_9",
+            "name": "eder14_7h",
             "typeName": "text",
             "nullable": true
         },
         {
+            "name": "eder14_8",
+            "typeName": "text",
+            "nullable": true
+        },
+        {
+            "name": "eder14_9",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
             "name": "eder14_10",
+            "typeName": "text",
+            "nullable": true
+        },
+        {
+            "name": "eder15_1",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder14_11",
+            "name": "eder15_2",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder14_12",
+            "name": "eder16",
             "typeName": "bigint",
             "nullable": true
         },
@@ -269,6 +289,141 @@ export function personas(context:TableContext):TableDefinition {
         {
             "name": "ti5",
             "typeName": "interval",
+            "nullable": true
+        },
+        {
+            "name": "f2_fin",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "f3_fin",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "f4_fin",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "f5_fin",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "f5_10_fin",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "f6_2a_fin",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "f6_2b_fin",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "f6_2c_fin",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "f6_2d_fin",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "f6_2e_fin",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "f6_3_fin",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "f7_3_fin",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "f7_4_fin",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "f7_5_fin",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "f7_6_fin",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "f7_7_fin",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "f9_1_fin",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "f9_2_fin",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "f9_3_fin",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "f11_fin",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "f12_1_fin",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "f12_1b_fin",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "f12_1c_fin",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "f12_1d_fin",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "f12_1e_fin",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "f12_1f_fin",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "f12_3_fin",
+            "typeName": "bigint",
             "nullable": true
         },
         {
@@ -307,12 +462,17 @@ export function personas(context:TableContext):TableDefinition {
             "nullable": true
         },
         {
-            "name": "eder4_6",
+            "name": "eder4_4",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder4_7",
+            "name": "eder4_5",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder4_6",
             "typeName": "bigint",
             "nullable": true
         },
@@ -348,11 +508,6 @@ export function personas(context:TableContext):TableDefinition {
         },
         {
             "name": "eder6_2e_dis",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder6_3_dis",
             "typeName": "bigint",
             "nullable": true
         },
@@ -442,37 +597,52 @@ export function personas(context:TableContext):TableDefinition {
             "nullable": true
         },
         {
-            "name": "eder12_1/1",
+            "name": "eder11_1",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder12_1/2",
+            "name": "eder11_2",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder12_1/3",
+            "name": "eder11_2a",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder12_1/4",
+            "name": "eder12_1a_dis",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder12_1/5",
+            "name": "eder12_1b_dis",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder12_1/6",
+            "name": "eder12_1c_dis",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder12_3",
+            "name": "eder12_1d_dis",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder12_1e_dis",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder12_1f_dis",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder12_3_dis",
             "typeName": "bigint",
             "nullable": true
         }

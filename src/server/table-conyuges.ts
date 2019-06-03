@@ -27,6 +27,11 @@ export function conyuges(context:TableContext):TableDefinition {
             "nullable": false
         },
         {
+            "name": "f8_fin",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
             "name": "conyuge",
             "typeName": "bigint",
             "nullable": false
@@ -38,6 +43,11 @@ export function conyuges(context:TableContext):TableDefinition {
         },
         {
             "name": "eder8_2b",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "eder8_3c",
             "typeName": "bigint",
             "nullable": true
         }

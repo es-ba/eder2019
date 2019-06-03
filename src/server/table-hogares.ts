@@ -33,18 +33,13 @@ export function hogares(context:TableContext):TableDefinition {
             "nullable": true
         },
         {
-            "name": "respond",
-            "typeName": "bigint",
+            "name": "f_realiz_o",
+            "typeName": "date",
             "nullable": true
         },
         {
             "name": "nombrer",
             "typeName": "text",
-            "nullable": true
-        },
-        {
-            "name": "f_realiz_o",
-            "typeName": "date",
             "nullable": true
         },
         {
@@ -78,7 +73,17 @@ export function hogares(context:TableContext):TableDefinition {
             "nullable": true
         },
         {
+            "name": "respond",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
             "name": "total_m",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "total_r",
             "typeName": "bigint",
             "nullable": true
         },
@@ -170,15 +175,6 @@ export function hogares(context:TableContext):TableDefinition {
     ],
     "detailTables": [
         {
-            "table": "personas",
-            "fields": [
-                "operativo",
-                "id_caso",
-                "hogar"
-            ],
-            "abr": "p"
-        },
-        {
             "table": "visitas_hogar",
             "fields": [
                 "operativo",
@@ -186,6 +182,15 @@ export function hogares(context:TableContext):TableDefinition {
                 "hogar"
             ],
             "abr": "v"
+        },
+        {
+            "table": "personas",
+            "fields": [
+                "operativo",
+                "id_caso",
+                "hogar"
+            ],
+            "abr": "p"
         }
     ],
     "foreignKeys": [

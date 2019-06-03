@@ -32,17 +32,17 @@ export function visitas_personas(context:TableContext):TableDefinition {
             "nullable": false
         },
         {
-            "name": "fecha",
+            "name": "ti7_fecha",
             "typeName": "date",
             "nullable": true
         },
         {
-            "name": "hora",
+            "name": "ti7_hora",
             "typeName": "interval",
             "nullable": true
         },
         {
-            "name": "obs_ti7",
+            "name": "ti7_obs",
             "typeName": "text",
             "nullable": true
         }

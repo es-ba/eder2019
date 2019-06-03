@@ -47,16 +47,6 @@ export function annios_conyuges(context:TableContext):TableDefinition {
             "nullable": true
         },
         {
-            "name": "eder8_4",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder8_5",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
             "name": "eder8_6",
             "typeName": "bigint",
             "nullable": true

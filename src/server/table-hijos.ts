@@ -27,6 +27,11 @@ export function hijos(context:TableContext):TableDefinition {
             "nullable": false
         },
         {
+            "name": "f10_fin",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
             "name": "hijo",
             "typeName": "bigint",
             "nullable": false

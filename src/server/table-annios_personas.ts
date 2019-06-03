@@ -217,57 +217,37 @@ export function annios_personas(context:TableContext):TableDefinition {
             "nullable": true
         },
         {
-            "name": "eder11a",
+            "name": "eder11_3",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder11b",
+            "name": "eder12_1a",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder11_1",
+            "name": "eder12_1b",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder12a",
+            "name": "eder12_1c",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder12b",
+            "name": "eder12_1d",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder12_2a",
+            "name": "eder12_1e",
             "typeName": "bigint",
             "nullable": true
         },
         {
-            "name": "eder12_2b",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder12_2c",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder12_2d",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder12_2e",
-            "typeName": "bigint",
-            "nullable": true
-        },
-        {
-            "name": "eder12_2f",
+            "name": "eder12_1f",
             "typeName": "bigint",
             "nullable": true
         },
