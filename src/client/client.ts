@@ -321,10 +321,10 @@ const dataColumn:DataColumn={
                             {valor:2,icon: 'f8-2.png'},
                             {valor:3,icon: 'f8-3.png'},
                             {valor:4,icon: 'f8-4.png'},
-                            {valor:5,icon: 'f8-5.png', status:'inte'},
-                            {valor:6,icon: 'f8-6.png', status:'inte'},
-                            {valor:7,icon: 'f8-7.png', status:'inte'},
-                            {valor:8,icon: 'f8-8.png', status:'inte'},
+                            {valor:5,icon: 'f8-5.png'},
+                            {valor:6,icon: 'f8-6.png'},
+                            {valor:7,icon: 'f8-7.png'},
+                            {valor:8,icon: 'f8-8.png'},
                         ]
                     }
                 ],
@@ -585,7 +585,7 @@ function loadFormFor(formManager:formStructure.FormManager, formId:string ,analy
         if(stack){
             var formManagerForSon = getFormManagerForStack(formManager,formId,stack);
             newFormData=formManagerForSon.formData;
-            formManagerForSon.statusCasilleros={};
+            formManagerForSon.surveyManager.statusCasilleros={};
         }
         var index:number = getElementIndex(stack?formManagerForSon:formManager,analysisUnit,annio,edad,varnameAnnio,varnameEdad);
         if(index<0){
@@ -629,7 +629,7 @@ function createImgForLoadHeaderForm(formManager:formStructure.FormManager, formI
     }
     return img
 }
-function getIconForAnswer(formManager:formStructure.FormManager, formId: string, index:number, analysisUnit: string):string|null{
+function getIconForAnswer(formManager:formStructure.FormManager, formId: string, index:number, analysisUnit: string,uaElementNumber:number):string|null{
     var path=my.path.img;
     var getIconForDataColumnDetail = function getIconForDataColumnDetail(dataColumnDetail:Detail, formData:any){
         var estaRespondida = function estaRespondida(formData:any, variablesAObservar:string[]):boolean{
@@ -664,12 +664,22 @@ function getIconForAnswer(formManager:formStructure.FormManager, formId: string,
     var formData=formManager.formData[analysisUnit][index];
     var info = getIconForDataColumnDetail(detail,formData);
     if(info != null){
-        formManager.statusCasilleros[JSON.stringify([formId,analysisUnit,index-1])] = info;
+        //exepcion para pregunta eder8_6
+        if(analysisUnit=='annios_conyuges'){
+            var eder8_6= formManager.formData[analysisUnit][index].eder8_6;
+            if(eder8_6==1){
+                info.status='inte';
+            }else if(eder8_6==2){
+                info.status='ok';
+            }
+        }
+        //fin excepcion
+        formManager.surveyManager.statusCasilleros[JSON.stringify([formId,analysisUnit,index-1,uaElementNumber])] = info;
         return info.path;
     }else{
         while(index>0 && info==null){
             index--;
-            info = formManager.statusCasilleros[JSON.stringify([formId,analysisUnit,index-1])];
+            info = formManager.surveyManager.statusCasilleros[JSON.stringify([formId,analysisUnit,index-1,uaElementNumber])];
         }
         if(info != null){
             return 'img/00_relleno_'+info.status+'.png';
@@ -688,14 +698,12 @@ function getFormManagerForStack(formManager: formStructure.FormManager, formId: 
         //formManager.addToStack({analysisUnit:stackElement.analysisUnit, callerElement:null, formData: newFormData, formId:stackElement.formId, formName:nombreFormulario,iPosition: stackElement.position,scrollY:0, varname:null})
     })
     var formManagerForSon = new formStructure.FormManager(formManager.surveyManager,formId,newFormData,formManager.stack);
-    formManagerForSon.statusCasilleros={};
     return formManagerForSon
 }
 function createImgForOpenOrCreateForm(formManager:formStructure.FormManager, formId:string ,analysisUnit:string, annio:number, edad:number, habilitado:boolean, stack?:{analysisUnit?:string, position?:number, formId:string}[],colIndex?:number):HTMLImageElement{
     try{
         if(stack){
             var formManagerForSon = getFormManagerForStack(formManager, formId, stack)
-            formManagerForSon.statusCasilleros={};
         }
         var {varnameAnnio, varnameEdad} = getCasillerosVarnamesForAnnioAndEdad(formId)
         //busco si existe elemento
@@ -703,7 +711,7 @@ function createImgForOpenOrCreateForm(formManager:formStructure.FormManager, for
         var img = html.img({width:IMAGE_SIZE, height:IMAGE_SIZE}).create();
         // colorearColumna(formManager);
         if(index>=0){
-            var iconPath = getIconForAnswer(stack?formManagerForSon:formManager, formId, index, analysisUnit)
+            var iconPath = getIconForAnswer(stack?formManagerForSon:formManager, formId, index, analysisUnit,colIndex||0)
             if(iconPath){
                 img.src = iconPath;
                 if(/relleno/.test(iconPath) && formId=='F:F3det' && formManager.formData.annios_personas[edad].eder2_3 && formManager.formData.eder3_1){
@@ -925,7 +933,7 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
         }
     });
     formManager.saveSurvey();
-    formManager.statusCasilleros={};
+    formManager.surveyManager.statusCasilleros={};
     if(formManager.formId=='F:RETRO'){
         var formData=formManager.formData;
         var bloqueTablaDiv:HTMLDivElement = formManager.elementsByIdCasillero['tabla-annio-edad']
@@ -1046,14 +1054,12 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
                                 if(unidadAnalisis=='annios_conyuges'){
                                     if(formManager.formData.conyuges.length){
                                         var formManagerForSon = new formStructure.FormManager(formManager.surveyManager,dataColumn.F8.detail.formId,formManager.formData.conyuges[n-1],formManager.stack);
-                                        formManagerForSon.statusCasilleros={};
                                         myFormManager=formManagerForSon;
                                     }
                                     return html.td({id:dataColumn.F8.detail.formId+'-'+n+'-ready'},[createReadyOrEndImage(myFormManager,dataColumn.F8.detail.formId,formManager,n)])
                                 }else if(unidadAnalisis=='annios_hijos'){
                                     if(formManager.formData.hijos.length){
                                         var formManagerForSon = new formStructure.FormManager(formManager.surveyManager,dataColumn.F10.detail.formId,formManager.formData.hijos[n-1],formManager.stack);
-                                        formManagerForSon.statusCasilleros={};
                                         myFormManager=formManagerForSon;
                                     }
                                     return html.td({id:dataColumn.F10.detail.formId+'-'+n+'-ready'},[createReadyOrEndImage(myFormManager,dataColumn.F10.detail.formId,formManager, n)])
