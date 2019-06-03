@@ -978,8 +978,10 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
     if(formManager.formId=='F:RETRO'){
         var formData=formManager.formData;
         var bloqueTablaDiv:HTMLDivElement = formManager.elementsByIdCasillero['tabla-annio-edad']
-        if(!formData.eder1_1annio || !formManager.formData.eder1_1mes){
-            bloqueTablaDiv.appendChild(html.h1("falta el año y/o el mes").create());
+        if(!formData.eder1_1annio || !formManager.formData.eder1_1mes || !formManager.formData.ti1){
+            bloqueTablaDiv.appendChild(html.h1("falta el año y/o el mes o la señal de realizado").create());
+        }else if(formData.eder1_1annio<1920 || formManager.formData.eder1_1annio>2010){
+            bloqueTablaDiv.appendChild(html.h1("año fuera de rango").create());
         }else{
             var annioInicial=formData.eder1_1annio-0;
             var annioActual=bestGlobals.datetime.now().parts.year;
