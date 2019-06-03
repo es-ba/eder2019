@@ -325,6 +325,7 @@ const dataColumn:DataColumn={
                             {valor:6,icon: 'f8-6.png'},
                             {valor:7,icon: 'f8-7.png'},
                             {valor:8,icon: 'f8-8.png'},
+                            {valor:9,icon: 'f8-9.png'},
                         ]
                     }
                 ],
@@ -907,10 +908,10 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
     autocompleteVarIfExists(formManager,'ti1'   ,'ti2'         ,(x:any)=>x.formData.p1  , 1   );
     autocompleteVarIfExists(formManager,'ti1'   ,'ti3'         ,(x:any)=>x.formData.p0-0||null, 1   );
     autocompleteVarIfExists(formManager,'v1'    ,'total_h'     ,1                       , 1   );
-    autocompleteVarIfExists(formManager,'eder8_3','eder8_6'    ,(x:any)=>x.formData.eder8_3<5?2:1,null);
+    autocompleteVarIfExists(formManager,'eder8_3','eder8_6'    ,(x:any)=>x.formData.eder8_3==9?null:(x.formData.eder8_3<5?2:1),null);
     autocompleteVarIfExists(formManager,'p3a'    ,'seleccion'  ,function(x:any){
         var fechNac = x.controls.p3a.getTypedValue();
-        if(!fechNac){
+        if(!fechNac || x.controls.p3b.getTypedValue() == null){
             return null;
         }
         var annio = fechNac.getFullYear();

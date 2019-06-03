@@ -390,7 +390,7 @@ eder2019|F:F4||F|F4|700|EDUCACIÓN||||||personas|||||||||||
 eder2019|B4|F:F4|B|B4|700|4 EDUCACIÓN||||||||true|||||||||
 eder2019|4_1|B4|P|4_1|10|¿Ud. se escolarizó o cursó estudios por lo menos durante un año lectivo?|si_no|||||||true|||||eder4_1||||
 eder2019|4_1/1|4_1|O|1|10|Sí|||||||||||||||||
-eder2019|4_1/2|4_1|O|2|20|No|||||6_1||||||||||||
+eder2019|4_1/2|4_1|O|2|20|No|||||5_1||||||||||||
 eder2019|F:F4b||F|F4b|710|EDUCACIÓN||||||personas|||||||||||
 eder2019|F:F4det||F|F4det|710|Educación||||||annios_personas|||||||||||
 eder2019|Grilla_4P|F:F4det|B|Grilla_4P|1|Grilla Preguntas||||||||true||-|||||||
@@ -756,6 +756,7 @@ eder2019|8_3/5|8_3|O|5|50|Divorcio|||||||||||||||||
 eder2019|8_3/6|8_3|O|6|60|Separación de hecho|||||||||||||||||
 eder2019|8_3/7|8_3|O|7|70|Separación legal|||||||||||||||||
 eder2019|8_3/8|8_3|O|8|80|Fallecimiento del cónyuge|||||||||||||||||
+eder2019|8_3/9|8_3|O|9|90|No cambio la unión, pero cambió la corresidencia|||||||||||||||||
 eder2019|8_6|Grilla_8_Cony|P|8_6|60|En este año su situación de corresidencia fue|opciones|||||||true|||||eder8_6||||
 eder2019|8_6/1|8_6|O|1|10|Sin corresidencia|||||||||||||||||
 eder2019|8_6/2|8_6|O|2|20|Con corresidencia|||||||||||||||||
