@@ -844,16 +844,18 @@ function asegurarRenglon(formManager:formStructure.FormManager, lista:any[], uni
     }
     formManager.saveSurvey();
 }
-function autocompleteVarIfExists(formManager:formStructure.FormManager, precedent:string|null, varname:string,value:any,precedentValue:any){
+function autocompleteVarIfExists(formManager:formStructure.FormManager, precedent:string|null, varname:string,value:any,precedentValue:any,siempre?:true){
     var control = formManager.controls[varname];
     if(control){
         if(precedent){
             var precedentControl = formManager.controls[precedent];
             precedentControl.addEventListener('update', function(){
                 var precedentValueGetted = precedentControl.getTypedValue();
-                if((precedentValue == null ? precedentValueGetted != null : precedentValueGetted == precedentValue) && control.getTypedValue() == null){
-                    var valueToSet = value instanceof Function ? value(formManager) : value
-                    control.setTypedValue(valueToSet,true)
+                if((precedentValue == null ? precedentValueGetted != null : precedentValueGetted == precedentValue) 
+                    && (siempre || control.getTypedValue() == null)
+                ){
+                    var valueToSet = value instanceof Function ? value(formManager) : value;
+                    control.setTypedValue(valueToSet,true);
                 }
             });
         }else{
@@ -906,11 +908,30 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
     autocompleteVarIfExists(formManager,'ti1'   ,'ti3'         ,(x:any)=>x.formData.p0-0||null, 1   );
     autocompleteVarIfExists(formManager,'v1'    ,'total_h'     ,1                       , 1   );
     autocompleteVarIfExists(formManager,'eder8_3','eder8_6'    ,(x:any)=>x.formData.eder8_3<5?2:1,null);
-    //fuerzo la carga siempre porque hay otros forms que tienen la misma UA
+    autocompleteVarIfExists(formManager,'p3a'    ,'seleccion'  ,function(x:any){
+        var fechNac = x.controls.p3a.getTypedValue();
+        if(!fechNac){
+            return null;
+        }
+        var annio = fechNac.getFullYear();
+        return annio>=1948 && annio<=1952 ||
+               annio>=1968 && annio<=1972 ||
+               annio>=1978 && annio<=1982 ? 1 : 2;
+    },null, true);
+    var total_m=0;
+    var total_r=0;
     formManager.surveyManager.surveyData.personas.forEach(function(persona:any,i:number){
         if(persona.p0===null){
             persona.p0=i+1;
         }
+        if(persona.p1 || persona.p2 || persona.p3a || persona.p3b){
+            total_m++;
+            if(persona.seleccion==1){
+                total_r++;
+            }
+        }
+        formManager.surveyManager.surveyData.total_m = total_m||null;
+        formManager.surveyManager.surveyData.total_r = total_r||null;
         persona.visitas_personas.forEach(function(visita_p:any,i:number){
             if(visita_p.visita_p===null){
                 visita_p.visita_p=i+1;

@@ -26,10 +26,10 @@ eder2019|F1/f1_3/1|F1/f1_3|O|1|10|SÍ|||||||||||||||||
 eder2019|F1/f1_3/2|F1/f1_3|O|2|20|No|||||||||||||||||
 eder2019|CHo-M|F:CHo-S|BF|CHo-M|250|Componentes del hogar|numero|1|||||10|true|||||cho_m||||
 eder2019|CHo-S2|F:CHo-S|B|CHo-S2|300|||||||||true|||||||||
-eder2019|total_m|CHo-S2|P|total_m|10|Total miembros del hogar|numero|2||||||true||-|||total_m||||
-eder2019|total_r|CHo-S2|P|total_r|20|Total de miembros pertenecientes a cohorte en estudio|numero|2||contar los sí de la variable selección||||true||-|||total_r||||
-eder2019|m_selec|CHo-S2|P|m_selec|25|Miembro selecionado para contestar el TIA|numero|2||elegir de acuerdo a la hoja de ruta||||true||-|||m_selec||||
-eder2019|respond|CHo-S2|P|respond|30|Número de Miembro respondente del cuestionario CHo-S|numero|2||||||true||-|||respond||||
+eder2019|respond|CHo-S2|P|respond|5|Número de Miembro respondente del cuestionario CHo-S|numero|2||||||true||-|||respond||||
+eder2019|total_m|CHo-S2|P|total_m|10|Total miembros del hogar|numero|2||||||true|calculada|-|||total_m||||
+eder2019|total_r|CHo-S2|P|total_r|20|Total de miembros pertenecientes a cohorte en estudio|numero|2||contar los sí de la variable selección||||true|calculada|-|||total_r||||
+eder2019|m_selec|CHo-S2|P|m_selec|30|Miembro seleccionado para contestar el TIA|numero|2||elegir de acuerdo a la hoja de ruta||||true||-|||m_selec||||
 eder2019|T1-A|F:CHo-S|BF|T1-A|350||numero|1|||||5|true|||||t1_a||||
 eder2019|CHo-S3|F:CHo-S|B|CHo-S3|400|Si ningún miembro del hogar se encuentra comprendido entre los grupos de edad indagados, finalice la entrevista.||||||||true||-|||||||
 eder2019|RAZON|F:CHo-S|B|RAZON|500|RAZONES DE NO ENTREVISTA||||||||true||-|||||||
@@ -109,7 +109,7 @@ eder2019|P2/1|P2|O|1|10|Varón|||||||||||||||||
 eder2019|P2/2|P2|O|2|20|Mujer|||||||||||||||||
 eder2019|P3A|F:CHo-M|P|P3A|30|Fecha de nacimiento|fecha|||||||true|||||p3a||||
 eder2019|P3B|F:CHo-M|P|P3B|40|¿Cuántos años cumplidos tiene en este momento?|numero|2||Si tiene menos de un año anote 0||||true|||||p3b||||
-eder2019|Seleccion|F:CHo-M|P|Seleccion|50|Nació entre: 1948-1952 o 1968-1972 o 1978-1982|si_no|||||||true|||||seleccion||||
+eder2019|Seleccion|F:CHo-M|P|Seleccion|50|Nació entre: 1948-1952 o 1968-1972 o 1978-1982|si_no|||||||true|calculada||||seleccion||||
 eder2019|Seleccion/1|Seleccion|O|1|10|Sí|||||||||||||||||
 eder2019|Seleccion/2|Seleccion|O|2|20|No|||||||||||||||||
 eder2019|P4|F:CHo-M|P|P4|60|¿Qué parentesco tiene con el jefe?|opciones||E-S|||||true|||||p4||||
