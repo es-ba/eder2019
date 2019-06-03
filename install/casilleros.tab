@@ -34,51 +34,51 @@ eder2019|T1-A|F:CHo-S|BF|T1-A|350||numero|1|||||5|true|||||t1_a||||
 eder2019|CHo-S3|F:CHo-S|B|CHo-S3|400|Si ningún miembro del hogar se encuentra comprendido entre los grupos de edad indagados, finalice la entrevista.||||||||true||-|||||||
 eder2019|RAZON|F:CHo-S|B|RAZON|500|RAZONES DE NO ENTREVISTA||||||||true||-|||||||
 eder2019|razon|RAZON|P|razon|10|RAZÓN POR LA CUAL NO SE REALIZÓ LA ENTREVISTA|opciones|||||||true||-|||razon||entrea=2||
-eder2019|razon/1|razon|O|1|10|Deshabitada|||||razon_1||||||||||||
-eder2019|razon/2|razon|O|2|20|Demolida|||||razon_2||||||||||||
-eder2019|razon/3|razon|O|3|30|Fin de Semana|||||razon_3||||||||||||
-eder2019|razon/4|razon|O|4|40|Construcción|||||razon_4||||||||||||
-eder2019|razon/5|razon|O|5|50|Vivienda usada como establecimiento|||||razon_5||||||||||||
-eder2019|razon/6|razon|O|6|60|Variaciones en el listado|||||razon_6||||||||||||
-eder2019|razon/7|razon|O|7|70|Ausencia|||||razon_7||||||||||||
-eder2019|razon/8|razon|O|8|80|Rechazo|||||razon_8||||||||||||
-eder2019|razon/9|razon|O|9|90|Otras causas|||||razon_9||||||||||||
-eder2019|razon_1|RAZON|P|razon_1|20|Razón 1|opciones|||||||true||-|||razon_1||entrea=2||
+eder2019|razon/1|razon|O|1|10|Deshabitada|||||||||||||||||
+eder2019|razon/2|razon|O|2|20|Demolida|||||||||||||||||
+eder2019|razon/3|razon|O|3|30|Fin de Semana|||||||||||||||||
+eder2019|razon/4|razon|O|4|40|Construcción|||||||||||||||||
+eder2019|razon/5|razon|O|5|50|Vivienda usada como establecimiento|||||||||||||||||
+eder2019|razon/6|razon|O|6|60|Variaciones en el listado|||||||||||||||||
+eder2019|razon/7|razon|O|7|70|Ausencia|||||||||||||||||
+eder2019|razon/8|razon|O|8|80|Rechazo|||||||||||||||||
+eder2019|razon/9|razon|O|9|90|Otras causas|||||||||||||||||
+eder2019|razon_1|RAZON|P|razon_1|20|Razón 1|opciones|||||||true||-|||razon_1||razon=1||
 eder2019|razon_1/1|razon_1|O|1|10|Venta o alquiler|||||||||||||||||
 eder2019|razon_1/2|razon_1|O|2|20|Sucesión o remate|||||||||||||||||
 eder2019|razon_1/3|razon_1|O|3|30|Construcción reciente|||||||||||||||||
 eder2019|razon_1/4|razon_1|O|4|40|Sin causa conocida|||||||||||||||||
-eder2019|razon_2|RAZON|P|razon_2|30|Razón 2|opciones|||||||true||-|||razon_2||entrea=2||
+eder2019|razon_2|RAZON|P|razon_2|30|Razón 2|opciones|||||||true||-|||razon_2||razon=2||
 eder2019|razon_2/1|razon_2|O|1|10|Fue demolida|||||||||||||||||
 eder2019|razon_2/2|razon_2|O|2|20|En demolición|||||||||||||||||
 eder2019|razon_2/3|razon_2|O|3|30|Levantada|||||||||||||||||
 eder2019|razon_2/4|razon_2|O|4|40|Tapiada|||||||||||||||||
-eder2019|razon_3|RAZON|P|razon_3|40|Razón 3: Viven en otra vivienda la mayor parte...|opciones|||||||true||-|||razon_3||entrea=2||
+eder2019|razon_3|RAZON|P|razon_3|40|Razón 3: Viven en otra vivienda la mayor parte...|opciones|||||||true||-|||razon_3||razon=3||
 eder2019|razon_3/1|razon_3|O|1|10|de la semana|||||||||||||||||
 eder2019|razon_3/2|razon_3|O|2|20|del mes|||||||||||||||||
 eder2019|razon_3/3|razon_3|O|3|30|del año|||||||||||||||||
-eder2019|razon_4|RAZON|P|razon_4|50|Razón 4|opciones|||||||true||-|||razon_4||entrea=2||
+eder2019|razon_4|RAZON|P|razon_4|50|Razón 4|opciones|||||||true||-|||razon_4||razon=4||
 eder2019|razon_4/1|razon_4|O|1|10|Se está construyendo|||||||||||||||||
 eder2019|razon_4/2|razon_4|O|2|20|Construcción paralizada|||||||||||||||||
 eder2019|razon_4/3|razon_4|O|3|30|Refacción|||||||||||||||||
-eder2019|razon_5|RAZON|P|razon_5|60|Razón 5|opciones|||||||true||-|||razon_5||entrea=2||
+eder2019|razon_5|RAZON|P|razon_5|60|Razón 5|opciones|||||||true||-|||razon_5||razon=5||
 eder2019|razon_5/1|razon_5|O|1|10|Conserva comodidad de vivienda|||||||||||||||||
-eder2019|razon_6|RAZON|P|razon_6|70|Razón 6|opciones|||||||true||-|||razon_6||entrea=2||
+eder2019|razon_6|RAZON|P|razon_6|70|Razón 6|opciones|||||||true||-|||razon_6||razon=6||
 eder2019|razon_6/1|razon_6|O|1|10|No existe lugar físico|||||||||||||||||
 eder2019|razon_6/2|razon_6|O|2|20|No es vivienda|||||||||||||||||
 eder2019|razon_6/3|razon_6|O|3|30|Existen otras viviendas|||||||||||||||||
 eder2019|razon_6/4|razon_6|O|4|40|Otro||||Especificar|||||||||||||
 eder2019|esp6_4|razon_6/4|P|esp6_4|10||texto|pagina||||||true||-|||esp6_4||||
-eder2019|razon_7|RAZON|P|razon_7|80|Razón 7|opciones|||||||true||-|||razon_7||entrea=2||
+eder2019|razon_7|RAZON|P|razon_7|80|Razón 7|opciones|||||||true||-|||razon_7||razon=7||
 eder2019|razon_7/1|razon_7|O|1|10|No se pudo contactar en 3 visitas|||||||||||||||||
 eder2019|razon_7/2|razon_7|O|2|20|Por causas circunstanciales|||||||||||||||||
 eder2019|razon_7/3|razon_7|O|3|30|Viaje|||||||||||||||||
 eder2019|razon_7/4|razon_7|O|4|40|Vacaciones|||||||||||||||||
-eder2019|razon_8|RAZON|P|razon_8|90|Razón 8|opciones|||||||true||-|||razon_8||entrea=2||
+eder2019|razon_8|RAZON|P|razon_8|90|Razón 8|opciones|||||||true||-|||razon_8||razon=8||
 eder2019|razon_8/1|razon_8|O|1|10|Negativa rotunda|||||||||||||||||
 eder2019|razon_8/2|razon_8|O|2|20|Rechazo por portero eléctrico|||||||||||||||||
 eder2019|razon_8/3|razon_8|O|3|30|Se acordaron entrevistas que no se concretaron|||||||||||||||||
-eder2019|razon_9|RAZON|P|razon_9|100|Razón 9|opciones|||||||true||-|||razon_9||entrea=2||
+eder2019|razon_9|RAZON|P|razon_9|100|Razón 9|opciones|||||||true||-|||razon_9||razon=9||
 eder2019|razon_9/2|razon_9|O|2|10|Duelo, alcoholismo, discapacidad, idioma extranjero|||||||||||||||||
 eder2019|razon_9/3|razon_9|O|3|20|Problemas de seguridad|||||||||||||||||
 eder2019|razon_9/4|razon_9|O|4|30|Inaccesible||||Problemas climáticos u otros|||||||||||||
