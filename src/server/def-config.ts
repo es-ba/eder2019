@@ -81,4 +81,5 @@ client-setup:
   initial-scale: 1.0
   user-scalable: no
   deviceWidthForMobile: 768px
+  grid-buffer: wsql
 `
