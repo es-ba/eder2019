@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# Version 0.1.0
+# Version 0.1.1
 
 CACHE:
 #--------------------------- JS ------------------------------------
@@ -31,6 +31,15 @@ CACHE:
 ../lib/my-menu.js
 ../lib/my-skin.js
 ../lib/cliente-en-castellano.js
+../client_modules/operativos.js
+../client_modules/varcal.js
+../client_modules/form-structure.js
+../client_modules/meta-enc.js
+../client_modules/datos-ext.js
+../client_modules/consistencias.js
+../client_modules/procesamiento.js
+../client/client.js
+../client/menu.js
 ../client/menu.js
 
 #------------------------------ CSS ---------------------------------
@@ -39,6 +48,11 @@ CACHE:
 ../css/my-things.css
 ../css/my-tables.css
 ../css/my-menu.css
+../rel-enc/formularios.css
+../rel-enc/estados.css
+../rel-enc/my-things2.css
+../css/serie-tiempo.css
+../css/eder.css
 
 #------------------------------ ICONS ----------------------------------
 ../img/00_empieza.png
