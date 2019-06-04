@@ -219,6 +219,23 @@ export const ProceduresEder : ProcedureDef[] = [
         }
     },
     {
+        action: 'controlar_fecha_hora',
+        parameters:[
+            {name:'client_datetime'        , typeName:'timestamp' }
+        ],
+        coreFunction:async function(context, params){
+            var clientDatetime = params.client_datetime;
+            var serverDatetime = datetime.now();
+            var diff = serverDatetime>clientDatetime?serverDatetime.sub(clientDatetime):clientDatetime.sub(serverDatetime);
+            diff = diff.toHms();
+            var result = {
+                hora_ok  : diff < "00:15:00",
+                fecha_ok : diff < "24:00:00"
+            };
+            return result;
+        }
+    },
+    {
         action:'dispositivo_cargar',
         parameters:[
             {name:'operativo', typeName:'text'   , defaultValue:'eder2019'},

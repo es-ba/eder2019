@@ -1468,10 +1468,31 @@ myOwn.wScreens.proc.result.ls_hdr_cargar=async function(result, divResult){
     sessionStorage.setItem('formularioPrincipal', formPrincipal);
     //termino de guardar
     delete result.casos;
-    divResult.innerText='cargado... armando hoja de ruta';
-    setTimeout(function(){
-        irAHojaDeRuta({confirmar:null});
-    },1000)
+    var cargarHoja = function cargarHoja(divResult:HTMLDivElement){
+        divResult.innerText='cargado... armando hoja de ruta';
+        setTimeout(function(){
+            irAHojaDeRuta({confirmar:null});
+        },1000)
+    }
+    var checkDatetime = await my.ajax.controlar_fecha_hora({client_datetime:bestGlobals.datetime.now()});
+    var button=html.button('cargar de todos modos').create();
+    button.onclick=function(){
+        cargarHoja(divResult)
+    }
+    if(checkDatetime.fecha_ok && checkDatetime.hora_ok){
+        cargarHoja(divResult)
+    }else{
+        var p = html.p({}).create();
+        divResult.appendChild(p)
+        divResult.appendChild(button)
+        if(!checkDatetime.fecha_ok){
+            p.classList.add('danger');
+            p.textContent='la fecha del iPad es incorrecta!'
+        }else{
+            p.classList.add('warning');
+            p.textContent='la hora del iPad es incorrecta!'
+        }
+    }
 }
 
 myOwn.wScreens.hdr=function(addrParams){
