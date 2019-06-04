@@ -1,7 +1,7 @@
 "use strict";
 
 import { AppBackend, emergeAppMetaEnc, emergeAppOperativos, emergeAppRelEnc } from "meta-enc";
-import { emergeAppConsistencias, emergeAppDatosExt, emergeAppProcesamiento, emergeAppVarCal, OperativoGenerator } from "procesamiento";
+import { emergeAppConsistencias, emergeAppDatosExt, emergeAppProcesamiento, emergeAppVarCal, OperativoGenerator, comunSquemaWhiteList } from "procesamiento";
 import { emergeAppEder } from "./app-eder";
 
 OperativoGenerator.mainTD = 'tem';
@@ -19,6 +19,8 @@ OperativoGenerator.orderedIngresoTDNames = [
     'annios_hijos', 'annios_hijos_calculada',
 ];
 OperativoGenerator.orderedReferencialesTDNames = ['sexo', 'zonas', 'personal', 'cohortes', 'cuotas'];
+
+comunSquemaWhiteList.push(...['con_dato', 'sin_dato', 'nsnc'])
 
 var AppEder = emergeAppEder(
     emergeAppProcesamiento(
