@@ -892,7 +892,7 @@ async function irAHojaDeRuta(opts){
         opts.confirmar.confirmado=false;
         opts.confirmar.innerHTML=opts.confirmar.contenidoConfirmar;
     }else{
-        my.changeOfflineMode();
+        //my.changeOfflineMode();
         location.replace(location.href.replace(/\/[^/#]+($|#.*$)/,'#w=hdr'))
     }
 }
