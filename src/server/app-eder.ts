@@ -204,13 +204,13 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
                 {name:'edad_c'   , typeName:'bigint', label:'annio c', editable: false},   
                 {name:'edad_h'   , typeName:'bigint', label:'annio h', editable: false}   
             );
-            tableDef.editable=tableDef.editable || (<TableContext>context).puede.encuestas.justificar;
+            // tableDef.editable=tableDef.editable || (<TableContext>context).puede.encuestas.justificar;
             tableDef.fields.forEach(function(field){
                 if(field.name=='pk_integrada'){
                     field.visible=false;
                 }
                 if(field.name=='justificacion'){
-                    field.editable=(<TableContext>context).forDump || (<TableContext>context).puede.encuestas.justificar;
+                    field.editable=(<TableContext>context).forDump //|| (<TableContext>context).puede.encuestas.justificar;
                 }
             })
         })

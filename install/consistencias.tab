@@ -1,2 +1,7 @@
-operativo|consistencia|precondicion|postcondicion|activa|clausula_from|clausula_where|campos_pk|error_compilacion|valida|explicacion|falsos_positivos|momento|tipo|modulo|observaciones|variables_de_contexto|compilada
-eder2019|validTel|con_dato(telefono_movil) AND con_dato(telefono_fijo)|telefono_movil |true||||||Si ambos teléfonos (móvil y fijo) están informados, no deben ser iguales|||||||
+operativo|consistencia|precondicion|postcondicion|activa|explicacion|momento|tipo|modulo|variables_de_contexto
+eder2019|cam_lug|annios_personas.eder2_3>0 AND annios_personas.edad>0|annios_personas.eder3_2=1|true|por cada cambio en el lugar de residencia debe haber una mudanza||||
+eder2019|cant_per|con_dato(total_m)|total_m=cant_pers|true|no coincide la cantidad de personas informadas||||
+eder2019|comp_gast|v1=2|total_h>1|true|si no comparten los gastos de comida debe haber más de un hogar||||
+eder2019|comp_gast_h|v1=1|total_h=1|true|si comparten los gastos de comida debe haber un hogar||||
+eder2019|ult_lug|true|ultimo_2_3=1|true|el último lugar de residencia debe ser esta ciudad||||
+eder2019|validTel|con_dato(telefono_movil) AND con_dato(telefono_fijo)|telefono_movil <> telefono_fijo|true|Si ambos teléfonos (móvil y fijo) están informados, no deben ser iguales||||
