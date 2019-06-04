@@ -5,6 +5,8 @@ import * as TypedControls from "typed-controls";
 import * as bestGlobals from "best-globals";
 import * as likeAr from "like-ar";
 
+TypedControls.VALUE_UNKNOWN_DATA='-9';
+
 function arrayFlat<T>(arrays:T[][]):T[]{
     return [].concat.apply([], arrays);
 }
