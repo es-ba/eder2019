@@ -1487,10 +1487,10 @@ myOwn.wScreens.proc.result.ls_hdr_cargar=async function(result, divResult){
         divResult.appendChild(button)
         if(!checkDatetime.fecha_ok){
             p.classList.add('danger');
-            p.textContent='la fecha del iPad es incorrecta!'
+            p.textContent='la fecha del iPad no coincide con servidor!'
         }else{
             p.classList.add('warning');
-            p.textContent='la hora del iPad es incorrecta!'
+            p.textContent='la hora del iPad no coincide con servidor!'
         }
     }
 }
