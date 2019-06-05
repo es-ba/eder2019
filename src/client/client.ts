@@ -755,9 +755,9 @@ function colorearColumna(formManager: formStructure.FormManager){
     }
     var queElemento=surveyManager.iluminarEncabezados?'th':'td';
     styleElement.textContent='table#serie-tiempo tr '+queElemento+':nth-child('+surveyManager.columnaAIluminar+') { background-color: #FFF }';
-    var div=formManager.elements['tabla-annio-edad'].children[0]
+    var div=document.getElementById('serie-tiempo-caption');
     if(surveyManager.iluminarEncabezados){
-        div.textContent='EDER'
+        div.textContent='';
     }else{
         var detail = getDetailForFormId(surveyManager.columnaFormId);
         if(detail){
@@ -1009,6 +1009,7 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
             var columna = 2;
             formManager.surveyManager.columnaAIluminar = 0;
             var tablaResumen = html.table({id:'serie-tiempo'},[
+                html.caption({id:'serie-tiempo-caption'}),
                 html.tr({},[
                     html.th('año'),
                     html.th('edad'),
