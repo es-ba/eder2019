@@ -1126,21 +1126,19 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
             colorearColumna(formManager);
         },500)
     }
-    var desdeHdr = sessionStorage.getItem('desde-hdr');
-        sessionStorage.removeItem('desde-hdr');
-        if(desdeHdr){
-            let buttonTop=html.button({class:'volver-hdr'},'← Hoja de Ruta').create();
-            buttonTop.onclick=function(){
-                irAHojaDeRuta({confirmar:this})
-            };
-            let buttonBottom=html.button({class:'volver-hdr'},'← Hoja de Ruta').create();
-            buttonBottom.onclick=function(){
-                irAHojaDeRuta({confirmar:this})
-            };
-            let layout = document.getElementById('main_layout');
-            layout.prepend(buttonTop);
-            layout.appendChild(buttonBottom);
-        }
+    if(my.offline.mode){
+        let buttonTop=html.button({class:'volver-hdr'},'← Hoja de Ruta').create();
+        buttonTop.onclick=function(){
+            irAHojaDeRuta({confirmar:this})
+        };
+        let buttonBottom=html.button({class:'volver-hdr'},'← Hoja de Ruta').create();
+        buttonBottom.onclick=function(){
+            irAHojaDeRuta({confirmar:this})
+        };
+        let layout = document.getElementById('main_layout');
+        layout.prepend(buttonTop);
+        layout.appendChild(buttonBottom);
+    }
 }
 
 formStructure.SurveyManager.prototype.saveSurvey = function saveSurvey(){
@@ -1272,7 +1270,6 @@ function cargarCaso(idCaso, layout){
         formulario: formPrincipal,
         datos_caso:datosCaso
     }
-    sessionStorage.setItem('desde-hdr','1');
     myOwn.wScreens.proc.result.goToEnc(params, layout, opts)
 }
 
