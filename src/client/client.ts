@@ -870,7 +870,7 @@ function autocompleteVarIfExists(formManager:formStructure.FormManager, preceden
     }
 }
 async function irAConsistir(opts){
-    location.replace(location.href.replace(/\/[^/#]+($|#.*$)/,'#w=consistir&enc='+opts.enc))
+    gotoInnerUrl(my.menup+'w=consistir&enc='+opts.enc);
 }
 async function irAHojaDeRuta(opts){
     if(opts.confirmar && !opts.confirmar.confirmado){
@@ -893,7 +893,7 @@ async function irAHojaDeRuta(opts){
         opts.confirmar.innerHTML=opts.confirmar.contenidoConfirmar;
     }else{
         //my.changeOfflineMode();
-        location.replace(location.href.replace(/\/[^/#]+($|#.*$)/,'#w=hdr'))
+        gotoInnerUrl(my.menup+'w=hdr');
     }
 }
 function getCurrentTime(){
@@ -1465,8 +1465,8 @@ myOwn.wScreens.proc.result.ls_hdr_cargar=async function(result, divResult){
     var surveyStructure = await my.ajax.operativo_estructura({operativo:operativo});
     localStorage.setItem('estructura-'+operativo, JSON.stringify(surveyStructure));
     var preguntas:any = await my.ajax.preguntas_operativo_traer({operativo:operativo});
-    sessionStorage.setItem('UAInfo', JSON.stringify(preguntas));
-    sessionStorage.setItem('formularioPrincipal', formPrincipal);
+    localStorage.setItem('UAInfo_'+ operativo, JSON.stringify(preguntas));
+    localStorage.setItem('formularioPrincipal_'+operativo, formPrincipal);
     //termino de guardar
     delete result.casos;
     var cargarHoja = function cargarHoja(divResult:HTMLDivElement){
