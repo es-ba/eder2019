@@ -14,8 +14,7 @@
   ],
   "dependencies": {
     "backend-plus": "^0.29.40",
-    "rel-enc": "~0.7.9",
-    "meta-enc": "~0.7.9",
+    "meta-enc": "~0.7.11",
     "consistencias": "~0.7.2",
     "pg-promise-strict": "~1.0.10",
     "procesamiento": "~0.7.1",

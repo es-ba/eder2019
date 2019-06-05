@@ -7,6 +7,10 @@ import * as likeAr from "like-ar";
 
 TypedControls.VALUE_UNKNOWN_DATA='-9';
 
+function gotoInnerUrl(innerUrl:string){
+    history.pushState(null, null, innerUrl);
+    my.showPage();
+}
 function arrayFlat<T>(arrays:T[][]):T[]{
     return [].concat.apply([], arrays);
 }
