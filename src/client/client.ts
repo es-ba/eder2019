@@ -876,7 +876,7 @@ function autocompleteVarIfExists(formManager:formStructure.FormManager, preceden
 async function irAConsistir(opts){
     gotoInnerUrl(my.menup+'w=consistir&enc='+opts.enc);
 }
-async function irAHojaDeRuta(opts){
+async function irAHojaDeRuta(opts,changeStatus?:boolean){
     if(opts.confirmar && !opts.confirmar.confirmado){
         opts.confirmar.disabled=true;
         if(!opts.confirmar.contenidoConfirmar){
@@ -896,7 +896,9 @@ async function irAHojaDeRuta(opts){
         opts.confirmar.confirmado=false;
         opts.confirmar.innerHTML=opts.confirmar.contenidoConfirmar;
     }else{
-        //my.changeOfflineMode();
+        if(changeStatus){
+            my.changeOfflineMode();
+        }
         gotoInnerUrl(my.menup+'w=hdr');
     }
 }
@@ -954,6 +956,21 @@ function rellenarTotales(campo:"total_m"|"total_r"){
     return function(formManager){
         var totales=rellenoPersonasYcantidades(formManager);
         return totales[campo];
+    }
+}
+function agregarBotonesVolverHdr(){
+    if(my.offline.mode){
+        let buttonTop=html.button({class:'volver-hdr'},'← Hoja de Ruta').create();
+        buttonTop.onclick=function(){
+            irAHojaDeRuta({confirmar:this})
+        };
+        let buttonBottom=html.button({class:'volver-hdr'},'← Hoja de Ruta').create();
+        buttonBottom.onclick=function(){
+            irAHojaDeRuta({confirmar:this})
+        };
+        let layout = document.getElementById('main_layout');
+        layout.prepend(buttonTop);
+        layout.appendChild(buttonBottom);
     }
 }
 formStructure.SurveyManager.performCustomActionForLoadedFormManager = function performCustomActionForNewFormManager(formManager:formStructure.FormManager){
@@ -1126,19 +1143,7 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
             colorearColumna(formManager);
         },500)
     }
-    if(my.offline.mode){
-        let buttonTop=html.button({class:'volver-hdr'},'← Hoja de Ruta').create();
-        buttonTop.onclick=function(){
-            irAHojaDeRuta({confirmar:this})
-        };
-        let buttonBottom=html.button({class:'volver-hdr'},'← Hoja de Ruta').create();
-        buttonBottom.onclick=function(){
-            irAHojaDeRuta({confirmar:this})
-        };
-        let layout = document.getElementById('main_layout');
-        layout.prepend(buttonTop);
-        layout.appendChild(buttonBottom);
-    }
+    agregarBotonesVolverHdr()
 }
 
 formStructure.SurveyManager.prototype.saveSurvey = function saveSurvey(){
@@ -1473,7 +1478,7 @@ myOwn.wScreens.proc.result.ls_hdr_cargar=async function(result, divResult){
     var cargarHoja = function cargarHoja(divResult:HTMLDivElement){
         divResult.innerText='cargado... armando hoja de ruta';
         setTimeout(function(){
-            irAHojaDeRuta({confirmar:null});
+            irAHojaDeRuta({confirmar:null},true);
         },1000)
     }
     var checkDatetime = await my.ajax.controlar_fecha_hora({client_datetime:bestGlobals.datetime.now()});
@@ -1654,6 +1659,7 @@ myOwn.wScreens.consistir=function(addrParams){
         html.span("inconsistencias de encuesta "), html.span(addrParams.enc)
     ]).create();
     layout.appendChild(head);
+    agregarBotonesVolverHdr();
     destinosConsistencias.forEach(function(destino){
         layout.appendChild(html.table(
             arrayFlat(
@@ -1676,6 +1682,33 @@ myOwn.wScreens.consistir=function(addrParams){
                 })
             )
         ).create());
-
     })
 }
+
+var appCache = window.applicationCache;
+appCache.addEventListener('downloading', function(e) {
+    var mainLayout = document.getElementById('main_layout');
+    if(mainLayout){
+        mainLayout.prepend(
+            html.p({id:'cache-status', class:'warning'},[
+                'descargando cache, por favor no desconecte el ipad',
+                html.img({src:'img/loading16.gif'}).create()
+            ]).create()
+        );
+    }
+}, false);
+appCache.addEventListener('updateready', function (e) {
+    var cacheStatusElement = document.getElementById('cache-status');
+    if(!cacheStatusElement){
+        var mainLayout = document.getElementById('main_layout');
+        cacheStatusElement = html.p({id:'cache-status'}).create();
+        mainLayout.prepend(cacheStatusElement);
+    }
+    setTimeout(function(){
+        cacheStatusElement.classList.add('ok')
+        cacheStatusElement.textContent='cache actualizada, puede desconectar el ipad';
+        setTimeout(function(){
+            cacheStatusElement.style.display='none';
+        }, 5000);
+    }, 1000);
+}, false);
