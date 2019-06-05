@@ -39,6 +39,10 @@ export function tem(context:TableContext):TableDefinition {
             "typeName": "text"
         },
         {
+            "name": "dispositivo",
+            "typeName": "text"
+        },
+        {
             "name": "sexo",
             "typeName": "text"
         },

@@ -247,12 +247,17 @@ export const ProceduresEder : ProcedureDef[] = [
             let be=context.be;
             var resultEncuestas = await context.client.query(`
                 select id_caso as "enc", zona as "z", rango_edad as "cohorte", sexo as "sx", 
-                        cnombre as "calle", nrocatastral as "N°", piso, cuerpo, departamento as "dto", habitacion as "hab"
+                        cnombre as "calle", nrocatastral as "N°", piso, cuerpo, departamento as "dto", habitacion as "hab", dispositivo 
                     from tem
                         left join cohortes using (cohorte)
                     where operativo=$1 and carga_persona=$2 and carga_fecha=$3`,
                 [parameters.operativo, parameters.persona, parameters.fecha]
             ).fetchAll();
+
+            if (resultEncuestas.rows.some(e=>e.dispositivo=='cargada')) {
+                throw new Error('Está intentando cargar algunas encuestas ya cargadas en otros dispositivos.')
+            }
+
             var result_titCol=await context.client.query(`
                 select array_agg(rango_edad||' ' order by rango_edad) as "cohorte"
                     from cohortes `, []
@@ -276,6 +281,15 @@ export const ProceduresEder : ProcedureDef[] = [
                 };
             }
             await cargarCasos(resultEncuestas.rows);
+
+            //marcar encuestas como ya cargadas
+            await context.client.query(`
+                UPDATE tem 
+                  SET dispositivo = 'cargada'
+                  WHERE operativo=$1 and carga_persona=$2 and carga_fecha=$3`,
+                [parameters.operativo, parameters.persona, parameters.fecha]
+            ).execute();
+
             return {muestra:resultEncuestas.rows, cuotas:{titCol:result_titCol.value,celdas:resultCuotas.rows}, casos:casos};
         }
     }
