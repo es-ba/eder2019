@@ -19,6 +19,7 @@ import {cuotas} from "./table-cuotas";
 import {comunas} from "./table-comunas";
 import {personal} from "./table-personal";
 import {tem} from "./table-tem";
+import {tem_seleccionable} from "./table-tem_seleccionable";
 import {hogares} from "./table-hogares";
 import {personas} from "./table-personas";
 import {conyuges} from "./table-conyuges";
@@ -182,6 +183,7 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
             comunas,
             personal,
             tem,
+            tem_seleccionable,
             hogares,
             personas,
             conyuges,
