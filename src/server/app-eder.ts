@@ -117,7 +117,8 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
         let menu:MenuDefinition = {menu:[
             {menuType:'hdr', name:'hoja_de_ruta', showInOfflineMode: true},
             {menuType:'menu', name:'recepcion', label:'recepción' ,menuContent:[
-                {menuType:'proc', name:'cargar', proc:'dispositivo_cargar'}
+                {menuType:'proc', name:'cargar', proc:'dispositivo_cargar'},
+                {menuType:'carga_recepcion', name:'carga_recepcion', label: 'carga_recepcion'},
             ]},
             {menuType:'menu', name:'procesar', menuContent:[
                 {menuType:'table', name:'variables'      },

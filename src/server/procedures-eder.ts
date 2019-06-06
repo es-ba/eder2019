@@ -292,5 +292,36 @@ export const ProceduresEder : ProcedureDef[] = [
 
             return {muestra:resultEncuestas.rows, cuotas:{titCol:result_titCol.value,celdas:resultCuotas.rows}, casos:casos};
         }
-    }
+    },
+    {
+        action:'carga_recepcion',
+        parameters:[
+            {name:'operativo'         ,references:'operativos',  typeName:'text'   , defaultValue:'eder2019' },
+            {name:'semana'            ,references:'tem'       ,  typeName:'integer' },
+            {name:'lote'              ,references:'tem'       ,  typeName:'integer' },
+        ],
+        progress:true,
+        coreFunction:async function(context, parameters){
+            let res = await context.client.query(`
+                select *
+                from tem
+                where operativo=$1 and semana=$2 and lote=$3`,
+                [parameters.operativo, parameters.semana, parameters.lote]
+            ).fetchAll();
+            return res.rows;
+        }
+    },
 ];
+/* como paso los parametros xsemana y xlote ??*/
+export function tem_filtrada(context:TableContext):TableDefinition {
+    var defTable =context.be.tableStructures.clientes(context);
+    defTable.name='tem_filtrada';
+    defTable.title='tem_filtrada';
+    defTable.table='tem'; // esto significa que se va a usar la misma tabla física de base
+    defTable.elementName='id_caso';
+    defTable.fields.push({
+        name:'coincide_carga', typeName:'text', clientSide:'coincide_carga'
+    }); // cuando esté basado en una tabla física solo se pueden agregar campos que no sean campos físicos
+    defTable.sql.where="(semana = 1 and lote= 1)"; //fijos provisorios
+    return context.be.tableDefAdapt(defTable,context);
+}
