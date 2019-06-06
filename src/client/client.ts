@@ -1691,46 +1691,47 @@ myOwn.wScreens.consistir=function(addrParams){
         ).create());
     })
 }
-
-var appCache = window.applicationCache;
-appCache.addEventListener('downloading', function(e) {
-    var mainLayout = document.getElementById('main_layout');
-    if(mainLayout){
-        mainLayout.prepend(
-            html.p({id:'cache-status', class:'warning'},[
-                html.img({src:'img/loading16.gif'}).create(),
-                'descargando cache, por favor no desconecte el ipad'
-            ]).create()
-        );
-    }
-}, false);
-function cacheReady(){
-    var cacheStatusElement = document.getElementById('cache-status');
-    if(!cacheStatusElement){
+if(my.offline.mode){
+    var appCache = window.applicationCache;
+    appCache.addEventListener('downloading', function(e) {
         var mainLayout = document.getElementById('main_layout');
-        cacheStatusElement = html.p({id:'cache-status'}).create();
-        mainLayout.prepend(cacheStatusElement);
-    }
-    setTimeout(function(){
-        cacheStatusElement.classList.add('ok')
-        cacheStatusElement.textContent='cache actualizada, puede desconectar el ipad';
+        if(mainLayout){
+            mainLayout.prepend(
+                html.p({id:'cache-status', class:'warning'},[
+                    html.img({src:'img/loading16.gif'}).create(),
+                    'descargando cache, por favor no desconecte el ipad'
+                ]).create()
+            );
+        }
+    }, false);
+    function cacheReady(){
+        var cacheStatusElement = document.getElementById('cache-status');
+        if(!cacheStatusElement){
+            var mainLayout = document.getElementById('main_layout');
+            cacheStatusElement = html.p({id:'cache-status'}).create();
+            mainLayout.prepend(cacheStatusElement);
+        }
         setTimeout(function(){
-            cacheStatusElement.style.display='none';
-        }, 5000);
-    }, 1000);
-}
-appCache.addEventListener('updateready', function (e) {
-    console.log("actualiza cache");
-    if (appCache.status == appCache.UPDATEREADY) {
-        console.log("swap cache");
-        appCache.swapCache()
+            cacheStatusElement.classList.add('ok')
+            cacheStatusElement.textContent='cache actualizada, puede desconectar el ipad';
+            setTimeout(function(){
+                cacheStatusElement.style.display='none';
+            }, 5000);
+        }, 1000);
     }
-    cacheReady()
-}, false);
-appCache.addEventListener('cached', function() {
-    console.log("cachea primera vez");
-    cacheReady()
-}, false );
+    appCache.addEventListener('updateready', function (e) {
+        console.log("actualiza cache");
+        if (appCache.status == appCache.UPDATEREADY) {
+            console.log("swap cache");
+            appCache.swapCache()
+        }
+        cacheReady()
+    }, false);
+    appCache.addEventListener('cached', function() {
+        console.log("cachea primera vez");
+        cacheReady()
+    }, false );
+}
 /*carga recepcion */
 myOwn.wScreens.carga_recepcion={
     parameters:[
