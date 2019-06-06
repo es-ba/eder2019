@@ -43,6 +43,10 @@ export function tem(context:TableContext):TableDefinition {
             "typeName": "text"
         },
         {
+            "name": "estado",
+            "typeName": "text"
+        },
+        {
             "name": "sexo",
             "typeName": "text"
         },
