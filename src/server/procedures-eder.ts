@@ -320,12 +320,14 @@ export const ProceduresEder : ProcedureDef[] = [
                 context.client.query(`
                 update formularios_json
                   set datos_caso=$3
-                  where operativo=$1 and id_caso=$2;
+                  where operativo=$1 and id_caso=$2`,
+                [enc.ope, enc.idCaso, enc.datosCaso]
+                ).execute();
+                context.client.query(`
                 update tem
                   set estado='descargado'
-                  where operativo=$1 and id_caso=$2
-                  `,
-                [enc.ope, enc.idCaso, enc.datosCaso]
+                  where operativo=$1 and id_caso=$2`,
+                [enc.ope, enc.idCaso]
                 ).execute();
             });
             return 'guardado';

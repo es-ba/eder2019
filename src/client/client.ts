@@ -1589,7 +1589,7 @@ myOwn.wScreens.hdr=function(addrParams){
                         descarga.encuestas.forEach(e=>{
                             var encuestaDescargada = JSON.parse(e.datosCaso);
                             encuestaDescargada.descargado=true;
-                            localStorage.setItem(e.operativo+'_survey_'+e.idCaso, JSON.stringify(encuestaDescargada));
+                            localStorage.setItem(e.ope+'_survey_'+e.idCaso, JSON.stringify(encuestaDescargada));
                         })
                     }catch(err){
                         botonDevolverTodo.textContent='error'
