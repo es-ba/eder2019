@@ -1585,6 +1585,12 @@ myOwn.wScreens.hdr=function(addrParams){
                     try{
                         await my.ajax.descargar_dispositivo({encuestas:descarga.encuestas});
                         botonDevolverTodo.textContent='enviar todo';
+                        botonDevolverTodo.style.title='todo enviado';
+                        descarga.encuestas.forEach(e=>{
+                            var encuestaDescargada = JSON.parse(e.datosCaso);
+                            encuestaDescargada.descargado=true;
+                            localStorage.setItem(e.operativo+'_survey_'+e.idCaso, JSON.stringify(encuestaDescargada));
+                        })
                     }catch(err){
                         botonDevolverTodo.textContent='error'
                         botonDevolverTodo.style.title=err.message
