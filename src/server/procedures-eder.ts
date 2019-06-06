@@ -311,4 +311,23 @@ export const ProceduresEder : ProcedureDef[] = [
             return res.rows;
         }
     },
+    {
+        action:'descargar_dispositivo',
+        parameters:
+            [{name:'encuestas', typeName:'jsonb'}],
+        coreFunction:async function(context, parameters){
+            let be=context.be;
+            async function guardarCasos(descarga){
+                for (var i = 0; i < descarga.length; i++) {
+                    context.client.query(`
+                    update formularios_json
+                    set datos_caso=$3
+                    where operativo=$1 and id_caso=$2`,
+                    [descarga[i].ope, descarga[i].idCaso, descarga[i].datosCaso]
+                ).execute();
+            }}
+            await guardarCasos(parameters.encuestas);
+            return 'guardado';
+        }
+    },
 ];
