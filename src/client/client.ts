@@ -1698,13 +1698,13 @@ appCache.addEventListener('downloading', function(e) {
     if(mainLayout){
         mainLayout.prepend(
             html.p({id:'cache-status', class:'warning'},[
-                'descargando cache, por favor no desconecte el ipad',
-                html.img({src:'img/loading16.gif'}).create()
+                html.img({src:'img/loading16.gif'}).create(),
+                'descargando cache, por favor no desconecte el ipad'
             ]).create()
         );
     }
 }, false);
-appCache.addEventListener('updateready', function (e) {
+function cacheReady(){
     var cacheStatusElement = document.getElementById('cache-status');
     if(!cacheStatusElement){
         var mainLayout = document.getElementById('main_layout');
@@ -1718,7 +1718,19 @@ appCache.addEventListener('updateready', function (e) {
             cacheStatusElement.style.display='none';
         }, 5000);
     }, 1000);
+}
+appCache.addEventListener('updateready', function (e) {
+    console.log("actualiza cache");
+    if (appCache.status == appCache.UPDATEREADY) {
+        console.log("swap cache");
+        appCache.swapCache()
+    }
+    cacheReady()
 }, false);
+appCache.addEventListener('cached', function() {
+    console.log("cachea primera vez");
+    cacheReady()
+}, false );
 /*carga recepcion */
 myOwn.wScreens.carga_recepcion={
     parameters:[
