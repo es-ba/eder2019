@@ -1731,41 +1731,42 @@ appCache.addEventListener('cached', function() {
     console.log("cachea primera vez");
     cacheReady()
 }, false );
-/*carga recepcion */
 myOwn.wScreens.carga_recepcion={
     parameters:[
-    {name:'rol'     , typeName:'text'    , references:'personal'},
-    {name:'persona' , typeName:'integer' , references:'personal'},
-    {name:'fecha'   , typeName:'date'    , specialDefaultValue:'current_date' },
-    {name:'semana'  , typeName:'integer' , references:'tem'    },
-    {name:'lote'    , typeName:'integer' , references:'tem'    },
+        {name:'semana'  , typeName:'integer' },
+        {name:'lote'    , typeName:'integer' },
     ],
-    /* primera versión */
     mainAction:function(params,divResult){
         var my=myOwn;
-        let pp = my.ajax.carga_recepcion({
-            semana: params.semana,
-            lote: params.lote
-        });
-        return pp.then(function(res:any){
-            console.log("Entro a la carga de recepcion");
-            divResult.textContent=res;
-    })
-       
+        if(params.semana && params.lote){
+            var gridDiv = html.div().create();
+            divResult.appendChild(gridDiv);
+            var fixedFields:{fieldName: string, value: any}[] = [];
+                likeAr(params).forEach(function(value:any, attrName:string){
+                    fixedFields.push({fieldName: attrName, value: value});
+                });        
+            var grid=my.tableGrid('tem_seleccionable',gridDiv,{tableDef:{
+                //hiddenColumns:[],
+            }, fixedFields:fixedFields});
+            return grid.waitForReady().then(function(){
+                return grid
+            });
+        }else{
+            return Promise.resolve().then(function(){
+                divResult.textContent='falta ingresar semana y lote.';
+            })
+        }
     }
-    
-    
-    /* segunda versión  que no funciona*/
-    /*
-      mainAction:function(params,divResult){
-          var my=myOwn;
-          return Promise.resolve().then(function(){
-              console.log("Entro a la carga de recepcion");
-              var div = html.div().create();
-              my.tableGrid('tem_filtrada',div);
-              divResult.textContent=my.tableGrid('tem_filtrada',div);
-        })
-      }
-    */  
-    
+}
+
+myOwn.clientSides.seleccionarCaso={
+    prepare: function(depot, fieldName){
+    },
+    update: function(depot, fieldName){
+        if(depot.row[fieldName]=="S"){
+            console.log('actualizar base')
+            //llamado a procedure
+            //actualizar la grilla de abajo
+        }
+    }
 }
