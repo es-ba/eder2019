@@ -17,6 +17,7 @@ export function tem(context:TableContext):TableDefinition {
             "typeName": "text",
             "nullable": false
         },
+        { name: "ver", typeName: 'text'    , clientSide:'verCaso' },
         {
             "name": "lote",
             "typeName": "integer",
@@ -206,6 +207,7 @@ export function tem(context:TableContext):TableDefinition {
         {references:'cohortes', fields:['cohorte']},
         {references:'zonas'   , fields:['zona'   ]},
         {references:'sexo'    , fields:['sexo'   ]},
+        {references:'estados' , fields:['estado' ]},
     ], 
     "detailTables": [
         {

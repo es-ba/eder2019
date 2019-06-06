@@ -1372,11 +1372,15 @@ myOwn.clientSides.verCaso={
         var boton = html.button('ver').create();
         depot.rowControls[fieldName].appendChild(boton);
         boton.addEventListener('click', function(){
-            my.ajax.caso_traer({operativo:my.config.config.operativo, id_caso:depot.row.id_caso}).then(function(row){
-                var div = document.getElementById('main_layout');
-                var opts = {buttons:{guardar:true,devolver:true}};
-                myOwn.wScreens.proc.result.goToEnc(row, div, opts);
-            });
+            if (!depot.row.dispositivo || depot.row.estado=='descargado'){ // TODO falta ajustar la condicion
+                my.ajax.caso_traer({operativo:my.config.config.operativo, id_caso:depot.row.id_caso}).then(function(row){
+                   var div = document.getElementById('main_layout');
+                   var opts = {buttons:{guardar:true,devolver:true}};
+                   myOwn.wScreens.proc.result.goToEnc(row, div, opts);
+                });
+            }else{
+                alertPromise('No es posible abrir la encuesta '+depot.row.id_caso )
+            }
         });
     }
 };
