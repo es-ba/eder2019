@@ -1568,6 +1568,30 @@ myOwn.wScreens.hdr=function(addrParams){
                     })
                 )
             ).create();
+            botonDevolverTodo.onclick=function(){
+                var message = 'confirma el envío?';
+                confirmPromise(message).then(async function(){
+                    var descarga: {encuestas:{[key:string]:string}[]}={encuestas:[]};
+                    var operativo = my.config.config.operativo;
+                    hdr.muestra.map(function(encuesta){
+                        descarga.encuestas.push({ope:operativo, idCaso: encuesta.enc, datosCaso:<string>localStorage.getItem(operativo+'_survey_'+encuesta.enc)})
+                    });
+                    //para verlos:
+                    //for (var i = 0; i < descarga.encuestas.length; i++) {
+                    //    alert('Descarga['+i+']: '+ JSON.stringify(descarga.encuestas[i]));
+                    //};
+                    //await my.ajax.descargar_dispositivo({encuestas:descarga.encuestas});
+                    botonDevolverTodo.style.title='enviando...';
+                    try{
+                        await my.ajax.descargar_dispositivo({encuestas:descarga.encuestas});
+                        botonDevolverTodo.textContent='enviar todo';
+                    }catch(err){
+                        botonDevolverTodo.textContent='error'
+                        botonDevolverTodo.style.title=err.message
+                        throw err;
+                    }
+                });         
+            }
             layout.appendChild(tablaCuotas);
             layout.appendChild(tabla);
             var selectedTr;
