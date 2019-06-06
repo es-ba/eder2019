@@ -7,9 +7,11 @@ import * as likeAr from "like-ar";
 
 TypedControls.VALUE_UNKNOWN_DATA='-9';
 
-function gotoInnerUrl(innerUrl:string){
+function gotoInnerUrl(innerUrl:string, withRedirect:boolean=true){
     history.pushState(null, null, innerUrl);
-    my.showPage();
+    if(withRedirect){
+        my.showPage();
+    }
 }
 function arrayFlat<T>(arrays:T[][]):T[]{
     return [].concat.apply([], arrays);
@@ -897,9 +899,13 @@ async function irAHojaDeRuta(opts,changeStatus?:boolean){
         opts.confirmar.innerHTML=opts.confirmar.contenidoConfirmar;
     }else{
         if(changeStatus){
+            //el change offlineMode hace reload y la url va a estar cambiada
+            gotoInnerUrl(my.menup+'w=hdr',false);
             my.changeOfflineMode();
+        }else{
+            gotoInnerUrl(my.menup+'w=hdr');
         }
-        gotoInnerUrl(my.menup+'w=hdr');
+        
     }
 }
 function getCurrentTime(){
