@@ -7,8 +7,8 @@ eder2019|CHo-S1|F:CHo-S|B|CHo-S1|100|Datos de la entrevista||||||||true|||||||||
 eder2019|entrea|CHo-S1|P|entrea|10|Entrevista Realizada|si_no|||||||true||-|||entrea||||
 eder2019|entrea/1|entrea|O|1|10|Sí|||||||||||||||||
 eder2019|entrea/2|entrea|O|2|20|No|||||razon||||||||||||
-eder2019|nombrer|CHo-S1|P|nombrer|40|Nombre|texto|medio||||||true||-|||nombrer||||
 eder2019|f_realiz_o|CHo-S1|P|f_realiz_o|30|Fecha de realización|fecha|||||||true||-|||f_realiz_o||||
+eder2019|nombrer|CHo-S1|P|nombrer|40|Nombre|texto|medio||||||true||-|||nombrer||||
 eder2019|V1|CHo-S1|P|V1|50|¿Todas las personas que residen en esta vivienda comparten los gastos de comida?|si_no|||||||true|||||v1||||
 eder2019|V1/1|V1|O|1|10|Sí|||||||||||||||||
 eder2019|V1/2|V1|O|2|20|No|||||||||||||||||
@@ -289,6 +289,8 @@ eder2019|FIN-ENTREVISTA|F:T1-A|B|FIN-ENTREVISTA|2700|Datos fin entrevista|||||||
 eder2019|TI5|FIN-ENTREVISTA|P|TI5|50|Hora de finalización de la entrevista|hora|||||||true|||||ti5||||
 eder2019|F:RETRO||F|RETRO|150|Retrospectiva||||||personas|||||||||||
 eder2019|tabla-annio-edad|F:RETRO|B|tabla-annio-edad|250|TABLA EDER||||||||true|||||||||
+eder2019|F:F-oculto-personas||F|F-oculto-personas|180|||||||personas|||||||||||
+eder2019|retrolisto|F:F-oculto-personas|P|retrolisto||Retro - Listo|numero|1||||||true|||||retrolisto||||
 eder2019|F:F-oculto-annios-personas||F|F-oculto-annios-personas|200|||||||annios_personas|||||||||||
 eder2019|annio|F:F-oculto-annios-personas|P|annio|1||numero|4||||||true|||||annio||||
 eder2019|edad|F:F-oculto-annios-personas|P|edad|2||numero|2||||||true|||||edad||||
@@ -408,7 +410,7 @@ eder2019|4_3|Grilla_4P|P|4_3|30|Para cada año de asistencia/cursada, ¿el estab
 eder2019|4_3/1|4_3|O|1|10|Público|||||||||||||||||
 eder2019|4_3/2|4_3|O|2|20|Privado|||||||||||||||||
 eder2019|B4b|F:F4b|B|B4b|710|4 EDUCACIÓN||||||||true|||||||||
-eder2019|4_4|B4b|P|4_4|30|Cuál es el nivel más alto que curso (con o sin asistencia)?|opciones|||||||true|||||||||
+eder2019|4_4|B4b|P|4_4|30|Cuál es el nivel más alto que curso (con o sin asistencia)?|opciones|||||||true|||||eder4_4||||
 eder2019|4_4/1|4_4|O|1|5|Jardín Maternal|||||||||||||||||
 eder2019|4_4/2|4_4|O|2|10|Inicial / preprimaria|||||||||||||||||
 eder2019|4_4/3|4_4|O|3|20|Primaria|||||||||||||||||
@@ -429,10 +431,10 @@ eder2019|5_1/2|5_1|O|2|20|No|||||6_1||||||||||||
 eder2019|F:F5det||F|F5det|810|Mercado de Trabajo||||||annios_personas|||||||||||
 eder2019|Grilla_5P|F:F5det|B|Grilla_5P|1|Grilla Preguntas||||||||true||-|||||||
 eder2019|5_2|Grilla_5P|P|5_2|10|Información sobre trabajo|opciones|pagina||||||true|||||eder5_2||||
-eder2019|5_3|Grilla_5P|P|5_3|15|¿Cuáles eran las tareas que desempeñó en este trabajo?|texto|pagina||||||true|||||eder5_3||||
 eder2019|5_2/1|5_2|O|1|10|comienzo en un trabajo nuevo|||||||||||||||||
 eder2019|5_2/2|5_2|O|2|20|cambios dentro del mismo trabajo|||||||||||||||||
 eder2019|5_2/0|5_2|O|0|30|no trabaja o dejó de trabajar|||||Fin||||||||||||
+eder2019|5_3|Grilla_5P|P|5_3|15|¿Cuáles eran las tareas que desempeñó en este trabajo?|texto|pagina||||||true|||||eder5_3||||
 eder2019|5_3h|Grilla_5P|P|5_3h|15|¿Cuáles eran las herramientas utilizaba?|texto|pagina||||||true|||||eder5_3h||||
 eder2019|5_4|Grilla_5P|P|5_4|20|¿Podría decirme el nombre de la ocupación en este trabajo?|texto|pagina||||||true|||||eder5_4||||
 eder2019|5_5|Grilla_5P|P|5_5|30|¿A qué se dedicaba o producía el negocio, empresa o institución en la que trabajaba?|texto|pagina||||||true|||||eder5_5||||
@@ -653,12 +655,13 @@ eder2019|10_6/1|10_6|O|1|10|Sí|||||||||||||||||
 eder2019|10_6/2|10_6|O|2|20|No||||indique año del fallecimiento|||||||||||||
 eder2019|2_esp|10_6/2|P|2_esp|1||numero|4||||||true||-|||eder2_esp||||
 eder2019|F:F11||F|F11|1400|ANTICONCEPCIÓN||||||personas|||||||||||
-eder2019|B11|F:F11|B|B11|1410|11 ANTICONCEPCIÓN||||||||true||-|||||||
-eder2019|11_1|B11|P|11_1|10|Usted, ¿ha tenido relaciones sexuales alguna vez?|si_no|||||||true|||||eder11_1||||
+eder2019|10_9|F:F11|P|10_9|1405|Solo para mujeres y varones trans ¿Me podría decir cuántos embarazos tuvo a lo largo de su vida?|numero|2||||||true|||||eder10_9||||
+eder2019|B11|F:F11|B|B11|1410|11 ANTICONCEPCIÓN||||Le haremos algunas preguntas de carácter personal que son de importancia para los estudios de la salud sexual y reproductiva||||true||-|||||||
+eder2019|11_1|B11|P|11_1|20|Usted, ¿ha tenido relaciones sexuales alguna vez?|si_no|||||||true|||||eder11_1||||
 eder2019|11_1/1|11_1|O|1|20|Sí|||||||||||||||||
 eder2019|11_1/2|11_1|O|2|30|No|||||Fin||||||||||||
-eder2019|11_2|B11|P|11_2|20|¿A qué edad tuvo su primera relación sexual?|numero|2||||||true|||true||eder11_2||||
-eder2019|11_2a|B11|P|11_2a|30|Si no recuerda la edad ¿en qué año?|numero|4||||||true|||||eder11_2a||eder11_2<1||
+eder2019|11_2|B11|P|11_2|30|¿A qué edad tuvo su primera relación sexual?|numero|2||||||true|||true||eder11_2||||
+eder2019|11_2a|B11|P|11_2a|40|Si no recuerda la edad ¿en qué año?|numero|4||||||true|||||eder11_2a||eder11_2<1||
 eder2019|F:F11det||F|F11det|1420|Anticoncepción||||||annios_personas|||||||||||
 eder2019|Grilla_11P|F:F11det|B|Grilla_11P|1430|Grilla Preguntas||||||||true||-|||||||
 eder2019|11_3|Grilla_11P|P|11_3|20|Indique los períodos de al menos un año en que usted o su pareja hicieron algo para no tener hijos o retrasar un embarazo, utilizando...|opciones|||||||true|||||eder11_3||||
@@ -757,9 +760,10 @@ eder2019|8_3/6|8_3|O|6|60|Separación de hecho|||||||||||||||||
 eder2019|8_3/7|8_3|O|7|70|Separación legal|||||||||||||||||
 eder2019|8_3/8|8_3|O|8|80|Fallecimiento del cónyuge|||||||||||||||||
 eder2019|8_3/9|8_3|O|9|90|No cambio la unión, pero cambió la corresidencia|||||||||||||||||
-eder2019|8_6|Grilla_8_Cony|P|8_6|60|En este año su situación de corresidencia fue|opciones|||||||true|||||eder8_6||||
-eder2019|8_6/1|8_6|O|1|10|Sin corresidencia|||||||||||||||||
-eder2019|8_6/2|8_6|O|2|20|Con corresidencia|||||||||||||||||
+eder2019|F:F-Cony-pie||F|F-Cony-pie|11355|Formulario-Pie-Conjuge||||||conyuges|||||||||||
+eder2019|8_6|F:F-Cony-pie|P|8_6|10|¿Durante esta unión, tuvo períodos de al menos un año durante los cuales se interrumpió la corresidencia?|opciones|||||||true|||||eder8_6||||
+eder2019|8_6/1|8_6|O|1|20|Si|||||||||||||||||
+eder2019|8_6/2|8_6|O|2|30|No|||||||||||||||||
 eder2019|F:F10det||F|F10det|13450|Hijos||||||annios_hijos|||||||||||
 eder2019|Grilla_10P_Hijo|F:F10det|B|Grilla_10P_Hijo|1|Grilla Preguntas||||||||true|||||||||
 eder2019|10a|Grilla_10P_Hijo|P|10a|10|Año|numero|4||||||true|calculada||||annio_h|annio_h|||
