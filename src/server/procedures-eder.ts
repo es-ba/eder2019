@@ -254,9 +254,9 @@ export const ProceduresEder : ProcedureDef[] = [
                 [parameters.operativo, parameters.persona, parameters.fecha]
             ).fetchAll();
 
-            if (resultEncuestas.rows.some(e=>e.dispositivo=='cargada')) {
-                throw new Error('Está intentando cargar algunas encuestas ya cargadas en otros dispositivos.')
-            }
+            //if (resultEncuestas.rows.some(e=>e.dispositivo=='cargada')) {
+            //    throw new Error('Está intentando cargar algunas encuestas ya cargadas en otros dispositivos.')
+            //}
 
             var result_titCol=await context.client.query(`
                 select array_agg(rango_edad||' ' order by rango_edad) as "cohorte"

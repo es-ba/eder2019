@@ -796,22 +796,29 @@ function createReadyOrEndImage(formManager: formStructure.FormManager, formId:st
         return img;
     }
     var imagenPieVacio='pie_vacio.png';
-    if(formId=='F:F4det'){
+    if(formId=='F:F4det' || formId=='F:F8det' && tablaRetroFormManager.formData.conyuges.length){
         imagenPieVacio='pie_form.png';
     }
-    var loadFormIfF4 = function loadFormIfF4(){
-        if(formId=='F:F4det'){
+    var loadFormIfNeeded = function loadFormIfNeeded(){
+        if(formId=='F:F4det'|| formId=='F:F8det' && tablaRetroFormManager.formData.conyuges.length){
             //levanto form
             var infoCasillero = formManager.surveyManager.surveyMetadata.structure['F:F4b'];
             var nombreFormulario = infoCasillero.data.casillero;
             var agregarOtroIgual=false;
             formStructure.FormManager.loadForm(nombreFormulario, formManager.formData,'personas', formManager.iPosition,  formManager, readyOrEndImg, null,true, agregarOtroIgual);
         }
+        if(formId=='F:F8det' && tablaRetroFormManager.formData.conyuges.length){
+            //levanto form
+            var infoCasillero = formManager.surveyManager.surveyMetadata.structure['F:F-Cony-pie'];
+            var nombreFormulario = infoCasillero.data.casillero;
+            var agregarOtroIgual=false;
+            formStructure.FormManager.loadForm(nombreFormulario, formManager.formData,'conyuges', formManager.iPosition,  tablaRetroFormManager, readyOrEndImg, null,true, agregarOtroIgual);
+        }
     }
     if(formIdListo){
         readyOrEndImg=createImg();
         readyOrEndImg.onclick=function(){
-            loadFormIfF4();
+            loadFormIfNeeded();
         }
     }else{
         readyOrEndImg=html.img({class:'boton-listo',width:IMAGE_SIZE, height:IMAGE_SIZE,src:my.path.img+imagenPieVacio}).create();
@@ -836,7 +843,7 @@ function createReadyOrEndImage(formManager: formStructure.FormManager, formId:st
                 setTimeout(function(){
                     colorearColumna(tablaRetroFormManager);
                 },500)
-                loadFormIfF4();
+                loadFormIfNeeded();
             }
         }
     }
@@ -869,7 +876,7 @@ function autocompleteVarIfExists(formManager:formStructure.FormManager, preceden
             });
         }else{
             if(!control.getTypedValue()){
-                var valueToSet = value instanceof Function ? value(formManager.controls) : value
+                var valueToSet = value instanceof Function ? value(formManager) : value
                 control.setTypedValue(valueToSet,true)
             }
         }
@@ -966,17 +973,23 @@ function rellenarTotales(campo:"total_m"|"total_r"){
 }
 function agregarBotonesVolverHdr(){
     if(my.offline.mode){
-        let buttonTop=html.button({class:'volver-hdr'},'← Hoja de Ruta').create();
-        buttonTop.onclick=function(){
-            irAHojaDeRuta({confirmar:this})
-        };
-        let buttonBottom=html.button({class:'volver-hdr'},'← Hoja de Ruta').create();
-        buttonBottom.onclick=function(){
-            irAHojaDeRuta({confirmar:this})
-        };
+        var element = document.getElementById('volver-hdr-top');
         let layout = document.getElementById('main_layout');
-        layout.prepend(buttonTop);
-        layout.appendChild(buttonBottom);
+        if(!element){
+            let buttonTop=html.button({id:'volver-hdr-top', class:'volver-hdr'},'← Hoja de Ruta').create();
+            buttonTop.onclick=function(){
+                irAHojaDeRuta({confirmar:this})
+            };
+            layout.prepend(buttonTop);
+        }
+        var element = document.getElementById('volver-hdr-bottom');
+        if(!element){
+            let buttonBottom=html.button({id:'volver-hdr-bottom', class:'volver-hdr'},'← Hoja de Ruta').create();
+            buttonBottom.onclick=function(){
+                irAHojaDeRuta({confirmar:this})
+            };
+            layout.appendChild(buttonBottom);
+        }
     }
 }
 formStructure.SurveyManager.performCustomActionForLoadedFormManager = function performCustomActionForNewFormManager(formManager:formStructure.FormManager){
@@ -991,7 +1004,7 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
     autocompleteVarIfExists(formManager,'ti1'   ,'ti2'         ,(x:any)=>x.formData.p1  , 1   );
     autocompleteVarIfExists(formManager,'ti1'   ,'ti3'         ,(x:any)=>x.formData.p0-0||null, 1   );
     autocompleteVarIfExists(formManager,'v1'    ,'total_h'     ,1                       , 1   );
-    autocompleteVarIfExists(formManager,'eder8_3','eder8_6'    ,(x:any)=>x.formData.eder8_3==9?null:(x.formData.eder8_3<5?2:1),null);
+    autocompleteVarIfExists(formManager, null,'eder8_6'    ,(x:any)=>x.formData.eder8_3==9?null:(x.formData.eder8_3<5?2:1),null);
     autocompleteVarIfExists(formManager,'p3a'    ,'seleccion'  ,estaEnLaCohorte         , null, true);
     autocompleteVarIfExists(formManager,'p3b'    ,'seleccion'  ,estaEnLaCohorte         , null, true);
     autocompleteVarIfExists(formManager,'p3b'    ,'p4'         ,(x:any)=>x.formData.p0==1?1:null, null);
