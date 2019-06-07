@@ -1160,11 +1160,13 @@ formStructure.SurveyManager.prototype.saveSurvey = function saveSurvey(){
             self.surveyMetadata.operative +'_survey_'+self.surveyId, 
             JSON.stringify(self.surveyData)
         );
-        /*myOwn.ajax.caso_guardar({
-            operativo:self.surveyMetadata.operative, 
-            id_caso:self.surveyId, 
-            datos_caso: self.surveyData
-        });*/
+        if(!my.offline.mode){
+            myOwn.ajax.caso_guardar({
+                operativo:self.surveyMetadata.operative, 
+                id_caso:self.surveyId, 
+                datos_caso: self.surveyData
+            })
+        }
     });
 }
 
@@ -1371,13 +1373,17 @@ myOwn.clientSides.verCaso={
     prepare: function(depot, fieldName){
         var boton = html.button('ver').create();
         depot.rowControls[fieldName].appendChild(boton);
-        boton.addEventListener('click', function(){
+        boton.addEventListener('click', async function(){
             if (!depot.row.dispositivo || depot.row.estado=='descargado'){ // TODO falta ajustar la condicion
-                my.ajax.caso_traer({operativo:my.config.config.operativo, id_caso:depot.row.id_caso}).then(function(row){
+                var row = await my.ajax.caso_traer({operativo:my.config.config.operativo, id_caso:depot.row.id_caso});
+                var div = document.getElementById('main_layout');
+                var opts = {buttons:{guardar:false,devolver:false}};
+                myOwn.wScreens.proc.result.goToEnc(row, div, opts);
+                /*my.ajax.caso_traer({operativo:my.config.config.operativo, id_caso:depot.row.id_caso}).then(function(row){
                    var div = document.getElementById('main_layout');
-                   var opts = {buttons:{guardar:true,devolver:true}};
+                   var opts = {buttons:{guardar:false,devolver:false}};
                    myOwn.wScreens.proc.result.goToEnc(row, div, opts);
-                });
+                });*/
             }else{
                 alertPromise('No es posible abrir la encuesta '+depot.row.id_caso )
             }
