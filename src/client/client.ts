@@ -1815,7 +1815,7 @@ appCache.addEventListener('cached', function() {
     console.log("cachea primera vez");
     cacheReady()
 }, false );
-myOwn.wScreens.carga_recepcion={
+myOwn.wScreens.asignacion_recepcion={
     parameters:[
         {name:'semana'  , typeName:'integer' },
         {name:'lote'    , typeName:'integer' },

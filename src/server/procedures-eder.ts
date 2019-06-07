@@ -294,7 +294,7 @@ export const ProceduresEder : ProcedureDef[] = [
         }
     },
     {
-        action:'carga_recepcion',
+        action:'asignacion_recepcion',
         parameters:[
             {name:'operativo'         ,references:'operativos',  typeName:'text'   , defaultValue:'eder2019' },
             {name:'semana'            ,references:'tem'       ,  typeName:'integer' },
