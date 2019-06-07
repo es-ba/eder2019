@@ -1684,6 +1684,35 @@ function arrayLast<T, U>(a:T[], f:(x:T)=>U):U|null{
     return null;
 }
 
+myOwn.wScreens.carga_recepcionista={
+    parameters:[
+        {name:'operativo', typeName:'text'   , defaultValue:'eder2019'},
+        {name:'fecha'    , typeName:'date' },
+        {name:'persona'  , typeName:'integer' },
+    ],
+    mainAction:function(params,divResult){
+        let faltaDescargar = false;
+        likeAr(localStorage).forEach(function(value:any, attrName:string){
+            if (attrName.includes(params.operativo+'_survey_')){
+                let enc = JSON.parse(value);
+                if (!enc.descargado){
+                    faltaDescargar = true;
+                }
+            }
+        })
+        if (faltaDescargar){
+            return Promise.resolve().then(function(){
+                divResult.textContent='Listo.';
+                alertPromise('Descargue las encuestas desde la hoja de ruta antes de cargar nuevas');
+            })
+        }else {
+            return myOwn.ajax.dispositivo_cargar(params).then((res=>{
+                myOwn.wScreens.proc.result.ls_hdr_cargar(res,divResult)
+            });
+        }
+    }
+}
+
 myOwn.wScreens.consistir=function(addrParams){
     let mainLayout = document.getElementById('main_layout')!;
     mainLayout.innerHTML="";
