@@ -30,7 +30,7 @@ import {visitas_personas} from "./table-visitas_personas";
 import {annios_personas} from "./table-annios_personas";
 import {annios_conyuges} from "./table-annios_conyuges";
 import {annios_hijos} from "./table-annios_hijos";
-import { TableContext } from "procesamiento";
+import { TableContext, Request, Response } from "procesamiento";
 
 interface Context extends procesamiento.Context{
   puede:object
@@ -53,9 +53,9 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
     }
 
     async controlLoggedOrTokenDevolverRecorrido(req:Request):Promise<number>{
-        console.log('control');
-        console.log('req.user',req.user)
-        console.log('req.session.recorrido',(req.session||{}).recorrido,req.session);
+        // console.log('control');
+        // console.log('req.user',req.user)
+        // console.log('req.session.recorrido',(req.session||{}).recorrido,req.session);
         if(!req.user && (!req.session || !req.session.recorrido)){
             var err=new Error("Unauthorized");
             err.code=401;
@@ -67,7 +67,6 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
         return Number(req.query.recorrido);
     }
     addSchrödingerServices(mainApp:procesamiento.Express, baseUrl:string){
-        let be=this;
         super.addSchrödingerServices(mainApp, baseUrl);
         mainApp.use(function(req:Request,res:Response, next:NextFunction){
             if(req.session && !req.session.install){

@@ -316,23 +316,20 @@ export const ProceduresEder : ProcedureDef[] = [
         parameters:
             [{name:'encuestas', typeName:'jsonb'}],
         coreFunction:async function(context, parameters){
-            async function descargarCasos(encuestas){
-                for(let enc of encuestas){
-                    await context.client.query(`
-                        update formularios_json
-                          set datos_caso=$3
-                          where operativo=$1 and id_caso=$2`,
-                        [enc.ope, enc.idCaso, enc.datosCaso]
-                    ).execute();
-                    await context.client.query(`
-                        update tem
-                          set estado='descargado'
-                          where operativo=$1 and id_caso=$2`,
-                        [enc.ope, enc.idCaso]
-                    ).execute();
-                };
-            }
-            await descargarCasos(parameters.encuestas);
+            for(let enc of parameters.encuestas){
+                await context.client.query(`
+                    update formularios_json
+                        set datos_caso=$3
+                        where operativo=$1 and id_caso=$2`,
+                    [enc.ope, enc.idCaso, enc.datosCaso]
+                ).execute();
+                await context.client.query(`
+                    update tem
+                        set estado='descargado'
+                        where operativo=$1 and id_caso=$2`,
+                    [enc.ope, enc.idCaso]
+                ).execute();
+            };
             return 'guardado';
         }
     },

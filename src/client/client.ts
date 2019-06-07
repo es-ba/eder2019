@@ -1727,7 +1727,7 @@ myOwn.wScreens.carga_recepcionista={
                 alertPromise('Descargue las encuestas desde la hoja de ruta antes de cargar nuevas');
             })
         }else {
-            return myOwn.ajax.dispositivo_cargar(params).then((res=>{
+            return myOwn.ajax.dispositivo_cargar(params).then(res=>{
                 myOwn.wScreens.proc.result.ls_hdr_cargar(res,divResult)
             });
         }
