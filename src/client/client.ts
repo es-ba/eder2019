@@ -1594,10 +1594,11 @@ myOwn.wScreens.hdr=function(addrParams){
             botonDevolverTodo.onclick=function(){
                 var message = 'confirma el envío?';
                 confirmPromise(message).then(async function(){
-                    var descarga: {encuestas:{[key:string]:string}[]}={encuestas:[]};
+                    var encuestas:any=[];
                     var operativo = my.config.config.operativo;
                     hdr.muestra.map(function(encuesta){
-                        descarga.encuestas.push({ope:operativo, idCaso: encuesta.enc, datosCaso:<string>localStorage.getItem(operativo+'_survey_'+encuesta.enc)})
+                        var datosCaso = JSON.parse(localStorage.getItem(operativo+'_survey_'+encuesta.enc));
+                        encuestas.push({ope:operativo, idCaso: encuesta.enc, datosCaso:datosCaso})
                     });
                     //para verlos:
                     //for (var i = 0; i < descarga.encuestas.length; i++) {
@@ -1606,11 +1607,11 @@ myOwn.wScreens.hdr=function(addrParams){
                     //await my.ajax.descargar_dispositivo({encuestas:descarga.encuestas});
                     botonDevolverTodo.style.title='enviando...';
                     try{
-                        console.log('encuestas: ', descarga.encuestas)
-                        await my.ajax.descargar_dispositivo({encuestas:descarga.encuestas});
+                        console.log('encuestas: ', encuestas)
+                        await my.ajax.descargar_dispositivo({encuestas:encuestas});
                         botonDevolverTodo.textContent='listo';
                         botonDevolverTodo.style.title='todo enviado';
-                        descarga.encuestas.forEach(e=>{
+                        encuestas.forEach(e=>{
                             var encuestaDescargada = JSON.parse(e.datosCaso);
                             encuestaDescargada.descargado=true;
                             localStorage.setItem(e.ope+'_survey_'+e.idCaso, JSON.stringify(encuestaDescargada));
