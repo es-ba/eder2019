@@ -1594,7 +1594,7 @@ myOwn.wScreens.hdr=function(addrParams){
             botonDevolverTodo.onclick=function(){
                 var message = 'confirma el envío?';
                 confirmPromise(message).then(async function(){
-                    var encuestas:any=[];
+                    var encuestas:any[]=[];
                     var operativo = my.config.config.operativo;
                     hdr.muestra.map(function(encuesta){
                         var datosCaso = JSON.parse(localStorage.getItem(operativo+'_survey_'+encuesta.enc));
@@ -1612,7 +1612,7 @@ myOwn.wScreens.hdr=function(addrParams){
                         botonDevolverTodo.textContent='listo';
                         botonDevolverTodo.style.title='todo enviado';
                         encuestas.forEach(e=>{
-                            var encuestaDescargada = JSON.parse(e.datosCaso);
+                            var encuestaDescargada = e.datosCaso;
                             encuestaDescargada.descargado=true;
                             localStorage.setItem(e.ope+'_survey_'+e.idCaso, JSON.stringify(encuestaDescargada));
                         })
