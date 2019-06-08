@@ -1826,9 +1826,9 @@ myOwn.wScreens.asignacion_recepcion={
             var gridDiv = html.div().create();
             divResult.appendChild(gridDiv);
             var fixedFields:{fieldName: string, value: any}[] = [];
-                likeAr(params).forEach(function(value:any, attrName:string){
-                    fixedFields.push({fieldName: attrName, value: value});
-                });        
+            likeAr(params).forEach(function(value:any, attrName:string){
+                fixedFields.push({fieldName: attrName, value: value});
+            });        
             var grid=my.tableGrid('tem_seleccionable',gridDiv,{tableDef:{
                 //hiddenColumns:[],
             }, fixedFields:fixedFields});
