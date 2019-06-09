@@ -1857,19 +1857,25 @@ myOwn.wScreens.asignacion_recepcion={
 
 myOwn.clientSides.seleccionarCaso={
     prepare: function(depot, fieldName){
-        if(depot.row['carga_persona'] == personaInput.value && depot.row['carga_rol'] == rolInput.value &&
-        depot.row['carga_fecha'].toYmd() == fechaInput.value) {
-            depot.rowControls[fieldName].innerHTML='sí';
+        depot.rowControls.seleccionar.addEventListener('blur', updateFunc(depot, fieldName));
+        if(depot.row.carga_persona == personaInput.value && depot.row.carga_rol == rolInput.value &&
+        depot.row.carga_fecha.toYmd() == fechaInput.value) {
+            // depot.rowControls[fieldName].innerHTML='sí';
+            depot.rowControls[fieldName].setTypedValue(true,true);
         }
     },
     update: function(depot, fieldName){
-        if(depot.row[fieldName]){
-            console.log('actualizar base')
-            depot.rowControls['carga_persona'].innerText = personaInput.value;
-            depot.rowControls['carga_rol'].innerText = rolInput.value;
-            depot.rowControls['carga_fecha'].innerText = bestGlobals.date.iso(fechaInput.value).toLocaleDateString('ES');
-            //llamado a procedure
-            //actualizar la grilla de abajo
-        }
+        updateFunc(depot,fieldName);
+    }
+}
+
+function updateFunc(depot, fieldName){
+    if(depot.target && !!depot.target.getTypedValue()){
+        console.log('actualizar base')
+        depot.rowControls.carga_persona.setTypedValue(personaInput.value);
+        depot.rowControls.carga_rol.setTypedValue(rolInput.value);
+        depot.rowControls.carga_fecha.setTypedValue(bestGlobals.date.iso(fechaInput.value).toLocaleDateString('ES'));
+        //llamado a procedure
+        //actualizar la grilla de abajo
     }
 }
