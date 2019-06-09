@@ -57,7 +57,7 @@ const dataColumn:DataColumn={
                         ]
                     }
                 ], 
-                instruccion:'Indique cada vez que cambió el lugar de residencia (que haya durado al menos un año)',
+                instruccion:'Podría decirme los lugares donde vivió por lo menos un año en forma continua, y la edad que tenía o año de llegada?',
                 variableFin:'f2_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
@@ -107,6 +107,7 @@ const dataColumn:DataColumn={
                         ]
                     }
                 ], 
+                instruccion:'Dígame los períodos de por lo menos un año lectivo durante los cuales ud se escolarizó o curso estudios',
                 variableFin:'f4_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
@@ -125,6 +126,7 @@ const dataColumn:DataColumn={
                         ]
                     }
                 ],
+                instruccion:'En que año y edad tenía cuando inició su (primer/siguiente) trabajo en el que trabajó al menos un año',
                 variableFin:'f5_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
@@ -153,6 +155,7 @@ const dataColumn:DataColumn={
                         respuestas:respuestasCuidado
                     }
                 ],
+                instruccion:'Podría decirme los períodos de al menos un año durante los cuales cuidó a alguna persona con discapacidad',
                 variableFin:'f6_2a_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
@@ -167,6 +170,7 @@ const dataColumn:DataColumn={
                         respuestas:respuestasCuidado
                     }
                 ],
+                instruccion:'Podría decirme los períodos de al menos un año en los cuales cuidó a hijos propios o del conyuge de 0-14 años',
                 variableFin:'f6_2b_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
@@ -181,6 +185,7 @@ const dataColumn:DataColumn={
                         respuestas:respuestasCuidado
                     }
                 ],
+                instruccion:'Podría decirme los períodos de al menos un año durante los cuales cuidó a otros niños de 0-14 años',
                 variableFin:'f6_2c_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
@@ -195,6 +200,7 @@ const dataColumn:DataColumn={
                         respuestas:respuestasCuidado
                     }
                 ],
+                instruccion:'Podría decirme los períodos de al menos un año durante los cuales cuidó a personas de 15-64 años',
                 variableFin:'f6_2d_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
@@ -209,6 +215,7 @@ const dataColumn:DataColumn={
                         respuestas:respuestasCuidado
                     }
                 ],
+                instruccion:'Podría decirme los períodos de al menos un año durante los cuales cuidó a personas de 65 años y más',
                 variableFin:'f6_2e_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
@@ -223,6 +230,7 @@ const dataColumn:DataColumn={
                         respuestas:respuestasCuidado // que tenga una respuesta de más no molesta, simplemente no se muestra
                     }
                 ],
+                instruccion:'Podría decirme los períodos de al menos un año durante los cuales realizó tareas domésticas',
                 variableFin:'f6_3_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
@@ -439,6 +447,7 @@ const dataColumn:DataColumn={
                         ]
                     }
                 ],
+                instruccion:'Indique los períodos de al menos un año en que usted o su pareja hicieron algo para no tener hijos o retrasar un embarazo',
                 variableFin:'f11_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
@@ -540,6 +549,7 @@ const dataColumn:DataColumn={
                         ]
                     }
                 ],
+                instruccion:'Dígame todos los períodos de al menos un año durante los cuales ud. tuvo certificado de discapacidad',
                 variableFin:'f12_3_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
