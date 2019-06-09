@@ -1815,6 +1815,11 @@ appCache.addEventListener('cached', function() {
     console.log("cachea primera vez");
     cacheReady()
 }, false );
+
+var rolInput = html.input({type:'text', id:'cargaRol'}).create();
+var personaInput = html.input({type:'text', id:'cargaPersona'}).create();
+var fechaInput = html.input({type:'date', id:'cargaFecha'}).create();
+
 myOwn.wScreens.asignacion_recepcion={
     parameters:[
         {name:'semana'  , typeName:'integer' },
@@ -1822,13 +1827,20 @@ myOwn.wScreens.asignacion_recepcion={
     ],
     mainAction:function(params,divResult){
         var my=myOwn;
-        if(params.semana && params.lote){
+        if(params.semana || params.lote){
             var gridDiv = html.div().create();
+
+            var labelRol = html.label({for:'cargaRol'}, 'Rol: ').create();
+            var labelPersona = html.label({for:'cargaPersona'}, 'Persona: ').create();
+            var labelFecha = html.label({for:'cargaFecha'}, 'Fecha: ').create();
+            divResult.appendChild(html.div({},[labelRol, rolInput]).create());
+            divResult.appendChild(html.div({},[labelPersona, personaInput]).create());
+            divResult.appendChild(html.div({},[labelFecha, fechaInput]).create());
             divResult.appendChild(gridDiv);
             var fixedFields:{fieldName: string, value: any}[] = [];
             likeAr(params).forEach(function(value:any, attrName:string){
                 fixedFields.push({fieldName: attrName, value: value});
-            });        
+            });
             var grid=my.tableGrid('tem_seleccionable',gridDiv,{tableDef:{
                 //hiddenColumns:[],
             }, fixedFields:fixedFields});
@@ -1845,10 +1857,17 @@ myOwn.wScreens.asignacion_recepcion={
 
 myOwn.clientSides.seleccionarCaso={
     prepare: function(depot, fieldName){
+        if(depot.row['carga_persona'] == personaInput.value && depot.row['carga_rol'] == rolInput.value &&
+        depot.row['carga_fecha'].toYmd() == fechaInput.value) {
+            depot.rowControls[fieldName].innerHTML='sí';
+        }
     },
     update: function(depot, fieldName){
-        if(depot.row[fieldName]=="S"){
+        if(depot.row[fieldName]){
             console.log('actualizar base')
+            depot.rowControls['carga_persona'].innerText = personaInput.value;
+            depot.rowControls['carga_rol'].innerText = rolInput.value;
+            depot.rowControls['carga_fecha'].innerText = bestGlobals.date.iso(fechaInput.value).toLocaleDateString('ES');
             //llamado a procedure
             //actualizar la grilla de abajo
         }

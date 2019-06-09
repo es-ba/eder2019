@@ -28,6 +28,10 @@ export function tem(context:TableContext):TableDefinition {
             "typeName": "integer"
         },
         {
+            "name": "carga_rol",
+            "typeName": "integer"
+        },
+        {
             "name": "carga_persona",
             "typeName": "integer"
         },
