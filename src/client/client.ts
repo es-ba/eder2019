@@ -1826,9 +1826,10 @@ appCache.addEventListener('cached', function() {
     cacheReady()
 }, false );
 
-var rolInput = html.input({type:'text', id:'cargaRol'}).create();
-var personaInput = html.input({type:'text', id:'cargaPersona'}).create();
+var rolInput = html.input({type:'number', id:'cargaRol'}).create();
+var personaInput = html.input({type:'number', id:'cargaPersona'}).create();
 var fechaInput = html.input({type:'date', id:'cargaFecha'}).create();
+var grid2:any;
 
 myOwn.wScreens.asignacion_recepcion={
     parameters:[
@@ -1839,6 +1840,7 @@ myOwn.wScreens.asignacion_recepcion={
         var my=myOwn;
         if(params.semana || params.lote){
             var gridDiv = html.div().create();
+            var gridResult = html.div().create();
 
             var labelRol = html.label({for:'cargaRol'}, 'Rol: ').create();
             var labelPersona = html.label({for:'cargaPersona'}, 'Persona: ').create();
@@ -1847,6 +1849,7 @@ myOwn.wScreens.asignacion_recepcion={
             divResult.appendChild(html.div({},[labelPersona, personaInput]).create());
             divResult.appendChild(html.div({},[labelFecha, fechaInput]).create());
             divResult.appendChild(gridDiv);
+            divResult.appendChild(gridResult);
             var fixedFields:{fieldName: string, value: any}[] = [];
             likeAr(params).forEach(function(value:any, attrName:string){
                 fixedFields.push({fieldName: attrName, value: value});
@@ -1854,8 +1857,19 @@ myOwn.wScreens.asignacion_recepcion={
             var grid=my.tableGrid('tem_seleccionable',gridDiv,{tableDef:{
                 //hiddenColumns:[],
             }, fixedFields:fixedFields});
+
+            var fixedFieldsResult:{fieldName: string, value: any}[] = [];
+            fixedFieldsResult.push({fieldName: 'carga_rol', value: rolInput.valueAsNumber});
+            fixedFieldsResult.push({fieldName: 'carga_persona', value: personaInput.valueAsNumber});
+            fixedFieldsResult.push({fieldName: 'carga_fecha', value: fechaInput.value? bestGlobals.date.iso(fechaInput.value): null});
+            grid2=my.tableGrid('tem',gridResult,{tableDef:{
+                //hiddenColumns:[],
+            }, fixedFields:fixedFieldsResult});
+            
             return grid.waitForReady().then(function(){
-                return grid
+                return grid2.waitForReady().then(function(){
+                    return grid + grid2;
+                });
             });
         }else{
             return Promise.resolve().then(function(){
@@ -1867,10 +1881,9 @@ myOwn.wScreens.asignacion_recepcion={
 
 myOwn.clientSides.seleccionarCaso={
     prepare: function(depot, fieldName){
-        depot.rowControls.seleccionar.addEventListener('blur', updateFunc(depot, fieldName));
+        depot.rowControls.seleccionar.addEventListener('blur', function(){updateFunc(depot, fieldName)});
         if(depot.row.carga_persona == personaInput.value && depot.row.carga_rol == rolInput.value &&
         depot.row.carga_fecha.toYmd() == fechaInput.value) {
-            // depot.rowControls[fieldName].innerHTML='sí';
             depot.rowControls[fieldName].setTypedValue(true,true);
         }
     },
@@ -1880,12 +1893,11 @@ myOwn.clientSides.seleccionarCaso={
 }
 
 function updateFunc(depot, fieldName){
-    if(depot.target && !!depot.target.getTypedValue()){
+    if(depot.rowControls.seleccionar.getTypedValue()){
         console.log('actualizar base')
-        depot.rowControls.carga_persona.setTypedValue(personaInput.value);
-        depot.rowControls.carga_rol.setTypedValue(rolInput.value);
-        depot.rowControls.carga_fecha.setTypedValue(bestGlobals.date.iso(fechaInput.value).toLocaleDateString('ES'));
-        //llamado a procedure
-        //actualizar la grilla de abajo
+        depot.rowControls.carga_persona.setTypedValue(personaInput.valueAsNumber, true);
+        depot.rowControls.carga_rol.setTypedValue(rolInput.valueAsNumber, true);
+        depot.rowControls.carga_fecha.setTypedValue(bestGlobals.date.iso(fechaInput.value), true);
+        grid2.refresh();
     }
 }
