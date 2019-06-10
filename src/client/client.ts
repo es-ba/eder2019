@@ -1517,6 +1517,7 @@ myOwn.wScreens.proc.result.ls_hdr_cargar=async function(result, divResult){
     delete result.casos;
     var cargarHoja = function cargarHoja(divResult:HTMLDivElement){
         divResult.innerText='cargado... armando hoja de ruta';
+        localStorage.setItem('descargadoTodo','false');
         setTimeout(function(){
             irAHojaDeRuta({confirmar:null},true);
         },1000)
@@ -1625,7 +1626,8 @@ myOwn.wScreens.hdr=function(addrParams){
                             var encuestaDescargada = e.datosCaso;
                             encuestaDescargada.descargado=true;
                             localStorage.setItem(e.ope+'_survey_'+e.idCaso, JSON.stringify(encuestaDescargada));
-                        })
+                        });
+                        localStorage.setItem('descargadoTodo','true');
                     }catch(err){
                         botonDevolverTodo.textContent='error'
                         botonDevolverTodo.style.title=err.message
@@ -1641,16 +1643,21 @@ myOwn.wScreens.hdr=function(addrParams){
                     if(selectedTr || event.target.tagName=='BUTTON'){
                         return
                     }
-                    tr.setAttribute('fila-elegida','1')
-                    selectedTr=tr;
-                    cargarCaso(tr.getAttribute('id-caso'), layout);
-                    tr.parentNode.setAttribute('tiene-fila-elegida','1')
-                    var filas=document.querySelectorAll('[fila-elegida]');
-                    Array.prototype.forEach.call(filas,function(otroTr:HTMLElement){
-                        if(otroTr!==tr){
-                            otroTr.removeAttribute('fila-elegida');
-                        }
-                    })
+                    var yaDescargado = JSON.parse(localStorage.getItem('descargadoTodo'));           
+                    if (!yaDescargado) {
+                        tr.setAttribute('fila-elegida','1')
+                        selectedTr=tr;
+                        cargarCaso(tr.getAttribute('id-caso'), layout);
+                        tr.parentNode.setAttribute('tiene-fila-elegida','1')
+                        var filas=document.querySelectorAll('[fila-elegida]');
+                        Array.prototype.forEach.call(filas,function(otroTr:HTMLElement){
+                            if(otroTr!==tr){
+                                otroTr.removeAttribute('fila-elegida');
+                            }
+                        })
+                    }else{
+                        alertPromise('Las encuestas ya fueron enviadas');
+                    }
                 }
             }
         }else{
