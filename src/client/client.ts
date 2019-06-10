@@ -1596,7 +1596,8 @@ myOwn.wScreens.hdr=function(addrParams){
                                 return html.td(value);
                             }).array().concat([
                                 html.td([botonConsistirEncuesta]),
-                                html.td([botonDevolverEncuesta ]),
+                                //provisoriamente deshabilitamos el enviar de cada encuesta (queda habilitado el "enviar todo")
+                                // html.td([botonDevolverEncuesta ]),
                             ])
                         )
                     })
@@ -1643,7 +1644,8 @@ myOwn.wScreens.hdr=function(addrParams){
                     if(selectedTr || event.target.tagName=='BUTTON'){
                         return
                     }
-                    var yaDescargado = JSON.parse(localStorage.getItem('descargadoTodo'));           
+                    var yaDescargado = <boolean>JSON.parse(localStorage.getItem('descargadoTodo'));           
+                    // if (!json.parse(localstorage(tr.getAttribute('operativo')+'_survey_'+tr.getAttribute('id-caso')).descargado)) {
                     if (!yaDescargado) {
                         tr.setAttribute('fila-elegida','1')
                         selectedTr=tr;
