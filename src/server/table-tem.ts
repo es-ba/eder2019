@@ -17,7 +17,7 @@ export function tem(context:TableContext):TableDefinition {
             "typeName": "text",
             "nullable": false
         },
-        { name: "ver", typeName: 'text'    , clientSide:'verCaso' },
+        { name: "ver", typeName: 'text'    , clientSide:'verCaso', editable:false  },
         {
             "name": "lote",
             "typeName": "integer",
