@@ -1788,30 +1788,32 @@ myOwn.wScreens.consistir=function(addrParams){
 
 var appCache = window.applicationCache;
 appCache.addEventListener('downloading', function(e) {
-    var mainLayout = document.getElementById('main_layout');
-    if(mainLayout){
+    setTimeout(function(){
+        var mainLayout = document.getElementById('main_layout');
         mainLayout.prepend(
             html.p({id:'cache-status', class:'warning'},[
                 html.img({src:'img/loading16.gif'}).create(),
                 'descargando cache, por favor no desconecte el ipad'
             ]).create()
         );
-    }
+    },500)
 }, false);
 function cacheReady(){
-    var cacheStatusElement = document.getElementById('cache-status');
-    if(!cacheStatusElement){
-        var mainLayout = document.getElementById('main_layout');
-        cacheStatusElement = html.p({id:'cache-status'}).create();
-        mainLayout.prepend(cacheStatusElement);
-    }
     setTimeout(function(){
-        cacheStatusElement.classList.add('ok')
-        cacheStatusElement.textContent='cache actualizada, puede desconectar el ipad';
+        var cacheStatusElement = document.getElementById('cache-status');
+        if(!cacheStatusElement){
+            var mainLayout = document.getElementById('main_layout');
+            cacheStatusElement = html.p({id:'cache-status'}).create();
+            mainLayout.prepend(cacheStatusElement);
+        }
         setTimeout(function(){
-            cacheStatusElement.style.display='none';
-        }, 5000);
-    }, 1000);
+            cacheStatusElement.classList.add('ok')
+            cacheStatusElement.textContent='cache actualizada, puede desconectar el ipad';
+            setTimeout(function(){
+                cacheStatusElement.style.display='none';
+            }, 5000);
+        }, 1000);
+    },500)
 }
 appCache.addEventListener('updateready', function (e) {
     console.log("actualiza cache");
