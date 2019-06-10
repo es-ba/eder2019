@@ -119,7 +119,7 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
             {menuType:'hdr', name:'hoja_de_ruta', showInOfflineMode: true},
             {menuType:'menu', name:'recepcion', label:'recepción' ,menuContent:[
                 {menuType:'carga_recepcionista', name:'cargar'},
-                {menuType:'asignacion_recepcion', name:'asignacion_recepcion'},
+                {menuType:'asignacion_recepcion', name:'asignacion', label:'asignación'},
             ]},
             {menuType:'menu', name:'procesar', menuContent:[
                 {menuType:'table', name:'variables'      },
