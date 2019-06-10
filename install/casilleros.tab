@@ -291,8 +291,6 @@ eder2019|FIN-ENTREVISTA|F:T1-A|B|FIN-ENTREVISTA|2700|Datos fin entrevista|||||||
 eder2019|TI5|FIN-ENTREVISTA|P|TI5|50|Hora de finalización de la entrevista|hora|||||||true|||||ti5||||
 eder2019|F:RETRO||F|RETRO|150|Retrospectiva||||||personas|||||||||||
 eder2019|tabla-annio-edad|F:RETRO|B|tabla-annio-edad|250|TABLA EDER||||||||true|||||||||
-eder2019|F:F-oculto-personas||F|F-oculto-personas|180|||||||personas|||||||||||
-eder2019|retrolisto|F:F-oculto-personas|P|retrolisto||Retro - Listo|numero|1||||||true|||||retrolisto||||
 eder2019|F:F-oculto-annios-personas||F|F-oculto-annios-personas|200|||||||annios_personas|||||||||||
 eder2019|annio|F:F-oculto-annios-personas|P|annio|1||numero|4||||||true|||||annio||||
 eder2019|edad|F:F-oculto-annios-personas|P|edad|2||numero|2||||||true|||||edad||||
