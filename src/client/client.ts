@@ -1869,6 +1869,11 @@ myOwn.wScreens.asignacion_recepcion={
                 name:'Asignación',
                 //hiddenColumns:[],
             }, fixedFields:fixedFieldsResult});
+            await grid.waitForReady();
+            await grid2.waitForReady();
+            grid.dom.main.addEventListener('savedRowOk',function(){
+                grid2.refresh();
+            });
         }
     }
 }
@@ -1888,7 +1893,6 @@ myOwn.clientSides.seleccionarCaso={
                 depot.rowControls.carga_rol.setTypedValue(null, true);
                 depot.rowControls.carga_fecha.setTypedValue(null, true);
             }
-            grid2.refresh();
         }
         depot.rowControls.seleccionar.addEventListener('update', function(){updateFunc(depot, fieldName)});
     },
