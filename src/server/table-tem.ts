@@ -9,15 +9,17 @@ export function tem(context:TableContext):TableDefinition {
     "fields": [
         {
             "name": "operativo",
+            "editable": false,
             "typeName": "text",
             "nullable": false
         },
         {
             "name": "id_caso",  //consulta se reemplaza por enc (integer)? 
+            "editable": false,
             "typeName": "text",
             "nullable": false
         },
-        { name: "ver", typeName: 'text'    , clientSide:'verCaso', editable:false  },
+        { name: "ver", typeName: 'text'    , clientSide:'verCaso'},
         {
             "name": "lote",
             "typeName": "integer",
@@ -41,165 +43,200 @@ export function tem(context:TableContext):TableDefinition {
         },
         {
             "name": "cohorte",
+            "editable": false,
             "typeName": "text"
         },
         {
             "name": "dispositivo",
+            "editable": false,
             "typeName": "text"
         },
         {
             "name": "estado",
+            "editable": false,
             "typeName": "text"
         },
         {
             "name": "sexo",
+            "editable": false,
             "typeName": "text"
         },
         {
             "name": "zona",
+            "editable": false,
             "typeName": "text"
         },
         {
             "name": "periodicidad",
+            "editable": false,
             "typeName": "text"
             ,visible: false
         },
         {
             "name": "participacion",
+            "editable": false,
             "typeName": "integer"
             ,visible: false
         },
         {
             "name": "reserva",
+            "editable": false,
             "typeName": "text"
             ,visible: false
         },
         {
             "name": "areaup",
+            "editable": false,
             "typeName": "text"  //nullable por dominio 5
             ,visible: false
         },
         {
             "name": "rotacion_etoi",
+            "editable": false,
             "typeName": "integer" 
             ,visible: false
         },
         {
             "name": "rotacion_eah",
+            "editable": false,
             "typeName": "integer"
             ,visible: false
         },
         {
             "name": "trimestre",
+            "editable": false,
             "typeName": "integer"
             ,visible: false
         },
         {
             "name": "procedencia",
+            "editable": false,
             "typeName": "text" 
             ,visible: false
         },
         {
             "name": "tipoviviendaparticular",
+            "editable": false,
             "typeName": "text"
             ,visible: false
         },
         {
             "name": "sel_etoi_villa",
+            "editable": false,
             "typeName": "integer"
             ,visible: false
         },
         {
             "name": "marco",
+            "editable": false,
             "typeName": "integer"
             ,visible: false
         },
         {
             "name": "codpos",
+            "editable": false,
             "typeName": "integer"
         },
         {
             "name": "area",
+            "editable": false,
             "typeName": "integer"
             ,visible: false
         },
         {
             "name": "comuna",
+            "editable": false,
             "typeName": "integer",
             "nullable": false  
         },
         {
             "name": "dominio",
+            "editable": false,
             "typeName": "integer"
             ,visible: false
         },
         {
             "name": "estrato_ing",
+            "editable": false,
             "typeName": "integer"
             ,visible: false
         },
         {
             "name": "fraccion",
+            "editable": false,
             "typeName": "integer",
             "nullable": false  
         },
         {
             "name": "radio",
+            "editable": false,
             "typeName": "integer",
             "nullable": false  
         },
         {
             "name": "manzana",
+            "editable": false,
             "typeName": "integer",
             "nullable": false  
         },
         {
             "name": "clado",
+            "editable": false,
             "typeName": "integer",
             "nullable": false  
         },
         {
             "name": "id_marco",
+            "editable": false,
             "typeName": "bigint",
             "nullable": false  
         },
         {
             "name": "ccodigo",
+            "editable": false,
             "typeName": "integer",
             "nullable": false  
         },
         {
             "name": "cnombre",
+            "editable": false,
             "typeName": "text",
             "nullable": false  
         },
         {
             "name": "nrocatastral",
+            "editable": false,
             "typeName": "integer",
             "nullable": false  
         },
         {
             "name": "piso",
+            "editable": false,
             "typeName": "text" 
         },
         {
             "name": "cuerpo",
+            "editable": false,
             "typeName": "text"
         },
         {
             "name": "departamento",
+            "editable": false,
             "typeName": "text"
         },
         {
             "name": "habitacion",
+            "editable": false,
             "typeName": "text"
         },
         {
             "name": "barrio",
+            "editable": false,
             "typeName": "text"
         },
         {
             "name": "obs",
+            "editable": false,
             "typeName": "text"
         },   
     ],
