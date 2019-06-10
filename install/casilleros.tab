@@ -291,8 +291,6 @@ eder2019|FIN-ENTREVISTA|F:T1-A|B|FIN-ENTREVISTA|2700|Datos fin entrevista|||||||
 eder2019|TI5|FIN-ENTREVISTA|P|TI5|50|Hora de finalización de la entrevista|hora|||||||true|||||ti5||||
 eder2019|F:RETRO||F|RETRO|150|Retrospectiva||||||personas|||||||||||
 eder2019|tabla-annio-edad|F:RETRO|B|tabla-annio-edad|250|TABLA EDER||||||||true|||||||||
-eder2019|F:F-oculto-personas||F|F-oculto-personas|180|||||||personas|||||||||||
-eder2019|retrolisto|F:F-oculto-personas|P|retrolisto||Retro - Listo|numero|1||||||true|||||retrolisto||||
 eder2019|F:F-oculto-annios-personas||F|F-oculto-annios-personas|200|||||||annios_personas|||||||||||
 eder2019|annio|F:F-oculto-annios-personas|P|annio|1||numero|4||||||true|||||annio||||
 eder2019|edad|F:F-oculto-annios-personas|P|edad|2||numero|2||||||true|||||edad||||
@@ -657,7 +655,7 @@ eder2019|10_6/1|10_6|O|1|10|Sí|||||||||||||||||
 eder2019|10_6/2|10_6|O|2|20|No||||indique año del fallecimiento|||||||||||||
 eder2019|2_esp|10_6/2|P|2_esp|1||numero|4||||||true||-|||eder2_esp||||
 eder2019|F:F11||F|F11|1400|||||||personas|||||||||||
-eder2019|10_9|F:F11|P|10_9|1405|Solo para mujeres y varones trans ¿Me podría decir cuántos embarazos tuvo a lo largo de su vida?|numero|2||||||true|||||eder10_9||||
+eder2019|10_9|F:F11|P|10_9|1405|Solo para mujeres y varones trans ¿Me podría decir cuántos embarazos tuvo a lo largo de su vida?|numero|2||||||true|||true||eder10_9||||
 eder2019|B11|F:F11|B|B11|1410|11 ANTICONCEPCIÓN||||Le haremos algunas preguntas de carácter personal que son de importancia para los estudios de la salud sexual y reproductiva||||true||-|||||||
 eder2019|11_1|B11|P|11_1|20|Usted, ¿ha tenido relaciones sexuales alguna vez?|si_no|||||||true|||||eder11_1||eder10_1a=0||
 eder2019|11_1/1|11_1|O|1|20|Sí|||||||||||||||||
@@ -762,10 +760,13 @@ eder2019|8_3/6|8_3|O|6|60|Separación de hecho|||||||||||||||||
 eder2019|8_3/7|8_3|O|7|70|Separación legal|||||||||||||||||
 eder2019|8_3/8|8_3|O|8|80|Fallecimiento del cónyuge|||||||||||||||||
 eder2019|8_3/9|8_3|O|9|90|No cambio la unión, pero cambió la corresidencia|||||||||||||||||
+eder2019|8_6|Grilla_8_Cony|P|8_6|60|En este año su situación de corresidencia fue|opciones|||||||true|||||eder8_6||||
+eder2019|8_6/1|8_6|O|1|10|Sin corresidencia|||||||||||||||||
+eder2019|8_6/2|8_6|O|2|20|Con corresidencia|||||||||||||||||
 eder2019|F:F-Cony-pie||F|F-Cony-pie|11355|Formulario-Pie-Conjuge||||||conyuges|||||||||||
-eder2019|8_6|F:F-Cony-pie|P|8_6|10|¿Durante esta unión, tuvo períodos de al menos un año durante los cuales se interrumpió la corresidencia?|opciones|||||||true|||||eder8_6||||
-eder2019|8_6/1|8_6|O|1|20|Si|||||||||||||||||
-eder2019|8_6/2|8_6|O|2|30|No|||||||||||||||||
+eder2019|8_6pie|F:F-Cony-pie|P|8_6pie|10|¿Durante esta unión, tuvo períodos de al menos un año durante los cuales se interrumpió la corresidencia?|opciones|||||||true|||||eder8_6pie||||
+eder2019|8_6pie/1|8_6pie|O|1|20|Si|||||||||||||||||
+eder2019|8_6pie/2|8_6pie|O|2|30|No|||||||||||||||||
 eder2019|F:F10det||F|F10det|13450|Hijos||||||annios_hijos|||||||||||
 eder2019|Grilla_10P_Hijo|F:F10det|B|Grilla_10P_Hijo|1|Grilla Preguntas||||||||true|||||||||
 eder2019|10a|Grilla_10P_Hijo|P|10a|10|Año|numero|4||||||true|calculada||||annio_h|annio_h|||
