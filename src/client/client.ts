@@ -1014,7 +1014,7 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
     autocompleteVarIfExists(formManager,'ti1'   ,'ti2'         ,(x:any)=>x.formData.p1  , 1   );
     autocompleteVarIfExists(formManager,'ti1'   ,'ti3'         ,(x:any)=>x.formData.p0-0||null, 1   );
     autocompleteVarIfExists(formManager,'v1'    ,'total_h'     ,1                       , 1   );
-    autocompleteVarIfExists(formManager, null,'eder8_6'    ,(x:any)=>x.formData.eder8_3==9?null:(x.formData.eder8_3<5?2:1),null);
+    autocompleteVarIfExists(formManager,'eder8_3','eder8_6'    ,(x:any)=>x.formData.eder8_3==9?null:(x.formData.eder8_3<5?2:1),null);
     autocompleteVarIfExists(formManager,'p3a'    ,'seleccion'  ,estaEnLaCohorte         , null, true);
     autocompleteVarIfExists(formManager,'p3b'    ,'seleccion'  ,estaEnLaCohorte         , null, true);
     autocompleteVarIfExists(formManager,'p3b'    ,'p4'         ,(x:any)=>x.formData.p0==1?1:null, null);
