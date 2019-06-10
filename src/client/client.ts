@@ -1844,7 +1844,7 @@ myOwn.wScreens.asignacion_recepcion={
     parameters:[
         {name:'semana'        ,grilla:1, typeName:'integer' },
         {name:'lote'          ,grilla:1, typeName:'integer' },
-        {name:'carga_rol'     ,grilla:2, typeName:'integer' , label:'rol'    },
+        {name:'carga_rol'     ,grilla:2, typeName:'text' , label:'rol'    },
         {name:'carga_persona' ,grilla:2, typeName:'integer' , label:'persona'},
         {name:'carga_fecha'   ,grilla:2, typeName:'date'    , label:'fecha'  },
     ],

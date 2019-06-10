@@ -31,7 +31,7 @@ export function tem(context:TableContext):TableDefinition {
         },
         {
             "name": "carga_rol",
-            "typeName": "integer"
+            "typeName": "text"
         },
         {
             "name": "carga_persona",
