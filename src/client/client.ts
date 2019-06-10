@@ -990,7 +990,7 @@ function agregarBotonesVolverHdr(){
             buttonTop.onclick=function(){
                 irAHojaDeRuta({confirmar:this})
             };
-            layout.prepend(buttonTop);
+            layout.insertBefore(buttonTop, layout.firstChild);
         }
         var element = document.getElementById('volver-hdr-bottom');
         if(!element){
@@ -1790,11 +1790,12 @@ var appCache = window.applicationCache;
 appCache.addEventListener('downloading', function(e) {
     setTimeout(function(){
         var mainLayout = document.getElementById('main_layout');
-        mainLayout.prepend(
+        mainLayout.insertBefore(
             html.p({id:'cache-status', class:'warning'},[
                 html.img({src:'img/loading16.gif'}).create(),
                 'descargando cache, por favor no desconecte el ipad'
-            ]).create()
+            ]).create(), 
+            mainLayout.firstChild
         );
     },500)
 }, false);
@@ -1804,7 +1805,7 @@ function cacheReady(){
         if(!cacheStatusElement){
             var mainLayout = document.getElementById('main_layout');
             cacheStatusElement = html.p({id:'cache-status'}).create();
-            mainLayout.prepend(cacheStatusElement);
+            mainLayout.insertBefore(cacheStatusElement, mainLayout.firstChild);
         }
         setTimeout(function(){
             cacheStatusElement.classList.add('ok')
