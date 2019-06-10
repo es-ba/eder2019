@@ -1852,7 +1852,9 @@ myOwn.wScreens.asignacion_recepcion={
             divResult.appendChild(gridResult);
             var fixedFields:{fieldName: string, value: any}[] = [];
             likeAr(params).forEach(function(value:any, attrName:string){
-                fixedFields.push({fieldName: attrName, value: value});
+                if(value!=null){
+                    fixedFields.push({fieldName: attrName, value: value});
+                }
             });
             var grid=my.tableGrid('tem_seleccionable',gridDiv,{tableDef:{
                 //hiddenColumns:[],
@@ -1873,7 +1875,7 @@ myOwn.wScreens.asignacion_recepcion={
             });
         }else{
             return Promise.resolve().then(function(){
-                divResult.textContent='falta ingresar semana y lote.';
+                divResult.textContent='falta ingresar semana y/o lote.';
             })
         }
     }
