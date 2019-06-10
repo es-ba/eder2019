@@ -1721,7 +1721,7 @@ myOwn.wScreens.carga_recepcionista={
         {name:'fecha'    , typeName:'date' },
         {name:'persona'  , typeName:'integer' },
     ],
-    mainAction:function(params,divResult){
+    mainAction:async function(params,divResult){
         let faltaDescargar = false;
         likeAr(localStorage).forEach(function(value:any, attrName:string){
             if (attrName.includes(params.operativo+'_survey_')){
@@ -1826,32 +1826,31 @@ appCache.addEventListener('cached', function() {
     cacheReady()
 }, false );
 
-var rolInput = html.input({type:'number', id:'cargaRol'}).create();
-var personaInput = html.input({type:'number', id:'cargaPersona'}).create();
-var fechaInput = html.input({type:'date', id:'cargaFecha'}).create();
 var grid2:any;
 
 myOwn.wScreens.asignacion_recepcion={
     parameters:[
-        {name:'semana'  , typeName:'integer' },
-        {name:'lote'    , typeName:'integer' },
+        {name:'semana'        ,grilla:1, typeName:'integer' },
+        {name:'lote'          ,grilla:1, typeName:'integer' },
+        {name:'carga_rol'     ,grilla:2, typeName:'integer' , label:'rol'    },
+        {name:'carga_persona' ,grilla:2, typeName:'integer' , label:'persona'},
+        {name:'carga_fecha'   ,grilla:2, typeName:'date'    , label:'fecha'  },
     ],
-    mainAction:function(params,divResult){
+    mainAction:async function(params,divResult){
         var my=myOwn;
-        if(params.semana || params.lote){
+        if(!params.semana && !params.lote){
+            divResult.textContent='falta ingresar semana y/o lote.';
+        }else if(!params.carga_persona || !params.carga_fecha || !params.carga_rol){
+            divResult.textContent='falta ingresar rol, persona y fecha.';
+        }else{
+            var {semana, lote, ...params2} = params;
+            var params1 = {semana, lote};
             var gridDiv = html.div().create();
             var gridResult = html.div().create();
-
-            var labelRol = html.label({for:'cargaRol'}, 'Rol: ').create();
-            var labelPersona = html.label({for:'cargaPersona'}, 'Persona: ').create();
-            var labelFecha = html.label({for:'cargaFecha'}, 'Fecha: ').create();
-            divResult.appendChild(html.div({},[labelRol, rolInput]).create());
-            divResult.appendChild(html.div({},[labelPersona, personaInput]).create());
-            divResult.appendChild(html.div({},[labelFecha, fechaInput]).create());
             divResult.appendChild(gridDiv);
             divResult.appendChild(gridResult);
             var fixedFields:{fieldName: string, value: any}[] = [];
-            likeAr(params).forEach(function(value:any, attrName:string){
+            likeAr(params1).forEach(function(value:any, attrName:string){
                 if(value!=null){
                     fixedFields.push({fieldName: attrName, value: value});
                 }
@@ -1859,47 +1858,46 @@ myOwn.wScreens.asignacion_recepcion={
             var grid=my.tableGrid('tem_seleccionable',gridDiv,{tableDef:{
                 //hiddenColumns:[],
             }, fixedFields:fixedFields});
+            grid.screenParams=params;
 
             var fixedFieldsResult:{fieldName: string, value: any}[] = [];
-            fixedFieldsResult.push({fieldName: 'carga_rol', value: rolInput.valueAsNumber});
-            fixedFieldsResult.push({fieldName: 'carga_persona', value: personaInput.valueAsNumber});
-            fixedFieldsResult.push({fieldName: 'carga_fecha', value: fechaInput.value? bestGlobals.date.iso(fechaInput.value): null});
+            likeAr(params2).forEach(function(value:any, attrName:string){
+                fixedFieldsResult.push({fieldName: attrName, value: value});
+            });
             grid2=my.tableGrid('tem',gridResult,{tableDef:{
+                title:'asignación',
+                name:'Asignación',
                 //hiddenColumns:[],
             }, fixedFields:fixedFieldsResult});
-            
-            return grid.waitForReady().then(function(){
-                return grid2.waitForReady().then(function(){
-                    return grid + grid2;
-                });
-            });
-        }else{
-            return Promise.resolve().then(function(){
-                divResult.textContent='falta ingresar semana y/o lote.';
-            })
         }
     }
 }
 
 myOwn.clientSides.seleccionarCaso={
     prepare: function(depot, fieldName){
-        depot.rowControls.seleccionar.addEventListener('blur', function(){updateFunc(depot, fieldName)});
-        if(depot.row.carga_persona == personaInput.value && depot.row.carga_rol == rolInput.value &&
-        depot.row.carga_fecha.toYmd() == fechaInput.value) {
-            depot.rowControls[fieldName].setTypedValue(true,true);
+        var grid = depot.manager;
+        var params = grid.screenParams;
+        function updateFunc(depot, fieldName){
+            if(depot.rowControls.seleccionar.getTypedValue()){
+                console.log('actualizar base')
+                depot.rowControls.carga_persona.setTypedValue(params.carga_persona, true);
+                depot.rowControls.carga_rol.setTypedValue(params.carga_rol, true);
+                depot.rowControls.carga_fecha.setTypedValue(params.carga_fecha, true);
+            }else{
+                depot.rowControls.carga_persona.setTypedValue(null, true);
+                depot.rowControls.carga_rol.setTypedValue(null, true);
+                depot.rowControls.carga_fecha.setTypedValue(null, true);
+            }
+            grid2.refresh();
         }
+        depot.rowControls.seleccionar.addEventListener('update', function(){updateFunc(depot, fieldName)});
     },
     update: function(depot, fieldName){
-        updateFunc(depot,fieldName);
+        var grid = depot.manager;
+        var value = grid.screenParams.carga_rol == depot.row.carga_rol &&
+            grid.screenParams.carga_persona == depot.row.carga_persona &&
+            bestGlobals.sameValue(grid.screenParams.carga_fecha, depot.row.carga_fecha);
+        depot.rowControls[fieldName].setTypedValue(value);
     }
 }
 
-function updateFunc(depot, fieldName){
-    if(depot.rowControls.seleccionar.getTypedValue()){
-        console.log('actualizar base')
-        depot.rowControls.carga_persona.setTypedValue(personaInput.valueAsNumber, true);
-        depot.rowControls.carga_rol.setTypedValue(rolInput.valueAsNumber, true);
-        depot.rowControls.carga_fecha.setTypedValue(bestGlobals.date.iso(fechaInput.value), true);
-        grid2.refresh();
-    }
-}
