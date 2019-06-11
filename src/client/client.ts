@@ -1668,6 +1668,9 @@ myOwn.wScreens.proc.result.ls_hdr_cargar=async function(result, divResult){
 myOwn.wScreens.hdr=function(addrParams){
     let mainLayout = document.getElementById('main_layout')!;
     mainLayout.innerHTML="";
+    mainLayout.appendChild(
+        html.div({id:'app-eder-version'},'versión: '+ document.body.getAttribute('app-version')).create()
+    )
     var layout=html.div({class:"hdr-eder"}).create();
     mainLayout.appendChild(layout);
     var hdrContent = localStorage.getItem('eder2019_hdr');
