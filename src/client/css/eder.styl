@@ -81,3 +81,21 @@ input[tipo-var=hora]
   padding 0 5px
   background-color #7fbd87
   color #ffffff
+
+.solo-para-imprimir
+  display none
+
+[my_w=asignacion_recepcion]
+  @media print
+    .table-param-screen
+      display none
+    .result-pre
+      display none
+    .result-progress
+      display none
+    .solo-para-imprimir
+      display block
+  [parameter-name=carga_rol]
+    td:first
+      margin-top 20px
+      padding-top 16px

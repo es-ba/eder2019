@@ -1842,13 +1842,14 @@ var grid2:any;
 
 myOwn.wScreens.asignacion_recepcion={
     parameters:[
-        {name:'semana'        ,grilla:1, typeName:'integer' },
-        {name:'lote'          ,grilla:1, typeName:'integer' },
-        {name:'carga_rol'     ,grilla:2, typeName:'text' , label:'rol'    },
-        {name:'carga_persona' ,grilla:2, typeName:'integer' , label:'persona'},
+        {name:'semana'        ,grilla:1, typeName:'integer'                  , references:'semanas' },
+        {name:'lote'          ,grilla:1, typeName:'integer'                  , references:'lotes'   },
+        {name:'carga_rol'     ,grilla:2, typeName:'text'    , label:'rol'    , references:'roles'   },
+        {name:'carga_persona' ,grilla:2, typeName:'integer' , label:'persona', references:'personal'},
         {name:'carga_fecha'   ,grilla:2, typeName:'date'    , label:'fecha'  },
     ],
-    mainAction:async function(params,divResult){
+    proceedLabel:'buscar',
+    mainAction:async function(params:any,divResult:HTMLElement){
         var my=myOwn;
         if(!params.semana && !params.lote){
             divResult.textContent='falta ingresar semana y/o lote.';
@@ -1859,8 +1860,10 @@ myOwn.wScreens.asignacion_recepcion={
             var params1 = {semana, lote};
             var gridDiv = html.div().create();
             var gridResult = html.div().create();
+            var hdrDiv = html.div({class:['solo-para-imprimir','hdr-eder']}).create();
             divResult.appendChild(gridDiv);
             divResult.appendChild(gridResult);
+            main_layout.appendChild(hdrDiv);
             var fixedFields:{fieldName: string, value: any}[] = [];
             likeAr(params1).forEach(function(value:any, attrName:string){
                 if(value!=null){
@@ -1871,7 +1874,6 @@ myOwn.wScreens.asignacion_recepcion={
                 //hiddenColumns:[],
             }, fixedFields:fixedFields});
             grid.screenParams=params;
-
             var fixedFieldsResult:{fieldName: string, value: any}[] = [];
             likeAr(params2).forEach(function(value:any, attrName:string){
                 fixedFieldsResult.push({fieldName: attrName, value: value});
@@ -1883,8 +1885,31 @@ myOwn.wScreens.asignacion_recepcion={
             }, fixedFields:fixedFieldsResult});
             await grid.waitForReady();
             await grid2.waitForReady();
-            grid.dom.main.addEventListener('savedRowOk',function(){
-                grid2.refresh();
+            function desplegarHDR(){
+                hdrDiv.innerHTML="";
+                var campos=['id_caso','cohorte','sexo','zona','cnombre','nrocatastral','piso','cuerpo','departamento','habitacion','barrio'];
+                var tabla = html.table(
+                    [html.tr(
+                        campos.map(function(name){
+                            return html.th(name);
+                        })
+                    )].concat(
+                        grid2.depots.map(function(depot){
+                            return html.tr(
+                                campos.map(function(campo){
+                                    var value = depot.row[campo];
+                                    return html.td((value||'').toString());
+                                })
+                            )
+                        })
+                    )
+                ).create();
+                hdrDiv.appendChild(tabla);
+            }
+            desplegarHDR();
+            grid.dom.main.addEventListener('savedRowOk',async function(){
+                await grid2.refresh();
+                desplegarHDR();
             });
         }
     }
@@ -1917,3 +1942,15 @@ myOwn.clientSides.seleccionarCaso={
     }
 }
 
+
+myOwn.autoSetupFunctions.push(
+    function getReferences(){
+        if(my.config.config['background-img']){
+            document.body.style.backgroundImage='url("'+my.path.img+my.config.config['background-img']+'")';
+        }
+        myOwn.getReference('semanas');
+        myOwn.getReference('lotes');
+        myOwn.getReference('personal');
+        myOwn.getReference('roles');
+    }
+);

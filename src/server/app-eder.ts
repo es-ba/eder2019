@@ -20,6 +20,8 @@ import {comunas} from "./table-comunas";
 import {personal} from "./table-personal";
 import {estados} from "./table-estados";
 import {tem} from "./table-tem";
+import {lotes} from "./table-lotes";
+import {semanas} from "./table-semanas";
 import {tem_seleccionable} from "./table-tem_seleccionable";
 import {hogares} from "./table-hogares";
 import {personas} from "./table-personas";
@@ -135,6 +137,8 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
                     {menuType:'table', name:'cuotas'} ,
                     {menuType:'table', name:'personal'} ,
                     {menuType:'table', name:'comunas'} ,
+                    {menuType:'table', name:'semanas'} ,
+                    {menuType:'table', name:'lotes'} ,
                     {menuType:'menu', name:'referenciales', menuContent:[
                         {menuType:'table', name:'sexo'} ,
                         {menuType:'table', name:'zonas'} ,
@@ -184,6 +188,8 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
             personal,
             estados,
             tem,
+            lotes,
+            semanas,
             tem_seleccionable,
             hogares,
             personas,

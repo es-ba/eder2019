@@ -1,6 +1,7 @@
 "use strict";
                 
 import {TableDefinition, TableContext} from "backend-plus";
+
 export function tem(context:TableContext):TableDefinition {
     var admin=context.user.rol==='admin';
     return {
@@ -260,6 +261,12 @@ export function tem(context:TableContext):TableDefinition {
             ],
             "abr": "h"
         }
-    ]
+    ],
+    sql:{
+        postCreateSqls:`
+            create index "lote 4 tem IDX" ON tem (lote);
+            create index "semana 4 tem IDX" ON tem (semana);
+        `
+    }
 };
 }
