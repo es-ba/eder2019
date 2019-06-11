@@ -10,7 +10,7 @@ export function cohortes(context:TableContext):TableDefinition {
         editable: admin,
         fields: [
             { name: "cohorte"      , typeName: "text" },
-            { name: "rango_edad"   , typeName: "text" },
+            { name: "rango_edad"   , typeName: "text" , isName:true},
         ],
         primaryKey: ['cohorte'],
         detailTables: [

@@ -1002,13 +1002,36 @@ function agregarBotonesVolverHdr(){
         }
     }
 }
+function age(currentDate, birthDate){
+    var diff = currentDate.sub(birthDate);
+    var fechaRelativa = bestGlobals.datetime.ms(diff.getTime());
+    return fechaRelativa.getFullYear() - 1970;
+}
 function consistenciaMomento1(formManager:formStructure.FormManager, varname:string, listOtherVarname:string[], fun:any, message:string){
     var control = formManager.controls[varname];
-    if(control){
-        control.addEventListener('update',function(){
-            if(fun(formManager)){
-                alertPromise(message);
+    function detectarInconsistencia(){
+        console.log(control);
+        var idInconsistencia = JSON.stringify({message, varname, listOtherVarname})
+        var divInconsistencia = document.getElementById(idInconsistencia);
+        if(fun(formManager)){
+            if(!divInconsistencia){
+                divInconsistencia = html.div({id:idInconsistencia, class:'inconsistencia'}, message).create();
+                var box = formManager.controlBox[varname];
+                box.parentNode.insertBefore(divInconsistencia,box.nextElementSibling);
             }
+            divInconsistencia.style.display='block';
+        }else{
+            if(divInconsistencia){
+                divInconsistencia.style.display='none';
+            }
+        }
+    }
+    if(control){
+        detectarInconsistencia();
+        control.addEventListener('update',detectarInconsistencia);
+        listOtherVarname.forEach(function(otraVarname){
+            var otroControl = formManager.controls[otraVarname];
+            otroControl.addEventListener('update', detectarInconsistencia);
         })
     }
 }
@@ -1033,8 +1056,8 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
     consistenciaMomento1(formManager,'p3b',['p3a'],(x:any)=>{
         var edad=Number(x.formData.p3b);
         var nacio=bestGlobals.date.iso(x.formData.p3a);
-        var encuesto=bestGlobals.date.iso("2019-01-01");
-        return cons(true,encuesto.sub(nacio).getFullYear()==edad)
+        var encuesto=bestGlobals.date.iso(x.surveyManager.surveyData.f_realiz_o);
+        return cons(edad,age(encuesto, nacio)==edad)
     },'no coincide la fecha con la edad')
     rellenoPersonasYcantidades(formManager);
     formManager.surveyManager.surveyData.visitas_hogar.forEach(function(visita:any,i:number){

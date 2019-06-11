@@ -184,7 +184,7 @@ eder2019|TI6/1|TI6|O|1|10|Rechazo|||||||||||||||||
 eder2019|TI6/2|TI6|O|2|20|Ausencia|||||||||||||||||
 eder2019|TI6/3|TI6|O|3|30|Incompleta|||||||||||||||||
 eder2019|TI6/4|TI6|O|4|40|Otras causas||||Especificar|||||||||||||
-eder2019|espti6_4|TI6/4|P|espti6_4|||texto|pagina||||||true|||||espti6_4||||
+eder2019|espti6_4|TI6/4|P|espti6_4|||texto|pagina||||||true||-|||espti6_4||||
 eder2019|B1|F:T1-A|B|B1|200| 1 Fecha y edad||||||||true||-|||||||
 eder2019|1_1|B1|CP|1_1|10|¿En qué mes y año nació usted?||||||||true|||||||||
 eder2019|1_1mes|1_1|P|1_1mes|10|Mes|opciones|||||||true||-|||eder1_1mes||||
@@ -203,6 +203,8 @@ eder2019|1_1mes/12|1_1mes|O|12|120|Diciembre|||||||||||||||||
 eder2019|1_1año|1_1|P|1_1año|20|Año|numero|4||||||true||-|||eder1_1annio||||
 eder2019|RETRO|F:T1-A|BF|RETRO|250|Tabla retrospectiva|numero|1||||||true|||||retro||||
 eder2019|B13|F:T1-A|B|B13|2500|13 ANTECEDENTES DEL PADRE TUTOR O RESPONSABLE||||Ahora voy hacerle algunas preguntas sobre el lugar donde nació su padre, su nivel de estudios y sobre su actividad laboral||||true||-|||||||
+eder2019|13_0|B13|P|13_0|5|No tiene ninguna información de su padre|opciones|||||||true|||true||eder13_0||||
+eder2019|13_0/88|13_0|O|88|10|No sabe nada de su padre|||||14_0||||||||||||
 eder2019|13_1|B13|P|13_1|10|¿En qué lugar nació ?|opciones|||||||true|||||eder13_1||||
 eder2019|13_1/1|13_1|O|1|10|En esta ciudad|||||||||||||||||
 eder2019|13_1/2|13_1|O|2|20|En la provincia de Buenos Aires||||especifique el partido o localidad|||||||||||||
@@ -211,7 +213,6 @@ eder2019|13_1/3|13_1|O|3|30|En otra provincia||||especifique provincia||||||||||
 eder2019|esp13_1_3|13_1/3|P|esp13_1_3|10||texto|pagina||||||true||-|||esp13_1_3||||
 eder2019|13_1/4|13_1|O|4|40|En otro país||||especifique país|||||||||||||
 eder2019|esp13_1_4|13_1/4|P|esp13_1_4|10||texto|pagina||||||true||-|||esp13_1_4||||
-eder2019|13_1/88|13_1|O|88|50|No sabe|||||14_1||||||||||||
 eder2019|13_2|B13|P|13_2|20|¿En qué año nació?|numero|4||||||true|||||eder13_2||||
 eder2019|13_3|B13|P|13_3|30|¿Cuál fue el máximo nivel educativo que alcanzó?|opciones|||||||true|||||eder13_3||||
 eder2019|13_3/0|13_3|O|0|10|Ninguno|||||13_6||||||||||||
@@ -241,6 +242,8 @@ eder2019|13_9/5|13_9|O|5|50|trabajador sin pago?|||||||||||||||||
 eder2019|13_9/6|13_9|O|6|60|otro|||||||||||||||||
 eder2019|13_10|B13|P|13_10|100|¿A qué se dedicaba o producía el negocio, empresa o institución en la que trabajaba su padre, responsable o tutor?|texto|pagina||||||true|||||eder13_10||||
 eder2019|B14|F:T1-A|B|B14|2600|14 ANTECEDENTES DE LA MADRE TUTORA O RESPONSABLE|||Ahora voy hacerle algunas preguntas sobre el lugar donde nació su madre, su nivel de estudios y sobre su actividad laboral|||||true||-|||||||
+eder2019|14_0|B14|P|14_0|5|No tiene ninguna información de su madre|opciones|||||||true|||true||eder14_0||||
+eder2019|14_0/88|14_0|O|88|10|No sabe nada de su madre|||||Observaciones||||||||||||
 eder2019|14_1|B14|P|14_1|10|¿En qué lugar nació?|opciones|||||||true|||||eder14_1||||
 eder2019|14_1/1|14_1|O|1|10|En esta ciudad|||||||||||||||||
 eder2019|14_1/2|14_1|O|2|20|En la provincia de Buenos Aires||||especifique el partido o localidad|||||||||||||
@@ -249,7 +252,6 @@ eder2019|14_1/3|14_1|O|3|30|En otra provincia||||especifique provincia||||||||||
 eder2019|esp_14_1_3|14_1/3|P|esp_14_1_3|10||texto|pagina||||||true||-|||esp_14_1_3||||
 eder2019|14_1/4|14_1|O|4|40|En otro país||||especifique país|||||||||||||
 eder2019|esp_14_1_4|14_1/4|P|esp_14_1_4|10||texto|pagina||||||true||-|||esp_14_1_4||||
-eder2019|14_1/88|14_1|O|88|50|No sabe|||||16||||||||||||
 eder2019|14_2|B14|P|14_2|20|¿En qué año nació ?|numero|4||||||true|||||eder14_2||||
 eder2019|14_3|B14|P|14_3|30|¿Cuál fue el máximo nivel educativo que alcanzó?|opciones|||||||true|||||eder14_3||||
 eder2019|14_3/0|14_3|O|0|10|Ninguno|||||14_6||||||||||||
@@ -409,7 +411,7 @@ eder2019|4_2/0|4_2|O|0|80|Interrumpió o finalizó la asistencia|||||Fin||||||||
 eder2019|4_3|Grilla_4P|P|4_3|30|Para cada año de escolarización o cursada, ¿el sector de gestión fue público o privado?|opciones|||||||true|||||eder4_3||||
 eder2019|4_3/1|4_3|O|1|10|Público|||||||||||||||||
 eder2019|4_3/2|4_3|O|2|20|Privado|||||||||||||||||
-eder2019|B4b|F:F4b|B|B4b|710|4 EDUCACIÓN ||||||||true|||||||||
+eder2019|B4b|F:F4b|B|B4b|710|4 EDUCACIÓN||||||||true|||||||||
 eder2019|4_4|B4b|P|4_4|30|Cuál es el nivel más alto que curso (con o sin asistencia)?|opciones|||||||true|||||eder4_4||||
 eder2019|4_4/1|4_4|O|1|5|Jardín Maternal|||||||||||||||||
 eder2019|4_4/2|4_4|O|2|10|Inicial / preprimaria|||||||||||||||||
@@ -600,7 +602,7 @@ eder2019|8_3C|Grilla_8P|P|8_3C|30|Sexo|opciones|||||||true|||||eder8_3c||||
 eder2019|8_3C/1|8_3C|O|1|10|Varón|||||||||||||||||
 eder2019|8_3C/2|8_3C|O|2|20|Mujer|||||||||||||||||
 eder2019|F:F9_1||F|F9_1|1200|FAMILIA POLITICA||||||personas|||||||||||
-eder2019|B9|F:F9_1|B|B9|1260|9 FAMILIA POLÍTICA||||Dígame los periodos de al menos un año durante los cuales Ud. convivió con...||||true||-|||||||
+eder2019|B9|F:F9_1|B|B9|1260|9 FAMILIA POLÍTICA||||||||true||-|||||||
 eder2019|9_1_dis|B9|P|9_1_dis|10|¿convivió con su/suegro y /o suegra|si_no|||||||true|||||eder9_1_dis||||
 eder2019|9_1_dis/1|9_1_dis|O|1|20|Sí|||||||||||||||||
 eder2019|9_1_dis/2|9_1_dis|O|2|30|No|||||||||||||||||
