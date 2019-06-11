@@ -4,6 +4,7 @@ import * as myOwn from "myOwn";
 import * as TypedControls from "typed-controls";
 import * as bestGlobals from "best-globals";
 import * as likeAr from "like-ar";
+var changing = bestGlobals.changing;
 
 TypedControls.VALUE_UNKNOWN_DATA='-9';
 
@@ -1004,6 +1005,12 @@ function agregarBotonesVolverHdr(){
 }
 formStructure.SurveyManager.performCustomActionForLoadedFormManager = function performCustomActionForNewFormManager(formManager:formStructure.FormManager){
     console.log("myForm:", formManager)
+    var sIdPartidoPorH = (sessionStorage.getItem('surveyId')||'').split('h');
+    if(sIdPartidoPorH.length!==2){
+        alertPromise('ATENCION. HUBO UN PROBLEMA CON EL CONTEO DE HOGARES. LLAME A LA OFICINA !!!!!')
+    }
+    var hogar = Number(sIdPartidoPorH[1]);
+    autocompleteVarIfExists(formManager,'vh'    ,'hogar'       ,hogar , null   );
     autocompleteVarIfExists(formManager,'entrea','f_realiz_o'  ,bestGlobals.date.today(), 1   );
     autocompleteVarIfExists(formManager,null    ,'visita_fecha',bestGlobals.date.today(), null);
     autocompleteVarIfExists(formManager,null    ,'visita_hora' ,getCurrentTime          , null);
@@ -1028,7 +1035,52 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
     });
     formManager.saveSurvey();
     formManager.surveyManager.statusCasilleros={};
-    if(formManager.formId=='F:RETRO'){
+    if(formManager.formId=='F:CHo-S'){
+        var varname = 'total_h';
+        var control = formManager.controls[varname];
+        var buscarCasoEnMuestra = function buscarCasoEnMuestra(hdr:any, idCaso:string):{[key:string]:string}|undefined{
+            return hdr.muestra.find(function(lineaHdr:{[key:string]:string}){
+                return lineaHdr.enc==idCaso
+            })
+        }
+        var createHomesButtonsIfNecessary = function createHomesButtonsIfNecessary(){
+            var cantHogares = control.getTypedValue();
+            if(cantHogares && cantHogares>1){
+                var varDiv:HTMLDivElement = formManager.elementsByIdCasillero[varname];
+                var hdr = JSON.parse(localStorage.getItem('eder2019_hdr'));
+                for(let i=1; i < cantHogares; i++){
+                    var numHogar = i+1;
+                    var aUStructure =  formManager.surveyManager.searchUaStructureByUa('hogares');
+                    var newRow:any = {};
+                    aUStructure.preguntas.forEach(function(pregunta){
+                        newRow[pregunta.var_name] = pregunta.es_unidad_analisis?[]:null;
+                    });
+                    var idCaso = sessionStorage.getItem('surveyId');
+                    var casoPadre = buscarCasoEnMuestra(hdr, idCaso);
+                    var idCaso:string  = casoPadre.enc+'h'+numHogar;
+                    var casoHogar = buscarCasoEnMuestra(hdr,idCaso);
+                    if(!casoHogar){
+                        hdr.muestra.push(changing(casoPadre,{enc:idCaso ,hogar:numHogar}));
+                        localStorage.setItem('eder2019_survey_'+idCaso, JSON.stringify(newRow));
+                    }
+                    //CONVIENE CAPAZ LEER EL LOCAL STORAGE
+                    var idButton = 'boton-hogar-'+numHogar;
+                    if(!document.getElementById(idButton)){
+                        var button=html.button({id:idButton},'hogar '+numHogar).create();
+                        button.onclick=function(){
+
+                        };
+                        varDiv.appendChild(button);
+                    }
+                }
+                localStorage.setItem('eder2019_hdr',JSON.stringify(hdr));
+            }
+        }
+        control.addEventListener('update',function(){
+            createHomesButtonsIfNecessary()
+        })
+        createHomesButtonsIfNecessary();
+    }else if(formManager.formId=='F:RETRO'){
         var formData=formManager.formData;
         var bloqueTablaDiv:HTMLDivElement = formManager.elementsByIdCasillero['tabla-annio-edad']
         if(!formData.eder1_1annio || !formManager.formData.eder1_1mes || !formManager.formData.ti1){
@@ -1619,7 +1671,6 @@ myOwn.wScreens.hdr=function(addrParams){
                     //await my.ajax.descargar_dispositivo({encuestas:descarga.encuestas});
                     botonDevolverTodo.style.title='enviando...';
                     try{
-                        console.log('encuestas: ', encuestas)
                         await my.ajax.descargar_dispositivo({encuestas:encuestas});
                         botonDevolverTodo.textContent='listo';
                         botonDevolverTodo.style.title='todo enviado';
