@@ -318,21 +318,24 @@ export const ProceduresEder : ProcedureDef[] = [
         parameters:
             [{name:'encuestas', typeName:'jsonb'}],
         coreFunction:async function(context, parameters){
-            for(let enc of parameters.encuestas){
+            for(let encuesta of parameters.encuestas){
                 await context.client.query(`
                     insert into formularios_json (operativo, id_caso, datos_caso)
                     values ($1,$2,$3)
                     on conflict (operativo, id_caso) do update --pk verificada
                         set datos_caso=$3`,
-                    [enc.ope, enc.idCaso, enc.datosCaso]
+                    [encuesta.ope, encuesta.idCaso, encuesta.datosCaso]
                 ).execute();
-                var cantHogares:number = enc.datosCaso.total_h?enc.datosCaso.total_h:1
-                await context.client.query(`
-                    update tem
-                        set estado='descargado', cant_hogares=$3
-                        where operativo=$1 and id_caso=$2`,
-                    [enc.ope, enc.idCaso, cantHogares]
-                ).execute();
+                if(/h1$/.test(encuesta.idCaso)){
+                    var enc = encuesta.idCaso.split('h')[0];
+                    var cantHogares:number = encuesta.datosCaso.total_h?encuesta.datosCaso.total_h:1;
+                    await context.client.query(`
+                        update tem
+                            set estado='descargado', cant_hogares=$3
+                            where operativo=$1 and enc=$2`,
+                        [encuesta.ope, enc, cantHogares]
+                    ).execute();
+                }
             };
             return 'guardado';
         }
