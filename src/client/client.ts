@@ -1003,6 +1003,39 @@ function agregarBotonesVolverHdr(){
         }
     }
 }
+function age(currentDate, birthDate){
+    var diff = currentDate.sub(birthDate);
+    var fechaRelativa = bestGlobals.datetime.ms(diff.getTime());
+    return fechaRelativa.getFullYear() - 1970;
+}
+function consistenciaMomento1(formManager:formStructure.FormManager, varname:string, listOtherVarname:string[], fun:any, message:string){
+    var control = formManager.controls[varname];
+    function detectarInconsistencia(){
+        console.log(control);
+        var idInconsistencia = JSON.stringify({message, varname, listOtherVarname})
+        var divInconsistencia = document.getElementById(idInconsistencia);
+        if(fun(formManager)){
+            if(!divInconsistencia){
+                divInconsistencia = html.div({id:idInconsistencia, class:'inconsistencia'}, message).create();
+                var box = formManager.controlBox[varname];
+                box.parentNode.insertBefore(divInconsistencia,box.nextElementSibling);
+            }
+            divInconsistencia.style.display='block';
+        }else{
+            if(divInconsistencia){
+                divInconsistencia.style.display='none';
+            }
+        }
+    }
+    if(control){
+        detectarInconsistencia();
+        control.addEventListener('update',detectarInconsistencia);
+        listOtherVarname.forEach(function(otraVarname){
+            var otroControl = formManager.controls[otraVarname];
+            otroControl.addEventListener('update', detectarInconsistencia);
+        })
+    }
+}
 formStructure.SurveyManager.performCustomActionForLoadedFormManager = function performCustomActionForNewFormManager(formManager:formStructure.FormManager){
     console.log("myForm:", formManager)
     var sIdPartidoPorH = (sessionStorage.getItem('surveyId')||'').split('h');
@@ -1027,6 +1060,12 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
     autocompleteVarIfExists(formManager,'p3b'    ,'p4'         ,(x:any)=>x.formData.p0==1?1:null, null);
     autocompleteVarIfExists(formManager,'respond','total_m'    ,rellenarTotales('total_m') , null);
     autocompleteVarIfExists(formManager,'respond','total_r'    ,rellenarTotales('total_r') , null);
+    consistenciaMomento1(formManager,'p3b',['p3a'],(x:any)=>{
+        var edad=Number(x.formData.p3b);
+        var nacio=bestGlobals.date.iso(x.formData.p3a);
+        var encuesto=bestGlobals.date.iso(x.surveyManager.surveyData.f_realiz_o);
+        return cons(edad,age(encuesto, nacio)==edad)
+    },'no coincide la fecha con la edad')
     rellenoPersonasYcantidades(formManager);
     formManager.surveyManager.surveyData.visitas_hogar.forEach(function(visita:any,i:number){
         if(visita.visita===null){
@@ -1224,6 +1263,31 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
         setTimeout(function(){
             colorearColumna(formManager);
         },500)
+    }else if(formManager.formId=="F:CHo-S"){
+        var tablaTIA=document.getElementById('resumen-T1-A') as HTMLTableElement;
+        let hdrEnc = JSON.parse(localStorage.getItem(sessionStorage.getItem('operativo')+'_hdr')).muestra.find((enc:any)=>enc.enc==sessionStorage.getItem('surveyId'));
+        let sexoEquiv:{[key:string]:string} = {'V':'1', 'M':'2'};
+        let hdrSexoBuscado = sexoEquiv[hdrEnc.sx];
+        if(tablaTIA){
+            formManager.surveyManager.surveyData.personas.forEach((persona)=>{
+                if (!tablaTIA.rows[persona.p0].cells[3].textContent && persona.p1){
+                    tablaTIA.rows[persona.p0].cells[3].textContent = persona.p1;
+                }
+                if (!tablaTIA.rows[persona.p0].cells[1].textContent){
+                    let texto:string;
+                    if (persona.seleccion == "2"){
+                        texto = 'NO';
+                    }else {
+                        if (hdrEnc && persona.p2==hdrSexoBuscado){
+                            texto = 'SI';
+                        }else{
+                            texto = 'Alt'
+                        }
+                    }
+                    tablaTIA.rows[persona.p0].cells[1].textContent = texto;
+                }
+            })
+        }
     }
     agregarBotonesVolverHdr()
 }
@@ -1784,11 +1848,8 @@ myOwn.wScreens.carga_recepcionista={
     mainAction:async function(params,divResult){
         let faltaDescargar = false;
         likeAr(localStorage).forEach(function(value:any, attrName:string){
-            if (attrName.includes(params.operativo+'_survey_')){
-                let enc = JSON.parse(value);
-                if (!enc.descargado){
-                    faltaDescargar = true;
-                }
+            if (!faltaDescargar && attrName.indexOf(params.operativo+'_survey_')>-1 && value && !JSON.parse(value).descargado){
+                faltaDescargar = true;
             }
         })
         if (faltaDescargar){
@@ -2003,5 +2064,11 @@ myOwn.autoSetupFunctions.push(
         myOwn.getReference('lotes');
         myOwn.getReference('personal');
         myOwn.getReference('roles');
+        if(myOwn.offline && myOwn.offline.mode){
+            TypedControls.showLupa=false;
+        }else{
+            TypedControls.showLupa=0.5;
+        }
+
     }
 );
