@@ -248,7 +248,7 @@ export const ProceduresEder : ProcedureDef[] = [
             var resultEncuestas = await context.client.query(`
                 select enc, enc||'h'||hogar as id_caso , hogar, zona as "z", rango_edad as "cohorte", sexo as "sx", 
                         cnombre as "calle", nrocatastral as "N°", piso, cuerpo, departamento as "dto", habitacion as "hab", dispositivo,
-                        cant_hogar
+                        cant_hogares
                     from tem left join cohortes using (cohorte)
                          , lateral generate_series(1,cant_hogares) hogar
                     where operativo=$1 and carga_persona=$2 and carga_fecha=$3
