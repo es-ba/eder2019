@@ -1669,8 +1669,13 @@ myOwn.wScreens.hdr=function(addrParams){
     let mainLayout = document.getElementById('main_layout')!;
     mainLayout.innerHTML="";
     mainLayout.appendChild(
-        html.div({id:'app-eder-version'},'versión: '+ document.body.getAttribute('app-version')).create()
+        html.div({id:'app-eder-version'},'versión app: '+ document.body.getAttribute('app-version')).create()
     )
+    if(my.offline.mode){
+        mainLayout.appendChild(
+            html.div({id:'app-cache-eder-version'},localStorage.getItem('app-cache-version')).create()
+        )
+    }
     var layout=html.div({class:"hdr-eder"}).create();
     mainLayout.appendChild(layout);
     var hdrContent = localStorage.getItem('eder2019_hdr');
@@ -1930,21 +1935,30 @@ appCache.addEventListener('downloading', function(e) {
     },500)
 }, false);
 function cacheReady(){
-    setTimeout(function(){
-        var cacheStatusElement = document.getElementById('cache-status');
-        if(!cacheStatusElement){
-            var mainLayout = document.getElementById('main_layout');
-            cacheStatusElement = html.p({id:'cache-status'}).create();
-            mainLayout.insertBefore(cacheStatusElement, mainLayout.firstChild);
-        }
+    AjaxBestPromise.get({
+        url:'ext/app.manifest',
+        data:{}
+    }).then(function(result){
+        localStorage.setItem('app-cache-version',result.split('\n')[1]);
         setTimeout(function(){
-            cacheStatusElement.classList.add('ok')
-            cacheStatusElement.textContent='cache actualizada, puede desconectar el ipad';
+            var cacheStatusElement = document.getElementById('cache-status');
+            if(!cacheStatusElement){
+                var mainLayout = document.getElementById('main_layout');
+                cacheStatusElement = html.p({id:'cache-status'}).create();
+                mainLayout.insertBefore(cacheStatusElement, mainLayout.firstChild);
+            }
             setTimeout(function(){
-                cacheStatusElement.style.display='none';
+                cacheStatusElement.classList.add('ok')
+                cacheStatusElement.textContent='cache actualizada, puede desconectar el ipad';
+                setTimeout(function(){
+                    cacheStatusElement.style.display='none';
+                }, 5000);
+                setTimeout(function(){
+                    location.reload();
+                },2000)
             }, 5000);
-        }, 1000);
-    },500)
+        },500)
+    });
 }
 appCache.addEventListener('updateready', function (e) {
     console.log("actualiza cache");
