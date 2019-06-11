@@ -246,11 +246,12 @@ export const ProceduresEder : ProcedureDef[] = [
         coreFunction:async function(context, parameters){
             let be=context.be;
             var resultEncuestas = await context.client.query(`
-                select id_caso as "enc", zona as "z", rango_edad as "cohorte", sexo as "sx", 
+                select id_caso as "enc", 1 as "hogar", zona as "z", rango_edad as "cohorte", sexo as "sx", 
                         cnombre as "calle", nrocatastral as "N°", piso, cuerpo, departamento as "dto", habitacion as "hab", dispositivo 
                     from tem
                         left join cohortes using (cohorte)
-                    where operativo=$1 and carga_persona=$2 and carga_fecha=$3`,
+                    where operativo=$1 and carga_persona=$2 and carga_fecha=$3
+                    order by id_caso`,
                 [parameters.operativo, parameters.persona, parameters.fecha]
             ).fetchAll();
 
@@ -318,16 +319,18 @@ export const ProceduresEder : ProcedureDef[] = [
         coreFunction:async function(context, parameters){
             for(let enc of parameters.encuestas){
                 await context.client.query(`
-                    update formularios_json
-                        set datos_caso=$3
-                        where operativo=$1 and id_caso=$2`,
+                    insert into formularios_json (operativo, id_caso, datos_caso)
+                    values ($1,$2,$3)
+                    on conflict (operativo, id_caso) do update --pk verificada
+                        set datos_caso=$3`,
                     [enc.ope, enc.idCaso, enc.datosCaso]
                 ).execute();
+                var cantHogares:number = enc.datosCaso.total_h?enc.datosCaso.total_h:1
                 await context.client.query(`
                     update tem
-                        set estado='descargado'
+                        set estado='descargado', cant_hogares=$3
                         where operativo=$1 and id_caso=$2`,
-                    [enc.ope, enc.idCaso]
+                    [enc.ope, enc.idCaso, cantHogares]
                 ).execute();
             };
             return 'guardado';

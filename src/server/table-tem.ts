@@ -20,6 +20,13 @@ export function tem(context:TableContext):TableDefinition {
             "typeName": "text",
             "nullable": false
         },
+        {
+            "name": "cant_hogares",
+            "editable": false,
+            "typeName": 'integer',
+            "nullable": false,
+            "defaultValue": 1
+        },
         { name: "ver", typeName: 'text'    , clientSide:'verCaso', editable:false },
         {
             "name": "lote",
