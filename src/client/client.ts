@@ -1062,9 +1062,13 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
     autocompleteVarIfExists(formManager,'respond','total_r'    ,rellenarTotales('total_r') , null);
     consistenciaMomento1(formManager,'p3b',['p3a'],(x:any)=>{
         var edad=Number(x.formData.p3b);
-        var nacio=bestGlobals.date.iso(x.formData.p3a);
-        var encuesto=bestGlobals.date.iso(x.surveyManager.surveyData.f_realiz_o);
-        return cons(edad,age(encuesto, nacio)==edad)
+        if(x.formData.p3a){
+            var nacio=bestGlobals.date.iso(x.formData.p3a);
+            var encuesto=bestGlobals.date.iso(x.surveyManager.surveyData.f_realiz_o);
+            return cons(edad,age(encuesto, nacio)==edad)
+        } else {
+            return cons(edad, true);
+        }
     },'no coincide la fecha con la edad')
     rellenoPersonasYcantidades(formManager);
     formManager.surveyManager.surveyData.visitas_hogar.forEach(function(visita:any,i:number){
