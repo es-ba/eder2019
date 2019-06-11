@@ -1075,6 +1075,32 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
     formManager.saveSurvey();
     formManager.surveyManager.statusCasilleros={};
     if(formManager.formId=='F:CHo-S'){
+        //TABLA RESUMEN T1A
+        var tablaTIA=document.getElementById('resumen-T1-A') as HTMLTableElement;
+        let hdrEnc = JSON.parse(localStorage.getItem(sessionStorage.getItem('operativo')+'_hdr')).muestra.find((enc:any)=>enc.enc==sessionStorage.getItem('surveyId'));
+        let sexoEquiv:{[key:string]:string} = {'V':'1', 'M':'2'};
+        let hdrSexoBuscado = sexoEquiv[hdrEnc.sx];
+        if(tablaTIA){
+            formManager.surveyManager.surveyData.personas.forEach((persona)=>{
+                if (!tablaTIA.rows[persona.p0].cells[3].textContent && persona.p1){
+                    tablaTIA.rows[persona.p0].cells[3].textContent = persona.p1;
+                }
+                if (!tablaTIA.rows[persona.p0].cells[1].textContent){
+                    let texto:string;
+                    if (persona.seleccion == "2"){
+                        texto = 'NO';
+                    }else {
+                        if (hdrEnc && persona.p2==hdrSexoBuscado){
+                            texto = 'SI';
+                        }else{
+                            texto = 'Alt'
+                        }
+                    }
+                    tablaTIA.rows[persona.p0].cells[1].textContent = texto;
+                }
+            })
+        }
+        //HOGARES
         var varname = 'total_h';
         var control = formManager.controls[varname];
         var buscarCasoEnMuestra = function buscarCasoEnMuestra(hdr:any, idCaso:string):{[key:string]:string}|undefined{
@@ -1263,31 +1289,6 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
         setTimeout(function(){
             colorearColumna(formManager);
         },500)
-    }else if(formManager.formId=="F:CHo-S"){
-        var tablaTIA=document.getElementById('resumen-T1-A') as HTMLTableElement;
-        let hdrEnc = JSON.parse(localStorage.getItem(sessionStorage.getItem('operativo')+'_hdr')).muestra.find((enc:any)=>enc.enc==sessionStorage.getItem('surveyId'));
-        let sexoEquiv:{[key:string]:string} = {'V':'1', 'M':'2'};
-        let hdrSexoBuscado = sexoEquiv[hdrEnc.sx];
-        if(tablaTIA){
-            formManager.surveyManager.surveyData.personas.forEach((persona)=>{
-                if (!tablaTIA.rows[persona.p0].cells[3].textContent && persona.p1){
-                    tablaTIA.rows[persona.p0].cells[3].textContent = persona.p1;
-                }
-                if (!tablaTIA.rows[persona.p0].cells[1].textContent){
-                    let texto:string;
-                    if (persona.seleccion == "2"){
-                        texto = 'NO';
-                    }else {
-                        if (hdrEnc && persona.p2==hdrSexoBuscado){
-                            texto = 'SI';
-                        }else{
-                            texto = 'Alt'
-                        }
-                    }
-                    tablaTIA.rows[persona.p0].cells[1].textContent = texto;
-                }
-            })
-        }
     }
     agregarBotonesVolverHdr()
 }
