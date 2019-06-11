@@ -246,10 +246,11 @@ export const ProceduresEder : ProcedureDef[] = [
         coreFunction:async function(context, parameters){
             let be=context.be;
             var resultEncuestas = await context.client.query(`
-                select id_caso as "enc", 1 as "hogar", zona as "z", rango_edad as "cohorte", sexo as "sx", 
-                        cnombre as "calle", nrocatastral as "N°", piso, cuerpo, departamento as "dto", habitacion as "hab", dispositivo 
-                    from tem
-                        left join cohortes using (cohorte)
+                select enc, enc||'h'||hogar as id_caso , hogar, zona as "z", rango_edad as "cohorte", sexo as "sx", 
+                        cnombre as "calle", nrocatastral as "N°", piso, cuerpo, departamento as "dto", habitacion as "hab", dispositivo,
+                        cant_hogar
+                    from tem left join cohortes using (cohorte)
+                         , lateral generate_series(1,cant_hogares) hogar
                     where operativo=$1 and carga_persona=$2 and carga_fecha=$3
                     order by id_caso`,
                 [parameters.operativo, parameters.persona, parameters.fecha]
@@ -275,7 +276,7 @@ export const ProceduresEder : ProcedureDef[] = [
                 for(let encuesta of encuestas){
                     var params={
                         operativo:OPERATIVO,
-                        id_caso:encuesta.enc
+                        id_caso:encuesta.id_caso
                     }
                     var caso = await be.procedure['caso_traer_o_crear'].coreFunction(context, params);
                     casos.push(caso);
@@ -291,7 +292,7 @@ export const ProceduresEder : ProcedureDef[] = [
                 [parameters.operativo, parameters.persona, parameters.fecha]
             ).execute();
 
-            return {muestra:resultEncuestas.rows, cuotas:{titCol:result_titCol.value,celdas:resultCuotas.rows}, casos:casos};
+            return {encuestas:resultEncuestas.rows, cuotas:{titCol:result_titCol.value,celdas:resultCuotas.rows}, casos:casos};
         }
     },
     {

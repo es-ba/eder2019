@@ -193,14 +193,5 @@ export function hogares(context:TableContext):TableDefinition {
             "abr": "p"
         }
     ],
-    "foreignKeys": [
-        {
-            "references": "tem",
-            "fields": [
-                "operativo",
-                "id_caso"
-            ]
-        }
-    ]
 };
 }

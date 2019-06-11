@@ -15,7 +15,7 @@ export function tem(context:TableContext):TableDefinition {
             "nullable": false
         },
         {
-            "name": "id_caso",  //consulta se reemplaza por enc (integer)? 
+            "name": "enc",  //consulta se reemplaza por enc (integer)? 
             "editable": false,
             "typeName": "text",
             "nullable": false
@@ -250,7 +250,7 @@ export function tem(context:TableContext):TableDefinition {
     ],
     "primaryKey": [
         "operativo",
-        "id_caso"
+        "enc"
     ],
     foreignKeys:[
         {references:'cohortes', fields:['cohorte']},
@@ -264,7 +264,7 @@ export function tem(context:TableContext):TableDefinition {
             "table": "hogares",
             "fields": [
                 "operativo",
-                "id_caso"
+                "enc"
             ],
             "abr": "h"
         }

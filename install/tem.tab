@@ -1,4 +1,4 @@
-operativo|id_caso|lote|semana|carga_persona|carga_fecha|cohorte|sexo|zona|periodicidad|participacion|reserva|areaup|rotacion_etoi|rotacion_eah|trimestre|procedencia|tipoviviendaparticular|sel_etoi_villa|marco|codpos|area|comuna|dominio|estrato_ing|fraccion|radio|manzana|clado|id_marco|ccodigo|cnombre|nrocatastral|piso|cuerpo|departamento|habitacion|barrio|obs
+operativo|enc  |lote|semana|carga_persona|carga_fecha|cohorte|sexo|zona|periodicidad|participacion|reserva|areaup|rotacion_etoi|rotacion_eah|trimestre|procedencia|tipoviviendaparticular|sel_etoi_villa|marco|codpos|area|comuna|dominio|estrato_ing|fraccion|radio|manzana|clado|id_marco|ccodigo|cnombre|nrocatastral|piso|cuerpo|departamento|habitacion|barrio|obs
 eder2019|400101|1|||2019-06-04|jovenes|V|C||||||||||||||1|||5|1|1|4|1389766|3850|ESMERALDA|1183|12||0||Retiro|
 eder2019|400102|1|||2019-06-04|jovenes|M|C||||||||||||||1|||5|1|1|5|1389817|3850|ESMERALDA|1365|2||0||Retiro|
 eder2019|400103|1|||2019-06-04|adultos|M|C||||||||||||||1|||6|4|5|4|1391685|980|BASAVILBASO|1319|6||0||Retiro|

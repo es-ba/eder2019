@@ -894,7 +894,7 @@ function autocompleteVarIfExists(formManager:formStructure.FormManager, preceden
     }
 }
 async function irAConsistir(opts){
-    gotoInnerUrl(my.menup+'w=consistir&enc='+opts.enc);
+    gotoInnerUrl(my.menup+'w=consistir&id_caso='+opts.id_caso);
 }
 async function irAHojaDeRuta(opts,changeStatus?:boolean){
     if(opts.confirmar && !opts.confirmar.confirmado){
@@ -1077,7 +1077,7 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
     if(formManager.formId=='F:CHo-S'){
         //TABLA RESUMEN T1A
         var tablaTIA=document.getElementById('resumen-T1-A') as HTMLTableElement;
-        let hdrEnc = JSON.parse(localStorage.getItem(sessionStorage.getItem('operativo')+'_hdr')).muestra.find((enc:any)=>enc.enc==sessionStorage.getItem('surveyId'));
+        let hdrEnc = JSON.parse(localStorage.getItem(sessionStorage.getItem('operativo')+'_hdr')).encuestas.find((enc:any)=>enc.id_caso==sessionStorage.getItem('surveyId'));
         let sexoEquiv:{[key:string]:string} = {'V':'1', 'M':'2'};
         let hdrSexoBuscado = sexoEquiv[hdrEnc.sx];
         if(tablaTIA){
@@ -1091,7 +1091,7 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
                         texto = 'NO';
                     }else {
                         if (hdrEnc && persona.p2==hdrSexoBuscado){
-                            texto = 'SI';
+                            texto = 'Sí';
                         }else{
                             texto = 'Alt'
                         }
@@ -1104,7 +1104,7 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
         var varname = 'total_h';
         var control = formManager.controls[varname];
         var buscarCasoEnMuestra = function buscarCasoEnMuestra(hdr:any, idCaso:string):{[key:string]:string}|undefined{
-            return hdr.muestra.find(function(lineaHdr:{[key:string]:string}){
+            return hdr.encuestas.find(function(lineaHdr:{[key:string]:string}){
                 return lineaHdr.enc==idCaso
             })
         }
@@ -1113,29 +1113,24 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
             if(cantHogares && cantHogares>1){
                 var varDiv:HTMLDivElement = formManager.elementsByIdCasillero[varname];
                 var hdr = JSON.parse(localStorage.getItem('eder2019_hdr'));
-                for(let i=1; i < cantHogares; i++){
-                    var numHogar = i+1;
-                    var aUStructure =  formManager.surveyManager.searchUaStructureByUa('hogares');
-                    var newRow:any = {};
-                    aUStructure.preguntas.forEach(function(pregunta){
-                        newRow[pregunta.var_name] = pregunta.es_unidad_analisis?[]:null;
-                    });
-                    var idCaso = sessionStorage.getItem('surveyId');
-                    var casoPadre = buscarCasoEnMuestra(hdr, idCaso);
-                    var idCaso:string  = casoPadre.enc+'h'+numHogar;
-                    var casoHogar = buscarCasoEnMuestra(hdr,idCaso);
-                    if(!casoHogar){
-                        hdr.muestra.push(changing(casoPadre,{enc:idCaso ,hogar:numHogar}));
+                var idCaso = sessionStorage.getItem('surveyId');
+                var enc = idCaso.split('h')[0];
+                var i=2;
+                while(i<=cantHogares){
+                    var numHogar = i;
+                    var newSurveyId = my.config.config.operativo+'_survey_'+enc+'h'+numHogar;
+                    var caso = JSON.parse(localStorage.getItem(newSurveyId));
+                    if(!caso){
+                        //agrego hogar
+                        var aUStructure =  formManager.surveyManager.searchUaStructureByUa('hogares');
+                        var newRow:any = {};
+                        aUStructure.preguntas.forEach(function(pregunta){
+                            newRow[pregunta.var_name] = pregunta.es_unidad_analisis?[]:null;
+                        });
+                        var casoPadre = buscarCasoEnMuestra(hdr, enc+'h1');
+                        hdr.muestra.push(changing(casoPadre,{idCaso:idCaso ,hogar:numHogar}));
                         localStorage.setItem('eder2019_survey_'+idCaso, JSON.stringify(newRow));
-                    }
-                    //CONVIENE CAPAZ LEER EL LOCAL STORAGE
-                    var idButton = 'boton-hogar-'+numHogar;
-                    if(!document.getElementById(idButton)){
-                        var button=html.button({id:idButton},'hogar '+numHogar).create();
-                        button.onclick=function(){
-
-                        };
-                        varDiv.appendChild(button);
+                        caso=newRow;
                     }
                 }
                 localStorage.setItem('eder2019_hdr',JSON.stringify(hdr));
@@ -1669,8 +1664,8 @@ myOwn.wScreens.hdr=function(addrParams){
     if(!hdrContent){
         layout.textContent='No hay hoja de ruta';
     }else{
-        var hdr:{muestra:{[key:string]:string}[], cuotas:{titCol:string[], celdas:{z:string,sx:string,sxrg_autorizado:string[] }[]}} = JSON.parse(hdrContent);
-        if(hdr.muestra.length){
+        var hdr:{encuestas:{[key:string]:string}[], cuotas:{titCol:string[], celdas:{z:string,sx:string,sxrg_autorizado:string[] }[]}} = JSON.parse(hdrContent);
+        if(hdr.encuestas.length){
             var tablaCuotas= html.table({class:'hdr-tabCuota'},
                 [html.tr([html.th(hdr.cuotas.celdas[0].z)].concat(
                     hdr.cuotas.titCol.map(function(tc){
@@ -1689,26 +1684,26 @@ myOwn.wScreens.hdr=function(addrParams){
             var botonDevolverTodo = html.button('enviar todo').create();
             var tabla = html.table(
                 [html.tr(
-                    likeAr(hdr.muestra[0]).map(function(_,name){
+                    likeAr(hdr.encuestas[0]).map(function(_,name){
                         return html.th(name);
                     }).array().concat([
                         html.th("consistir"),
                         html.th([botonDevolverTodo])
                     ])
                 )].concat(
-                    hdr.muestra.map(function(encuesta,i){
+                    hdr.encuestas.map(function(encuesta,i){
                         var botonDevolverEncuesta  = html.button('enviar').create();
                         var botonConsistirEncuesta = html.button({disabled:true}, 'consistir').create();
                         botonConsistirEncuesta.onclick=function(){
-                            irAConsistir({enc:encuesta.enc})
+                            irAConsistir({id_caso:encuesta.id_caso})
                         }
                         setTimeout(function(){
-                            var encuestaData = localStorageLeerEncuesta(encuesta.enc)
+                            var encuestaData = localStorageLeerEncuesta(encuesta.id_caso)
                             if(encuestaData){
                                 botonConsistirEncuesta.disabled=!encuestaData.entrea;
                             }
                         }, i*50)
-                        return html.tr({'id-caso':encuesta.enc},
+                        return html.tr({'id-caso':encuesta.id_caso},
                             likeAr(encuesta).map(function(value){
                                 return html.td(value);
                             }).array().concat([
@@ -1725,9 +1720,9 @@ myOwn.wScreens.hdr=function(addrParams){
                 confirmPromise(message).then(async function(){
                     var encuestas:any[]=[];
                     var operativo = my.config.config.operativo;
-                    hdr.muestra.map(function(encuesta){
-                        var datosCaso = JSON.parse(localStorage.getItem(operativo+'_survey_'+encuesta.enc));
-                        encuestas.push({ope:operativo, idCaso: encuesta.enc, datosCaso:datosCaso})
+                    hdr.encuestas.map(function(encuesta){
+                        var datosCaso = JSON.parse(localStorage.getItem(operativo+'_survey_'+encuesta.id_caso));
+                        encuestas.push({ope:operativo, idCaso: encuesta.id_caso, datosCaso:datosCaso})
                     });
                     //para verlos:
                     //for (var i = 0; i < descarga.encuestas.length; i++) {
@@ -1818,7 +1813,7 @@ var consistenciasCliente=[{
 var destinosConsistencias=[{
     destino:'hogar',
     fuentes:function(encuestaData){
-        return [{fuente:encuestaData, pk:{enc:encuestaData.id_caso||encuestaData.enc}}]
+        return [{fuente:encuestaData, pk:{enc:encuestaData.id_caso}}]
     }
 },{
     destino:'annios_personas',
@@ -1826,7 +1821,7 @@ var destinosConsistencias=[{
         return encuestaData.persona_seleccionada.annios_personas.map(function(ap){
             ap.persona=encuestaData.persona_seleccionada;
             ap.hogar=encuestaData;
-            return {fuente:ap, pk:{enc:encuestaData.id_caso||encuestaData.enc, persona:ap.persona.p0, edad:ap.edad, año:ap.annio}}
+            return {fuente:ap, pk:{enc:encuestaData.id_caso, persona:ap.persona.p0, edad:ap.edad, año:ap.annio}}
         })
     }
 }];
@@ -1871,7 +1866,7 @@ myOwn.wScreens.consistir=function(addrParams){
     mainLayout.innerHTML="";
     var layout=html.div({class:"inconsistencias-eder"}).create();
     mainLayout.appendChild(layout);
-    var encuestaData = localStorageLeerEncuesta(addrParams.enc)
+    var encuestaData = localStorageLeerEncuesta(addrParams.id_caso)
     var h=encuestaData;
     h.personas_informadas = h.personas.filter(p=>p.p1 || p.p2 || p.p3a).length;
     h.persona_seleccionada = h.personas[h.m_selec-1];
@@ -1879,7 +1874,7 @@ myOwn.wScreens.consistir=function(addrParams){
         h.ultimo_2_3 = arrayLast(h.persona_seleccionada.annios_personas,ap=>ap.eder2_3);
     }
     var head = html.h2([
-        html.span("inconsistencias de encuesta "), html.span(addrParams.enc)
+        html.span("inconsistencias de encuesta "), html.span(addrParams.id_caso)
     ]).create();
     layout.appendChild(head);
     agregarBotonesVolverHdr();
@@ -2000,7 +1995,7 @@ myOwn.wScreens.asignacion_recepcion={
             await grid2.waitForReady();
             function desplegarHDR(){
                 hdrDiv.innerHTML="";
-                var campos=['id_caso','cohorte','sexo','zona','cnombre','nrocatastral','piso','cuerpo','departamento','habitacion','barrio'];
+                var campos=['enc','cohorte','sexo','zona','cnombre','nrocatastral','piso','cuerpo','departamento','habitacion','barrio'];
                 var tabla = html.table(
                     [html.tr(
                         campos.map(function(name){
