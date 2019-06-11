@@ -19,7 +19,7 @@ export function tem(context:TableContext):TableDefinition {
             "typeName": "text",
             "nullable": false
         },
-        { name: "ver", typeName: 'text'    , clientSide:'verCaso'},
+        { name: "ver", typeName: 'text'    , clientSide:'verCaso', editable:false },
         {
             "name": "lote",
             "typeName": "integer",
@@ -42,17 +42,17 @@ export function tem(context:TableContext):TableDefinition {
             "typeName": "date"
         },
         {
-            "name": "cohorte",
-            "editable": false,
-            "typeName": "text"
-        },
-        {
             "name": "dispositivo",
             "editable": false,
             "typeName": "text"
         },
         {
             "name": "estado",
+            "editable": false,
+            "typeName": "text"
+        },
+        {
+            "name": "cohorte",
             "editable": false,
             "typeName": "text"
         },
