@@ -944,7 +944,8 @@ function rellenoPersonasYcantidades(formManager){
         total_m:0,
         total_r:0,
     };
-    formManager.surveyManager.surveyData.personas.forEach(function(persona:any,i:number){
+    var personas=formManager.surveyManager.surveyData.personas;
+    personas.forEach(function(persona:any,i:number){
         if(persona.p0===null){
             persona.p0=i+1;
         }
@@ -1071,6 +1072,18 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
         }
     },'no coincide la fecha con la edad')
     rellenoPersonasYcantidades(formManager);
+    if(formManager.controls.p1){
+        formManager.controls.p1.addEventListener('update', function(){
+            var personas=formManager.surveyManager.surveyData.personas;
+            if(personas && personas.length==1 && /,/.test(personas[0].p1) ){
+                var nombres = personas[0].p1.split(',').map(x=>x.trim());
+                var personaVacia = likeAr(personas[0]).map(value=>value instanceof Array?[]:null).plain();
+                nombres.slice(1).forEach((nombre:string, i)=>{personas.push(changing(personaVacia,{p0:i+2, p1:nombre}))})
+                formManager.controls.p1.setTypedValue(nombres[0],true);
+                formManager.controls.p1.style.backgroundColor="#8DF";
+            }
+        });
+    }
     formManager.surveyManager.surveyData.visitas_hogar.forEach(function(visita:any,i:number){
         if(visita.visita===null){
             visita.visita=i+1;
@@ -1082,7 +1095,7 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
         //TABLA RESUMEN T1A
         var tablaTIA=document.getElementById('resumen-T1-A') as HTMLTableElement;
         let hdrEncLSItem = localStorage.getItem(sessionStorage.getItem('operativo')+'_hdr')
-        let hdrEnc = hdrEncLSItem? JSON.parse(hdrEncLSItem).encuestas.find((enc:any)=>enc.id_caso==sessionStorage.getItem('surveyId')): undefined;
+        let hdrEnc = hdrEncLSItem && hdrEncLSItem!=="null"? JSON.parse(hdrEncLSItem).encuestas.find((enc:any)=>enc.id_caso==sessionStorage.getItem('surveyId')): undefined;
         let sexoEquiv:{[key:string]:'1'|'2'} = {'V':'1', 'M':'2'};
         let hdrSexoBuscado:'1'|'2';
         if (hdrEnc){
@@ -2078,3 +2091,4 @@ myOwn.autoSetupFunctions.push(
 
     }
 );
+
