@@ -1002,6 +1002,16 @@ function agregarBotonesVolverHdr(){
         }
     }
 }
+function consistenciaMomento1(formManager:formStructure.FormManager, varname:string, listOtherVarname:string[], fun:any, message:string){
+    var control = formManager.controls[varname];
+    if(control){
+        control.addEventListener('update',function(){
+            if(fun(formManager)){
+                alertPromise(message);
+            }
+        })
+    }
+}
 formStructure.SurveyManager.performCustomActionForLoadedFormManager = function performCustomActionForNewFormManager(formManager:formStructure.FormManager){
     console.log("myForm:", formManager)
     autocompleteVarIfExists(formManager,'entrea','f_realiz_o'  ,bestGlobals.date.today(), 1   );
@@ -1020,6 +1030,12 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
     autocompleteVarIfExists(formManager,'p3b'    ,'p4'         ,(x:any)=>x.formData.p0==1?1:null, null);
     autocompleteVarIfExists(formManager,'respond','total_m'    ,rellenarTotales('total_m') , null);
     autocompleteVarIfExists(formManager,'respond','total_r'    ,rellenarTotales('total_r') , null);
+    consistenciaMomento1(formManager,'p3b',['p3a'],(x:any)=>{
+        var edad=Number(x.formData.p3b);
+        var nacio=bestGlobals.date.iso(x.formData.p3a);
+        var encuesto=bestGlobals.date.iso("2019-01-01");
+        return cons(true,encuesto.sub(nacio).getFullYear()==edad)
+    },'no coincide la fecha con la edad')
     rellenoPersonasYcantidades(formManager);
     formManager.surveyManager.surveyData.visitas_hogar.forEach(function(visita:any,i:number){
         if(visita.visita===null){
@@ -1172,6 +1188,12 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
         setTimeout(function(){
             colorearColumna(formManager);
         },500)
+    }else if(formManager.formId=="F:CHo-S"){
+        var tablaTIA=document.getElementById('resumen-T1-A') as HTMLTableElement;
+        console.log(tablaTIA)
+        if(tablaTIA){
+            tablaTIA.rows[1].cells[1].textContent="PEPE"
+        }
     }
     agregarBotonesVolverHdr()
 }
