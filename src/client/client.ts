@@ -1082,7 +1082,7 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
         //TABLA RESUMEN T1A
         var tablaTIA=document.getElementById('resumen-T1-A') as HTMLTableElement;
         let hdrEncLSItem = localStorage.getItem(sessionStorage.getItem('operativo')+'_hdr')
-        let hdrEnc = hdrEncLSItem? JSON.parse(hdrEncLSItem).muestra.find((enc:any)=>enc.id_caso==sessionStorage.getItem('surveyId')): undefined;
+        let hdrEnc = hdrEncLSItem? JSON.parse(hdrEncLSItem).encuestas.find((enc:any)=>enc.id_caso==sessionStorage.getItem('surveyId')): undefined;
         let sexoEquiv:{[key:string]:'1'|'2'} = {'V':'1', 'M':'2'};
         let hdrSexoBuscado:'1'|'2';
         if (hdrEnc){
@@ -1113,7 +1113,7 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
         var control = formManager.controls[varname];
         var buscarCasoEnMuestra = function buscarCasoEnMuestra(hdr:any, idCaso:string):{[key:string]:string}|undefined{
             return hdr.encuestas.find(function(lineaHdr:{[key:string]:string}){
-                return lineaHdr.enc==idCaso
+                return lineaHdr.id_caso==idCaso
             })
         }
         var createHomesButtonsIfNecessary = function createHomesButtonsIfNecessary(){
@@ -1126,7 +1126,8 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
                 var i=2;
                 while(i<=cantHogares){
                     var numHogar = i;
-                    var newSurveyId = my.config.config.operativo+'_survey_'+enc+'h'+numHogar;
+                    var newIdCaso = enc+'h'+numHogar;
+                    var newSurveyId = my.config.config.operativo+'_survey_'+newIdCaso;
                     var caso = JSON.parse(localStorage.getItem(newSurveyId));
                     if(!caso){
                         //agrego hogar
@@ -1136,10 +1137,11 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
                             newRow[pregunta.var_name] = pregunta.es_unidad_analisis?[]:null;
                         });
                         var casoPadre = buscarCasoEnMuestra(hdr, enc+'h1');
-                        hdr.muestra.push(changing(casoPadre,{idCaso:idCaso ,hogar:numHogar}));
-                        localStorage.setItem('eder2019_survey_'+idCaso, JSON.stringify(newRow));
+                        hdr.encuestas.push(changing(casoPadre,{id_caso:newIdCaso ,hogar:numHogar}));
+                        localStorage.setItem(newSurveyId, JSON.stringify(newRow));
                         caso=newRow;
                     }
+                    i++;
                 }
                 localStorage.setItem('eder2019_hdr',JSON.stringify(hdr));
             }
@@ -1693,7 +1695,7 @@ myOwn.wScreens.hdr=function(addrParams){
             var tabla = html.table(
                 [html.tr(
                     likeAr(hdr.encuestas[0]).map(function(_,name){
-                        return html.th(name);
+                        return html.th({"hdr-name":name},name);
                     }).array().concat([
                         html.th("consistir"),
                         html.th([botonDevolverTodo])
@@ -1713,7 +1715,7 @@ myOwn.wScreens.hdr=function(addrParams){
                         }, i*50)
                         return html.tr({'id-caso':encuesta.id_caso},
                             likeAr(encuesta).map(function(value){
-                                return html.td(value);
+                                return html.td({"hdr-name":name},value);
                             }).array().concat([
                                 html.td([botonConsistirEncuesta]),
                                 //provisoriamente deshabilitamos el enviar de cada encuesta (queda habilitado el "enviar todo")
