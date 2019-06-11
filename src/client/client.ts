@@ -1069,7 +1069,7 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
         } else {
             return cons(edad, true);
         }
-    },'no coincide la fecha con la edad')
+    },'no coincide la fecha de nacimiento con la edad')
     rellenoPersonasYcantidades(formManager);
     formManager.surveyManager.surveyData.visitas_hogar.forEach(function(visita:any,i:number){
         if(visita.visita===null){
