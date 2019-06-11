@@ -1997,5 +1997,11 @@ myOwn.autoSetupFunctions.push(
         myOwn.getReference('lotes');
         myOwn.getReference('personal');
         myOwn.getReference('roles');
+        if(myOwn.offline && myOwn.offline.mode){
+            TypedControls.showLupa=false;
+        }else{
+            TypedControls.showLupa=0.5;
+        }
+
     }
 );
