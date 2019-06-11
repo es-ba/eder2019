@@ -1077,11 +1077,15 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
     if(formManager.formId=='F:CHo-S'){
         //TABLA RESUMEN T1A
         var tablaTIA=document.getElementById('resumen-T1-A') as HTMLTableElement;
-        let hdrEnc = JSON.parse(localStorage.getItem(sessionStorage.getItem('operativo')+'_hdr')).muestra.find((enc:any)=>enc.enc==sessionStorage.getItem('surveyId'));
-        let sexoEquiv:{[key:string]:string} = {'V':'1', 'M':'2'};
-        let hdrSexoBuscado = sexoEquiv[hdrEnc.sx];
+        let hdrEncLSItem = localStorage.getItem(sessionStorage.getItem('operativo')+'_hdr')
+        let hdrEnc = hdrEncLSItem? JSON.parse(hdrEncLSItem).muestra.find((enc:any)=>enc.enc==sessionStorage.getItem('surveyId')): undefined;
+        let sexoEquiv:{[key:string]:'1'|'2'} = {'V':'1', 'M':'2'};
+        let hdrSexoBuscado:'1'|'2';
+        if (hdrEnc){
+            hdrSexoBuscado = sexoEquiv[hdrEnc.sx];
+        }
         if(tablaTIA){
-            formManager.surveyManager.surveyData.personas.forEach((persona)=>{
+            formManager.surveyManager.surveyData.personas.forEach((persona:any)=>{
                 if (!tablaTIA.rows[persona.p0].cells[3].textContent && persona.p1){
                     tablaTIA.rows[persona.p0].cells[3].textContent = persona.p1;
                 }
@@ -1090,7 +1094,7 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
                     if (persona.seleccion == "2"){
                         texto = 'NO';
                     }else {
-                        if (hdrEnc && persona.p2==hdrSexoBuscado){
+                        if (hdrEnc && hdrSexoBuscado && persona.p2==hdrSexoBuscado){
                             texto = 'SI';
                         }else{
                             texto = 'Alt'
