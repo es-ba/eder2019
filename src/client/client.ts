@@ -1063,7 +1063,7 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
     autocompleteVarIfExists(formManager,'respond','total_r'    ,rellenarTotales('total_r') , null);
     consistenciaMomento1(formManager,'p3b',['p3a'],(x:any)=>{
         var edad=Number(x.formData.p3b);
-        if(x.formData.p3a){
+        if(x.formData.p3a && x.surveyManager.surveyData.f_realiz_o){
             var nacio=bestGlobals.date.iso(x.formData.p3a);
             var encuesto=bestGlobals.date.iso(x.surveyManager.surveyData.f_realiz_o);
             return cons(edad,age(encuesto, nacio)==edad)
@@ -1111,10 +1111,19 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
                     if (persona.seleccion == "2"){
                         texto = 'NO';
                     }else {
+                        // seleccion is "1"
+                        texto = 'Alt'
+                        let n=0;
                         if (hdrEnc && hdrSexoBuscado && persona.p2==hdrSexoBuscado){
-                            texto = 'Sí';
-                        }else{
-                            texto = 'Alt'
+                            n++; // se encontró el sexo buscado
+                        }
+                        let edad = parseInt(persona.p3b);
+                        let [minAge, maxAge] = hdrEnc.cohorte.split('a').map((age:string)=>parseInt(age.trim()));
+                        if (minAge<= edad && edad <=maxAge) {
+                            n++; // se encontró la cohorte buscada
+                        }
+                        if(n==2){
+                            texto = 'Sí'
                         }
                     }
                     tablaTIA.rows[persona.p0].cells[1].textContent = texto;
@@ -1898,7 +1907,7 @@ myOwn.wScreens.carga_recepcionista={
         {name:'fecha'    , typeName:'date' },
     ],
     mainAction:async function(params,divResult){
-        Promise.resolve().then(function(){
+        Promise.resolve().then(async function(){
             let faltaDescargar = false;
             likeAr(localStorage).forEach(function(value:any, attrName:string){
                 if (!faltaDescargar && attrName.indexOf(params.operativo+'_survey_')>-1 && value && !JSON.parse(value).descargado){
@@ -1913,9 +1922,13 @@ myOwn.wScreens.carga_recepcionista={
                     throw new Error(err);
                 })
             }else {
-                return myOwn.ajax.dispositivo_cargar(params).then(res=>{
-                    myOwn.wScreens.proc.result.ls_hdr_cargar(res,divResult)
-                });
+                try{
+                    var res = await myOwn.ajax.dispositivo_cargar(params);
+                    return myOwn.wScreens.proc.result.ls_hdr_cargar(res,divResult)
+                }catch(err){
+                    divResult.appendChild(html.p({class:'danger'},err.message).create());
+                    throw err;
+                }
             }
         })
     }
