@@ -1063,7 +1063,7 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
     autocompleteVarIfExists(formManager,'respond','total_r'    ,rellenarTotales('total_r') , null);
     consistenciaMomento1(formManager,'p3b',['p3a'],(x:any)=>{
         var edad=Number(x.formData.p3b);
-        if(x.formData.p3a){
+        if(x.formData.p3a && x.surveyManager.surveyData.f_realiz_o){
             var nacio=bestGlobals.date.iso(x.formData.p3a);
             var encuesto=bestGlobals.date.iso(x.surveyManager.surveyData.f_realiz_o);
             return cons(edad,age(encuesto, nacio)==edad)
@@ -1111,10 +1111,19 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
                     if (persona.seleccion == "2"){
                         texto = 'NO';
                     }else {
+                        // seleccion is "1"
+                        texto = 'Alt'
+                        let n=0;
                         if (hdrEnc && hdrSexoBuscado && persona.p2==hdrSexoBuscado){
-                            texto = 'Sí';
-                        }else{
-                            texto = 'Alt'
+                            n++; // se encontró el sexo buscado
+                        }
+                        let edad = parseInt(persona.p3b);
+                        let [minAge, maxAge] = hdrEnc.cohorte.split('a').map((age:string)=>parseInt(age.trim()));
+                        if (minAge<= edad && edad <=maxAge) {
+                            n++; // se encontró la cohorte buscada
+                        }
+                        if(n==2){
+                            texto = 'Sí'
                         }
                     }
                     tablaTIA.rows[persona.p0].cells[1].textContent = texto;
@@ -1724,8 +1733,6 @@ myOwn.wScreens.hdr=function(addrParams){
                         return html.th({"hdr-name":name},name);
                     }).array().concat([
                         html.th("consistir"),
-                        html.th([botonBackup]),
-                        html.th([botonDevolverTodo])
                     ])
                 )].concat(
                     hdr.encuestas.map(function(encuesta,i){
@@ -1805,6 +1812,7 @@ myOwn.wScreens.hdr=function(addrParams){
                 }
             }
             layout.appendChild(tablaCuotas);
+            layout.appendChild(html.div([botonBackup," ",botonDevolverTodo]).create());
             layout.appendChild(tabla);
             var selectedTr;
             for(let tr of tabla.rows){
@@ -2045,7 +2053,7 @@ myOwn.wScreens.asignacion_recepcion={
             var hdrDiv = html.div({class:['solo-para-imprimir','hdr-eder']}).create();
             divResult.appendChild(gridDiv);
             divResult.appendChild(gridResult);
-            main_layout.appendChild(hdrDiv);
+            divResult.appendChild(hdrDiv);
             var fixedFields:{fieldName: string, value: any}[] = [];
             likeAr(params1).forEach(function(value:any, attrName:string){
                 if(value!=null){
@@ -2090,6 +2098,7 @@ myOwn.wScreens.asignacion_recepcion={
             }
             desplegarHDR();
             grid.dom.main.addEventListener('savedRowOk',async function(){
+                await bestGlobals.sleep(500);
                 await grid2.refresh();
                 desplegarHDR();
             });
