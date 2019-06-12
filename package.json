@@ -36,7 +36,8 @@
   "scripts": {
     "prepublish": "npm run build",
     "build": "(tsc -p tsconfig-client.json || echo \"continue w/error\") && (tsc -p tsconfig-tests.json || echo \"continue w/error\") && (tsc -p tsconfig-server.json  || echo \"continue w/error\") && mixin-patch",
-    "watch:build": "(tsc -p tsconfig-client.json --watch || echo \"continue w/error\") && (tsc -p tsconfig-tests.json --watch || echo \"continue w/error\") && (tsc -p tsconfig-server.json --watch || echo \"continue w/error\") && mixin-patch",
+    "watch:buildC": "(tsc -p tsconfig-client.json --watch || echo \"continue w/error\")",
+    "watch:buildS": "(tsc -p tsconfig-server.json --watch || echo \"continue w/error\")",
     "test": "mocha --reporter spec --bail --check-leaks test/",
     "start": "node dist/server/server-eder.js",
     "dumpBB": "npm run build && npm start -- --dump-db"
