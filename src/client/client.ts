@@ -1709,7 +1709,7 @@ myOwn.wScreens.hdr=function(addrParams){
         layout.textContent='No hay hoja de ruta';
     }else{
         var hdr:{encuestas:{[key:string]:string}[], cuotas:{titCol:string[], celdas:{z:string,sx:string,sxrg_autorizado:string[] }[]}} = JSON.parse(hdrContent);
-        if(hdr.encuestas.length){
+        if(hdr.encuestas && hdr.encuestas.length){
             var tablaCuotas= html.table({class:'hdr-tabCuota'},
                 [html.tr([html.th(hdr.cuotas.celdas[0].z)].concat(
                     hdr.cuotas.titCol.map(function(tc){
