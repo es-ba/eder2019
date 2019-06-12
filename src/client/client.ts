@@ -1724,8 +1724,6 @@ myOwn.wScreens.hdr=function(addrParams){
                         return html.th({"hdr-name":name},name);
                     }).array().concat([
                         html.th("consistir"),
-                        html.th([botonBackup]),
-                        html.th([botonDevolverTodo])
                     ])
                 )].concat(
                     hdr.encuestas.map(function(encuesta,i){
@@ -1805,6 +1803,7 @@ myOwn.wScreens.hdr=function(addrParams){
                 }
             }
             layout.appendChild(tablaCuotas);
+            layout.appendChild(html.div([botonBackup," ",botonDevolverTodo]).create());
             layout.appendChild(tabla);
             var selectedTr;
             for(let tr of tabla.rows){
@@ -2041,7 +2040,7 @@ myOwn.wScreens.asignacion_recepcion={
             var hdrDiv = html.div({class:['solo-para-imprimir','hdr-eder']}).create();
             divResult.appendChild(gridDiv);
             divResult.appendChild(gridResult);
-            main_layout.appendChild(hdrDiv);
+            divResult.appendChild(hdrDiv);
             var fixedFields:{fieldName: string, value: any}[] = [];
             likeAr(params1).forEach(function(value:any, attrName:string){
                 if(value!=null){
@@ -2086,6 +2085,7 @@ myOwn.wScreens.asignacion_recepcion={
             }
             desplegarHDR();
             grid.dom.main.addEventListener('savedRowOk',async function(){
+                await bestGlobals.sleep(500);
                 await grid2.refresh();
                 desplegarHDR();
             });
