@@ -1529,23 +1529,27 @@ myOwn.wScreens.ingresarFormulario = async function(addrParams:myOwn.AddrParams){
 myOwn.clientSides.verCaso={
     update: false,
     prepare: function(depot, fieldName){
-        var boton = html.button('ver').create();
-        depot.rowControls[fieldName].appendChild(boton);
-        boton.addEventListener('click', async function(){
-            if (!depot.row.dispositivo || depot.row.estado=='descargado'){ // TODO falta ajustar la condicion
-                var row = await my.ajax.caso_traer({operativo:my.config.config.operativo, id_caso:depot.row.id_caso});
-                var div = document.getElementById('main_layout');
-                var opts = {buttons:{guardar:false,devolver:false}};
-                myOwn.wScreens.proc.result.goToEnc(row, div, opts);
-                /*my.ajax.caso_traer({operativo:my.config.config.operativo, id_caso:depot.row.id_caso}).then(function(row){
-                   var div = document.getElementById('main_layout');
-                   var opts = {buttons:{guardar:false,devolver:false}};
-                   myOwn.wScreens.proc.result.goToEnc(row, div, opts);
-                });*/
-            }else{
-                alertPromise('No es posible abrir la encuesta '+depot.row.id_caso )
-            }
-        });
+        var cantHogares = depot.row['cant_hogares'];
+        for(let i=1;i<=cantHogares;i++){
+            var boton = html.button(i==1?'ver':'hog '+i).create();
+            depot.rowControls[fieldName].appendChild(boton);
+            boton.addEventListener('click', async function(){
+                var id_caso = depot.row.enc+'h'+i;
+                if (!depot.row.dispositivo || depot.row.estado=='descargado'){ // TODO falta ajustar la condicion
+                    try{
+                        var row = await my.ajax.caso_traer({operativo:my.config.config.operativo, id_caso:id_caso});
+                        var div = document.getElementById('main_layout');
+                        var opts = {buttons:{guardar:false,devolver:false}};
+                        myOwn.wScreens.proc.result.goToEnc(row, div, opts);
+                    }catch(err){
+                        alertPromise('la encuesta aún no fue generada');
+                        throw err
+                    }
+                }else{
+                    alertPromise('No es posible abrir la encuesta '+depot.row.enc + ' porque está en campo')
+                }
+            });
+        }
     }
 };
 
