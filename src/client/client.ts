@@ -1891,26 +1891,30 @@ function arrayLast<T, U>(a:T[], f:(x:T)=>U):U|null{
 myOwn.wScreens.carga_recepcionista={
     parameters:[
         {name:'operativo', typeName:'text'   , defaultValue:'eder2019'},
-        {name:'fecha'    , typeName:'date' },
         {name:'persona'  , typeName:'integer' },
+        {name:'fecha'    , typeName:'date' },
     ],
     mainAction:async function(params,divResult){
-        let faltaDescargar = false;
-        likeAr(localStorage).forEach(function(value:any, attrName:string){
-            if (!faltaDescargar && attrName.indexOf(params.operativo+'_survey_')>-1 && value && !JSON.parse(value).descargado){
-                faltaDescargar = true;
+        Promise.resolve().then(function(){
+            let faltaDescargar = false;
+            likeAr(localStorage).forEach(function(value:any, attrName:string){
+                if (!faltaDescargar && attrName.indexOf(params.operativo+'_survey_')>-1 && value && !JSON.parse(value).descargado){
+                    faltaDescargar = true;
+                }
+            })
+            if (faltaDescargar){
+                return Promise.resolve().then(function(){
+                    var err='Descargue las encuestas desde la hoja de ruta antes de cargar nuevas';
+                    divResult.textContent=err;
+                    divResult.classList.add('danger');
+                    throw new Error(err);
+                })
+            }else {
+                return myOwn.ajax.dispositivo_cargar(params).then(res=>{
+                    myOwn.wScreens.proc.result.ls_hdr_cargar(res,divResult)
+                });
             }
         })
-        if (faltaDescargar){
-            return Promise.resolve().then(function(){
-                divResult.textContent='Listo.';
-                alertPromise('Descargue las encuestas desde la hoja de ruta antes de cargar nuevas');
-            })
-        }else {
-            return myOwn.ajax.dispositivo_cargar(params).then(res=>{
-                myOwn.wScreens.proc.result.ls_hdr_cargar(res,divResult)
-            });
-        }
     }
 }
 
