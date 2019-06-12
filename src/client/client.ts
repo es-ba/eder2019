@@ -1975,7 +1975,7 @@ appCache.addEventListener('downloading', function(e) {
         mainLayout.insertBefore(
             html.p({id:'cache-status', class:'warning'},[
                 html.img({src:'img/loading16.gif'}).create(),
-                'descargando cache, por favor no desconecte el ipad'
+                'descargando aplicación, por favor no desconecte el ipad'
             ]).create(), 
             mainLayout.firstChild
         );
