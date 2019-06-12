@@ -340,4 +340,19 @@ export const ProceduresEder : ProcedureDef[] = [
             return 'guardado';
         }
     },
+    {
+        action:'dispositivo_backup',
+        parameters:
+            [{name:'encuestas', typeName:'jsonb'}],
+        coreFunction:async function(context, parameters){
+            for(let encuesta of parameters.encuestas){
+                await context.client.query(`
+                    insert into formularios_backup (operativo, id_caso, datos_caso, fecha_hora)
+                        values ($1,$2,$3,current_timestamp)`,
+                    [encuesta.ope, encuesta.idCaso, encuesta.datosCaso]
+                ).execute();
+            };
+            return 'guardado';
+        }
+    },
 ];

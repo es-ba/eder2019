@@ -1712,6 +1712,7 @@ myOwn.wScreens.hdr=function(addrParams){
                     })
                 )
             ).create();
+            var botonBackup = html.button('backup').create();
             var botonDevolverTodo = html.button('enviar todo').create();
             var tabla = html.table(
                 [html.tr(
@@ -1719,6 +1720,7 @@ myOwn.wScreens.hdr=function(addrParams){
                         return html.th({"hdr-name":name},name);
                     }).array().concat([
                         html.th("consistir"),
+                        html.th([botonBackup]),
                         html.th([botonDevolverTodo])
                     ])
                 )].concat(
@@ -1746,25 +1748,24 @@ myOwn.wScreens.hdr=function(addrParams){
                     })
                 )
             ).create();
+            var getEncuestasFromHdr = function getEncuestasFromHdr(){
+                var encuestas:any[]=[];
+                var operativo = my.config.config.operativo;
+                hdr.encuestas.map(function(encuesta){
+                    var datosCaso = JSON.parse(localStorage.getItem(operativo+'_survey_'+encuesta.id_caso));
+                    encuestas.push({ope:operativo, idCaso: encuesta.id_caso, datosCaso:datosCaso})
+                });
+                return encuestas;
+            }
             botonDevolverTodo.onclick=function(){
                 var message = 'confirma el envío?';
                 confirmPromise(message).then(async function(){
-                    var encuestas:any[]=[];
-                    var operativo = my.config.config.operativo;
-                    hdr.encuestas.map(function(encuesta){
-                        var datosCaso = JSON.parse(localStorage.getItem(operativo+'_survey_'+encuesta.id_caso));
-                        encuestas.push({ope:operativo, idCaso: encuesta.id_caso, datosCaso:datosCaso})
-                    });
-                    //para verlos:
-                    //for (var i = 0; i < descarga.encuestas.length; i++) {
-                    //    alert('Descarga['+i+']: '+ JSON.stringify(descarga.encuestas[i]));
-                    //};
-                    //await my.ajax.descargar_dispositivo({encuestas:descarga.encuestas});
-                    botonDevolverTodo.style.title='enviando...';
+                    var encuestas=getEncuestasFromHdr();
+                    botonDevolverTodo.title='enviando...';
                     try{
                         await my.ajax.descargar_dispositivo({encuestas:encuestas});
                         botonDevolverTodo.textContent='listo';
-                        botonDevolverTodo.style.title='todo enviado';
+                        botonDevolverTodo.title='todo enviado';
                         encuestas.forEach(e=>{
                             var encuestaDescargada = e.datosCaso;
                             encuestaDescargada.descargado=true;
@@ -1773,10 +1774,31 @@ myOwn.wScreens.hdr=function(addrParams){
                         localStorage.setItem('descargadoTodo','true');
                     }catch(err){
                         botonDevolverTodo.textContent='error'
-                        botonDevolverTodo.style.title=err.message
+                        botonDevolverTodo.title=err.message
                         throw err;
                     }
                 });         
+            }
+            botonBackup.onclick=async function(){
+                var encuestas=getEncuestasFromHdr();
+                try{
+                    await my.ajax.dispositivo_backup({encuestas:encuestas});
+                    botonBackup.textContent='backup realizado!';
+                    botonBackup.classList.add('ok');
+                    setTimeout(function(){
+                        botonBackup.textContent='backup';
+                        botonBackup.classList.remove('ok');
+                    },5000)
+                }catch(err){
+                    console.log(err.message);
+                    botonBackup.textContent='no se pudo realizar el backup'
+                    botonBackup.classList.add('danger');
+                    setTimeout(function(){
+                        botonBackup.textContent='backup';
+                        botonBackup.classList.remove('danger');
+                    },5000)
+                    throw err;
+                }
             }
             layout.appendChild(tablaCuotas);
             layout.appendChild(tabla);

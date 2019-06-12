@@ -33,6 +33,7 @@ import {annios_personas} from "./table-annios_personas";
 import {annios_conyuges} from "./table-annios_conyuges";
 import {annios_hijos} from "./table-annios_hijos";
 import {roles} from "./table-roles";
+import {formularios_backup} from "./table-formularios_backup";
 import { TableContext, Request, Response } from "procesamiento";
 
 interface Context extends procesamiento.Context{
@@ -201,7 +202,8 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
             annios_personas,
             annios_conyuges,
             annios_hijos,
-            roles
+            roles,
+            formularios_backup
         }
         be.appendToTableDefinition('inconsistencias',function(tableDef, context){
             tableDef.fields.splice(2,0,
