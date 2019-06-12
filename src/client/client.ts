@@ -1908,7 +1908,7 @@ myOwn.wScreens.carga_recepcionista={
         {name:'fecha'    , typeName:'date' },
     ],
     mainAction:async function(params,divResult){
-        Promise.resolve().then(function(){
+        Promise.resolve().then(async function(){
             let faltaDescargar = false;
             likeAr(localStorage).forEach(function(value:any, attrName:string){
                 if (!faltaDescargar && attrName.indexOf(params.operativo+'_survey_')>-1 && value && !JSON.parse(value).descargado){
@@ -1923,9 +1923,13 @@ myOwn.wScreens.carga_recepcionista={
                     throw new Error(err);
                 })
             }else {
-                return myOwn.ajax.dispositivo_cargar(params).then(res=>{
-                    myOwn.wScreens.proc.result.ls_hdr_cargar(res,divResult)
-                });
+                try{
+                    var res = await myOwn.ajax.dispositivo_cargar(params);
+                    return myOwn.wScreens.proc.result.ls_hdr_cargar(res,divResult)
+                }catch(err){
+                    divResult.appendChild(html.p({class:'danger'},err.message).create());
+                    throw err;
+                }
             }
         })
     }
