@@ -1735,7 +1735,7 @@ myOwn.wScreens.hdr=function(addrParams){
                             }
                         }, i*50)
                         return html.tr({'id-caso':encuesta.id_caso},
-                            likeAr(encuesta).map(function(value){
+                            likeAr(encuesta).map(function(value, name){
                                 return html.td({"hdr-name":name},value);
                             }).array().concat([
                                 html.td([botonConsistirEncuesta]),
