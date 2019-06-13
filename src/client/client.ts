@@ -1015,11 +1015,13 @@ function consistenciaMomento1(formManager:formStructure.FormManager, varname:str
         console.log(control);
         var idInconsistencia = JSON.stringify({message, varname, listOtherVarname})
         var divInconsistencia = document.getElementById(idInconsistencia);
-        if(fun(formManager)){
+        if(fun(formManager.formData, formManager.surveyManager.surveyData)){
             if(!divInconsistencia){
                 divInconsistencia = html.div({id:idInconsistencia, class:'inconsistencia'}, message).create();
                 var box = formManager.controlBox[varname];
-                box.parentNode.insertBefore(divInconsistencia,box.nextElementSibling);
+                if(box && box.parentNode){
+                    box.parentNode.insertBefore(divInconsistencia,box.nextElementSibling);
+                }
             }
             divInconsistencia.style.display='block';
         }else{
@@ -1033,7 +1035,9 @@ function consistenciaMomento1(formManager:formStructure.FormManager, varname:str
         control.addEventListener('update',detectarInconsistencia);
         listOtherVarname.forEach(function(otraVarname){
             var otroControl = formManager.controls[otraVarname];
-            otroControl.addEventListener('update', detectarInconsistencia);
+            if(otroControl){
+                otroControl.addEventListener('update', detectarInconsistencia);
+            }
         })
     }
 }
@@ -1061,16 +1065,22 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
     autocompleteVarIfExists(formManager,'p3b'    ,'p4'         ,(x:any)=>x.formData.p0==1?1:null, null);
     autocompleteVarIfExists(formManager,'respond','total_m'    ,rellenarTotales('total_m') , null);
     autocompleteVarIfExists(formManager,'respond','total_r'    ,rellenarTotales('total_r') , null);
-    consistenciaMomento1(formManager,'p3b',['p3a'],(x:any)=>{
-        var edad=Number(x.formData.p3b);
-        if(x.formData.p3a && x.surveyManager.surveyData.f_realiz_o){
-            var nacio=bestGlobals.date.iso(x.formData.p3a);
-            var encuesto=bestGlobals.date.iso(x.surveyManager.surveyData.f_realiz_o);
+    consistenciaMomento1(formManager,'p3b',['p3a'],(root:any, survey:{})=>{
+        var edad=Number(root.p3b);
+        if(root.p3a && survey.f_realiz_o){
+            var nacio=bestGlobals.date.iso(root.p3a);
+            var encuesto=bestGlobals.date.iso(survey.f_realiz_o);
             return cons(edad,age(encuesto, nacio)==edad)
         } else {
             return cons(edad, true);
         }
     },'no coincide la fecha de nacimiento con la edad')
+    consistenciaMomento1(formManager,'eder1_1annio',['p3a'],(root:any, survey:{})=>{
+        return cons(root.eder1_1annio && root.p3a, bestGlobals.date.iso(root.p3a).getFullYear() == root.eder1_1annio )
+    },'no coincide el año con la fecha de nacimiento')
+    consistenciaMomento1(formManager,'eder1_1mes',['p3a'],(root:any, survey:{})=>{
+        return cons(root.eder1_1mes && root.p3a, bestGlobals.date.iso(root.p3a).getMonth() + 1 == root.eder1_1mes )
+    },'no coincide el mes con el informado en la fecha de nacimiento')
     rellenoPersonasYcantidades(formManager);
     if(formManager.controls.p1){
         formManager.controls.p1.addEventListener('update', function(){
@@ -1695,7 +1705,7 @@ myOwn.wScreens.hdr=function(addrParams){
     let mainLayout = document.getElementById('main_layout')!;
     mainLayout.innerHTML="";
     mainLayout.appendChild(
-        html.div({id:'app-eder-version'},'versión app: '+ document.body.getAttribute('app-version')).create()
+        html.div({id:'app-eder-version'},'versión: '+ document.body.getAttribute('app-version')).create()
     )
     if(my.offline.mode){
         mainLayout.appendChild(
@@ -1848,7 +1858,7 @@ function cons(antecedente:boolean, consecuente:boolean){
     return antecedente && !consecuente;
 }
 
-var consistenciasCliente=[{
+var consistenciasCliente:{label:string, destino:string, fun:(root:{}, surveyData:{})=>boolean, variables:{raiz:string[]} }[]=[{
     label:"si no comparten los gastos de comida debe haber más de un hogar",
     destino:'hogar',
     fun:(h:any)=>cons(h.v1==2, h.total_h>1),
@@ -1903,8 +1913,8 @@ function arrayLast<T, U>(a:T[], f:(x:T)=>U):U|null{
 myOwn.wScreens.carga_recepcionista={
     parameters:[
         {name:'operativo', typeName:'text'   , defaultValue:'eder2019'},
-        {name:'persona'  , typeName:'integer' },
-        {name:'fecha'    , typeName:'date' },
+        {name:'persona'  , typeName:'integer', references:'personal'},
+        {name:'fecha'    , typeName:'date'   },
     ],
     mainAction:async function(params,divResult){
         Promise.resolve().then(async function(){
@@ -1924,6 +1934,9 @@ myOwn.wScreens.carga_recepcionista={
             }else {
                 try{
                     var res = await myOwn.ajax.dispositivo_cargar(params);
+                    if(!res.casos || !res.casos.length){
+                        throw new Error('esa carga no tiene encuestas asignadas');
+                    }
                     return myOwn.wScreens.proc.result.ls_hdr_cargar(res,divResult)
                 }catch(err){
                     divResult.appendChild(html.p({class:'danger'},err.message).create());
@@ -1956,7 +1969,7 @@ myOwn.wScreens.consistir=function(addrParams){
             arrayFlat(
                 destino.fuentes(encuestaData).map(function(fuente){
                     return consistenciasCliente.map(function(pauta){
-                        if(pauta.destino == destino.destino && pauta.fun(fuente.fuente)){
+                        if(pauta.destino == destino.destino && pauta.fun(fuente.fuente, encuestaData)){
                             return html.tr(
                                 [
                                     html.td(pauta.label), 
