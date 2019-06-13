@@ -1041,6 +1041,70 @@ function consistenciaMomento1(formManager:formStructure.FormManager, varname:str
         })
     }
 }
+
+
+function cons(antecedente:boolean, consecuente:boolean){
+    return antecedente && !consecuente;
+}
+
+var consistenciasCliente:{label:string, destino:string, fun:(root:{}, surveyData:{})=>boolean, variables:{raiz:string[]}, varname?:string }[]=[{
+    label:"si no comparten los gastos de comida debe haber más de un hogar",
+    destino:'hogar',
+    fun:(h:any)=>cons(h.v1==2, h.total_h>1),
+    variables:{raiz:['v1', 'total_h']}
+},{
+    label:"si comparten los gastos de comida debe haber un hogar",
+    destino:'hogar',
+    fun:(h:any)=>cons(h.v1==1, h.total_h==1),
+    variables:{raiz:['v1', 'total_h']}
+},{
+    label:"no coincide la cantidad de personas informadas",
+    destino:'hogar',
+    fun:(h:any)=>cons(h.total_m, h.total_m==h.personas.filter(p=>p.p1 || p.p2 || p.p3a).length),
+    variables:{raiz:['total_m']}
+},{
+    label:"el último lugar de residencia debe ser esta ciudad",
+    destino:'hogar',
+    fun:(h:any)=>cons(true, h.ultimo_2_3==1),
+    variables:{raiz:['ultimo_2_3']}
+},{
+    label:"por cada cambio en el lugar de residencia debe haber una mudanza",
+    destino:'annios_personas',
+    fun:(ap:any)=>cons(ap.eder2_3>0 && ap.edad>0, ap.eder3_2==1),
+    variables:{raiz:['eder2_3','eder3_2']}
+},{
+    label:'no coincide la fecha de nacimiento con la edad',
+    destino:'personas',
+    fun:(root:any, survey:any)=>{
+        var edad=Number(root.p3b);
+        if(root.p3a && survey.f_realiz_o){
+            var nacio=bestGlobals.date.iso(root.p3a);
+            var encuesto=bestGlobals.date.iso(survey.f_realiz_o);
+            return cons(!!edad,age(encuesto, nacio)==edad)
+        } else {
+            return cons(!!edad, true);
+        }
+    },
+    varname:'p3b',
+    variables:{raiz:['p3a']}
+},{
+    label:'no coincide el año con la fecha de nacimiento',
+    destino:'personas',
+    fun:(root:any, _survey:{})=>{
+        return cons(root.eder1_1annio && root.p3a, bestGlobals.date.iso(root.p3a).getFullYear() == root.eder1_1annio )
+    },
+    varname:'eder1_1annio',
+    variables:{raiz:['p3a']}
+},{
+    label:'no coincide el mes con el informado en la fecha de nacimiento',
+    destino:'personas',
+    fun:(root:any, _survey:{})=>{
+        return cons(root.eder1_1mes && root.p3a, bestGlobals.date.iso(root.p3a).getMonth() + 1 == root.eder1_1mes )
+    },
+    varname:'eder1_1mes',
+    variables:{raiz:['p3a']}
+}];
+
 formStructure.SurveyManager.performCustomActionForLoadedFormManager = function performCustomActionForNewFormManager(formManager:formStructure.FormManager){
     console.log("myForm:", formManager)
     var sIdPartidoPorH = (sessionStorage.getItem('surveyId')||'').split('h');
@@ -1065,22 +1129,11 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
     autocompleteVarIfExists(formManager,'p3b'    ,'p4'         ,(x:any)=>x.formData.p0==1?1:null, null);
     autocompleteVarIfExists(formManager,'respond','total_m'    ,rellenarTotales('total_m') , null);
     autocompleteVarIfExists(formManager,'respond','total_r'    ,rellenarTotales('total_r') , null);
-    consistenciaMomento1(formManager,'p3b',['p3a'],(root:any, survey:{})=>{
-        var edad=Number(root.p3b);
-        if(root.p3a && survey.f_realiz_o){
-            var nacio=bestGlobals.date.iso(root.p3a);
-            var encuesto=bestGlobals.date.iso(survey.f_realiz_o);
-            return cons(edad,age(encuesto, nacio)==edad)
-        } else {
-            return cons(edad, true);
+    consistenciasCliente.forEach(function(pauta){
+        if(pauta.varname){
+            consistenciaMomento1(formManager, pauta.varname, pauta.variables.raiz, pauta.fun, pauta.label);
         }
-    },'no coincide la fecha de nacimiento con la edad')
-    consistenciaMomento1(formManager,'eder1_1annio',['p3a'],(root:any, survey:{})=>{
-        return cons(root.eder1_1annio && root.p3a, bestGlobals.date.iso(root.p3a).getFullYear() == root.eder1_1annio )
-    },'no coincide el año con la fecha de nacimiento')
-    consistenciaMomento1(formManager,'eder1_1mes',['p3a'],(root:any, survey:{})=>{
-        return cons(root.eder1_1mes && root.p3a, bestGlobals.date.iso(root.p3a).getMonth() + 1 == root.eder1_1mes )
-    },'no coincide el mes con el informado en la fecha de nacimiento')
+    });
     rellenoPersonasYcantidades(formManager);
     if(formManager.controls.p1){
         formManager.controls.p1.addEventListener('update', function(){
@@ -1854,38 +1907,7 @@ myOwn.wScreens.hdr=function(addrParams){
     }
 }
 
-function cons(antecedente:boolean, consecuente:boolean){
-    return antecedente && !consecuente;
-}
-
-var consistenciasCliente:{label:string, destino:string, fun:(root:{}, surveyData:{})=>boolean, variables:{raiz:string[]} }[]=[{
-    label:"si no comparten los gastos de comida debe haber más de un hogar",
-    destino:'hogar',
-    fun:(h:any)=>cons(h.v1==2, h.total_h>1),
-    variables:{raiz:['v1', 'total_h']}
-},{
-    label:"si comparten los gastos de comida debe haber un hogar",
-    destino:'hogar',
-    fun:(h:any)=>cons(h.v1==1, h.total_h==1),
-    variables:{raiz:['v1', 'total_h']}
-},{
-    label:"no coincide la cantidad de personas informadas",
-    destino:'hogar',
-    fun:(h:any)=>cons(h.total_m, h.total_m==h.personas.filter(p=>p.p1 || p.p2 || p.p3a).length),
-    variables:{raiz:['total_m']}
-},{
-    label:"el último lugar de residencia debe ser esta ciudad",
-    destino:'hogar',
-    fun:(h:any)=>cons(true, h.ultimo_2_3==1),
-    variables:{raiz:['ultimo_2_3']}
-},{
-    label:"por cada cambio en el lugar de residencia debe haber una mudanza",
-    destino:'annios_personas',
-    fun:(ap:any)=>cons(ap.eder2_3>0 && ap.edad>0, ap.eder3_2==1),
-    variables:{raiz:['eder2_3','eder3_2']}
-}];
-
-var destinosConsistencias=[{
+var destinosConsistencias:{destino:string, fuentes:<T>(encuestaData:T)=>{fuente:T, pk:any}[]}=[{
     destino:'hogar',
     fuentes:function(encuestaData){
         return [{fuente:encuestaData, pk:{enc:encuestaData.id_caso}}]
@@ -1897,6 +1919,14 @@ var destinosConsistencias=[{
             ap.persona=encuestaData.persona_seleccionada;
             ap.hogar=encuestaData;
             return {fuente:ap, pk:{enc:encuestaData.id_caso, persona:ap.persona.p0, edad:ap.edad, año:ap.annio}}
+        })
+    }
+},{
+    destino:'personas',
+    fuentes:function(encuestaData):{fuente:{},pk:{}}[]{
+        return encuestaData.personas.map(function(persona){
+            persona.hogar=encuestaData;
+            return {fuente:persona, pk:{enc:encuestaData.id_caso, persona:persona.p0}}
         })
     }
 }];
@@ -1974,10 +2004,12 @@ myOwn.wScreens.consistir=function(addrParams){
                                 [
                                     html.td(pauta.label), 
                                     html.td(JSON.stringify(fuente.pk))
-                                ].concat(pauta.variables.raiz.map(n=>html.td([
-                                    html.span({class:'inconsistencia-var'},n),
-                                    html.span({class:'inconsistencia-valor'},fuente.fuente[n])
-                                ])))
+                                ].concat(pauta.variables.raiz.concat(pauta.varname||null).map(function(n){ 
+                                    return n in fuente.fuente?html.td([
+                                        html.span({class:'inconsistencia-var'},n),
+                                        html.span({class:'inconsistencia-valor'},fuente.fuente[n])
+                                    ]):null;
+                                }))
                             )
                         }else{
                             return null;
@@ -2152,13 +2184,13 @@ myOwn.autoSetupFunctions.push(
         if(my.config.config['background-img']){
             document.body.style.backgroundImage='url("'+my.path.img+my.config.config['background-img']+'")';
         }
-        myOwn.getReference('semanas');
-        myOwn.getReference('lotes');
-        myOwn.getReference('personal');
-        myOwn.getReference('roles');
         if(myOwn.offline && myOwn.offline.mode){
             TypedControls.showLupa=false;
         }else{
+            myOwn.getReference('semanas');
+            myOwn.getReference('lotes');
+            myOwn.getReference('personal');
+            myOwn.getReference('roles');
             TypedControls.showLupa=0.5;
         }
 
