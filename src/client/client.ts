@@ -1103,6 +1103,22 @@ var consistenciasCliente:{label:string, destino:string, fun:(root:{}, surveyData
     },
     varname:'eder1_1mes',
     variables:{raiz:['p3a']}
+},{
+    label:'el fallecimiento del padre es anterior al nacimiento del respondiente',
+    destino:'personas',
+    fun:(root:any, _survey:{})=>{
+        return cons(root.eder7_1a && root.eder1_1annio, root.eder7_1a - root.eder1_1annio >= -1 )
+    },
+    varname:'eder7_1a',
+    variables:{raiz:['eder1_1annio']}
+},{
+    label:'el fallecimiento de la madre es anterior al nacimiento del respondiente',
+    destino:'personas',
+    fun:(root:any, _survey:{})=>{
+        return cons(root.eder7_2b && root.eder1_1annio, root.eder7_2b - root.eder1_1annio >= 0 )
+    },
+    varname:'eder7_2b',
+    variables:{raiz:['eder1_1annio']}
 }];
 
 formStructure.SurveyManager.performCustomActionForLoadedFormManager = function performCustomActionForNewFormManager(formManager:formStructure.FormManager){

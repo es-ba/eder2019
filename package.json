@@ -1,7 +1,7 @@
 {
   "name": "eder2019",
   "description": "Encuesta Demográfica Retrospectiva (EDER)",
-  "version": "0.7.5",
+  "version": "1.0.0",
   "private": true,
   "author": "Codenautas <codenautas@googlegroups.com>",
   "license": "MIT",
