@@ -2145,7 +2145,9 @@ myOwn.wScreens.asignacion_recepcion={
                             return html.th(name);
                         })
                     )].concat(
-                        grid2.depots.map(function(depot){
+                        grid2.depots.filter(function(depot){
+                            return depot.row.cnombre != 'PRUEBA' //HACKAZO para que no imprima encuestas de prueba
+                        }).map(function(depot){
                             return html.tr(
                                 campos.map(function(campo){
                                     var value = depot.row[campo];
