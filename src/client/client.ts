@@ -1773,13 +1773,20 @@ myOwn.wScreens.proc.result.ls_hdr_cargar=async function(result, divResult){
 myOwn.wScreens.hdr=function(addrParams){
     let mainLayout = document.getElementById('main_layout')!;
     mainLayout.innerHTML="";
-    mainLayout.appendChild(
-        html.div({id:'app-eder-version'},'versión: '+ document.body.getAttribute('app-version')).create()
-    )
     if(my.offline.mode){
+        var appVersion = localStorage.getItem('app-eder-version') || document.body.getAttribute('app-version');
+        mainLayout.appendChild(
+            html.div({id:'app-eder-version'},'versión: '+ appVersion).create()
+        );
         mainLayout.appendChild(
             html.div({id:'app-cache-eder-version'},localStorage.getItem('app-cache-version')).create()
         )
+    }else{
+        var appVersion = document.body.getAttribute('app-version');
+        localStorage.setItem('app-eder-version',appVersion);
+        mainLayout.appendChild(
+            html.div({id:'app-eder-version'},'versión: '+ appVersion).create()
+        );
     }
     var layout=html.div({class:"hdr-eder"}).create();
     mainLayout.appendChild(layout);
@@ -2065,7 +2072,7 @@ function cacheReady(){
             }
             setTimeout(function(){
                 cacheStatusElement.classList.add('ok')
-                cacheStatusElement.textContent='cache actualizada, puede desconectar el ipad';
+                cacheStatusElement.textContent='aplicación actualizada, puede desconectar el ipad';
                 setTimeout(function(){
                     cacheStatusElement.style.display='none';
                 }, 5000);
