@@ -2057,6 +2057,14 @@ appCache.addEventListener('downloading', function(e) {
         );
     },500)
 }, false);
+appCache.addEventListener('error', function(e) {
+    if(appCache.status!=1){
+        var texto=document.createElement('div');
+        texto.textContent='procediendo';
+        div_principal.appendChild(texto);
+    }
+}, false);
+
 function cacheReady(){
     AjaxBestPromise.get({
         url:'ext/app.manifest',
@@ -2095,6 +2103,78 @@ appCache.addEventListener('cached', function() {
     console.log("cachea primera vez");
     cacheReady()
 }, false );
+var awiatForCacheLayout = async function prepareLayoutForChace(){
+    await new Promise(function(resolve, _reject){
+        window.addEventListener('load',resolve);
+    });
+    var layout:HTMLDivElement=(document.getElementById('main_layout')||document.createElement('div')) as HTMLDivElement;
+    if(!layout.id){
+        layout.id='cache_layout';
+        document.body.appendChild(layout);
+    }
+    return layout;
+}();
+async function displayWhenReady(message, type, message2, enOtroRenglon){
+    var layout = await awiatForCacheLayout;
+    var texto:HTMLDivElement|null = layout.firstElementChild as HTMLDivElement;
+    if(texto == null){
+        texto=document.createElement('div');
+        layout.appendChild(texto);
+    }else if(enOtroRenglon){
+        texto=document.createElement('div');
+        layout.insertBefore(texto,layout.firstElementChild);
+    }
+    texto.className='log_manifest';
+    texto.textContent=message;
+    if(type!='progress'){
+        var texto2=document.createElement('span');
+        texto2.className='mensaje_alerta';
+        texto2.textContent=' '+message2;
+        texto.appendChild(texto2);
+    }
+
+}
+async function mostrarComoCachea(){
+    var cacheStatusValues = [
+        /* 0 */ 'uncached',
+        /* 1 */ 'idle',
+        /* 2 */ 'checking',
+        /* 3 */ 'downloading',
+        /* 4 */ 'updateready',
+        /* 5 */ 'obsolete',
+    ];
+    var cachear={
+        checking:{},
+        downloading:{},
+        error:{},
+        noupdate:{},
+        obsolete:{},
+        progress:{},
+        // updateready:{},
+    }
+    for(var que_cachear in cachear){
+        var message_ant:string;
+        window.applicationCache.addEventListener(que_cachear, function(e) {
+            var online, status, type, message;
+            online = (navigator.onLine) ? 'sí' : 'no';
+            status = cacheStatusValues[window.applicationCache.status];
+            type = e.type;
+            message = 'online: ' + online;
+            message+= ', evento: ' + type;
+            message+= ', estado: ' + status;
+            var message_ok = 'online: sí, evento: progress, estado: downloading';
+            var enOtroRenglon = message!==message_ok || message_ant!==message_ok;
+            message_ant=message;
+            if (type == 'error' && navigator.onLine) {
+                message+= ' (!!)';
+            }
+            if(type=='progress'){
+                message+=' '+e.loaded+'/'+e.total;
+            }
+            displayWhenReady(message, type, (e.message||e.url||'!'),enOtroRenglon)
+        }, false);
+    }
+}
 
 var grid2:any;
 
@@ -2203,6 +2283,7 @@ myOwn.clientSides.seleccionarCaso={
     }
 }
 
+mostrarComoCachea();
 
 myOwn.autoSetupFunctions.push(
     function getReferences(){

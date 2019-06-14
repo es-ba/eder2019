@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# 6-12l
+# 6-14b
 
 CACHE:
 #--------------------------- JS ------------------------------------
@@ -166,9 +166,10 @@ CACHE:
 ../img/pie_vacio.png
 
 #------------------------------ IMAGES ---------------------------------
-#../img/logo-128.png
+../img/logo-128.png
 ../img/logo.png
 ../img/server-error.png
+../img/server-ok.png
 ../img/detail-unknown.png
 ../img/destroy-filter.png
 ../img/detail-unknown.png
@@ -193,5 +194,5 @@ CACHE:
 ../img/main-loading.gif
 ../img/loading16.gif
 
-NETWORK:
-*
+FALLBACK:
+keep-alive.json    keep-alive.js
