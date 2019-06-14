@@ -1043,8 +1043,10 @@ function consistenciaMomento1(formManager:formStructure.FormManager, varname:str
 }
 
 
-function cons(antecedente:boolean, consecuente:boolean){
-    return antecedente && !consecuente;
+function cons(antecedente:boolean, consecuente:boolean|(() => boolean)){
+    // el consecuente solo se evalua si ocurre el antecedente,
+    // no cambiar a circuito largo ni extraer el shortandif (operador ternario) a una variable porque se ejecutaría antes
+    return !!antecedente && ! ((typeof consecuente == 'boolean')? !!consecuente: (<Function>consecuente)());
 }
 
 var consistenciasCliente:{label:string, destino:string, fun:(root:{}, surveyData:{})=>boolean, variables:{raiz:string[]}, varname?:string }[]=[{
@@ -1091,7 +1093,7 @@ var consistenciasCliente:{label:string, destino:string, fun:(root:{}, surveyData
     label:'no coincide el año con la fecha de nacimiento',
     destino:'personas',
     fun:(root:any, _survey:{})=>{
-        return cons(root.eder1_1annio && root.p3a, bestGlobals.date.iso(root.p3a).getFullYear() == root.eder1_1annio )
+        return cons(root.eder1_1annio && root.p3a, ()=>bestGlobals.date.iso(root.p3a).getFullYear() == root.eder1_1annio )
     },
     varname:'eder1_1annio',
     variables:{raiz:['p3a']}
@@ -1099,7 +1101,7 @@ var consistenciasCliente:{label:string, destino:string, fun:(root:{}, surveyData
     label:'no coincide el mes con el informado en la fecha de nacimiento',
     destino:'personas',
     fun:(root:any, _survey:{})=>{
-        return cons(root.eder1_1mes && root.p3a, bestGlobals.date.iso(root.p3a).getMonth() + 1 == root.eder1_1mes )
+        return cons(root.eder1_1mes && root.p3a, ()=>bestGlobals.date.iso(root.p3a).getMonth() + 1 == root.eder1_1mes )
     },
     varname:'eder1_1mes',
     variables:{raiz:['p3a']}
