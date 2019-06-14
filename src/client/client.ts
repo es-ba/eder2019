@@ -1815,6 +1815,13 @@ myOwn.wScreens.hdr=function(addrParams){
             ).create();
             var botonBackup = html.button('backup').create();
             var botonDevolverTodo = html.button('enviar todo').create();
+            var divClave = html.div({id:'div-clave', contenteditable:true}).create();
+            divClave.contentEditable='true';
+            divClave.onblur=function(){
+                if((divClave.textContent||'').trim()==my.config.config["pass-consola"]){
+                    location.href='./ext/consola.html';
+                }
+            }
             var tabla = html.table(
                 [html.tr(
                     likeAr(hdr.encuestas[0]).map(function(_,name){
@@ -1900,7 +1907,7 @@ myOwn.wScreens.hdr=function(addrParams){
                 }
             }
             layout.appendChild(tablaCuotas);
-            layout.appendChild(html.div([botonBackup," ",botonDevolverTodo]).create());
+            layout.appendChild(html.div([botonBackup," ",botonDevolverTodo, " ", divClave]).create());
             layout.appendChild(tabla);
             var selectedTr;
             for(let tr of tabla.rows){

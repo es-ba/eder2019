@@ -193,6 +193,8 @@ CACHE:
 ../img/hamster.gif
 ../img/main-loading.gif
 ../img/loading16.gif
+../img/nsnc.png
 
 FALLBACK:
 keep-alive.json    keep-alive.js
+../menu   ../ext
