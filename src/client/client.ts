@@ -1973,7 +1973,7 @@ myOwn.wScreens.carga_recepcionista={
         Promise.resolve().then(async function(){
             let faltaDescargar = false;
             likeAr(localStorage).forEach(function(value:any, attrName:string){
-                if (!faltaDescargar && attrName.indexOf(params.operativo+'_survey_')>-1 && value && !JSON.parse(value).descargado){
+                if (!faltaDescargar && attrName.indexOf(params.operativo+'_survey_')>-1 && value && value && !JSON.parse(value).descargado){
                     faltaDescargar = true;
                 }
             })
