@@ -955,9 +955,15 @@ function rellenoPersonasYcantidades(formManager){
                 totales.total_r++;
             }
         }
-        if(formManager.surveyManager.surveyData.m_selec){
+        if(formManager.surveyManager.surveyData.respond){
             formManager.surveyManager.surveyData.total_m = totales.total_m||null;
             formManager.surveyManager.surveyData.total_r = totales.total_r||null;
+            if(formManager.controls.total_m){
+                formManager.controls.total_m.setTypedValue(totales.total_m||null)
+            }
+            if(formManager.controls.total_r){
+                formManager.controls.total_r.setTypedValue(totales.total_r||null)
+            }
         }
         persona.visitas_personas.forEach(function(visita_p:any,i:number){
             if(visita_p.visita_p===null){
