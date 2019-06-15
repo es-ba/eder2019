@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# 6-14b
+# 6-15
 
 CACHE:
 #--------------------------- JS ------------------------------------
@@ -48,6 +48,7 @@ CACHE:
 ../css/my-things.css
 ../css/my-tables.css
 ../css/my-menu.css
+../css/offline-mode.css
 ../rel-enc/formularios.css
 ../rel-enc/estados.css
 ../rel-enc/my-things2.css
