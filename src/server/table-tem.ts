@@ -257,7 +257,7 @@ export function tem(context:TableContext):TableDefinition {
         {references:'zonas'   , fields:['zona'   ]},
         {references:'sexo'    , fields:['sexo'   ]},
         {references:'estados' , fields:['estado' ]},
-        {references:'personal' , fields:[{source:'carga_persona', target:'persona'}]},
+        {references:'personal' , fields:[{source:'carga_persona', target:'persona'},{source:'carga_rol', target:'rol'}]},
     ], 
     "detailTables": [
         {

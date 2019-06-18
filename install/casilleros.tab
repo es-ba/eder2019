@@ -603,7 +603,7 @@ eder2019|8_3C/1|8_3C|O|1|10|Varón|||||||||||||||||
 eder2019|8_3C/2|8_3C|O|2|20|Mujer|||||||||||||||||
 eder2019|F:F9_1||F|F9_1|1200|FAMILIA POLITICA||||||personas|||||||||||
 eder2019|B9|F:F9_1|B|B9|1260|9 FAMILIA POLÍTICA||||||||true||-|||||||
-eder2019|9_1_dis|B9|P|9_1_dis|10|¿convivió con su/suegro y /o suegra|si_no|||||||true|||||eder9_1_dis||||
+eder2019|9_1_dis|B9|P|9_1_dis|10|¿convivió con su/suegro y /o suegra?|si_no|||||||true|||||eder9_1_dis||||
 eder2019|9_1_dis/1|9_1_dis|O|1|20|Sí|||||||||||||||||
 eder2019|9_1_dis/2|9_1_dis|O|2|30|No|||||||||||||||||
 eder2019|F:F9_1det||F|F9_1det|1240|Convivencia con su/s suegro y/o suegra||||||annios_personas|||||||||||
@@ -611,15 +611,15 @@ eder2019|9_1|F:F9_1det|P|9_1|10|Convivió con su/s suegro y/o suegra|opciones|||
 eder2019|9_1/1|9_1|O|1|20|convivió|||||||||||||||||
 eder2019|9_1/0|9_1|O|0|30| interrumpió la convivencia|||||||||||||||||
 eder2019|F:F9_2||F|F9_2|1250|FO- Convivencia con hijos/as de su cónyuge||||||personas|||||||||||
-eder2019|9_2_dis|F:F9_2|P|9_2_dis|10|Convivió con hijos/as de su cónyuge|si_no|||||||true|||||eder9_2_dis||||
+eder2019|9_2_dis|F:F9_2|P|9_2_dis|10|¿Convivió con hijos/as de su cónyuge?|si_no|||||||true|||||eder9_2_dis||||
 eder2019|9_2_dis/1|9_2_dis|O|1|20|Sí|||||||||||||||||
 eder2019|9_2_dis/2|9_2_dis|O|2|30|No|||||||||||||||||
 eder2019|F:F9_2det||F|F9_2det|1260|Convivencia con hijos/as de su cónyuge||||||annios_personas|||||||||||
-eder2019|9_2|F:F9_2det|P|9_2|10|Convivió con hijos/as de su cónyuge|opciones|||||||true|||||eder9_2||||
+eder2019|9_2|F:F9_2det|P|9_2|10|¿Convivió con hijos/as de su cónyuge?|opciones|||||||true|||||eder9_2||||
 eder2019|9_2/1|9_2|O|1|20|convivió|||||||||||||||||
 eder2019|9_2/0|9_2|O|0|30|interrumpió la convivencia|||||||||||||||||
 eder2019|F:F9_3||F|F9_3|1270|FO- Convivencia con algunas otras personas de su familia política||||||personas|||||||||||
-eder2019|9_3_dis|F:F9_3|P|9_3_dis|10|Dígame los periodos de al menos un año durante los cuales Ud convivió con algunas otras personas de su familia política|si_no|||||||true|||||eder9_3_dis||||
+eder2019|9_3_dis|F:F9_3|P|9_3_dis|10|¿Convivió con alguna otra persona de su familia política?|si_no|||||||true|||||eder9_3_dis||||
 eder2019|9_3_dis/1|9_3_dis|O|1|20|Sí|||||||||||||||||
 eder2019|9_3_dis/2|9_3_dis|O|2|30|No|||||||||||||||||
 eder2019|F:F9_3det||F|F9_3det|1275|Convivencia con algunas otras personas de su familia política||||||annios_personas|||||||||||

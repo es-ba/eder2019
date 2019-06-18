@@ -296,7 +296,7 @@ const dataColumn:DataColumn={
                         ]
                     }
                 ],
-                instruccion:'Dígame los períodos de al menos un año durante los cuales convivió con su pareja de su padre o madre',
+                instruccion:'Dígame los períodos de al menos un año durante los cuales convivió con la pareja de su padre o madre',
                 variableFin:'f7_5_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
@@ -377,6 +377,7 @@ const dataColumn:DataColumn={
                         ]
                     }
                 ],
+                instruccion:'Dígame los períodos de al menos un año durante los cuales Ud. convivió con su suegro y/o suegra',
                 variableFin:'f9_1_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
@@ -394,6 +395,7 @@ const dataColumn:DataColumn={
                         ]
                     }
                 ],
+                instruccion:'Dígame los períodos de al menos un año durante los cuales Ud. convivió con hijos/as de conyuge',
                 variableFin:'f9_2_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
@@ -411,6 +413,7 @@ const dataColumn:DataColumn={
                         ]
                     }
                 ],
+                instruccion:'Dígame los períodos de al menos un año durante los cuales Ud.convivió con alguna otra persona de su familia política(cuñado,tío de su cónyuge etc)',
                 variableFin:'f9_3_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
@@ -429,6 +432,7 @@ const dataColumn:DataColumn={
                         ]
                     }
                 ],
+                instruccion:'Dígame los períodos de al menos un año durante los cuales Ud. convivió con su hijo _______',
                 variableFin:'f10_fin',
                 variableFinPadre:'f10_padre_fin'
             },repite: row=>row.hijos.length || 1,
@@ -784,14 +788,16 @@ function colorearColumna(formManager: formStructure.FormManager){
     var queElemento=surveyManager.iluminarEncabezados?'th':'td';
     styleElement.textContent='table#serie-tiempo tr '+queElemento+':nth-child('+surveyManager.columnaAIluminar+') { background-color: #FFF }';
     var div=document.getElementById('serie-tiempo-caption');
-    if(surveyManager.iluminarEncabezados){
-        div.textContent='';
-    }else{
-        var detail = getDetailForFormId(surveyManager.columnaFormId);
-        if(detail){
-            div.textContent=detail.instruccion||formManager.surveyManager.headerName;
+    if (div) {
+        if(surveyManager.iluminarEncabezados){
+            div.textContent='';
         }else{
-            //termina de cargar, pintar volver de azul
+            var detail = getDetailForFormId(surveyManager.columnaFormId);
+            if(detail){
+                div.textContent=detail.instruccion||formManager.surveyManager.headerName;
+            }else{
+                //termina de cargar, pintar volver de azul
+            }
         }
     }
 }
@@ -864,7 +870,7 @@ function createReadyOrEndImage(formManager: formStructure.FormManager, formId:st
                 }
                 setTimeout(function(){
                     colorearColumna(tablaRetroFormManager);
-                },500)
+                },1250)
                 loadFormIfNeeded();
             }
         }
@@ -1421,7 +1427,7 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
         }
         setTimeout(function(){
             colorearColumna(formManager);
-        },500)
+        },1250)
     }
     agregarBotonesVolverHdr()
 }
