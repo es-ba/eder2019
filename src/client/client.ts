@@ -296,7 +296,7 @@ const dataColumn:DataColumn={
                         ]
                     }
                 ],
-                instruccion:'Dígame los períodos de al menos un año durante los cuales convivió con su pareja de su padre o madre',
+                instruccion:'Dígame los períodos de al menos un año durante los cuales convivió con la pareja de su padre o madre',
                 variableFin:'f7_5_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
@@ -377,6 +377,7 @@ const dataColumn:DataColumn={
                         ]
                     }
                 ],
+                instruccion:'Dígame los períodos de al menos un año durante los cuales Ud. convivió con su suegro y/o suegra',
                 variableFin:'f9_1_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
@@ -394,6 +395,7 @@ const dataColumn:DataColumn={
                         ]
                     }
                 ],
+                instruccion:'Dígame los períodos de al menos un año durante los cuales Ud. convivió con hijos/as de conyuge',
                 variableFin:'f9_2_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
@@ -411,6 +413,7 @@ const dataColumn:DataColumn={
                         ]
                     }
                 ],
+                instruccion:'Dígame los períodos de al menos un año durante los cuales Ud.convivió con alguna otra persona de su familia política(cuñado,tío de su cónyuge etc)',
                 variableFin:'f9_3_fin'
             },repite: _=>1,
             unidad_analisis:'annios_personas',
@@ -429,6 +432,7 @@ const dataColumn:DataColumn={
                         ]
                     }
                 ],
+                instruccion:'Dígame los períodos de al menos un año durante los cuales Ud. convivió con su hijo _______',
                 variableFin:'f10_fin',
                 variableFinPadre:'f10_padre_fin'
             },repite: row=>row.hijos.length || 1,
