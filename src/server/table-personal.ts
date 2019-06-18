@@ -22,6 +22,9 @@ export function personal(context:TableContext):TableDefinition {
         foreignKeys:[
             {references:'personal', fields:[{source:'recepcionista', target:'persona'}], alias:'recepcionista'}
         ],
+        constraints:[
+            {constraintType:'unique', fields:['persona','rol']},
+        ]
         detailTables:[
         ],
     };
