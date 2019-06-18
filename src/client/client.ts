@@ -870,7 +870,7 @@ function createReadyOrEndImage(formManager: formStructure.FormManager, formId:st
                 }
                 setTimeout(function(){
                     colorearColumna(tablaRetroFormManager);
-                },500)
+                },1250)
                 loadFormIfNeeded();
             }
         }
@@ -1427,7 +1427,7 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
         }
         setTimeout(function(){
             colorearColumna(formManager);
-        },500)
+        },1250)
     }
     agregarBotonesVolverHdr()
 }
