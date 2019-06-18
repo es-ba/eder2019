@@ -20,6 +20,9 @@ import {comunas} from "./table-comunas";
 import {personal} from "./table-personal";
 import {estados} from "./table-estados";
 import {tem} from "./table-tem";
+import {cargas} from "./table-cargas";
+import {carga_fechas} from "./table-carga_fechas";
+import {tem_estados} from "./table-tem_estados";
 import {lotes} from "./table-lotes";
 import {semanas} from "./table-semanas";
 import {tem_seleccionable} from "./table-tem_seleccionable";
@@ -124,6 +127,7 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
             {menuType:'menu', name:'recepcion', label:'recepción' ,menuContent:[
                 {menuType:'carga_recepcionista', name:'cargar'},
                 {menuType:'asignacion_recepcion', name:'asignacion', label:'asignación'},
+                {menuType:'table', name:'recepcion', label:'recepción', table:'carga_fechas'},
             ]},
             {menuType:'menu', name:'procesar', menuContent:[
                 {menuType:'table', name:'variables'      },
@@ -190,6 +194,9 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
             personal,
             estados,
             tem,
+            tem_estados,
+            cargas,
+            carga_fechas,
             lotes,
             semanas,
             tem_seleccionable,

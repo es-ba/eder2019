@@ -16,8 +16,12 @@ export function personal(context:TableContext):TableDefinition {
             { name: "cuit"        , typeName: "text"    },
             { name: "usuario"     , typeName: "text"    },
             { name: "activo"      , typeName: "boolean" },
+            { name: "recepcionista", typeName: "integer" },
         ],
         primaryKey: ['persona'],
+        foreignKeys:[
+            {references:'personal', fields:[{source:'recepcionista', target:'persona'}], alias:'recepcionista'}
+        ],
         detailTables:[
         ],
     };

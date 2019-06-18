@@ -1,6 +1,6 @@
 import * as formStructure from "rel-enc/dist/client/form-structure";
-import {html, direct} from "js-to-html";
-import * as myOwn from "myOwn";
+import {html} from "js-to-html";
+// import * as myOwn from "myOwn";
 import * as TypedControls from "typed-controls";
 import * as bestGlobals from "best-globals";
 import * as likeAr from "like-ar";
@@ -9,7 +9,7 @@ var changing = bestGlobals.changing;
 TypedControls.VALUE_UNKNOWN_DATA='-9';
 
 function gotoInnerUrl(innerUrl:string, withRedirect:boolean=true){
-    history.pushState(null, null, innerUrl);
+    history.pushState(null, '', innerUrl);
     if(withRedirect){
         my.showPage();
     }
@@ -17,7 +17,18 @@ function gotoInnerUrl(innerUrl:string, withRedirect:boolean=true){
 function arrayFlat<T>(arrays:T[][]):T[]{
     return [].concat.apply([], arrays);
 }
-export type Detail={formId:string, annio:string, edad:string, variablesRespuestas:string[], icons: {variable:string,respuestas:{valor:number,icon:string,status?:'inte'|'inc'|'ok'}[]}[], instruccion?:string, variableFin:string, variableFinPadre?:string};
+export type RespuestasAlDetalle={valor:number,icon:string,status?:'inte'|'inc'|'ok'};
+export type Detail={
+    formId:string, 
+    annio:string, 
+    edad:string, 
+    variablesRespuestas:string[], 
+    icons: {variable:string,respuestas:RespuestasAlDetalle[]}[], 
+    instruccion?:string, 
+    instruccionPie?:string,
+    variableFin:string, 
+    variableFinPadre?:string
+};
 export type Head={formId:string, primerEdad:number, iconFileName:string, soloSi:string};
 export type DataColumn={
     [key:string]:{
@@ -27,14 +38,14 @@ export type DataColumn={
         unidad_analisis:string
     }
 };
-const respuestasCuidado=[
+const respuestasCuidado:RespuestasAlDetalle[]=[
     {valor:1, icon:'f6r1.png'},
     {valor:2, icon:'f6r2.png'},
     {valor:3, icon:'f6r3.png'},
     {valor:4, icon:'f6r4.png'},
     {valor:0,icon: '00_interrumpe.png', status:'inte'},
 ]
-const respuestasDificultades=[
+const respuestasDificultades:RespuestasAlDetalle[]=[
     {valor:1, icon:'dificultades_algunas.png'},
     {valor:2, icon:'dificultades_muchas.png'},
     {valor:3, icon:'dificultades_no_puede.png'},
@@ -592,7 +603,7 @@ function getElementIndex(formManager:formStructure.FormManager,analysisUnit:stri
 //    return index
 //}
 function getCasillerosVarnamesForAnnioAndEdad(formId:string){
-    var detail = getDetailForFormId(formId);
+    var detail = getDetailForFormId(formId)!;
     var varnameAnnio=detail.annio;
     var varnameEdad=detail.edad;
     return {varnameAnnio, varnameEdad}
@@ -1471,7 +1482,7 @@ formStructure.SurveyManager.prototype.saveSurvey = function saveSurvey(){
 }*/
 
 myOwn.clientSides.generarRelevamiento={
-    update:function(depot:myOwn.Depot, fieldName:string){
+    update:function(_depot:myOwn.Depot, _fieldName:string){
     },
     prepare:function(depot:myOwn.Depot, fieldName:string){
         var my=myOwn;
@@ -1624,7 +1635,7 @@ myOwn.wScreens.ingresarFormulario = async function(addrParams:myOwn.AddrParams){
 
 myOwn.clientSides.verCaso={
     update: false,
-    prepare: function(depot, fieldName){
+    prepare: function(depot:myOwn.Depot, fieldName:string){
         var cantHogares = depot.row['cant_hogares'];
         for(let i=1;i<=cantHogares;i++){
             var boton = html.button(i==1?'ver':'hog '+i).create();
@@ -1650,7 +1661,7 @@ myOwn.clientSides.verCaso={
 };
 
 myOwn.clientSides.correrConsistencias={
-    update:function(depot:myOwn.Depot, fieldName:string){
+    update:function(_depot:myOwn.Depot, _fieldName:string){
     },
     prepare:function(depot:myOwn.Depot, fieldName:string){
         var my=myOwn;
@@ -2318,3 +2329,14 @@ myOwn.autoSetupFunctions.push(
     }
 );
 
+myOwn.clientSides.mios={
+    update: true,
+    prepare: function(depot, fieldName){
+        depot.row[fieldName]=true;
+        depot.rowControls[fieldName].setTypedValue(true);
+        depot.rowControls[fieldName].addEventListener('update', function(){
+            depot.row[fieldName]=depot.rowControls[fieldName].getTypedValue();
+            depot.detailControls.cargas.divDetail=null;
+        });
+    }
+}
