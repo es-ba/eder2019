@@ -13,7 +13,7 @@
     "unlogged"
   ],
   "dependencies": {
-    "backend-plus": "^0.29.47",
+    "backend-plus": "^0.29.49",
     "consistencias": "~0.7.2",
     "js-to-html": "~1.0.5",
     "meta-enc": "~0.7.13",

@@ -1641,29 +1641,52 @@ myOwn.wScreens.ingresarFormulario = async function(addrParams:myOwn.AddrParams){
     layout.appendChild(resultDiv);
 }
 
+myOwn.wScreens.editarEncuesta={
+    parameters:[
+        {name:'operativo', typeName:'text'   },
+        {name:'enc'      , typeName:'text'   },
+        {name:'hogar'    , typeName:'integer'},
+    ],
+    mainAction:async function(params,divResult){
+        var rowTem = await my.ajax.table_data({table:'tem',
+            fixedFields:[
+                {fieldName:'operativo', value:params.operativo},
+                {fieldName:'enc'      , value:params.enc      },
+            ]
+        });
+        try{
+            var id_caso = params.enc+'h'+params.hogar;
+            var row = await my.ajax.caso_traer({operativo:my.config.config.operativo, id_caso:id_caso});
+            var div = document.getElementById('main_layout');
+            var opts = {buttons:{guardar:false,devolver:false}};
+            myOwn.wScreens.proc.result.goToEnc(row, div, opts);
+        }catch(err){
+            alertPromise('la encuesta aún no fue generada');
+            throw err
+        }
+    }
+}
+
 myOwn.clientSides.verCaso={
     update: false,
     prepare: function(depot:myOwn.Depot, fieldName:string){
         var cantHogares = depot.row['cant_hogares'];
         for(let i=1;i<=cantHogares;i++){
-            var boton = html.button(i==1?'ver':'hog '+i).create();
-            depot.rowControls[fieldName].appendChild(boton);
-            boton.addEventListener('click', async function(){
-                var id_caso = depot.row.enc+'h'+i;
-                if (!depot.row.dispositivo || depot.row.estado=='descargado'){ // TODO falta ajustar la condicion
-                    try{
-                        var row = await my.ajax.caso_traer({operativo:my.config.config.operativo, id_caso:id_caso});
-                        var div = document.getElementById('main_layout');
-                        var opts = {buttons:{guardar:false,devolver:false}};
-                        myOwn.wScreens.proc.result.goToEnc(row, div, opts);
-                    }catch(err){
-                        alertPromise('la encuesta aún no fue generada');
-                        throw err
+            var boton = my.createForkeableButton(
+                {w:'editarEncuesta', autoproced:true, up:{operativo:depot.row.operativo, enc:depot.row.enc, hogar:i}},
+                {
+                    label:i==1?'ver':'hog '+i,
+                    class:'grid-button',
+                    preOnClick:function(){
+                        if (!depot.row.dispositivo || depot.row.estado=='descargado'){ // TODO falta ajustar la condicion
+                            return null;
+                        }else{
+                            return 'No es posible abrir la encuesta '+depot.row.enc + ' porque está en campo';
+                        }
                     }
-                }else{
-                    alertPromise('No es posible abrir la encuesta '+depot.row.enc + ' porque está en campo')
                 }
-            });
+            );
+            depot.rowControls[fieldName].appendChild(boton);
         }
     }
 };
