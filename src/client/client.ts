@@ -788,14 +788,16 @@ function colorearColumna(formManager: formStructure.FormManager){
     var queElemento=surveyManager.iluminarEncabezados?'th':'td';
     styleElement.textContent='table#serie-tiempo tr '+queElemento+':nth-child('+surveyManager.columnaAIluminar+') { background-color: #FFF }';
     var div=document.getElementById('serie-tiempo-caption');
-    if(surveyManager.iluminarEncabezados){
-        div.textContent='';
-    }else{
-        var detail = getDetailForFormId(surveyManager.columnaFormId);
-        if(detail){
-            div.textContent=detail.instruccion||formManager.surveyManager.headerName;
+    if (div) {
+        if(surveyManager.iluminarEncabezados){
+            div.textContent='';
         }else{
-            //termina de cargar, pintar volver de azul
+            var detail = getDetailForFormId(surveyManager.columnaFormId);
+            if(detail){
+                div.textContent=detail.instruccion||formManager.surveyManager.headerName;
+            }else{
+                //termina de cargar, pintar volver de azul
+            }
         }
     }
 }
