@@ -1166,7 +1166,11 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
     autocompleteVarIfExists(formManager,'respond','total_r'    ,rellenarTotales('total_r') , null);
     consistenciasCliente.forEach(function(pauta){
         if(pauta.varname){
-            consistenciaMomento1(formManager, pauta.varname, pauta.variables.raiz, pauta.fun, pauta.label);
+            try{
+                consistenciaMomento1(formManager, pauta.varname, pauta.variables.raiz, pauta.fun, pauta.label);
+            }catch(err){
+                console.log('no pudo calcular la consistencia',pauta.label);
+            }
         }
     });
     rellenoPersonasYcantidades(formManager);
@@ -1215,13 +1219,17 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
                         if (hdrEnc && hdrSexoBuscado && persona.p2==hdrSexoBuscado){
                             n++; // se encontró el sexo buscado
                         }
-                        let edad = parseInt(persona.p3b);
-                        let [minAge, maxAge] = hdrEnc.cohorte.split('a').map((age:string)=>parseInt(age.trim()));
-                        if (minAge<= edad && edad <=maxAge) {
-                            n++; // se encontró la cohorte buscada
-                        }
-                        if(n==2){
-                            texto = 'Sí'
+                        if(hdrEnc && hdrEnc.cohorte){
+                            let edad = parseInt(persona.p3b);
+                            let [minAge, maxAge] = hdrEnc.cohorte.split('a').map((age:string)=>parseInt(age.trim()));
+                            if (minAge<= edad && edad <=maxAge) {
+                                n++; // se encontró la cohorte buscada
+                            }
+                            if(n==2){
+                                texto = 'Sí'
+                            }
+                        }else{
+                            texto = 'Sí/Alt'
                         }
                     }
                     tablaTIA.rows[persona.p0].cells[1].textContent = texto;
