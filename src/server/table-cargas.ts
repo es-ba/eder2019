@@ -22,7 +22,12 @@ export function cargas(context:TableContext):TableDefinition {
             {references:'roles'   , fields:[{source:'carga_rol'    ,target:'rol'}]}
         ],
         detailTables:[
-            {table:'tem'          , fields:['lote'], abr:'T', label:'TEM'},
+            {table:'carga_tem'    , fields:[
+                /*'operativo'*/
+                {source:'carga_fecha'  , target:'his_fecha'  },
+                {source:'carga_persona', target:'his_persona'},
+                {source:'carga_rol'    , target:'his_rol'    },
+            ], abr:'E', label:'encuestas'},
         ],
         sql:{
             from:`(

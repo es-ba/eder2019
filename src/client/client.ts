@@ -1855,7 +1855,7 @@ myOwn.wScreens.hdr=function(addrParams){
                         html.th("consistir"),
                     ])
                 )].concat(
-                    hdr.encuestas.map(function(encuesta,i){
+                    arrayFlat(hdr.encuestas.map(function(encuesta,i){
                         var botonDevolverEncuesta  = html.button('enviar').create();
                         var botonConsistirEncuesta = html.button({disabled:true}, 'consistir').create();
                         botonConsistirEncuesta.onclick=function(){
@@ -1867,16 +1867,19 @@ myOwn.wScreens.hdr=function(addrParams){
                                 botonConsistirEncuesta.disabled=!encuestaData.entrea;
                             }
                         }, i*50)
-                        return html.tr({'id-caso':encuesta.id_caso},
-                            likeAr(encuesta).map(function(value, name){
-                                return html.td({"hdr-name":name},value);
-                            }).array().concat([
-                                html.td([botonConsistirEncuesta]),
-                                //provisoriamente deshabilitamos el enviar de cada encuesta (queda habilitado el "enviar todo")
-                                // html.td([botonDevolverEncuesta ]),
-                            ])
-                        )
-                    })
+                        return [
+                            html.tr({'id-caso':encuesta.id_caso},
+                                likeAr(encuesta).map(function(value, name){
+                                    return html.td({"hdr-name":name},value);
+                                }).array().concat([
+                                    html.td([botonConsistirEncuesta]),
+                                    //provisoriamente deshabilitamos el enviar de cada encuesta (queda habilitado el "enviar todo")
+                                    // html.td([botonDevolverEncuesta ]),
+                                ])
+                            ),
+                            encuesta.obs?html.tr([html.td({class:'hdr-observaciones'}),html.td({class:'hdr-observaciones', colspan:99}, encuesta.obs)]):null
+                        ]
+                    }))
                 )
             ).create();
             var getEncuestasFromHdr = function getEncuestasFromHdr(){
@@ -2266,16 +2269,19 @@ myOwn.wScreens.asignacion_recepcion={
                             return html.th(name);
                         })
                     )].concat(
-                        grid2.depots.filter(function(depot){
+                        arrayFlat(grid2.depots.filter(function(depot:myOwn.Depot){
                             return depot.row.cnombre != 'PRUEBA' //HACKAZO para que no imprima encuestas de prueba
-                        }).map(function(depot){
-                            return html.tr(
-                                campos.map(function(campo){
-                                    var value = depot.row[campo];
-                                    return html.td((value||'').toString());
-                                })
-                            )
-                        })
+                        }).map(function(depot:myOwn.Depot){
+                            return [
+                                html.tr(
+                                    campos.map(function(campo){
+                                        var value = depot.row[campo];
+                                        return html.td((value||'').toString());
+                                    })
+                                ),
+                                depot.row.obs?html.tr([html.td({class:'hdr-observaciones'}),html.td({class:'hdr-observaciones', colspan:99}, depot.row.obs)]):null
+                            ]
+                        }))
                     )
                 ).create();
                 hdrDiv.appendChild(tabla);

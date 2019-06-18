@@ -20,6 +20,7 @@ import {comunas} from "./table-comunas";
 import {personal} from "./table-personal";
 import {estados} from "./table-estados";
 import {tem} from "./table-tem";
+import {carga_tem} from "./table-carga_tem";
 import {cargas} from "./table-cargas";
 import {carga_fechas} from "./table-carga_fechas";
 import {tem_estados} from "./table-tem_estados";
@@ -195,6 +196,7 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
             estados,
             tem,
             tem_estados,
+            carga_tem,
             cargas,
             carga_fechas,
             lotes,
