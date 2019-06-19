@@ -50,6 +50,11 @@ export function conyuges(context:TableContext):TableDefinition {
             "name": "eder8_3c",
             "typeName": "bigint",
             "nullable": true
+        },
+        {
+            "name": "eder8_6pie",
+            "typeName": "bigint",
+            "nullable": true
         }
     ],
     "primaryKey": [
