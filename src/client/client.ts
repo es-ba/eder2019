@@ -2111,7 +2111,7 @@ myOwn.wScreens.consistir=function(addrParams){
 }
 
 var appCache = window.applicationCache;
-appCache.addEventListener('downloading', function(e) {
+appCache.addEventListener('downloading', async function(e) {
     var layout = await awiatForCacheLayout;
     layout.insertBefore(
         html.p({id:'cache-status', class:'warning'},[
@@ -2121,7 +2121,7 @@ appCache.addEventListener('downloading', function(e) {
         layout.firstChild
     );
 }, false);
-appCache.addEventListener('error', function(e) {
+appCache.addEventListener('error', async function(e) {
     if(appCache.status!=1){
         var layout = await awiatForCacheLayout;
         var texto=document.createElement('div');
