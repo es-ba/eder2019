@@ -16,7 +16,7 @@
     "backend-plus": "^0.29.51",
     "consistencias": "~0.7.2",
     "js-to-html": "~1.0.5",
-    "meta-enc": "~0.7.13",
+    "meta-enc": "~0.7.14",
     "pg-promise-strict": "~1.0.10",
     "procesamiento": "~0.7.1",
     "rel-enc": "^0.7.14",
