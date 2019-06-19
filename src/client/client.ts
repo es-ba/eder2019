@@ -2125,9 +2125,10 @@ appCache.addEventListener('downloading', function(e) {
 }, false);
 appCache.addEventListener('error', function(e) {
     if(appCache.status!=1){
+        var mainLayout = document.getElementById('main_layout');
         var texto=document.createElement('div');
         texto.textContent='procediendo';
-        div_principal.appendChild(texto);
+        mainLayout.appendChild(texto);
     }
 }, false);
 
