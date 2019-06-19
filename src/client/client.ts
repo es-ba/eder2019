@@ -2112,23 +2112,21 @@ myOwn.wScreens.consistir=function(addrParams){
 
 var appCache = window.applicationCache;
 appCache.addEventListener('downloading', function(e) {
-    setTimeout(function(){
-        var mainLayout = document.getElementById('main_layout');
-        mainLayout.insertBefore(
-            html.p({id:'cache-status', class:'warning'},[
-                html.img({src:'img/loading16.gif'}).create(),
-                'descargando aplicación, por favor no desconecte el ipad'
-            ]).create(), 
-            mainLayout.firstChild
-        );
-    },500)
+    var layout = await awiatForCacheLayout;
+    layout.insertBefore(
+        html.p({id:'cache-status', class:'warning'},[
+            html.img({src:'img/loading16.gif'}).create(),
+            'descargando aplicación, por favor no desconecte el ipad'
+        ]).create(), 
+        layout.firstChild
+    );
 }, false);
 appCache.addEventListener('error', function(e) {
     if(appCache.status!=1){
-        var mainLayout = document.getElementById('main_layout');
+        var layout = await awiatForCacheLayout;
         var texto=document.createElement('div');
         texto.textContent='procediendo';
-        mainLayout.appendChild(texto);
+        layout.appendChild(texto);
     }
 }, false);
 
