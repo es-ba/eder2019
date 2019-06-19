@@ -12,7 +12,7 @@ export function annios_hijos(context:TableContext):TableDefinition {
             "nullable": false
         },
         {
-            "name": "id_caso",
+            "name": "enc",
             "typeName": "text",
             "nullable": false
         },
@@ -49,7 +49,7 @@ export function annios_hijos(context:TableContext):TableDefinition {
     ],
     "primaryKey": [
         "operativo",
-        "id_caso",
+        "enc",
         "hogar",
         "p0",
         "hijo",
@@ -61,7 +61,7 @@ export function annios_hijos(context:TableContext):TableDefinition {
             "references": "hijos",
             "fields": [
                 "operativo",
-                "id_caso",
+                "enc",
                 "hogar",
                 "p0",
                 "hijo"

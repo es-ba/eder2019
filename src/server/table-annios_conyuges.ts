@@ -12,7 +12,7 @@ export function annios_conyuges(context:TableContext):TableDefinition {
             "nullable": false
         },
         {
-            "name": "id_caso",
+            "name": "enc",
             "typeName": "text",
             "nullable": false
         },
@@ -54,7 +54,7 @@ export function annios_conyuges(context:TableContext):TableDefinition {
     ],
     "primaryKey": [
         "operativo",
-        "id_caso",
+        "enc",
         "hogar",
         "p0",
         "conyuge",
@@ -66,7 +66,7 @@ export function annios_conyuges(context:TableContext):TableDefinition {
             "references": "conyuges",
             "fields": [
                 "operativo",
-                "id_caso",
+                "enc",
                 "hogar",
                 "p0",
                 "conyuge"

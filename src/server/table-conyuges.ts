@@ -12,7 +12,7 @@ export function conyuges(context:TableContext):TableDefinition {
             "nullable": false
         },
         {
-            "name": "id_caso",
+            "name": "enc",
             "typeName": "text",
             "nullable": false
         },
@@ -59,7 +59,7 @@ export function conyuges(context:TableContext):TableDefinition {
     ],
     "primaryKey": [
         "operativo",
-        "id_caso",
+        "enc",
         "hogar",
         "p0",
         "conyuge"
@@ -69,7 +69,7 @@ export function conyuges(context:TableContext):TableDefinition {
             "table": "annios_conyuges",
             "fields": [
                 "operativo",
-                "id_caso",
+                "enc",
                 "hogar",
                 "p0",
                 "conyuge"
@@ -82,7 +82,7 @@ export function conyuges(context:TableContext):TableDefinition {
             "references": "personas",
             "fields": [
                 "operativo",
-                "id_caso",
+                "enc",
                 "hogar",
                 "p0"
             ]

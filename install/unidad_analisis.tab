@@ -1,5 +1,5 @@
 operativo|unidad_analisis|nombre|pk_agregada|padre|orden|principal
-eder2019|tem||id_caso||1|
+eder2019|tem||enc||1|
 eder2019|hogares||hogar|tem|10|true
 eder2019|visitas_hogar||visita|hogares|50|
 eder2019|personas||p0|hogares|20|
