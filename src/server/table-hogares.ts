@@ -18,6 +18,11 @@ export function hogares(context:TableContext):TableDefinition {
             "nullable": false
         },
         {
+            "name": "id_caso",
+            "typeName": "text",
+            "nullable": false
+        },
+        {
             "name": "vh",
             "typeName": "bigint",
             "nullable": true
@@ -173,6 +178,7 @@ export function hogares(context:TableContext):TableDefinition {
         "enc",
         "hogar"
     ],
+    constraints:[{consName: 'id_caso debe ser unico', constraintType: 'unique', fields: ['operativo', 'id_caso']}],
     "detailTables": [
         {
             "table": "visitas_hogar",
