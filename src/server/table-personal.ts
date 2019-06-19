@@ -25,7 +25,5 @@ export function personal(context:TableContext):TableDefinition {
         constraints:[
             {constraintType:'unique', fields:['persona','rol']},
         ]
-        detailTables:[
-        ],
     };
 }
