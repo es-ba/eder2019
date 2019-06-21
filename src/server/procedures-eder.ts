@@ -287,7 +287,7 @@ export const ProceduresEder : ProcedureDef[] = [
             //marcar encuestas como ya cargadas
             await context.client.query(`
                 UPDATE tem 
-                  SET dispositivo = 'cargada'
+                  SET dispositivo = 'cargada', estado='cargado'
                   WHERE operativo=$1 and carga_persona=$2 and carga_fecha=$3`,
                 [parameters.operativo, parameters.persona, parameters.fecha]
             ).execute();
