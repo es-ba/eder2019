@@ -9,8 +9,12 @@ export function estados(context:TableContext):TableDefinition {
         elementName: 'estado',
         editable: admin,
         fields: [
-            { name: "estado"      , typeName: "text" },
-            { name: "nombre"      , typeName: "text"    ,isName:true},
+            { name: "estado"         , typeName: "text"    },
+            { name: "orden"          , typeName: "integer" },
+            { name: "nombre"         , typeName: "text"    ,isName:true},
+            { name: "editable"       , typeName: "boolean" },
+            { name: "en_dispositivo" , typeName: "boolean" },
+            { name: "es_carga"       , typeName: "boolean" },
         ],
         primaryKey: ['estado'],
         detailTables:[

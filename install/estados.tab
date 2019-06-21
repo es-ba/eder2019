@@ -1,6 +1,12 @@
-estado       |nombre
-descargado   |descargado
-cargado      |cargado
-en_ingreso   |en ingreso
-fin_ingreso  |fin de ingreso
-procesamiento|procesamiento
+estado         |orden|nombre                                 |editable|en_dispositivo|es_carga
+enc_asignado   |  22 |asignado para encuestador              |false   |false         |false         
+enc_cargado    |  23 |cargado en encuestador                 |false   |true          |true          
+enc_descargado |  25 |descargado desde encuestador           |true    |false         |false         
+enc_verificado |  27 |verificada la tarea del encuestador    |false   |false         |false         
+rec_asignado   |  32 |asignado para recuperador              |false   |false         |false         
+rec_cargado    |  33 |cargado en recuperador                 |false   |true          |true          
+rec_descargado |  35 |descargado desde recuperador           |true    |false         |false         
+rec_verificado |  37 |verificada la tarea del recuperador    |false   |false         |false         
+sup_asignado   |  42 |asignado para supervisor               |false   |false         |true          
+sup_verificado |  49 |verificada la tarea del supervisor     |false   |false         |false         
+procesamiento  |  70 |procesamiento                          |false   |false         |false         
