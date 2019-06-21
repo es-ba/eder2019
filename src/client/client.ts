@@ -17,6 +17,21 @@ function gotoInnerUrl(innerUrl:string, withRedirect:boolean=true){
 function arrayFlat<T>(arrays:T[][]):T[]{
     return [].concat.apply([], arrays);
 }
+
+myOwn.getLocalStorage = function getLocalStorage(key:string){
+    if(!my.cacheLocal){
+        my.cacheLocal={};
+    }
+    return my.cacheLocal[key] || localStorage.getItem(key);
+}
+
+myOwn.setLocalStorage = function setLocalStorage(key:string, value:string){
+    if(!my.cacheLocal){
+        my.cacheLocal={};
+    }
+    my.cacheLocal[key] = value
+    localStorage.setItem(key,value);
+}
 export type RespuestasAlDetalle={valor:number,icon:string,status?:'inte'|'inc'|'ok'};
 export type Detail={
     formId:string, 
@@ -1202,7 +1217,7 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
     if(formManager.formId=='F:CHo-S'){
         //TABLA RESUMEN T1A
         var tablaTIA=document.getElementById('resumen-T1-A') as HTMLTableElement;
-        let hdrEncLSItem = localStorage.getItem(sessionStorage.getItem('operativo')+'_hdr')
+        let hdrEncLSItem = my.getLocalStorage(sessionStorage.getItem('operativo')+'_hdr')
         let hdrEnc = hdrEncLSItem && hdrEncLSItem!=="null"? JSON.parse(hdrEncLSItem).encuestas.find((enc:any)=>enc.id_caso==sessionStorage.getItem('surveyId')): undefined;
         let sexoEquiv:{[key:string]:'1'|'2'} = {'V':'1', 'M':'2'};
         let hdrSexoBuscado:'1'|'2';
@@ -1254,7 +1269,7 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
             var cantHogares = control.getTypedValue();
             if(cantHogares && cantHogares>1){
                 var varDiv:HTMLDivElement = formManager.elementsByIdCasillero[varname];
-                var hdr = JSON.parse(localStorage.getItem('eder2019_hdr'));
+                var hdr = JSON.parse(my.getLocalStorage('eder2019_hdr'));
                 var idCaso = sessionStorage.getItem('surveyId');
                 var enc = idCaso.split('h')[0];
                 var i=2;
@@ -1272,12 +1287,12 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
                         });
                         var casoPadre = buscarCasoEnMuestra(hdr, enc+'h1');
                         hdr.encuestas.push(changing(casoPadre,{id_caso:newIdCaso ,hogar:numHogar}));
-                        localStorage.setItem(newSurveyId, JSON.stringify(newRow));
+                        my.setLocalStorage(newSurveyId, JSON.stringify(newRow));
                         caso=newRow;
                     }
                     i++;
                 }
-                localStorage.setItem('eder2019_hdr',JSON.stringify(hdr));
+                my.setLocalStorage('eder2019_hdr',JSON.stringify(hdr));
             }
         }
         control.addEventListener('update',function(){
@@ -1447,7 +1462,7 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
 formStructure.SurveyManager.prototype.saveSurvey = function saveSurvey(){
     var self = this;
     return Promise.resolve().then(function(){
-        localStorage.setItem(
+        my.setLocalStorage(
             self.surveyMetadata.operative +'_survey_'+self.surveyId, 
             JSON.stringify(self.surveyData)
         );
@@ -1567,7 +1582,7 @@ formStructure.globalSaltosABotones.r11_6={
 
 function cargarCaso(idCaso, layout){
     let datosCaso = JSON.parse(localStorage.getItem(my.config.config.operativo+'_survey_'+idCaso));
-    var formPrincipal = localStorage.getItem('formulario-principal');
+    var formPrincipal = my.getLocalStorage('formulario-principal');
     var opts = {buttons:{guardar:false,devolver:false}};
     var params={
         operativo:my.config.config.operativo,
@@ -1795,24 +1810,24 @@ function localStorageLeerEncuesta(enc){
 myOwn.wScreens.proc.result.ls_hdr_cargar=async function(result, divResult){
     var formPrincipal = result.casos[0]?result.casos[0].formulario:null;
     if(formPrincipal){
-        localStorage.setItem('formulario-principal',formPrincipal);
+        my.setLocalStorage('formulario-principal',formPrincipal);
     }
     var operativo = my.config.config.operativo;
     result.casos.forEach(function(caso){
-        localStorage.setItem(operativo+'_survey_'+caso.id_caso,JSON.stringify(caso.datos_caso));
+        my.setLocalStorage(operativo+'_survey_'+caso.id_caso,JSON.stringify(caso.datos_caso));
     })
-    localStorage.setItem('eder2019_hdr', JSON.stringify(result));
+    my.setLocalStorage('eder2019_hdr', JSON.stringify(result));
     //guardo cosas necesarias para que funcione el refresco de página sin ir a la base en meta-enc
     var surveyStructure = await my.ajax.operativo_estructura({operativo:operativo});
-    localStorage.setItem('estructura-'+operativo, JSON.stringify(surveyStructure));
+    my.setLocalStorage('estructura-'+operativo, JSON.stringify(surveyStructure));
     var preguntas:any = await my.ajax.preguntas_operativo_traer({operativo:operativo});
-    localStorage.setItem('UAInfo_'+ operativo, JSON.stringify(preguntas));
-    localStorage.setItem('formularioPrincipal_'+operativo, formPrincipal);
+    my.setLocalStorage('UAInfo_'+ operativo, JSON.stringify(preguntas));
+    my.setLocalStorage('formularioPrincipal_'+operativo, formPrincipal);
     //termino de guardar
     delete result.casos;
     var cargarHoja = function cargarHoja(divResult:HTMLDivElement){
         divResult.innerText='cargado... armando hoja de ruta';
-        localStorage.setItem('descargadoTodo','false');
+        my.setLocalStorage('descargadoTodo','false');
         setTimeout(function(){
             irAHojaDeRuta({confirmar:null},true);
         },1000)
@@ -1842,23 +1857,23 @@ myOwn.wScreens.hdr=function(addrParams){
     let mainLayout = document.getElementById('main_layout')!;
     mainLayout.innerHTML="";
     if(my.offline.mode){
-        var appVersion = localStorage.getItem('app-eder-version') || document.body.getAttribute('app-version');
+        var appVersion = my.getLocalStorage('app-eder-version') || document.body.getAttribute('app-version');
         mainLayout.appendChild(
             html.div({id:'app-eder-version'},'versión: '+ appVersion).create()
         );
         mainLayout.appendChild(
-            html.div({id:'app-cache-eder-version'},localStorage.getItem('app-cache-version')).create()
+            html.div({id:'app-cache-eder-version'},my.getLocalStorage('app-cache-version')).create()
         )
     }else{
         var appVersion = document.body.getAttribute('app-version');
-        localStorage.setItem('app-eder-version',appVersion);
+        my.setLocalStorage('app-eder-version',appVersion);
         mainLayout.appendChild(
             html.div({id:'app-eder-version'},'versión: '+ appVersion).create()
         );
     }
     var layout=html.div({class:"hdr-eder"}).create();
     mainLayout.appendChild(layout);
-    var hdrContent = localStorage.getItem('eder2019_hdr');
+    var hdrContent = my.getLocalStorage('eder2019_hdr');
     if(!hdrContent){
         layout.textContent='No hay hoja de ruta';
     }else{
@@ -1944,9 +1959,9 @@ myOwn.wScreens.hdr=function(addrParams){
                         encuestas.forEach(e=>{
                             var encuestaDescargada = e.datosCaso;
                             encuestaDescargada.descargado=true;
-                            localStorage.setItem(e.ope+'_survey_'+e.idCaso, JSON.stringify(encuestaDescargada));
+                            my.setLocalStorage(e.ope+'_survey_'+e.idCaso, JSON.stringify(encuestaDescargada));
                         });
-                        localStorage.setItem('descargadoTodo','true');
+                        my.setLocalStorage('descargadoTodo','true');
                     }catch(err){
                         botonDevolverTodo.textContent='error'
                         botonDevolverTodo.title=err.message
@@ -1984,7 +1999,7 @@ myOwn.wScreens.hdr=function(addrParams){
                     if(selectedTr || event.target.tagName=='BUTTON'){
                         return
                     }
-                    var yaDescargado = <boolean>JSON.parse(localStorage.getItem('descargadoTodo'));           
+                    var yaDescargado = <boolean>JSON.parse(my.getLocalStorage('descargadoTodo'));           
                     // if (!json.parse(localstorage(tr.getAttribute('operativo')+'_survey_'+tr.getAttribute('id-caso')).descargado)) {
                     if (!yaDescargado) {
                         tr.setAttribute('fila-elegida','1')
@@ -2147,7 +2162,7 @@ function cacheReady(){
         url:'ext/app.manifest',
         data:{}
     }).then(function(result){
-        localStorage.setItem('app-cache-version',result.split('\n')[1]);
+        my.setLocalStorage('app-cache-version',result.split('\n')[1]);
         setTimeout(function(){
             var cacheStatusElement = document.getElementById('cache-status');
             if(!cacheStatusElement){
