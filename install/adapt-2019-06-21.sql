@@ -1,4 +1,5 @@
-
+set role eder2019_owner;
+set search_path=eder;
 
 alter table estados add column "orden" integer;
 alter table estados add column "nombre" text;
