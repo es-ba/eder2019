@@ -116,12 +116,14 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
         }
         return {puede:{}, ...fatherContext};*/
     }
-    getProcedures(){
-        var be = this;
-        return super.getProcedures().then(function(procedures){
-            return procedures.concat(ProceduresEder);
-        });
+    
+    async getProcedures(){
+        var procedimientoAReemplazar=["caso_guardar","caso_traer"];
+        var parentProc = await super.getProcedures();
+        parentProc = parentProc.filter((procedure:any) => !procedimientoAReemplazar.includes(procedure.action));
+        return parentProc.concat(ProceduresEder);
     }
+
     getMenu(){
         let menu:MenuDefinition = {menu:[
             {menuType:'hdr', name:'hoja_de_ruta', showInOfflineMode: true},

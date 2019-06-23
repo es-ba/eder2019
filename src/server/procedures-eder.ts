@@ -1,7 +1,7 @@
 "use strict";
 
 import { ProcedureDef } from "./types-eder";
-import { TableDefinition } from "backend-plus";
+import { TableDefinition, coreFunctionParameters, ProcedureContext } from "backend-plus";
 export * from "./types-eder";
 
 var changing = require('best-globals').changing;
@@ -19,7 +19,9 @@ var VarCal=require('varcal');
 var discrepances = require('discrepances');
 
 const OPERATIVO = 'eder2019';
-const MAIN_TABLENAME = 'hogares';
+const MAIN_TABLENAME = 'tem';
+const formPrincipal = 'F:CHo-S';
+
 
 /*definición de estructura completa, cuando exista ing-enc hay que ponerlo ahí*/ 
 function createStructure(context, tableName){
@@ -97,7 +99,7 @@ export const ProceduresEder : ProcedureDef[] = [
             return {agregadas:result.rowCount}
         }
     },
-    /*{
+    {
         action:'caso_guardar',
         parameters:[
             {name:'operativo'   , typeName:'text', references:'operativos'},
@@ -105,7 +107,7 @@ export const ProceduresEder : ProcedureDef[] = [
             {name:'datos_caso'  , typeName:'jsonb'     },
         ],
         definedIn: 'eder',
-        coreFunction:async function(context, parameters){
+        coreFunction:async function(context:ProcedureContext, parameters: coreFunctionParameters){
             var client=context.client;
             parameters.datos_caso['operativo'] = parameters.operativo;
             parameters.datos_caso['id_caso'] = parameters.id_caso;
@@ -136,24 +138,19 @@ export const ProceduresEder : ProcedureDef[] = [
         ],
         resultOk: 'goToEnc',
         definedIn: 'eder',
-        coreFunction: async function(context, parameters){
+        coreFunction: async function(context: ProcedureContext, parameters: coreFunctionParameters){
             var client=context.client;
             var mainStruct = createStructure(context, MAIN_TABLENAME);
             return client.query(
                 sqlTools.structuredData.sqlRead({operativo: parameters.operativo, id_caso:parameters.id_caso}, mainStruct)
-            ).fetchUniqueValue().then(function(result){
-                var response = {};
-                response['operativo'] = parameters.operativo;
-                response['id_caso'] = parameters.id_caso;
-                response['datos_caso'] = result.value;
-                response['formulario'] = formPrincipal;
-                return response;
+            ).fetchUniqueValue().then(result => {
+                return {...parameters, 'datos_caso': result.value, 'formulario': formPrincipal};
             }).catch(function(err){
                 console.log('ERROR',err.message);
                 throw err;
             });
         }
-    },*/
+    },
     {
         action:'pasar_json2ua',
         parameters:[
