@@ -2080,7 +2080,7 @@ myOwn.wScreens.carga_recepcionista={
     ],
     mainAction:async function(params,divResult){
         Promise.resolve().then(async function(){
-            if (!my.config.useragent.isMobile ||my.getlocalStorage('emular_dm')) {
+            if (!(my.config.useragent.isMobile ||my.getLocalStorage('emular_dm')=='true')) {
                 var err='Se dispone a cargar en una PC! La carga se debe realizar desde un dispositivo móvil! ';
                 divResult.textContent=err;
                 divResult.classList.add('danger');
