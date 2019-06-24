@@ -168,6 +168,12 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
                     {menuType:'table', name:'tipoc_tipoc' , label:'inclusiones de celdas'},
                 ]},
             ]},
+            /* FALTA incluir permisos por roles
+            -- esta opcion de menu es del coordinador de campo
+            {menuType:'menu', name:'operaciones_especiales', label:'operaciones-especiales' ,menuContent:[
+                {menuType:'limpiar_ipad', name:'limpiar_ipad'},
+            ]},
+            */
             /*{menuType:'menu', name:'materiales', menuContent:[
                 {menuType:'table', name:'adjuntos'           },
                 {menuType:'table', name:'categorias_adjuntos', label:'categorías'},

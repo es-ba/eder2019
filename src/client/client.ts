@@ -2080,6 +2080,12 @@ myOwn.wScreens.carga_recepcionista={
     ],
     mainAction:async function(params,divResult){
         Promise.resolve().then(async function(){
+            if (!my.config.useragent.isMobile ||my.getlocalStorage('emular_dm')) {
+                var err='Se dispone a cargar en una PC! La carga se debe realizar desde un dispositivo móvil! ';
+                divResult.textContent=err;
+                divResult.classList.add('danger');
+                throw new Error(err);
+            }            
             let faltaDescargar = false;
             likeAr(localStorage).forEach(function(value:any, attrName:string){
                 if (!faltaDescargar && attrName.indexOf(params.operativo+'_survey_')>-1 && value && value != 'null' && !JSON.parse(value).descargado){
@@ -2424,4 +2430,62 @@ myOwn.clientSides.mios={
             depot.detailControls.cargas.divDetail=null;
         });
     }
+}
+
+myOwn.wScreens.limpiar_ipad=function(addrParams){
+    /*
+    parameters:[
+        {name:'operativo', typeName:'text' , defaultValue:'eder2019'},
+        {name:'borrar'   , typeName:'text'   },
+    ],
+    
+    mainAction:async function(params,divResult){
+    */ 
+    let mainLayout= document.getElementById('main_layout');
+    mainLayout.innerHTML="";
+    var limpiaInput=html.td({id:'limpiaInput',style:'min-width:70px', "typed-controls-direct-input":"true",
+        contenteditable:true, "type-align":"left"}).create();
+    TypedControls.adaptElement(limpiaInput,{typeName:'text'});    
+    var buttonLimpiar=html.button({id:'limpiarBoton'},'limpiar' ).create();
+    buttonLimpiar.onclick=function(){
+        if (limpiaInput.getTypedValue()==='borrar'){
+            my.removelocalStorage(my.config.config.operativo+'_hdr');
+            my.removelocalStorage('descargadoTodo');
+            return alertPromise('Confirmado! Borró la Hoja de ruta del dispositivo!')
+        } else {
+            return alertPromise('Decidió NO borrar carga actual!')
+        }    
+    };
+    mainLayout.appendChild(
+        html.div([
+            html.div('operativo : '+ my.config.config.operativo),
+            html.div('     '),
+            html.div('Use esta opción cuando no pueda realizar la carga en este ipad y ya corroboró que los datos que contiene el ipad se pueden desechar.'),
+            html.table({class:'table-param-screen'},[
+                html.tr([
+                    html.td("Indique si desea borrar el dispositivo"), limpiaInput, html.td({style:'min-width:60px'})
+                ]),
+                html.tr([
+                    html.td(), html.td([buttonLimpiar]), 
+                ])
+            ]),
+        ]).create()
+    );
+    /*
+    return promptPromise('Indique si desea borrar la carga actual',{
+            underElement:limpiarBoton
+    }).then(function(text){
+        if (text=='borrar'){
+            //my.removeLocaStorage(my.config.config.operativo+'hdr');
+            //my.removeLocalStorage('descargadoTodo');
+            return alertPromise('Confirmado! Borrar la hoja de ruta del Localstorage!')
+        } else {
+            return alertPromise('Decidió No borrar carga actual!')
+        }    
+    }).catch(function(err){
+        //if(!dialogPromise){
+            return alertPromise(err.message);
+        //}
+    });
+    */
 }
