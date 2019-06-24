@@ -18,6 +18,13 @@ function arrayFlat<T>(arrays:T[][]):T[]{
     return [].concat.apply([], arrays);
 }
 
+myOwn.removeLocalStorage = function removeLocalStorage(key:string){
+    if(my.cacheLocal[key]){
+        delete my.cacheLocal[key]
+    }
+    localStorage.removeItem(key);
+}
+
 myOwn.getLocalStorage = function getLocalStorage(key:string){
     if(!my.cacheLocal){
         my.cacheLocal={};
