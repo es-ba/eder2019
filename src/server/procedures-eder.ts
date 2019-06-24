@@ -1,7 +1,7 @@
 "use strict";
 
 import { ProcedureDef } from "./types-eder";
-import { TableDefinition, coreFunctionParameters, ProcedureContext } from "backend-plus";
+import { TableDefinition, coreFunctionParameters, ProcedureContext, ForeignKey } from "backend-plus";
 export * from "./types-eder";
 
 var changing = require('best-globals').changing;
@@ -19,7 +19,7 @@ var VarCal=require('varcal');
 var discrepances = require('discrepances');
 
 const OPERATIVO = 'eder2019';
-const MAIN_TABLENAME = 'tem';
+const MAIN_TABLENAME = 'hogares';
 const formPrincipal = 'F:CHo-S';
 
 
@@ -32,10 +32,10 @@ function createStructure(context, tableName){
             return {fieldName:pk};
         })
     };
-    var getFkFromTableDef = function getFkFromTableDef(tableDef:TableDefinition){
-        return tableDef.foreignKeys.map(function(fk){
-            return fk.fields
-        });
+    var getFkFromTableDef = function getFkFromTableDef(tableDef:TableDefinition, parentTableName: string){
+        // return tableDef.foreignKeys? tableDef.foreignKeys.map(fk=>fk.fields): [];
+        let parentFk = (<ForeignKey[]> tableDef.foreignKeys).find(fk=>fk.references == parentTableName);
+        return parentFk? parentFk.fields: [];
     }
     var struct={
         tableName:mainTableDef.name,
@@ -47,7 +47,7 @@ function createStructure(context, tableName){
             struct.childTables.push(
                 changing(
                     createStructure(context, detailTable.table),
-                    getFkFromTableDef(be.tableStructures[detailTable.table](context))
+                    {fkFields: getFkFromTableDef(be.tableStructures[detailTable.table](context), tableName)}
                 )
             );
         })
@@ -111,19 +111,26 @@ export const ProceduresEder : ProcedureDef[] = [
             var client=context.client;
             parameters.datos_caso['operativo'] = parameters.operativo;
             parameters.datos_caso['id_caso'] = parameters.id_caso;
+            //TODO: HACK: se saca la encuesta del id caso.
+            parameters.datos_caso['enc'] = parameters.id_caso.split('h')[0];
+            if (parameters.datos_caso.descargado) {
+                delete parameters.datos_caso.descargado;
+            }
 
             var mainStruct = createStructure(context, MAIN_TABLENAME);
             var queries = sqlTools.structuredData.sqlWrite(parameters.datos_caso, mainStruct);
             console.log("#############",queries)
+
             return await queries.reduce(function(promise, query){
-                return promise.then(function() {
-                    return client.query(query).execute().then(function(result){
-                        return 'ok';
+                return promise.then(()=> client.query(query).execute()
+                    .then(result => 'ok')).
+                    catch((er:any) => {
+                        console.log(query);
+                        throw er;
                     });
-                });
             },Promise.resolve()).then(function(){
                 return "ok";
-            }).catch(function(err){
+            }).catch(function(err:any){
                 console.log("ENTRA EN EL CATCH: ",err)
                 throw err
             })
@@ -316,13 +323,7 @@ export const ProceduresEder : ProcedureDef[] = [
             [{name:'encuestas', typeName:'jsonb'}],
         coreFunction:async function(context, parameters){
             for(let encuesta of parameters.encuestas){
-                await context.client.query(`
-                    insert into formularios_json (operativo, id_caso, datos_caso)
-                    values ($1,$2,$3)
-                    on conflict (operativo, id_caso) do update --pk verificada
-                        set datos_caso=$3`,
-                    [encuesta.ope, encuesta.idCaso, encuesta.datosCaso]
-                ).execute();
+                await context.be.procedure.caso_guardar.coreFunction(context, {operativo:encuesta.ope, id_caso:encuesta.idCaso, datos_caso:encuesta.datosCaso})
                 if(/h1$/.test(encuesta.idCaso)){
                     var enc = encuesta.idCaso.split('h')[0];
                     var cantHogares:number = encuesta.datosCaso.total_h?encuesta.datosCaso.total_h:1;
