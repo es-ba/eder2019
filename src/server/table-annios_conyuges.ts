@@ -5,6 +5,7 @@ export function annios_conyuges(context:TableContext):TableDefinition {
     var admin=context.user.rol==='admin';
     return {
     "name": "annios_conyuges",
+    editable: admin,
     "fields": [
         {
             "name": "operativo",
