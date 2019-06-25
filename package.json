@@ -1,7 +1,7 @@
 {
   "name": "eder2019",
   "description": "Encuesta Demográfica Retrospectiva (EDER)",
-  "version": "1.0.6",
+  "version": "1.1.0",
   "private": true,
   "author": "Codenautas <codenautas@googlegroups.com>",
   "license": "MIT",
@@ -13,16 +13,9 @@
     "unlogged"
   ],
   "dependencies": {
-    "backend-plus": "^0.29.51",
-    "consistencias": "~0.7.2",
-    "js-to-html": "~1.0.5",
-    "meta-enc": "~0.7.16",
+    "meta-enc": "~0.7.17",
     "pg-promise-strict": "~1.0.10",
-    "procesamiento": "~0.7.1",
-    "rel-enc": "^0.7.14",
-    "sql-tools": "~0.0.16",
-    "type-store": "^0.2.33",
-    "typed-controls": "^0.8.18"
+    "procesamiento": "~0.7.2"
   },
   "devDependencies": {
     "@types/mocha": "~5.2.7",
