@@ -388,6 +388,11 @@ export function personas(context:TableContext):TableDefinition {
             "nullable": true
         },
         {
+            "name": "f8_padre_fin", // manual
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
             "name": "f9_1_fin",
             "typeName": "bigint",
             "nullable": true
@@ -399,6 +404,11 @@ export function personas(context:TableContext):TableDefinition {
         },
         {
             "name": "f9_3_fin",
+            "typeName": "bigint",
+            "nullable": true
+        },
+        {
+            "name": "f10_padre_fin", // manual
             "typeName": "bigint",
             "nullable": true
         },
@@ -478,7 +488,7 @@ export function personas(context:TableContext):TableDefinition {
             "nullable": true
         },
         {
-            "name": "eder4_4",
+            "name": "eder4_4", // hay una igual en conyuges?
             "typeName": "bigint",
             "nullable": true
         },

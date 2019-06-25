@@ -112,29 +112,37 @@ export const ProceduresEder : ProcedureDef[] = [
             parameters.datos_caso['operativo'] = parameters.operativo;
             parameters.datos_caso['id_caso'] = parameters.id_caso;
             //TODO: HACK: se saca la encuesta del id caso.
-            parameters.datos_caso['enc'] = parameters.id_caso.split('h')[0];
+            var [enc,hogar] = parameters.id_caso.split('h');
+            parameters.datos_caso['enc'] = enc;
             if (parameters.datos_caso.descargado) {
                 delete parameters.datos_caso.descargado;
             }
-
+            parameters.datos_caso.hogar=hogar;
+            function borrarSuperflua(base, variable){
+                if(base && base[variable] == null && variable in base){
+                    delete base[variable];
+                }
+            }
+            (parameters.datos_caso.personas||[]).forEach(function(persona){
+                (persona.conyuges||[]).forEach(function(conyuge){
+                    borrarSuperflua(conyuge, 'eder4_4');
+                    borrarSuperflua(conyuge, 'eder4_5');
+                    borrarSuperflua(conyuge, 'eder4_6');
+                })
+            })
             var mainStruct = createStructure(context, MAIN_TABLENAME);
             var queries = sqlTools.structuredData.sqlWrite(parameters.datos_caso, mainStruct);
             console.log("#############",queries)
-
-            return await queries.reduce(function(promise, query){
-                return promise.then(()=> client.query(query).execute()
-                    .then(result => 'ok')).
-                    catch((er:any) => {
-                        console.log(query);
-                        throw er;
-                    });
-            },Promise.resolve()).then(function(){
-                return "ok";
-            }).catch(function(err:any){
-                console.log("ENTRA EN EL CATCH: ",err)
-                throw err
-            })
-           
+            for(var query of queries){
+                try{
+                    await client.query(query).execute();
+                }catch(err){
+                    console.log(err);
+                    console.log(query);
+                    throw err;
+                }
+            }
+            return "ok";
         }
     },
     {
@@ -148,24 +156,27 @@ export const ProceduresEder : ProcedureDef[] = [
         coreFunction: async function(context: ProcedureContext, parameters: coreFunctionParameters){
             var client=context.client;
             var mainStruct = createStructure(context, MAIN_TABLENAME);
-            return client.query(
-                sqlTools.structuredData.sqlRead({operativo: parameters.operativo, id_caso:parameters.id_caso}, mainStruct)
-            ).fetchUniqueValue().then(result => {
-                return {...parameters, 'datos_caso': result.value, 'formulario': formPrincipal};
-            }).catch(function(err){
-                console.log('ERROR',err.message);
+            var [enc, hogar] = parameters.id_caso.split('h');
+            var query = sqlTools.structuredData.sqlRead({operativo: parameters.operativo, enc, hogar}, mainStruct);
+            try{
+                var result = await client.query(query).fetchUniqueValue();
+            }catch(err){
+                console.log(err);
+                console.log(query);
                 throw err;
-            });
+            }
+            return {...parameters, 'datos_caso': result.value, 'formulario': formPrincipal};
         }
     },
     {
         action:'pasar_json2ua',
         parameters:[
         ],
+        progress:true,
         coreFunction:async function(context, parameters){
             /* GENERALIZAR: */
             var be=context.be;
-            let mainTable=be.db.quoteIdent('grupo_personas');
+            let mainTable=be.db.quoteIdent('hogares');
             /* FIN-GENERALIZAR: */
             let resultMain = await context.client.query(`SELECT * FROM ${mainTable} LIMIT 1`).fetchAll();
             if(resultMain.rowCount>0){
@@ -180,8 +191,9 @@ export const ProceduresEder : ProcedureDef[] = [
             if(procedureGuardar.definedIn!='eder'){
                 throw new Error('hay que sobreescribir caso_guardar');
             }
-            console.log('xxxxxxxxxxxxxx',resultJson.rows)
-            return Promise.all(resultJson.rows.map(async function(row){
+            // console.log('xxxxxxxxxxxxxx',resultJson.rows)
+            for(var row of resultJson.rows){
+                context.informProgress({message:row.id_caso});
                 await procedureGuardar.coreFunction(context, row)
                 if(!('r4_esp' in row.datos_caso)){
                     row.datos_caso.r4_esp = null;
@@ -193,13 +205,9 @@ export const ProceduresEder : ProcedureDef[] = [
                 }catch(err){
                     console.log(verQueGrabo,row)
                 }
-                return 'Ok!';
-            })).catch(function(err){
-                throw err;
-            }).then(function(result){
-                console.log('xxxxxxxx TERMINO LOS PROMISE.ALL')
-                return result;
-            })
+            }
+            console.log('xxxxxxxx Terminó de pasar todo')
+            return 'ok';
         }
     },
     {
