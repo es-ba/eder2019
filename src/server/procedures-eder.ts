@@ -243,7 +243,8 @@ export const ProceduresEder : ProcedureDef[] = [
                     discrepances.showAndThrow(verQueGrabo,row, {unordered:true,autoTypeCast:true,notMemberAsUndefined:true})
                 }catch(err){
                     console.log(verQueGrabo,row)
-                    throw err;
+                    // throw err;
+                    context.informProgress({message:JSON.stringify(err.message)});
                 }
             }
             console.log('xxxxxxxx Terminó de pasar todo')
