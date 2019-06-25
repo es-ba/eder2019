@@ -127,8 +127,7 @@ export const ProceduresEder : ProcedureDef[] = [
                 (persona.conyuges||[]).forEach(function(conyuge){
                     borrarSuperflua(conyuge, 'eder4_4');
                     borrarSuperflua(conyuge, 'eder4_5');
-                    borrarSuperflua(conyuge, 'eder4_6');
-                })
+                    borrarSuperflua(conyuge, 'eder4_6'); })
             })
             var mainStruct = createStructure(context, MAIN_TABLENAME);
             var queries = sqlTools.structuredData.sqlWrite(parameters.datos_caso, mainStruct);
@@ -157,6 +156,7 @@ export const ProceduresEder : ProcedureDef[] = [
             var client=context.client;
             var mainStruct = createStructure(context, MAIN_TABLENAME);
             var [enc, hogar] = parameters.id_caso.split('h');
+            hogar = Number(hogar);
             var query = sqlTools.structuredData.sqlRead({operativo: parameters.operativo, enc, hogar}, mainStruct);
             try{
                 var result = await client.query(query).fetchUniqueValue();
@@ -184,7 +184,8 @@ export const ProceduresEder : ProcedureDef[] = [
                 throw new Error('HAY DATOS. NO SE PUEDE INICIAR EL PASAJE');
             }
             let resultJson = await context.client.query(
-                `SELECT operativo, id_caso, datos_caso FROM formularios_json WHERE operativo=$1`,
+                `SELECT operativo, id_caso, datos_caso FROM formularios_json 
+                  WHERE operativo=$1 and id_caso not in ('901008h1')`,
                 [OPERATIVO]
             ).fetchAll();
             var procedureGuardar = be.procedure.caso_guardar;
@@ -194,16 +195,55 @@ export const ProceduresEder : ProcedureDef[] = [
             // console.log('xxxxxxxxxxxxxx',resultJson.rows)
             for(var row of resultJson.rows){
                 context.informProgress({message:row.id_caso});
-                await procedureGuardar.coreFunction(context, row)
-                if(!('r4_esp' in row.datos_caso)){
-                    row.datos_caso.r4_esp = null;
-                }
+                await procedureGuardar.coreFunction(context, row);
+                /*
+                (row.datos_caso.personas||[]).forEach(function(persona){
+                    if(!('f8_padre_fin' in persona)){
+                        // persona.f8_padre_fin=null;
+                    }
+                    if(!('f10_padre_fin' in persona)){
+                        // persona.f10_padre_fin=null;
+                    }
+                })
+                */
                 var {datos_caso, id_caso, operativo} = await be.procedure.caso_traer.coreFunction(context, {operativo:row.operativo, id_caso:row.id_caso})
                 var verQueGrabo = {datos_caso, id_caso, operativo}
+                function mejorarHora(base, varname){
+                    if(base[varname]){
+                        base[varname] = base[varname].substr(base[varname].length-7);
+                    }
+                }
+                function mejorarVisitas(listaVisitas){
+                    (listaVisitas||[]).forEach(function(visita){
+                        if(visita.visita_hora){
+                            visita.visita_hora = visita.visita_hora.substr(visita.visita_hora.length-7);
+                            try{
+                                // visita.visita_hora = new Date("2019-01-01 "+visita.visita_hora).toISOString();
+                            }catch(err){
+                                // visita.visita_hora = new Date("2019-01-01 "+visita.visita_hora).toISOString();
+                            }
+                        }
+                        mejorarHora(visita, 'ti7_hora');
+                    })
+                }
+                mejorarVisitas(row.datos_caso.visitas_hogar);
+                mejorarVisitas(verQueGrabo.datos_caso.visitas_hogar);
+                (row.datos_caso.personas||[]).forEach(function(persona){
+                    mejorarHora(persona, 'ti4');
+                    mejorarHora(persona, 'ti5');
+                    mejorarVisitas(persona.visitas_persona);
+                });
+                (verQueGrabo.datos_caso.personas||[]).forEach(function(persona){
+                    mejorarHora(persona, 'ti4');
+                    mejorarHora(persona, 'ti5');
+                    mejorarHora(persona, 'ti7_hora');
+                    mejorarVisitas(persona.visitas_persona);
+                });
                 try{
-                    discrepances.showAndThrow(verQueGrabo,row)
+                    discrepances.showAndThrow(verQueGrabo,row, {unordered:true,autoTypeCast:true,notMemberAsUndefined:true})
                 }catch(err){
                     console.log(verQueGrabo,row)
+                    throw err;
                 }
             }
             console.log('xxxxxxxx Terminó de pasar todo')
