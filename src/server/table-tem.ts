@@ -59,6 +59,14 @@ export function tem(context:TableContext):TableDefinition {
             "editable": false,
             "typeName": "text"
         },
+        { name:'rea'          , typeName:'bigint' ,editable:false      },
+        { name:'norea'        , typeName:'text'   ,editable:false    },
+        { name:'cant_hogares' , typeName:'bigint' ,editable:false      },
+        { name:'rea_p'        , typeName:'bigint' ,editable:false      },
+        { name:'norea_p'      , typeName:'text'   ,editable:false    },
+        { name:'cant_p'       , typeName:'bigint' ,editable:false      },
+        { name:'sexo_sel'     , typeName:'text'   ,editable:false    },
+        { name:'cohorte_sel'  , typeName:'text'   ,editable:false    },        
         {
             "name": "cohorte",
             "editable": false,
