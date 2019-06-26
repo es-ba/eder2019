@@ -61,7 +61,6 @@ export function tem(context:TableContext):TableDefinition {
         },
         { name:'rea'          , typeName:'bigint' ,editable:false      },
         { name:'norea'        , typeName:'text'   ,editable:false    },
-        { name:'cant_hogares' , typeName:'bigint' ,editable:false      },
         { name:'rea_p'        , typeName:'bigint' ,editable:false      },
         { name:'norea_p'      , typeName:'text'   ,editable:false    },
         { name:'cant_p'       , typeName:'bigint' ,editable:false      },
