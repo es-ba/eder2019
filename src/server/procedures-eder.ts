@@ -378,7 +378,7 @@ export const ProceduresEder : ProcedureDef[] = [
                     var cantHogares:number = encuesta.datosCaso.total_h?encuesta.datosCaso.total_h:1;
                     await context.client.query(`
                         update tem
-                            set estado=estado=case carga_rol when 'encuestador' then 'enc_descargado' when 'recuperador' then 'rec_descargado' end, dispositivo = null, cant_hogares=$3
+                            set estado=case carga_rol when 'encuestador' then 'enc_descargado' when 'recuperador' then 'rec_descargado' end, dispositivo = null, cant_hogares=$3
                             where operativo=$1 and enc=$2`,
                         [encuesta.ope, enc, cantHogares]
                     ).execute();
