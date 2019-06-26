@@ -5,7 +5,7 @@ import { emergeAppConsistencias, emergeAppDatosExt, emergeAppProcesamiento, emer
 import { emergeAppEder } from "./app-eder";
 
 OperativoGenerator.mainTD = 'tem';
-OperativoGenerator.mainTDPK = 'id_caso'; // TODO: hacer esto dinámico en paquete consistencias
+OperativoGenerator.mainTDPK = 'enc'; // TODO: hacer esto dinámico en paquete consistencias
 OperativoGenerator.orderedIngresoTDNames = [
     OperativoGenerator.mainTD, 'tem_calculada',
     'hogares','hogares_calculada', 
