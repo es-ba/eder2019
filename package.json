@@ -35,7 +35,8 @@
     "watch:buildS": "(tsc -p tsconfig-server.json --watch || echo \"continue w/error\")",
     "test": "mocha --reporter spec --bail --check-leaks test/",
     "start": "node dist/server/server-eder.js",
-    "dumpBB": "npm run build && npm start -- --dump-db"
+    "dump": "npm start -- --dump-db",
+    "dumpb": "(tsc -p tsconfig-server.json  || echo \"continue w/error\") && npm run dump"
   },
   "qa-control": {
     "package-version": "0.3.0",
