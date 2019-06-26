@@ -47,6 +47,7 @@ install:
       - agregar_adjunto_carto_trg
       - estados_permisos_trg.sql
       - proximo_estado_posible.sql
+      - sincronizacion_tem.sql
 login:
   plus:
     maxAge-5-sec: 5000    
