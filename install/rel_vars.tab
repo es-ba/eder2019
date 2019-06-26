@@ -1,102 +1,83 @@
-operativo|tabla_datos     |tiene                     |orden   |tabla_relacionada          |campo_datos|campo_tiene|dato_fijo
-eder2019 |tem             |hogares                   |1       |hogares                    |operativo  |operativo  |   
-eder2019 |tem             |hogares                   |2       |hogares                    |id_caso    |id_caso    |   
-
-eder2019 |hogares         |personas                  |1        |personas                  |operativo  |operativo  |  
-eder2019 |hogares         |personas                  |2       |personas                   |id_caso    |id_caso    |  
-eder2019 |hogares         |personas                  |3        |personas                  |hogar      |hogar      |  
-
+operativo|tabla_datos     |tiene                     |orden    |tabla_relacionada          |campo_datos|campo_tiene|dato_fijo
+eder2019 |tem             |hogares                   |1        |hogares                    |operativo  |operativo  |   
+eder2019 |tem             |hogares                   |2        |hogares                    |id_caso    |id_caso    |
+eder2019 |hogares         |personas                  |1        |personas                   |operativo  |operativo  |  
+eder2019 |hogares         |personas                  |2        |personas                   |id_caso    |id_caso    |  
+eder2019 |hogares         |personas                  |3        |personas                   |hogar      |hogar      |
 eder2019 |hogares         |visitas_hogar             |1        |visitas_hogar              |operativo  |operativo  |
 eder2019 |hogares         |visitas_hogar             |2        |visitas_hogar              |id_caso    |id_caso    |
 eder2019 |hogares         |visitas_hogar             |3        |visitas_hogar              |hogar      |hogar      |
-
 eder2019 |personas        |conyuges                  |1        |conyuges                   |operativo  |operativo  | 
 eder2019 |personas        |conyuges                  |2        |conyuges                   |id_caso    |id_caso    | 
 eder2019 |personas        |conyuges                  |3        |conyuges                   |hogar      |hogar      | 
-eder2019 |personas        |conyuges                  |4        |conyuges                   |p0         |p0         | 
-
+eder2019 |personas        |conyuges                  |4        |conyuges                   |p0         |p0         |
 eder2019 |personas        |hijos                     |1        |hijos                      |operativo  |operativo  |
 eder2019 |personas        |hijos                     |2        |hijos                      |id_caso    |id_caso    |
 eder2019 |personas        |hijos                     |3        |hijos                      |hogar      |hogar      |
 eder2019 |personas        |hijos                     |4        |hijos                      |p0         |p0         |
-
 eder2019 |personas        |visitas_personas          |1        |visitas_personas           |operativo  |operativo  |
 eder2019 |personas        |visitas_personas          |2        |visitas_personas           |id_caso    |id_caso    |
 eder2019 |personas        |visitas_personas          |3        |visitas_personas           |hogar      |hogar      |
 eder2019 |personas        |visitas_personas          |4        |visitas_personas           |p0         |p0         |
-
 eder2019 |personas        |annios_personas           |1        |annios_personas            |operativo  |operativo  |
 eder2019 |personas        |annios_personas           |2        |annios_personas            |id_caso    |id_caso    |
 eder2019 |personas        |annios_personas           |3        |annios_personas            |hogar      |hogar      |
 eder2019 |personas        |annios_personas           |4        |annios_personas            |p0         |p0         |
-
 eder2019 |conyuges        |annios_conyuges           |1        |annios_conyuges            |operativo  |operativo  |
 eder2019 |conyuges        |annios_conyuges           |2        |annios_conyuges            |id_caso    |id_caso    |
 eder2019 |conyuges        |annios_conyuges           |3        |annios_conyuges            |hogar      |hogar      |
 eder2019 |conyuges        |annios_conyuges           |4        |annios_conyuges            |p0         |p0         |
-eder2019 |conyuges        |annios_conyuges           |5        |annios_conyuges            |conyuge    |conyuge    |   
-
+eder2019 |conyuges        |annios_conyuges           |5        |annios_conyuges            |conyuge    |conyuge    |
 eder2019 |hijos           |annios_hijos              |1        |annios_hijos               |operativo  |operativo  |
 eder2019 |hijos           |annios_hijos              |2        |annios_hijos               |id_caso    |id_caso    |
 eder2019 |hijos           |annios_hijos              |3        |annios_hijos               |hogar      |hogar      |
 eder2019 |hijos           |annios_hijos              |4        |annios_hijos               |p0         |p0         |
 eder2019 |hijos           |annios_hijos              |5        |annios_hijos               |hijo       |hijo       |
-
-eder2019 |tem             |tem_calculada             |1         |tem_calculada              |operativo  |operativo  |
-eder2019 |tem             |tem_calculada             |2         |tem_calculada              |id_caso    |id_caso    |
-
+eder2019 |tem             |tem_calculada             |1        |tem_calculada              |operativo  |operativo  |
+eder2019 |tem             |tem_calculada             |2        |tem_calculada              |id_caso    |id_caso    |
 eder2019 |hogares         |hogares_calculada         |1        |hogares_calculada          |operativo  |operativo  |    
 eder2019 |hogares         |hogares_calculada         |2        |hogares_calculada          |id_caso    |id_caso    |    
-eder2019 |hogares         |hogares_calculada         |3        |hogares_calculada          |hogar      |hogar      |    
-
+eder2019 |hogares         |hogares_calculada         |3        |hogares_calculada          |hogar      |hogar      |
 eder2019 |visitas_hogar   |visitas_hogar_calculada   |1        |visitas_hogar_calculada    |operativo  |operativo  |          
 eder2019 |visitas_hogar   |visitas_hogar_calculada   |2        |visitas_hogar_calculada    |id_caso    |id_caso    |          
 eder2019 |visitas_hogar   |visitas_hogar_calculada   |3        |visitas_hogar_calculada    |hogar      |hogar      |          
-eder2019 |visitas_hogar   |visitas_hogar_calculada   |4        |visitas_hogar_calculada    |visita     |visita     |          
-
+eder2019 |visitas_hogar   |visitas_hogar_calculada   |4        |visitas_hogar_calculada    |visita     |visita     |
 eder2019 |personas        |personas_calculada        |1        |personas_calculada         |operativo  |operativo  |     
 eder2019 |personas        |personas_calculada        |2        |personas_calculada         |id_caso    |id_caso    |     
 eder2019 |personas        |personas_calculada        |3        |personas_calculada         |hogar      |hogar      |     
-eder2019 |personas        |personas_calculada        |4        |personas_calculada         |p0         |p0         |     
-
+eder2019 |personas        |personas_calculada        |4        |personas_calculada         |p0         |p0         |
 eder2019 |conyuges        |conyuges_calculada        |1        |conyuges_calculada         |operativo  |operativo  |     
 eder2019 |conyuges        |conyuges_calculada        |2        |conyuges_calculada         |id_caso    |id_caso    |     
 eder2019 |conyuges        |conyuges_calculada        |3        |conyuges_calculada         |hogar      |hogar      |     
 eder2019 |conyuges        |conyuges_calculada        |4        |conyuges_calculada         |p0         |p0         |     
-eder2019 |conyuges        |conyuges_calculada        |5        |conyuges_calculada         |conyuge    |conyuge    |     
-
+eder2019 |conyuges        |conyuges_calculada        |5        |conyuges_calculada         |conyuge    |conyuge    |
 eder2019 |hijos           |hijos_calculada           |1        |hijos_calculada            |operativo  |operativo  |  
 eder2019 |hijos           |hijos_calculada           |2        |hijos_calculada            |id_caso    |id_caso    |  
 eder2019 |hijos           |hijos_calculada           |3        |hijos_calculada            |hogar      |hogar      |  
 eder2019 |hijos           |hijos_calculada           |4        |hijos_calculada            |p0         |p0         |  
-eder2019 |hijos           |hijos_calculada           |5        |hijos_calculada            |hijo       |hijo       |  
-
+eder2019 |hijos           |hijos_calculada           |5        |hijos_calculada            |hijo       |hijo       |
 eder2019 |visitas_personas|visitas_personas_calculada|1        |visitas_personas_calculada |operativo  |operativo  |             
 eder2019 |visitas_personas|visitas_personas_calculada|2        |visitas_personas_calculada |id_caso    |id_caso    |             
 eder2019 |visitas_personas|visitas_personas_calculada|3        |visitas_personas_calculada |hogar      |hogar      |             
 eder2019 |visitas_personas|visitas_personas_calculada|4        |visitas_personas_calculada |p0         |p0         |             
-eder2019 |visitas_personas|visitas_personas_calculada|5        |visitas_personas_calculada |visita_p   |visita_p |             
-
+eder2019 |visitas_personas|visitas_personas_calculada|5        |visitas_personas_calculada |visita_p   |visita_p   |
 eder2019 |annios_personas |annios_personas_calculada |1        |annios_personas_calculada  |operativo  |operativo  |            
 eder2019 |annios_personas |annios_personas_calculada |2        |annios_personas_calculada  |id_caso    |id_caso    |            
 eder2019 |annios_personas |annios_personas_calculada |3        |annios_personas_calculada  |hogar      |hogar      |            
 eder2019 |annios_personas |annios_personas_calculada |4        |annios_personas_calculada  |p0         |p0         |            
-eder2019 |annios_personas |annios_personas_calculada |5        |annios_personas_calculada  |edad       |edad       |            
-
+eder2019 |annios_personas |annios_personas_calculada |5        |annios_personas_calculada  |edad       |edad       |
 eder2019 |annios_conyuges |annios_conyuges_calculada |1        |annios_conyuges_calculada  |operativo  |operativo  |            
 eder2019 |annios_conyuges |annios_conyuges_calculada |2        |annios_conyuges_calculada  |id_caso    |id_caso    |            
 eder2019 |annios_conyuges |annios_conyuges_calculada |3        |annios_conyuges_calculada  |hogar      |hogar      |            
 eder2019 |annios_conyuges |annios_conyuges_calculada |4        |annios_conyuges_calculada  |p0         |p0         |            
 eder2019 |annios_conyuges |annios_conyuges_calculada |5        |annios_conyuges_calculada  |conyuge    |conyuge    |            
-eder2019 |annios_conyuges |annios_conyuges_calculada |6        |annios_conyuges_calculada  |edad_c     |edad_c     |            
-
+eder2019 |annios_conyuges |annios_conyuges_calculada |6        |annios_conyuges_calculada  |edad_c     |edad_c     |
 eder2019 |annios_hijos    |annios_hijos_calculada    |1        |annios_hijos_calculada     |operativo  |operativo  |         
 eder2019 |annios_hijos    |annios_hijos_calculada    |2        |annios_hijos_calculada     |id_caso    |id_caso    |         
 eder2019 |annios_hijos    |annios_hijos_calculada    |3        |annios_hijos_calculada     |hogar      |hogar      |         
 eder2019 |annios_hijos    |annios_hijos_calculada    |4        |annios_hijos_calculada     |p0         |p0         |         
 eder2019 |annios_hijos    |annios_hijos_calculada    |5        |annios_hijos_calculada     |hijo       |hijo       |         
 eder2019 |annios_hijos    |annios_hijos_calculada    |6        |annios_hijos_calculada     |edad_h     |edad_h     |
-
 eder2019 |hogares         |respondiente              |1        |personas                   |operativo  |operativo  |
 eder2019 |hogares         |respondiente              |2        |personas                   |id_caso    |id_caso    |
 eder2019 |hogares         |respondiente              |3        |personas                   |hogar      |hogar      |
