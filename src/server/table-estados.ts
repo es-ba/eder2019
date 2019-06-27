@@ -11,7 +11,7 @@ export function estados(context:TableContext):TableDefinition {
         fields: [
             { name: "estado"         , typeName: "text"    },
             { name: "orden"          , typeName: "integer" },
-            { name: "nombre"         , typeName: "text"    ,isName:true},
+            { name: "nombre"         , typeName: "text"    },
             { name: "editable"       , typeName: "boolean" },
             { name: "en_dispositivo" , typeName: "boolean" },
             { name: "es_carga"       , typeName: "boolean" },

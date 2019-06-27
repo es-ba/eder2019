@@ -76,7 +76,6 @@ $BODY$
 declare
   v_dummy text;
 begin
-  raise notice 'aca tg_op %',tg_op;
   if tg_op = 'DELETE' then
     perform sincronizacion_tem(old.operativo, old.enc);
     return old;

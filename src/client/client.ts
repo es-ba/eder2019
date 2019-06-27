@@ -905,7 +905,7 @@ function asegurarRenglon(formManager:formStructure.FormManager, lista:any[], uni
     var {varnameAnnio, varnameEdad} = getCasillerosVarnamesForAnnioAndEdad(formId)
     row[varnameAnnio]=annio;
     row[varnameEdad]=edad;
-    if(edad==0){
+    if(edad==0 && 'eder2_3' in row){
         row.eder2_3 = formManager.formData.eder2_1;
     }
     formManager.saveSurvey();
