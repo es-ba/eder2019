@@ -2,7 +2,7 @@ export const defConfig=`
 server:
   port: 3039
   base-url: /eder
-  session-store: memory
+  session-store: memory-saved
 db:
   motor: postgresql
   host: localhost
