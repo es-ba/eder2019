@@ -197,5 +197,5 @@ CACHE:
 ../img/nsnc.png
 
 FALLBACK:
-keep-alive.json    keep-alive.js
+../keep-alive.json    ../ext/keep-alive.js
 ../menu   ../ext

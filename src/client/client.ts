@@ -577,10 +577,10 @@ const dataColumn:DataColumn={
     F12_3   :{head:{
                 formId:'F:F12_3',primerEdad:0 , iconFileName:'11_certificado.png', soloSi:'eder12_3_dis', section:'disc'
             },detail:{
-                formId:"F:F12_3det",annio:'annio' , edad:'edad', variablesRespuestas:['eder12_4'],
+                formId:"F:F12_3det",annio:'annio' , edad:'edad', variablesRespuestas:['eder13_3'],
                 icons:[
                     {
-                        variable: 'eder12_4',
+                        variable: 'eder13_3',
                         respuestas:[
                             {valor:1,icon: '11_certificado.png'},
                             {valor:0,icon: '00_interrumpe.png', status:'inte'},
@@ -905,7 +905,7 @@ function asegurarRenglon(formManager:formStructure.FormManager, lista:any[], uni
     var {varnameAnnio, varnameEdad} = getCasillerosVarnamesForAnnioAndEdad(formId)
     row[varnameAnnio]=annio;
     row[varnameEdad]=edad;
-    if(edad==0 && 'eder2_3' in row){
+    if(edad==0){
         row.eder2_3 = formManager.formData.eder2_1;
     }
     formManager.saveSurvey();
@@ -1475,21 +1475,28 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
     agregarBotonesVolverHdr()
 }
 
-formStructure.SurveyManager.prototype.saveSurvey = function saveSurvey(){
+formStructure.SurveyManager.prototype.saveSurvey = async function saveSurvey(){
     var self = this;
-    return Promise.resolve().then(function(){
-        my.setLocalStorage(
-            self.surveyMetadata.operative +'_survey_'+self.surveyId, 
-            JSON.stringify(self.surveyData)
-        );
-        if(!my.offline.mode){
-            myOwn.ajax.caso_guardar({
-                operativo:self.surveyMetadata.operative, 
-                id_caso:self.surveyId, 
-                datos_caso: self.surveyData
-            })
+    self.dirty = true;
+    if(!self.saveScheduled){
+        self.saveScheduled=true;
+        while(self.dirty){
+            self.dirty=false;
+            my.setLocalStorage(
+                self.surveyMetadata.operative +'_survey_'+self.surveyId, 
+                JSON.stringify(self.surveyData)
+            );
+            if(!my.offline.mode){
+                await myOwn.ajax.caso_guardar({
+                    operativo:self.surveyMetadata.operative, 
+                    id_caso:self.surveyId, 
+                    datos_caso: self.surveyData
+                })
+            }
+            await bestGlobals.sleep(1000);
         }
-    });
+        self.saveScheduled=false;
+    }
 }
 
 /*formStructure.FormManager.prototype.validateDepot = function validateDepot(){
