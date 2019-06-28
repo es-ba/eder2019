@@ -1734,7 +1734,7 @@ myOwn.clientSides.verCaso={
                     label:i==1?'ver':'hog '+i,
                     class:'grid-button',
                     preOnClick:function(){
-                        if (!depot.row.dispositivo || depot.row.estado=='descargado'){ // TODO falta ajustar la condicion
+                        if (!depot.row.dispositivo || depot.row.estado.includes=='descargado'){ // TODO falta ajustar la condicion
                             return null;
                         }else{
                             return 'No es posible abrir la encuesta '+depot.row.enc + ' porque está en campo';
