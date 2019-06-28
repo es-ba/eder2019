@@ -255,7 +255,13 @@ export function tem(context:TableContext):TableDefinition {
             "typeName": "text"
         },
         {
-            "name": "obs2",
+            "name": "telefonos",
+            "editable": false,
+            "typeName": "text",
+            //visible: false
+        },
+        {
+            "name": "seleccionado",
             "editable": false,
             "typeName": "text",
             //visible: false
@@ -284,11 +290,13 @@ export function tem(context:TableContext):TableDefinition {
         }
     ],
     sql:{
-        from:`(
-            select *, 
-                'prueba' as obs2 
-                from tem
-        )`, 
+        from:`
+            (select *, 
+                nullif((select string_agg(CASE when telefono_fijo is not null then 'h'||hogar || ' tel: '|| telefono_fijo else '' end || CASE when telefono_movil is not null then ',h'||hogar ||  ' cel: '|| telefono_movil else '' end, ' | ') from hogares where operativo= t.operativo and enc=t.enc group by operativo, enc),'') as telefonos,
+                nullif((select string_agg('h'||hogar || ' ' || ti2,', ') from personas where operativo= t.operativo and enc=t.enc group by operativo, enc),'')as seleccionado 
+                from tem t
+            )
+        `, 
         postCreateSqls:`
             create index "lote 4 tem IDX" ON tem (lote);
             create index "semana 4 tem IDX" ON tem (semana);

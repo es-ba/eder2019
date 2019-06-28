@@ -2364,7 +2364,9 @@ myOwn.wScreens.asignacion_recepcion={
                                         return html.td((value||'').toString());
                                     })
                                 ),
-                                depot.row.obs?html.tr([html.td({class:'hdr-observaciones'}),html.td({class:'hdr-observaciones', colspan:99}, depot.row.obs)]):null
+                                depot.row.obs?html.tr([html.td({class:'hdr-observaciones'}),html.td({class:'hdr-observaciones', colspan:99}, depot.row.obs)]):null,
+                                depot.row.telefonos?html.tr([html.td({class:'hdr-telefonos'}),html.td({class:'hdr-telefonos', colspan:99}, depot.row.telefonos)]):null,
+                                depot.row.seleccionado?html.tr([html.td({class:'hdr-seleccionado'}),html.td({class:'hdr-seleccionado', colspan:99}, depot.row.seleccionado)]):null
                             ]
                         }))
                     )
