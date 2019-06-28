@@ -2099,12 +2099,7 @@ myOwn.wScreens.carga_recepcionista={
                 divResult.classList.add('danger');
                 throw new Error(err);
             }            
-            let faltaDescargar = false;
-            likeAr(localStorage).forEach(function(value:any, attrName:string){
-                if (!faltaDescargar && attrName.indexOf(params.operativo+'_survey_')>-1 && value && value != 'null' && !JSON.parse(value).descargado){
-                    faltaDescargar = true;
-                }
-            })
+            let faltaDescargar = [null,'false'].includes(my.getLocalStorage('descargadoTodo'));
             if (faltaDescargar){
                 return Promise.resolve().then(function(){
                     var err='Descargue las encuestas desde la hoja de ruta antes de cargar nuevas';

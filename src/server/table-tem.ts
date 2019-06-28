@@ -253,7 +253,13 @@ export function tem(context:TableContext):TableDefinition {
             "name": "obs",
             "editable": false,
             "typeName": "text"
-        },   
+        },
+        {
+            "name": "obs2",
+            "editable": false,
+            "typeName": "text",
+            //visible: false
+        },
     ],
     "primaryKey": [
         "operativo",
@@ -278,6 +284,11 @@ export function tem(context:TableContext):TableDefinition {
         }
     ],
     sql:{
+        from:`(
+            select *, 
+                'prueba' as obs2 
+                from tem
+        )`, 
         postCreateSqls:`
             create index "lote 4 tem IDX" ON tem (lote);
             create index "semana 4 tem IDX" ON tem (semana);

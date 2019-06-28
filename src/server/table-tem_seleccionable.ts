@@ -3,6 +3,7 @@
 import {TableDefinition, TableContext} from "./types-eder";
 
 import {tem} from "./table-tem";
+import { changing } from "best-globals";
 
 export function tem_seleccionable(context:TableContext):TableDefinition {
     var tableDef=tem(context);
@@ -11,8 +12,8 @@ export function tem_seleccionable(context:TableContext):TableDefinition {
     tableDef.editable=true;
     tableDef.detailTables=[];
     tableDef.fields.splice(2,0,{name: "seleccionar", editable:true, typeName:'boolean', inTable:false, clientSide:'seleccionarCaso'});
-    tableDef.sql={
+    tableDef.sql=changing(tableDef.sql,{
         isTable:false
-    };
+    });
     return tableDef;
 }
