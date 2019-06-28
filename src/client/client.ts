@@ -577,10 +577,10 @@ const dataColumn:DataColumn={
     F12_3   :{head:{
                 formId:'F:F12_3',primerEdad:0 , iconFileName:'11_certificado.png', soloSi:'eder12_3_dis', section:'disc'
             },detail:{
-                formId:"F:F12_3det",annio:'annio' , edad:'edad', variablesRespuestas:['eder13_3'],
+                formId:"F:F12_3det",annio:'annio' , edad:'edad', variablesRespuestas:['eder12_4'],
                 icons:[
                     {
-                        variable: 'eder13_3',
+                        variable: 'eder12_4',
                         respuestas:[
                             {valor:1,icon: '11_certificado.png'},
                             {valor:0,icon: '00_interrumpe.png', status:'inte'},
