@@ -1961,10 +1961,16 @@ myOwn.wScreens.hdr=function(addrParams){
                     }))
                 )
             ).create();
-            var getEncuestasFromHdr = function getEncuestasFromHdr(){
+            var getEncuestasFromHdr = function getEncuestasFromHdr(ignorarPruebas:boolean){
                 var encuestas:any[]=[];
                 var operativo = my.config.config.operativo;
-                hdr.encuestas.map(function(encuesta){
+                var encuestasAux = hdr.encuestas;
+                if(ignorarPruebas){
+                    encuestasAux = encuestasAux.filter(function(encuesta){
+                        return encuesta.calle != 'PRUEBA' //HACKAZO para que no envie encuestas de prueba
+                    })
+                }
+                encuestasAux.map(function(encuesta){
                     var datosCaso = JSON.parse(localStorage.getItem(operativo+'_survey_'+encuesta.id_caso));
                     encuestas.push({ope:operativo, idCaso: encuesta.id_caso, datosCaso:datosCaso})
                 });
@@ -1973,7 +1979,7 @@ myOwn.wScreens.hdr=function(addrParams){
             botonDevolverTodo.onclick=function(){
                 var message = 'confirma el envío?';
                 confirmPromise(message).then(async function(){
-                    var encuestas=getEncuestasFromHdr();
+                    var encuestas=getEncuestasFromHdr(true);
                     botonDevolverTodo.title='enviando...';
                     try{
                         await my.ajax.descargar_dispositivo({encuestas:encuestas});
@@ -1993,7 +1999,7 @@ myOwn.wScreens.hdr=function(addrParams){
                 });         
             }
             botonBackup.onclick=async function(){
-                var encuestas=getEncuestasFromHdr();
+                var encuestas=getEncuestasFromHdr(false);
                 try{
                     await my.ajax.dispositivo_backup({encuestas:encuestas});
                     botonBackup.textContent='backup realizado!';
