@@ -169,6 +169,25 @@ export const ProceduresEder : ProcedureDef[] = [
         }
     },
     {
+        action: 'caso_traer_o_crear',
+        parameters: [
+            {name:'operativo'     ,references:'operativos',  typeName:'text'},
+            {name:'id_caso'       ,typeName:'text'},
+        ],
+        resultOk: 'goToEnc',
+        coreFunction: async function(context, parameters){
+            var be = context.be;
+            try{
+                var result = await be.procedure['caso_traer'].coreFunction(context, parameters);
+                return result
+            }catch(err){
+                var json = await be.procedure['caso_preparar'].coreFunction(context, parameters);
+                await be.procedure['caso_guardar'].coreFunction(context, changing(parameters, {datos_caso:json}));
+                return await be.procedure['caso_traer'].coreFunction(context, parameters);
+            }
+        }
+    },
+    {
         action:'pasar_json2ua',
         parameters:[
         ],
