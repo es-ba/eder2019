@@ -2099,7 +2099,7 @@ myOwn.wScreens.carga_recepcionista={
                 divResult.classList.add('danger');
                 throw new Error(err);
             }            
-            let faltaDescargar = [null,'false'].includes(my.getLocalStorage('descargadoTodo'));
+            let faltaDescargar = my.getLocalStorage('descargadoTodo')=='false';
             if (faltaDescargar){
                 return Promise.resolve().then(function(){
                     var err='Descargue las encuestas desde la hoja de ruta antes de cargar nuevas';
