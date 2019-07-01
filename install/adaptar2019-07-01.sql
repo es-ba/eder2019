@@ -12,7 +12,7 @@ insert into "tipos_estados" ("tipo_estado") values
 ('descargado'),
 ('verificado');
 grant select, insert, update, delete on "tipos_estados" to eder_user;
-grant all on "tipos_estados" to eder_owner;
+grant all on "tipos_estados" to eder2019_owner;
 alter table "tipos_estados" add constraint "tipo_estado<>''" check ("tipo_estado"<>'');
 
 alter table estados drop column en_dispositivo;
