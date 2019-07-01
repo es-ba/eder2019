@@ -359,7 +359,7 @@ export const ProceduresEder : ProcedureDef[] = [
             //marcar encuestas como ya cargadas
             await context.client.query(`
                 UPDATE tem 
-                SET dispositivo = 'cargada', estado=case carga_rol when 'encuestador' then 'enc_cargado' when 'recuperador' then 'rec_cargado' end
+                SET dispositivo = 'cargada', estado=(select estado from estados where rol = carga_rol and tipo_estado = 'cargado')
                   WHERE operativo=$1 and carga_persona=$2 and carga_fecha=$3`,
                 [parameters.operativo, parameters.persona, parameters.fecha]
             ).execute();
@@ -397,7 +397,7 @@ export const ProceduresEder : ProcedureDef[] = [
                     var cantHogares:number = encuesta.datosCaso.total_h?encuesta.datosCaso.total_h:1;
                     await context.client.query(`
                         update tem
-                            set estado=case carga_rol when 'encuestador' then 'enc_descargado' when 'recuperador' then 'rec_descargado' end, dispositivo = null, cant_hogares=$3
+                            set estado=(select estado from estados where rol = carga_rol and tipo_estado = 'descargado'), dispositivo = null, cant_hogares=$3
                             where operativo=$1 and enc=$2`,
                         [encuesta.ope, enc, cantHogares]
                     ).execute();

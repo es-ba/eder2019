@@ -18,6 +18,7 @@ import {zonas} from "./table-zonas";
 import {cuotas} from "./table-cuotas";
 import {comunas} from "./table-comunas";
 import {personal} from "./table-personal";
+import {tipos_estados} from "./table-tipos_estados";
 import {estados} from "./table-estados";
 import {tem} from "./table-tem";
 import {carga_tem} from "./table-carga_tem";
@@ -37,6 +38,7 @@ import {annios_personas} from "./table-annios_personas";
 import {annios_conyuges} from "./table-annios_conyuges";
 import {annios_hijos} from "./table-annios_hijos";
 import {roles} from "./table-roles";
+import {personal_rol} from "./table-personal_rol";
 import {formularios_backup} from "./table-formularios_backup";
 import { TableContext, Request, Response } from "procesamiento";
 
@@ -201,6 +203,7 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
             cuotas,
             comunas,
             personal,
+            tipos_estados,
             estados,
             tem,
             tem_estados,
@@ -220,6 +223,7 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
             annios_conyuges,
             annios_hijos,
             roles,
+            personal_rol,
             formularios_backup
         }
         be.appendToTableDefinition('inconsistencias',function(tableDef, context){
