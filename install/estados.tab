@@ -9,4 +9,4 @@ rec_descargado |  35 |descargado desde recuperador           |true    |recuperad
 rec_verificado |  37 |verificada la tarea del recuperador    |false   |recuperador|verificado
 sup_asignado   |  42 |asignado para supervisor               |false   |supervisor |asignado
 sup_verificado |  49 |verificada la tarea del supervisor     |false   |supervisor |verificado
-procesamiento  |  70 |procesamiento                          |false   |           |
+procesamiento  |  70 |procesamiento                          |false   ||

@@ -258,13 +258,15 @@ export function tem(context:TableContext):TableDefinition {
             "name": "telefonos",
             "editable": false,
             "typeName": "text",
-            //visible: false
+            visible: false,
+            inTable: false
         },
         {
             "name": "seleccionado",
             "editable": false,
             "typeName": "text",
-            //visible: false
+            visible: false,
+            inTable: false
         },
     ],
     "primaryKey": [
@@ -290,6 +292,7 @@ export function tem(context:TableContext):TableDefinition {
         }
     ],
     sql:{
+        isTable: true,
         from:`
             (select *, 
                 nullif((select string_agg(CASE when telefono_fijo is not null then 'h'||hogar || ' tel: '|| telefono_fijo else '' end || CASE when telefono_movil is not null then ',h'||hogar ||  ' cel: '|| telefono_movil else '' end, ' | ') from hogares where operativo= t.operativo and enc=t.enc group by operativo, enc),'') as telefonos,
