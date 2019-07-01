@@ -38,6 +38,7 @@ import {annios_personas} from "./table-annios_personas";
 import {annios_conyuges} from "./table-annios_conyuges";
 import {annios_hijos} from "./table-annios_hijos";
 import {roles} from "./table-roles";
+import {personal_rol} from "./table-personal_rol";
 import {formularios_backup} from "./table-formularios_backup";
 import { TableContext, Request, Response } from "procesamiento";
 
@@ -222,6 +223,7 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
             annios_conyuges,
             annios_hijos,
             roles,
+            personal_rol,
             formularios_backup
         }
         be.appendToTableDefinition('inconsistencias',function(tableDef, context){
