@@ -271,6 +271,49 @@ export const ProceduresEder : ProcedureDef[] = [
         }
     },
     {
+        action:'pasar_ua2json',
+        parameters:[
+        ],
+        progress:true,
+        coreFunction:async function(context, parameters){
+            /* GENERALIZAR: */
+            var be=context.be;
+            let mainTable=be.db.quoteIdent('hogares');
+            /* FIN-GENERALIZAR: */
+            /* NO VA
+            let resultMain = await context.client.query(`SELECT * FROM ${mainTable} LIMIT 1`).fetchAll();
+            if(resultMain.rowCount>0){
+                console.log('HAY DATOS',resultMain.rows)
+                throw new Error('HAY DATOS. NO SE PUEDE INICIAR EL PASAJE');
+            }
+            */
+            let resultJson = await context.client.query(
+                `SELECT operativo, id_caso FROM hogares h
+                  WHERE operativo=$1 and id_caso not like ('9%')`,
+                [OPERATIVO]
+            ).fetchAll();
+            var procedureTraer = be.procedure.caso_traer;
+            /* NO VA
+            if(procedureGuardar.definedIn!='eder'){
+                throw new Error('hay que sobreescribir caso_guardar');
+            }
+            */
+            // console.log('xxxxxxxxxxxxxx',resultJson.rows)
+            for(var row of resultJson.rows){
+                context.informProgress({message:row.id_caso});
+                //await procedureTraer.coreFunction(context, row);
+                //var {datos_caso, id_caso, operativo} = await be.procedure.caso_traer.coreFunction(context, {operativo:row.operativo, id_caso:row.id_caso})
+                var datos_ua = await be.procedure.caso_traer.coreFunction(context, {operativo:row.operativo, id_caso:row.id_caso})
+                await context.client.query(
+                    `insert into formularios_backup (operativo,id_caso,fecha_hora,datos_caso) 
+                      values($1,$2,current_timestamp,$3) 
+                    `, [row.operativo, row.id_caso, datos_ua.datos_caso]
+                ).execute()
+            }
+            return 'ok';
+        }
+    },
+    {
         action:'actualizar_estado',
         parameters:[
             {name:'operativo'         ,references:'operativos',  typeName:'text'},
