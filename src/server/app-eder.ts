@@ -18,6 +18,7 @@ import {zonas} from "./table-zonas";
 import {cuotas} from "./table-cuotas";
 import {comunas} from "./table-comunas";
 import {personal} from "./table-personal";
+import {tipos_estados} from "./table-tipos_estados";
 import {estados} from "./table-estados";
 import {tem} from "./table-tem";
 import {carga_tem} from "./table-carga_tem";
@@ -201,6 +202,7 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
             cuotas,
             comunas,
             personal,
+            tipos_estados,
             estados,
             tem,
             tem_estados,
