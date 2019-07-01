@@ -19,7 +19,7 @@ export function carga_tem(context:TableContext):TableDefinition {
                 e.carga_persona as his_persona, 
                 e.carga_rol     as his_rol,
                 e.carga_fecha   as his_fecha
-              from tem inner join tem_estados e using(operativo, enc)
+              from ${tableDef.sql.from} tem inner join tem_estados e using(operativo, enc)
         )`
     };
     return tableDef;
