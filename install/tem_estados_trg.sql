@@ -12,6 +12,7 @@ begin
     insert into tem_estados (operativo, estado, enc, cuando, carga_fecha, carga_persona, carga_rol)
       values (new.operativo, new.estado, new.enc, current_timestamp, new.carga_fecha, new.carga_persona, new.carga_rol);
   end if;
+  return new;
 end;
 $BODY$;
 
