@@ -2411,6 +2411,27 @@ myOwn.clientSides.seleccionarCaso={
     }
 }
 
+myOwn.clientSides.verificarCaso={
+    prepare: function(depot, fieldName){
+        var grid = depot.manager;
+        var params = grid.screenParams;
+        async function updateFunc(depot, fieldName){
+            if(depot.rowControls.verificar.getTypedValue()){
+                let value = await myOwn.ajax.verificar_encuesta({operativo:depot.row.operativo, enc:depot.row.enc});
+            }else{
+                let value = await myOwn.ajax.desverificar_encuesta({operativo:depot.row.operativo, enc:depot.row.enc});
+            }
+        }
+        depot.rowControls.verificar.addEventListener('update', function(){updateFunc(depot, fieldName)});
+    },
+    update: async function(depot, fieldName){
+        //cuando pasa por primera vez chequeo
+        let value = depot.row.estados__tipo_estado;
+        value = !!(value && value == 'verificado') || null;
+        depot.rowControls[fieldName].setTypedValue(value);
+    }
+}
+
 mostrarComoCachea();
 
 myOwn.autoSetupFunctions.push(
