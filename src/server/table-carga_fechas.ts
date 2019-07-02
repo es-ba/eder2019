@@ -21,8 +21,8 @@ export function carga_fechas(context:TableContext):TableDefinition {
             from:`(
                 select carga_fecha, 
                         count(*) as encuestas 
-                    from tem_estados
-                    where carga_fecha is not null
+                    from tem_estados inner join estados using(estado)
+                    where carga_fecha is not null and tipo_estado = 'cargado'
                     group by carga_fecha 
                     order by carga_fecha desc 
             )`,

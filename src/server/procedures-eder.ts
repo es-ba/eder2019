@@ -106,6 +106,7 @@ export const ProceduresEder : ProcedureDef[] = [
             {name:'id_caso'     , typeName:'text'      },
             {name:'datos_caso'  , typeName:'jsonb'     },
         ],
+        // bitacora:{always:true},
         definedIn: 'eder',
         coreFunction:async function(context:ProcedureContext, parameters: coreFunctionParameters){
             var client=context.client;
@@ -152,6 +153,7 @@ export const ProceduresEder : ProcedureDef[] = [
         ],
         resultOk: 'goToEnc',
         definedIn: 'eder',
+        // bitacora:{always:true},
         coreFunction: async function(context: ProcedureContext, parameters: coreFunctionParameters){
             var client=context.client;
             var mainStruct = createStructure(context, MAIN_TABLENAME);
@@ -175,6 +177,7 @@ export const ProceduresEder : ProcedureDef[] = [
             {name:'id_caso'       ,typeName:'text'},
         ],
         resultOk: 'goToEnc',
+        // bitacora:{always:true},
         coreFunction: async function(context, parameters){
             var be = context.be;
             try{
@@ -322,12 +325,13 @@ export const ProceduresEder : ProcedureDef[] = [
             {name:'proximo_estado'                            ,  typeName:'text'},
         ],
         progress:true,
+        // bitacora:{always:true},
         coreFunction:async function(context, parameters){
             let be=context.be;
             await context.client.query(`
                 update hogares
-                set estado=$4
-                where operativo=$1 and id_caso=$2 and estado=$3`,
+                    set estado=$4
+                    where operativo=$1 and id_caso=$2 and estado=$3`,
                 [parameters.operativo, parameters.id_caso, parameters.estado_actual, parameters.proximo_estado]
             ).execute();
             return 'estado_cambiado';
@@ -358,6 +362,7 @@ export const ProceduresEder : ProcedureDef[] = [
             {name:'persona'  , typeName:'integer', references:'personas'},
         ],
         resultOk:'ls_hdr_cargar',
+        // bitacora:{always:true},
         coreFunction:async function(context, parameters){
             let be=context.be;
             var resultEncuestas = await context.client.query(`
@@ -418,6 +423,7 @@ export const ProceduresEder : ProcedureDef[] = [
             {name:'lote'              ,references:'tem'       ,  typeName:'integer' },
         ],
         progress:true,
+        // bitacora:{always:true},
         coreFunction:async function(context, parameters){
             let res = await context.client.query(`
                 select *
@@ -432,6 +438,7 @@ export const ProceduresEder : ProcedureDef[] = [
         action:'descargar_dispositivo',
         parameters:
             [{name:'encuestas', typeName:'jsonb'}],
+        // bitacora:{always:true},
         coreFunction:async function(context, parameters){
             for(let encuesta of parameters.encuestas){
                 await context.be.procedure.caso_guardar.coreFunction(context, {operativo:encuesta.ope, id_caso:encuesta.idCaso, datos_caso:encuesta.datosCaso})

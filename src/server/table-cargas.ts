@@ -35,8 +35,9 @@ export function cargas(context:TableContext):TableDefinition {
                        (recepcionista.usuario=${q(context.user.usuario)}) is true as mio,
                         count(*) as encuestas 
                     from tem_estados inner join personal on carga_persona=persona
+                         inner join estados using(estado)
                          left join personal as recepcionista on recepcionista.persona = personal.recepcionista
-                    where carga_fecha is not null
+                    where carga_fecha is not null and tipo_estado = 'cargado'
                     group by carga_fecha, carga_persona, carga_rol, recepcionista.usuario 
                     order by carga_fecha, carga_persona, carga_rol 
             )`,

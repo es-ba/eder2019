@@ -1,10 +1,14 @@
-set search_path=eder;
+﻿set search_path=eder;
 set role eder2019_owner;
 
 create table "tipos_estados" (
   "tipo_estado" text
 , primary key ("tipo_estado")
 );
+
+alter table roles alter rol drop default;
+
+insert into "roles" (rol) values ('supervisor');
 
 insert into "tipos_estados" ("tipo_estado") values
 ('asignado'),

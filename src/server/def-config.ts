@@ -48,6 +48,7 @@ install:
       - estados_permisos_trg.sql
       - proximo_estado_posible.sql
       - sincronizacion_tem.sql
+      - tem_estados_trg.sql
 login:
   plus:
     maxAge-5-sec: 5000    
