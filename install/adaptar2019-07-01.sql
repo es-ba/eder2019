@@ -12,7 +12,7 @@ insert into "tipos_estados" ("tipo_estado") values
 ('descargado'),
 ('verificado');
 grant select, insert, update, delete on "tipos_estados" to eder_user;
-grant all on "tipos_estados" to eder_owner;
+grant all on "tipos_estados" to eder2019_owner;
 alter table "tipos_estados" add constraint "tipo_estado<>''" check ("tipo_estado"<>'');
 
 alter table estados drop column en_dispositivo;
@@ -31,3 +31,32 @@ update estados set tipo_estado = 'asignado' where estado in ('enc_asignado', 're
 update estados set tipo_estado = 'cargado' where estado in ('enc_cargado', 'rec_cargado');
 update estados set tipo_estado = 'descargado' where estado in ('enc_descargado', 'rec_descargado');
 update estados set tipo_estado = 'verificado' where estado in ('enc_verificado', 'rec_verificado', 'sup_verificado');
+
+--personal_rol
+set role to eder2019_owner;
+set search_path = "eder";
+
+create table "personal_rol" (
+  "persona" integer, 
+  "rol" text
+, primary key ("persona", "rol")
+);
+grant select, insert, update, delete on "personal_rol" to eder2019_admin;
+grant all on "personal_rol" to eder_owner;
+
+alter table "personal_rol" add constraint "rol<>''" check ("rol"<>'');
+alter table "personal_rol" add constraint "personal_rol personal REL" foreign key ("persona") references "personal" ("persona")  on update cascade;
+alter table "personal_rol" add constraint "personal_rol roles REL" foreign key ("rol") references "roles" ("rol")  on update cascade;
+create index "persona 4 personal_rol IDX" ON "personal_rol" ("persona");
+create index "rol 4 personal_rol IDX" ON "personal_rol" ("rol");
+do $SQL_ENANCE$
+ begin
+PERFORM enance_table('personal_rol','persona,rol');
+ end
+$SQL_ENANCE$;
+
+----
+insert into personal_rol (persona, rol)
+  select persona, rol
+   from personal
+  order by persona;

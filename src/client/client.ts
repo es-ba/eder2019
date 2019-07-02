@@ -2406,6 +2406,7 @@ myOwn.clientSides.seleccionarCaso={
         var value = grid.screenParams.carga_rol == depot.row.carga_rol &&
             grid.screenParams.carga_persona == depot.row.carga_persona &&
             bestGlobals.sameValue(grid.screenParams.carga_fecha, depot.row.carga_fecha);
+        value=value?value:null;
         depot.rowControls[fieldName].setTypedValue(value);
     }
 }
