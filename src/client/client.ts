@@ -1926,6 +1926,7 @@ myOwn.wScreens.hdr=function(addrParams){
                     location.href='./ext/consola.html';
                 }
             }
+            /*
             var tabla = html.table(
                 [html.tr(
                     likeAr(hdr.encuestas[0]).map(function(_,name){
@@ -1960,7 +1961,7 @@ myOwn.wScreens.hdr=function(addrParams){
                         ]
                     }))
                 )
-            ).create();
+            ).create();*/
             var getEncuestasFromHdr = function getEncuestasFromHdr(ignorarPruebas:boolean){
                 var encuestas:any[]=[];
                 var operativo = my.config.config.operativo;
@@ -2021,7 +2022,50 @@ myOwn.wScreens.hdr=function(addrParams){
             }
             layout.appendChild(tablaCuotas);
             layout.appendChild(html.div([botonBackup," ",botonDevolverTodo, " ", divClave]).create());
-            layout.appendChild(tabla);
+            
+            var misRoles = ['encuestador','recepcionista'];
+            for (var esteRol of misRoles){ 
+                var titulo=html.div({class:"hdr-eder"}).create();
+                titulo.textContent="Hoja de ruta para el rol " + esteRol;
+                layout.appendChild(titulo);
+                var tabla = html.table(
+                    [html.tr(
+                        likeAr(hdr.encuestas[0]).map(function(_,name){
+                            return html.th({"hdr-name":name},name);
+                        }).array().concat([
+                            html.th("consistir"),
+                        ])
+                    )].concat(
+                        arrayFlat(hdr.encuestas.map(function(encuesta,i){
+                            var botonDevolverEncuesta  = html.button('enviar').create();
+                            var botonConsistirEncuesta = html.button({disabled:true}, 'consistir').create();
+                            botonConsistirEncuesta.onclick=function(){
+                                irAConsistir({id_caso:encuesta.id_caso})
+                            }
+                            setTimeout(function(){
+                                var encuestaData = localStorageLeerEncuesta(encuesta.id_caso)
+                                if(encuestaData){
+                                    botonConsistirEncuesta.disabled=!encuestaData.entrea;
+                                }
+                            }, i*50)
+                            return [
+                                html.tr({'id-caso':encuesta.id_caso},
+                                    likeAr(encuesta).map(function(value, name){
+                                        return html.td({"hdr-name":name},value);
+                                    }).array().concat([
+                                        html.td([botonConsistirEncuesta]),
+                                        //provisoriamente deshabilitamos el enviar de cada encuesta (queda habilitado el "enviar todo")
+                                        // html.td([botonDevolverEncuesta ]),
+                                    ])
+                                ),
+                                encuesta.obs?html.tr([html.td({class:'hdr-observaciones'}),html.td({class:'hdr-observaciones', colspan:99}, encuesta.obs)]):null
+                            ]
+                        }))
+                    )
+                ).create();    
+                layout.appendChild(tabla);
+            }; 
+                       
             var selectedTr;
             for(let tr of tabla.rows){
                 tr.onclick=function(event:Event){
