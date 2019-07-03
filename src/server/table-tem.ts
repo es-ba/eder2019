@@ -66,6 +66,7 @@ export function tem(context:TableContext):TableDefinition {
         { name:'cant_p'       , typeName:'bigint' ,editable:false      },
         { name:'sexo_sel'     , typeName:'text'   ,editable:false    },
         { name:'cohorte_sel'  , typeName:'text'   ,editable:false    },        
+        {name: "verificar"    , typeName:'boolean',editable:true, inTable:false, clientSide:'verificarCaso'},
         {
             "name": "cohorte",
             "editable": false,
@@ -269,6 +270,7 @@ export function tem(context:TableContext):TableDefinition {
             inTable: false
         },
     ],
+    hiddenColumns:['estados__nombre', 'estados__orden', 'estados__rol', 'estados__tipo_estado', 'estados__editable'],
     "primaryKey": [
         "operativo",
         "enc"
@@ -277,7 +279,7 @@ export function tem(context:TableContext):TableDefinition {
         {references:'cohortes', fields:['cohorte']},
         {references:'zonas'   , fields:['zona'   ]},
         {references:'sexo'    , fields:['sexo'   ]},
-        {references:'estados' , fields:['estado' ]},
+        {references:'estados' , fields:['estado' ], displayAllFields:true},
         {references:'personal' , fields:[{source:'carga_persona', target:'persona'}]},
         {references:'personal' , fields:[{source:'carga_persona', target:'persona'},{source:'carga_rol', target:'rol'}], alias:'pertem', displayFields:[]},
     ], 

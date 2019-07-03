@@ -1,7 +1,7 @@
 "use strict";
 
 import { ProcedureDef } from "./types-eder";
-import { TableDefinition, coreFunctionParameters, ProcedureContext, ForeignKey } from "backend-plus";
+import { TableDefinition, coreFunctionParameters, ProcedureContext, ForeignKey, CoreFunctionParameters, Client } from "backend-plus";
 export * from "./types-eder";
 
 var changing = require('best-globals').changing;
@@ -435,6 +435,28 @@ export const ProceduresEder : ProcedureDef[] = [
         }
     },
     {
+        action:'verificar_encuesta',
+        parameters:[
+            {name:'operativo'         ,references:'operativos',  typeName:'text'   , defaultValue:'eder2019' },
+            {name:'enc'               ,references:'tem'       ,  typeName:'text' },
+        ],
+        progress:true,
+        coreFunction:async function(context:ProcedureContext, parameters: coreFunctionParameters){
+            return await cambiarVerificacion(context.client, parameters, 'descargado', 'verificado');
+        }
+    },
+    {
+    action:'desverificar_encuesta',
+        parameters:[
+            {name:'operativo'         ,references:'operativos',  typeName:'text'   , defaultValue:'eder2019' },
+            {name:'enc'               ,references:'tem'       ,  typeName:'text' },
+        ],
+        progress:true,
+        coreFunction:async function(context:ProcedureContext, parameters: coreFunctionParameters){
+            return await cambiarVerificacion(context.client, parameters, 'verificado', 'descargado');
+        }
+    },
+    {
         action:'descargar_dispositivo',
         parameters:
             [{name:'encuestas', typeName:'jsonb'}],
@@ -472,3 +494,21 @@ export const ProceduresEder : ProcedureDef[] = [
         }
     },
 ];
+
+async function cambiarVerificacion(client: Client, enc: CoreFunctionParameters, estadoDesde: string, estadoHacia: string) {
+    let temConEstado = await client.query(`SELECT tem.*, estados.tipo_estado, estados.rol 
+                  FROM tem JOIN estados ON tem.estado = estados.estado
+                  WHERE operativo=$1 and enc=$2
+                `, [enc.operativo, enc.enc]).fetchUniqueRow();
+    if (temConEstado.row.tipo_estado != estadoDesde) {
+        throw new Error(`Para poner en estado ${estadoHacia} debe estar en estado ${estadoDesde}.`);
+    }
+    await client.query(`
+                UPDATE tem
+                  set estado = e.estado
+                  FROM estados e 
+                  WHERE operativo=$1 and enc=$2 AND e.tipo_estado = $3 AND e.rol = $4
+            `, [enc.operativo, enc.enc, estadoHacia, temConEstado.row.rol]).execute();
+    return 'listo';
+}
+

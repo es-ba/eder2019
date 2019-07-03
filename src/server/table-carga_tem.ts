@@ -21,7 +21,13 @@ export function carga_tem(context:TableContext):TableDefinition {
                 e.carga_persona as his_persona, 
                 e.carga_rol     as his_rol,
                 e.carga_fecha   as his_fecha
-              from ${tableDef.sql.from} tem inner join tem_estados e using(operativo, enc)
+              from ${tableDef.sql.from} tem 
+              inner join (
+                        select operativo, enc, carga_persona, carga_rol, carga_fecha 
+                            from tem_estados inner join estados using (estado)
+                            where tipo_estado='cargado'
+                            group by operativo, enc, carga_persona, carga_rol, carga_fecha 
+                    ) e using(operativo, enc)
         )`
     });
     return tableDef;
