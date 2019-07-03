@@ -366,20 +366,23 @@ export const ProceduresEder : ProcedureDef[] = [
         coreFunction:async function(context, parameters){
             let be=context.be;
             var resultEncuestas = await context.client.query(`
-                select enc, enc||'h'||hogar as id_caso , hogar, zona as "z", rango_edad as "cohorte", sexo as "sx", 
+                select enc, enc||'h'||coalesce(hogar,1) as id_caso , hogar, zona as "z", rango_edad as "cohorte", sexo as "sx", 
                         cnombre as "calle", nrocatastral as "N°", piso, cuerpo, departamento as "dto", habitacion as "hab", dispositivo,
-                        cant_hogares
+                        cant_hogares, carga_rol, entrea as rea, razon||'.'||coalesce(razon_1::text,razon_2::text,razon_3::text,razon_4::text,razon_5::text,razon_6::text,razon_7::text,razon_8::text,razon_9::text,'') as norea,
+                        (select min(ti1) from personas p where p.operativo = h.operativo and p.enc = h.enc and p.hogar = h.hogar) as rea_p,
+                        (select count(*) from visitas_hogar vh where vh.operativo = h.operativo and vh.enc = h.enc and vh.hogar = h.hogar) as visitas
                     from tem left join cohortes using (cohorte)
-                         , lateral generate_series(1,cant_hogares) hogar
+                         left join hogares h using(operativo, enc)
                     where operativo=$1 and carga_persona=$2 and carga_fecha=$3
-                    order by id_caso`,
+                    order by enc, hogar`,
                 [parameters.operativo, parameters.persona, parameters.fecha]
             ).fetchAll();
-
-            if (resultEncuestas.rows.some(e=>e.dispositivo=='cargada')) {
-                throw new Error('Está intentando cargar algunas encuestas ya cargadas en otros dispositivos.')
-            }
-
+            var resultPersonal = await context.client.query(`
+                select persona, apellido, nombre
+                    from personal
+                    where persona = $1`,
+                [parameters.persona]
+            ).fetchUniqueRow();
             var result_titCol=await context.client.query(`
                 select array_agg(rango_edad||' ' order by rango_edad) as "cohorte"
                     from cohortes `, []
@@ -403,7 +406,6 @@ export const ProceduresEder : ProcedureDef[] = [
                 };
             }
             await cargarCasos(resultEncuestas.rows);
-
             //marcar encuestas como ya cargadas
             await context.client.query(`
                 UPDATE tem 
@@ -411,8 +413,13 @@ export const ProceduresEder : ProcedureDef[] = [
                   WHERE operativo=$1 and carga_persona=$2 and carga_fecha=$3`,
                 [parameters.operativo, parameters.persona, parameters.fecha]
             ).execute();
-
-            return {encuestas:resultEncuestas.rows, cuotas:{titCol:result_titCol.value,celdas:resultCuotas.rows}, casos:casos};
+            return {
+                encuestas:resultEncuestas.rows, 
+                cuotas:{titCol:result_titCol.value,celdas:resultCuotas.rows}, 
+                casos:casos,
+                personal:resultPersonal.row,
+                fechaCarga:parameters.fecha
+            };
         }
     },
     {

@@ -12,7 +12,7 @@ export function personal(context:TableContext):TableDefinition {
             { name: "persona"     , typeName: "integer" },
             { name: "nombre"      , typeName: "text"    ,isName:true},
             { name: "apellido"    , typeName: "text"    ,isName:true},
-            { name: "rol"         , typeName: "text"    },
+            { name: "rol"         , typeName: "text"    ,editable:false},
             { name: "cuit"        , typeName: "text"    },
             { name: "usuario"     , typeName: "text"    },
             { name: "activo"      , typeName: "boolean" },
@@ -20,10 +20,20 @@ export function personal(context:TableContext):TableDefinition {
         ],
         primaryKey: ['persona'],
         foreignKeys:[
-            {references:'personal', fields:[{source:'recepcionista', target:'persona'}], alias:'recepcionista'}
+            {references:'personal', fields:[{source:'recepcionista', target:'persona'}], alias:'recepcionista', }
+        ],
+        detailTables:[
+            {table:'personal_rol', fields:['persona'], abr:'R', label:'roles', refreshParent:true}
         ],
         constraints:[
             {constraintType:'unique', fields:['persona','rol']},
-        ]
+        ],
+        sql:{
+            fields:{
+                rol:{
+                    expr:`(select string_agg(rol, ', ') from personal_rol where persona=personal.persona)`
+                }
+            }
+        }
     };
 }

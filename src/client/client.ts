@@ -1926,42 +1926,6 @@ myOwn.wScreens.hdr=function(addrParams){
                     location.href='./ext/consola.html';
                 }
             }
-            /*
-            var tabla = html.table(
-                [html.tr(
-                    likeAr(hdr.encuestas[0]).map(function(_,name){
-                        return html.th({"hdr-name":name},name);
-                    }).array().concat([
-                        html.th("consistir"),
-                    ])
-                )].concat(
-                    arrayFlat(hdr.encuestas.map(function(encuesta,i){
-                        var botonDevolverEncuesta  = html.button('enviar').create();
-                        var botonConsistirEncuesta = html.button({disabled:true}, 'consistir').create();
-                        botonConsistirEncuesta.onclick=function(){
-                            irAConsistir({id_caso:encuesta.id_caso})
-                        }
-                        setTimeout(function(){
-                            var encuestaData = localStorageLeerEncuesta(encuesta.id_caso)
-                            if(encuestaData){
-                                botonConsistirEncuesta.disabled=!encuestaData.entrea;
-                            }
-                        }, i*50)
-                        return [
-                            html.tr({'id-caso':encuesta.id_caso},
-                                likeAr(encuesta).map(function(value, name){
-                                    return html.td({"hdr-name":name},value);
-                                }).array().concat([
-                                    html.td([botonConsistirEncuesta]),
-                                    //provisoriamente deshabilitamos el enviar de cada encuesta (queda habilitado el "enviar todo")
-                                    // html.td([botonDevolverEncuesta ]),
-                                ])
-                            ),
-                            encuesta.obs?html.tr([html.td({class:'hdr-observaciones'}),html.td({class:'hdr-observaciones', colspan:99}, encuesta.obs)]):null
-                        ]
-                    }))
-                )
-            ).create();*/
             var getEncuestasFromHdr = function getEncuestasFromHdr(ignorarPruebas:boolean){
                 var encuestas:any[]=[];
                 var operativo = my.config.config.operativo;
@@ -2022,11 +1986,18 @@ myOwn.wScreens.hdr=function(addrParams){
             }
             layout.appendChild(tablaCuotas);
             layout.appendChild(html.div([botonBackup," ",botonDevolverTodo, " ", divClave]).create());
-            
-            var misRoles = ['encuestador','recepcionista'];
-            for (var esteRol of misRoles){ 
-                var titulo=html.div({class:"hdr-eder"}).create();
-                titulo.textContent="Hoja de ruta para el rol " + esteRol;
+            var rolVisto={};
+            var puedeAbrir={
+                encuestador:true,
+                recuperador:true
+            }
+            hdr.encuestas.forEach(function(encuesta){
+                rolVisto[encuesta.carga_rol]=true;
+            })
+            for (var esteRol of Object.keys(rolVisto)){
+                var titulo=html.div({class:"hdr-eder-titulo"}).create();
+                titulo.textContent="Hoja de ruta, " +esteRol+ " "+hdr.personal.persona+ " "+hdr.personal.nombre+' '+hdr.personal.apellido+
+                    ". Carga "+bestGlobals.date.iso(hdr.fechaCarga).toLocaleDateString();
                 layout.appendChild(titulo);
                 var tabla = html.table(
                     [html.tr(
@@ -2036,18 +2007,23 @@ myOwn.wScreens.hdr=function(addrParams){
                             html.th("consistir"),
                         ])
                     )].concat(
-                        arrayFlat(hdr.encuestas.map(function(encuesta,i){
+                        arrayFlat(hdr.encuestas.filter(function(encuesta){
+                            return encuesta.carga_rol == esteRol;
+                        }).map(function(encuesta,i){
                             var botonDevolverEncuesta  = html.button('enviar').create();
-                            var botonConsistirEncuesta = html.button({disabled:true}, 'consistir').create();
-                            botonConsistirEncuesta.onclick=function(){
-                                irAConsistir({id_caso:encuesta.id_caso})
-                            }
-                            setTimeout(function(){
-                                var encuestaData = localStorageLeerEncuesta(encuesta.id_caso)
-                                if(encuestaData){
-                                    botonConsistirEncuesta.disabled=!encuestaData.entrea;
+                            var botonConsistirEncuesta;
+                            if(puedeAbrir[esteRol]){
+                                botonConsistirEncuesta = html.button({disabled:true}, 'consistir').create();
+                                botonConsistirEncuesta.onclick=function(){
+                                    irAConsistir({id_caso:encuesta.id_caso})
                                 }
-                            }, i*50)
+                                setTimeout(function(){
+                                    var encuestaData = localStorageLeerEncuesta(encuesta.id_caso)
+                                    if(encuestaData){
+                                        botonConsistirEncuesta.disabled=!encuestaData.entrea;
+                                    }
+                                }, i*50)
+                            }
                             return [
                                 html.tr({'id-caso':encuesta.id_caso},
                                     likeAr(encuesta).map(function(value, name){
@@ -2064,29 +2040,30 @@ myOwn.wScreens.hdr=function(addrParams){
                     )
                 ).create();    
                 layout.appendChild(tabla);
-            }; 
-                       
-            var selectedTr;
-            for(let tr of tabla.rows){
-                tr.onclick=function(event:Event){
-                    if(selectedTr || event.target.tagName=='BUTTON'){
-                        return
-                    }
-                    var yaDescargado = <boolean>JSON.parse(my.getLocalStorage('descargadoTodo'));           
-                    // if (!json.parse(localstorage(tr.getAttribute('operativo')+'_survey_'+tr.getAttribute('id-caso')).descargado)) {
-                    if (!yaDescargado) {
-                        tr.setAttribute('fila-elegida','1')
-                        selectedTr=tr;
-                        cargarCaso(tr.getAttribute('id-caso'), layout);
-                        tr.parentNode.setAttribute('tiene-fila-elegida','1')
-                        var filas=document.querySelectorAll('[fila-elegida]');
-                        Array.prototype.forEach.call(filas,function(otroTr:HTMLElement){
-                            if(otroTr!==tr){
-                                otroTr.removeAttribute('fila-elegida');
+                var selectedTr;
+                for(let tr of tabla.rows){
+                    if(puedeAbrir[esteRol]){
+                        tr.onclick=function(event:Event){
+                            if(selectedTr || event.target.tagName=='BUTTON'){
+                                return
                             }
-                        })
-                    }else{
-                        alertPromise('Las encuestas ya fueron enviadas');
+                            var yaDescargado = <boolean>JSON.parse(my.getLocalStorage('descargadoTodo'));           
+                            // if (!json.parse(localstorage(tr.getAttribute('operativo')+'_survey_'+tr.getAttribute('id-caso')).descargado)) {
+                            if (!yaDescargado) {
+                                tr.setAttribute('fila-elegida','1')
+                                selectedTr=tr;
+                                cargarCaso(tr.getAttribute('id-caso'), layout);
+                                tr.parentNode.setAttribute('tiene-fila-elegida','1')
+                                var filas=document.querySelectorAll('[fila-elegida]');
+                                Array.prototype.forEach.call(filas,function(otroTr:HTMLElement){
+                                    if(otroTr!==tr){
+                                        otroTr.removeAttribute('fila-elegida');
+                                    }
+                                })
+                            }else{
+                                alertPromise('Las encuestas ya fueron enviadas');
+                            }
+                        }
                     }
                 }
             }
@@ -2360,7 +2337,7 @@ myOwn.wScreens.asignacion_recepcion={
         }else if(!params.carga_persona || !params.carga_fecha || !params.carga_rol){
             divResult.textContent='falta ingresar rol, persona y fecha.';
         }else{
-            var {semana, lote, ...params2} = params;
+            var {semana, lote, carga_rol, ...params2} = params;
             var params1 = {semana, lote};
             var gridDiv = html.div().create();
             var gridResult = html.div().create();
