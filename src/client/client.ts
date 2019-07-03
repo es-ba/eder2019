@@ -2414,13 +2414,14 @@ myOwn.clientSides.seleccionarCaso={
 myOwn.clientSides.verificarCaso={
     prepare: function(depot, fieldName){
         var grid = depot.manager;
-        var params = grid.screenParams;
         async function updateFunc(depot, fieldName){
             if(depot.rowControls.verificar.getTypedValue()){
-                let value = await myOwn.ajax.verificar_encuesta({operativo:depot.row.operativo, enc:depot.row.enc});
+                await myOwn.ajax.verificar_encuesta({operativo:depot.row.operativo, enc:depot.row.enc});
             }else{
-                let value = await myOwn.ajax.desverificar_encuesta({operativo:depot.row.operativo, enc:depot.row.enc});
+                await myOwn.ajax.desverificar_encuesta({operativo:depot.row.operativo, enc:depot.row.enc});
             }
+            await bestGlobals.sleep(500);
+            await grid.refresh();
         }
         depot.rowControls.verificar.addEventListener('update', function(){updateFunc(depot, fieldName)});
     },
