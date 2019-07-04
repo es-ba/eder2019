@@ -1876,31 +1876,38 @@ myOwn.wScreens.proc.result.ls_hdr_cargar=async function(result, divResult){
     }
 }
 
-myOwn.wScreens.hdr=function(addrParams){
+myOwn.wScreens.hdr=async function(addrParams){
     let mainLayout = document.getElementById('main_layout')!;
     mainLayout.innerHTML="";
-    if(my.offline.mode){
-        var appVersion = my.getLocalStorage('app-eder-version') || document.body.getAttribute('app-version');
-        mainLayout.appendChild(
-            html.div({id:'app-eder-version'},'versión: '+ appVersion).create()
-        );
-        mainLayout.appendChild(
-            html.div({id:'app-cache-eder-version'},my.getLocalStorage('app-cache-version')).create()
-        )
-    }else{
-        var appVersion = document.body.getAttribute('app-version');
-        my.setLocalStorage('app-eder-version',appVersion);
-        mainLayout.appendChild(
-            html.div({id:'app-eder-version'},'versión: '+ appVersion).create()
-        );
+    addrParams.up=addrParams.up||{};
+    if(!addrParams.up.imprimir){
+        if(my.offline.mode){
+            var appVersion = my.getLocalStorage('app-eder-version') || document.body.getAttribute('app-version');
+            mainLayout.appendChild(
+                html.div({id:'app-eder-version'},'versión: '+ appVersion).create()
+            );
+            mainLayout.appendChild(
+                html.div({id:'app-cache-eder-version'},my.getLocalStorage('app-cache-version')).create()
+            )
+        }else{
+            var appVersion = document.body.getAttribute('app-version');
+            my.setLocalStorage('app-eder-version',appVersion);
+            mainLayout.appendChild(
+                html.div({id:'app-eder-version'},'versión: '+ appVersion).create()
+            );
+        }
     }
     var layout=html.div({class:"hdr-eder"}).create();
     mainLayout.appendChild(layout);
-    var hdrContent = my.getLocalStorage('eder2019_hdr');
+    if(!addrParams.up.imprimir){
+        var hdrContent = JSON.parse(my.getLocalStorage('eder2019_hdr'));
+    }else{
+        var hdrContent = await my.ajax.hdr_contenido({persona:addrParams.up.persona, fecha:addrParams.up.fecha});
+    }
     if(!hdrContent){
         layout.textContent='No hay hoja de ruta';
     }else{
-        var hdr:{encuestas:{[key:string]:string}[], cuotas:{titCol:string[], celdas:{z:string,sx:string,sxrg_autorizado:string[] }[]}} = JSON.parse(hdrContent);
+        var hdr:{encuestas:{[key:string]:string}[], cuotas:{titCol:string[], celdas:{z:string,sx:string,sxrg_autorizado:string[] }[]}} = hdrContent;
         if(hdr.encuestas && hdr.encuestas.length){
             var tablaCuotas= html.table({class:'hdr-tabCuota'},
                 [html.tr([html.th(hdr.cuotas.celdas[0].z)].concat(
@@ -1984,8 +1991,10 @@ myOwn.wScreens.hdr=function(addrParams){
                     throw err;
                 }
             }
-            layout.appendChild(tablaCuotas);
-            layout.appendChild(html.div([botonBackup," ",botonDevolverTodo, " ", divClave]).create());
+            if(!addrParams.up.imprimir){
+                layout.appendChild(tablaCuotas);
+                layout.appendChild(html.div([botonBackup," ",botonDevolverTodo, " ", divClave]).create());
+            }
             var rolVisto={};
             var puedeAbrir={
                 encuestador:true,
@@ -1997,14 +2006,14 @@ myOwn.wScreens.hdr=function(addrParams){
             for (var esteRol of Object.keys(rolVisto)){
                 var titulo=html.div({class:"hdr-eder-titulo"}).create();
                 titulo.textContent="Hoja de ruta, " +esteRol+ " "+hdr.personal.persona+ " "+hdr.personal.nombre+' '+hdr.personal.apellido+
-                    ". Carga "+bestGlobals.date.iso(hdr.fechaCarga).toLocaleDateString();
+                    ". Carga "+(hdr.fechaCarga instanceof Date? hdr.fechaCarga : bestGlobals.date.iso(hdr.fechaCarga)).toLocaleDateString();
                 layout.appendChild(titulo);
                 var tabla = html.table(
                     [html.tr(
                         likeAr(hdr.encuestas[0]).map(function(_,name){
                             return html.th({"hdr-name":name},name);
                         }).array().concat([
-                            html.th("consistir"),
+                            addrParams.up.imprimir?null:html.th("consistir"),
                         ])
                     )].concat(
                         arrayFlat(hdr.encuestas.filter(function(encuesta){
@@ -2012,7 +2021,7 @@ myOwn.wScreens.hdr=function(addrParams){
                         }).map(function(encuesta,i){
                             var botonDevolverEncuesta  = html.button('enviar').create();
                             var botonConsistirEncuesta;
-                            if(puedeAbrir[esteRol]){
+                            if(puedeAbrir[esteRol] && !addrParams.up.imprimir){
                                 botonConsistirEncuesta = html.button({disabled:true}, 'consistir').create();
                                 botonConsistirEncuesta.onclick=function(){
                                     irAConsistir({id_caso:encuesta.id_caso})
@@ -2034,7 +2043,7 @@ myOwn.wScreens.hdr=function(addrParams){
                                         // html.td([botonDevolverEncuesta ]),
                                     ])
                                 ),
-                                encuesta.obs?html.tr([html.td({class:'hdr-observaciones'}),html.td({class:'hdr-observaciones', colspan:99}, encuesta.obs)]):null
+                                encuesta.obs_total?html.tr([html.td({class:'hdr-observaciones'}),html.td({class:'hdr-observaciones', colspan:99}, encuesta.obs_total)]):null
                             ]
                         }))
                     )
@@ -2342,7 +2351,9 @@ myOwn.wScreens.asignacion_recepcion={
             var gridDiv = html.div().create();
             var gridResult = html.div().create();
             var hdrDiv = html.div({class:['solo-para-imprimir','hdr-eder']}).create();
+            divResult.appendChild(my.createForkeableButton({w:'hdr',up:{imprimir:true, persona:params.carga_persona, fecha:params.carga_fecha}},{label:'imprimir'}));
             divResult.appendChild(gridDiv);
+            divResult.appendChild(html.br().create());
             divResult.appendChild(gridResult);
             divResult.appendChild(hdrDiv);
             var fixedFields:{fieldName: string, value: any}[] = [];

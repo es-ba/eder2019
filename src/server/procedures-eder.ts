@@ -56,6 +56,47 @@ function createStructure(context, tableName){
 }
 /* fin definicion estructura completa */
 
+async function hdr_contenido(context, parameters:{operativo:string, fecha:date, persona:string}){
+    let be=context.be;
+    var resultEncuestas = await context.client.query(` 
+        select enc, enc||'h'||coalesce(hogar,1) as id_caso , hogar, zona as "z", rango_edad as "cohorte", sexo as "sx", 
+                cnombre as "calle", nrocatastral as "N°", piso, cuerpo, departamento as "dto", habitacion as "hab", dispositivo,
+                cant_hogares, carga_rol, entrea as rea, razon||'.'||coalesce(razon_1::text,razon_2::text,razon_3::text,razon_4::text,razon_5::text,razon_6::text,razon_7::text,razon_8::text,razon_9::text,'') as norea,
+                (select min(ti1) from personas p where p.operativo = h.operativo and p.enc = h.enc and p.hogar = h.hogar) as rea_p,
+                (select count(*) from visitas_hogar vh where vh.operativo = h.operativo and vh.enc = h.enc and vh.hogar = h.hogar) as visitas,
+                concat_ws('; ', tem.obs, 'tel: '||nullif(telefono_fijo,'//'), 'cel: '||nullif(telefono_movil,'//'), 'R:'||(select min (ti2) from personas p where p.operativo = h.operativo and p.enc=h.enc and p.hogar = h.hogar ) ) as obs_total
+            from tem left join cohortes using (cohorte)
+                    left join hogares h using(operativo, enc)
+            where operativo=$1 and carga_persona=$2 and carga_fecha=$3
+            order by enc, hogar`,
+        [parameters.operativo, parameters.persona, parameters.fecha]
+    ).fetchAll();
+    var resultPersonal = await context.client.query(`
+        select persona, apellido, nombre
+            from personal
+            where persona = $1`,
+        [parameters.persona]
+    ).fetchUniqueRow();
+    var result_titCol=await context.client.query(`
+        select array_agg(rango_edad||' ' order by rango_edad) as "cohorte"
+            from cohortes `, []
+    ).fetchUniqueValue();
+    var resultCuotas=await context.client.query(`
+        select 'zona '||zona as "z", sexo as "sx", array_agg(autorizado order by zona, sexo desc,rango_edad ) as "sxrg_autorizado"
+            from cuotas join cohortes using (cohorte)
+            where zona='C'
+            group by zona, sexo
+            order by zona, sexo desc`, []
+    ).fetchAll();
+    return {
+        encuestas:resultEncuestas.rows, 
+        cuotas:{titCol:result_titCol.value,celdas:resultCuotas.rows}, 
+        personal:resultPersonal.row,
+        fechaCarga:parameters.fecha
+    };
+}
+
+
 export const ProceduresEder : ProcedureDef[] = [
     {
         action:'generar_formularios',
@@ -364,36 +405,7 @@ export const ProceduresEder : ProcedureDef[] = [
         resultOk:'ls_hdr_cargar',
         // bitacora:{always:true},
         coreFunction:async function(context, parameters){
-            let be=context.be;
-            var resultEncuestas = await context.client.query(`
-                select enc, enc||'h'||coalesce(hogar,1) as id_caso , hogar, zona as "z", rango_edad as "cohorte", sexo as "sx", 
-                        cnombre as "calle", nrocatastral as "N°", piso, cuerpo, departamento as "dto", habitacion as "hab", dispositivo,
-                        cant_hogares, carga_rol, entrea as rea, razon||'.'||coalesce(razon_1::text,razon_2::text,razon_3::text,razon_4::text,razon_5::text,razon_6::text,razon_7::text,razon_8::text,razon_9::text,'') as norea,
-                        (select min(ti1) from personas p where p.operativo = h.operativo and p.enc = h.enc and p.hogar = h.hogar) as rea_p,
-                        (select count(*) from visitas_hogar vh where vh.operativo = h.operativo and vh.enc = h.enc and vh.hogar = h.hogar) as visitas
-                    from tem left join cohortes using (cohorte)
-                         left join hogares h using(operativo, enc)
-                    where operativo=$1 and carga_persona=$2 and carga_fecha=$3
-                    order by enc, hogar`,
-                [parameters.operativo, parameters.persona, parameters.fecha]
-            ).fetchAll();
-            var resultPersonal = await context.client.query(`
-                select persona, apellido, nombre
-                    from personal
-                    where persona = $1`,
-                [parameters.persona]
-            ).fetchUniqueRow();
-            var result_titCol=await context.client.query(`
-                select array_agg(rango_edad||' ' order by rango_edad) as "cohorte"
-                    from cohortes `, []
-            ).fetchUniqueValue();
-            var resultCuotas=await context.client.query(`
-                select 'zona '||zona as "z", sexo as "sx", array_agg(autorizado order by zona, sexo desc,rango_edad ) as "sxrg_autorizado"
-                    from cuotas join cohortes using (cohorte)
-                    where zona='C'
-                   group by zona, sexo
-                   order by zona, sexo desc`, []
-            ).fetchAll();
+            var content = await hdr_contenido(context, parameters);
             var casos:any[]=[];
             async function cargarCasos(encuestas){
                 for(let encuesta of encuestas){
@@ -413,13 +425,18 @@ export const ProceduresEder : ProcedureDef[] = [
                   WHERE operativo=$1 and carga_persona=$2 and carga_fecha=$3`,
                 [parameters.operativo, parameters.persona, parameters.fecha]
             ).execute();
-            return {
-                encuestas:resultEncuestas.rows, 
-                cuotas:{titCol:result_titCol.value,celdas:resultCuotas.rows}, 
-                casos:casos,
-                personal:resultPersonal.row,
-                fechaCarga:parameters.fecha
-            };
+            return {casos, ...content};
+        }
+    },
+    {
+        action:'hdr_contenido',
+        parameters:[
+            {name:'operativo', typeName:'text'   , defaultValue:'eder2019'},
+            {name:'fecha'    , typeName:'date'   , specialDefaultValue:'current_date'},
+            {name:'persona'  , typeName:'integer', references:'personas'},
+        ],
+        coreFunction:async function(context, parameters){
+            return await hdr_contenido(context, parameters);
         }
     },
     {
