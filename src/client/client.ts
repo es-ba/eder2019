@@ -1747,48 +1747,48 @@ myOwn.clientSides.verCaso={
     }
 };
 
-myOwn.clientSides.correrConsistencias={
-    update:function(_depot:myOwn.Depot, _fieldName:string){
-    },
-    prepare:function(depot:myOwn.Depot, fieldName:string){
-        var my=myOwn;
-        let td=depot.rowControls[fieldName];
-        let boton = html.button('consistir').create();
-        td.buttonConsistir=boton;
-        td.innerHTML="";
-        td.appendChild(boton);
-        boton.onclick=async function(){
-            boton.style.title='consistiendo.... '+depot.row.recorrido
-            boton.textContent='00:00';
-            var empezo = bestGlobals.datetime.now();
-            var actualizador=setInterval(function(){
-                var ahora = bestGlobals.datetime.now();
-                var demora =ahora.sub(empezo); /* falta definir función sub en best-globals --ahora.sub(empezo); */
-                boton.textContent=demora.toHms().replace(/^00:/,'');
-            },1000)
-            //await bestGlobals.sleep(5000);
-            try{
-                await my.ajax.consistir_encuesta({
-                    operativo: my.config.config.operativo,
-                    id_caso: depot.row.id_caso
-                });
-                clearInterval(actualizador);
-                boton.textContent='ok';
-                setTimeout(function(){
-                    boton.textContent='consistir';
-                },3000);
-            }catch(err){
-                clearInterval(actualizador);
-                boton.textContent='error'
-                boton.style.title=err.message
-                throw err;
-            }
-        }
-        if (depot.row.consistido==null || depot.row.modificado >depot.row.consistido){
-            boton.style.backgroundColor='#8CF'
-        }
-    }
-};    
+// myOwn.clientSides.correrConsistencias={
+//     update:function(_depot:myOwn.Depot, _fieldName:string){
+//     },
+//     prepare:function(depot:myOwn.Depot, fieldName:string){
+//         var my=myOwn;
+//         let td=depot.rowControls[fieldName];
+//         let boton = html.button('consistir').create();
+//         td.buttonConsistir=boton;
+//         td.innerHTML="";
+//         td.appendChild(boton);
+//         boton.onclick=async function(){
+//             boton.style.title='consistiendo.... '+depot.row.recorrido
+//             boton.textContent='00:00';
+//             var empezo = bestGlobals.datetime.now();
+//             var actualizador=setInterval(function(){
+//                 var ahora = bestGlobals.datetime.now();
+//                 var demora =ahora.sub(empezo); /* falta definir función sub en best-globals --ahora.sub(empezo); */
+//                 boton.textContent=demora.toHms().replace(/^00:/,'');
+//             },1000)
+//             //await bestGlobals.sleep(5000);
+//             try{
+//                 await my.ajax.consistir_encuesta({
+//                     operativo: my.config.config.operativo,
+//                     id_caso: depot.row.id_caso
+//                 });
+//                 clearInterval(actualizador);
+//                 boton.textContent='ok';
+//                 setTimeout(function(){
+//                     boton.textContent='consistir';
+//                 },3000);
+//             }catch(err){
+//                 clearInterval(actualizador);
+//                 boton.textContent='error'
+//                 boton.style.title=err.message
+//                 throw err;
+//             }
+//         }
+//         if (depot.row.consistido==null || depot.row.modificado >depot.row.consistido){
+//             boton.style.backgroundColor='#8CF'
+//         }
+//     }
+// };    
 
 myOwn.clientSides.cambiarEstados={
     update:function(depot:myOwn.Depot, fieldName:string){
