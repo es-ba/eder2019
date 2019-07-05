@@ -2133,7 +2133,7 @@ myOwn.wScreens.carga_recepcionista={
         {name:'fecha'    , typeName:'date'   },
     ],
     mainAction:async function(params,divResult){
-        Promise.resolve().then(async function(){
+        return Promise.resolve().then(async function(){
             if (!(my.config.useragent.isMobile ||my.getLocalStorage('emular_dm')=='true')) {
                 var err='Se dispone a cargar en una PC! La carga se debe realizar desde un dispositivo móvil! ';
                 divResult.textContent=err;
