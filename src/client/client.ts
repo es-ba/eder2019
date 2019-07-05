@@ -2154,6 +2154,12 @@ myOwn.wScreens.carga_recepcionista={
                     if(!res.casos || !res.casos.length){
                         throw new Error('esa carga no tiene encuestas asignadas');
                     }
+                    var hdrAnterior = JSON.parse(my.getLocalStorage('eder2019_hdr'));
+                    if(hdrAnterior){
+                        hdrAnterior.casos.forEach(function(caso){
+                            my.removeLocalStorage(operativo+'_survey_'+caso.id_caso,JSON.stringify(caso.datos_caso));
+                        })
+                    }
                     return myOwn.wScreens.proc.result.ls_hdr_cargar(res,divResult)
                 }catch(err){
                     divResult.appendChild(html.p({class:'danger'},err.message).create());
