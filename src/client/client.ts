@@ -2024,7 +2024,7 @@ myOwn.wScreens.hdr=async function(addrParams){
                         ])
                     )].concat(
                         arrayFlat(hdr.encuestas.filter(function(encuesta){
-                            return encuesta.carga_rol||'-' == esteRol;
+                            return (encuesta.carga_rol||'-') == esteRol;
                         }).map(function(encuesta,i){
                             var botonDevolverEncuesta  = html.button('enviar').create();
                             var botonConsistirEncuesta;
