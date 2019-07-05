@@ -25,9 +25,9 @@ export function personal(context:TableContext):TableDefinition {
         detailTables:[
             {table:'personal_rol', fields:['persona'], abr:'R', label:'roles', refreshParent:true}
         ],
-        constraints:[
-            {constraintType:'unique', fields:['persona','rol']},
-        ],
+        // constraints:[
+        //     {constraintType:'unique', fields:['persona','rol']},
+        // ],
         sql:{
             fields:{
                 rol:{

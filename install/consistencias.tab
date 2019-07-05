@@ -1,4 +1,4 @@
-operativo |consistencia |precondicion|postcondicion|activa|explicacion|momento|tipo|modulo|                                                                                                 variables_de_contexto
+operativo|consistencia|precondicion|postcondicion|activa|explicacion|momento|tipo|modulo|variables_de_contexto
 eder2019 |cam_lug       |annios_personas.eder2_3>0 AND annios_personas.edad>0|annios_personas.eder3_2=1|true|por cada cambio en el lugar de residencia debe haber una mudanza               ||||
 eder2019 |cant_per      |con_dato(total_m)|total_m=cant_pers|true|no coincide la cantidad de personas informadas                                                                            ||||
 eder2019 |comp_gast     |v1=2|total_h>1|true|si no comparten los gastos de comida debe haber más de un hogar                                                                                ||||
@@ -7,7 +7,7 @@ eder2019 |ult_lug       |true|ultimo_2_3=1|true|el último lugar de residencia d
 eder2019 |validTel      |con_dato(telefono_movil) AND con_dato(telefono_fijo)|telefono_movil <> telefono_fijo|true|Si ambos teléfonos (móvil y fijo) están informados, no deben ser iguales ||||
 eder2019 |con_cliente_1 |hogar.v1=2| hogar.total_h>1|true|si no comparten los gastos de comida debe haber más de un hogar                                                                   ||||
 eder2019 |con_cliente_2 |hogar.v1=1| hogar.total_h=1|true|si comparten los gastos de comida debe haber un hogar                                                                             ||||
-eder2019 |con_cliente_3 |hogar.total_m| hogar.total_m=hogar.personas.filter(p=>p.p1 || p.p2 || p.p3a).length|true|no coincide la cantidad de personas informadas                            ||||
+eder2019 |con_cliente_3 |hogar.total_m| hogar.total_m=cant_per|true|no coincide la cantidad de personas informadas                            ||||
 eder2019 |con_cliente_4 |true| hogar.ultimo_2_3=1|true|el último lugar de residencia debe ser esta ciudad                                                                                   ||||
 eder2019 |con_cliente_5 |ap.eder2_3>0 AND ap.edad>0| ap.eder3_2=1|true|por cada cambio en el lugar de residencia debe haber una mudanza                                                     ||||
 eder2019 |con_cliente_6 |eder1_1annio AND p3a| current_year = eder1_1annio |true|no coincide el año con la fecha de nacimiento                                                              ||||
