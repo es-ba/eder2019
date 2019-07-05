@@ -2076,6 +2076,9 @@ myOwn.wScreens.hdr=async function(addrParams){
                     }
                 }
             }
+            if(addrParams.up.imprimir){
+                window.print(); 
+            }
         }else{
             layout.textContent='No hay encuestas en la hoja de ruta';
         }
@@ -2351,7 +2354,17 @@ myOwn.wScreens.asignacion_recepcion={
             var gridDiv = html.div().create();
             var gridResult = html.div().create();
             var hdrDiv = html.div({class:['solo-para-imprimir','hdr-eder']}).create();
-            divResult.appendChild(my.createForkeableButton({w:'hdr',up:{imprimir:true, persona:params.carga_persona, fecha:params.carga_fecha}},{label:'imprimir'}));
+            var buttonImprimir=my.createForkeableButton({w:'hdr',up:{imprimir:true, persona:params.carga_persona, fecha:params.carga_fecha}},{label:'imprimir'});
+            divResult.appendChild(buttonImprimir);
+            var capturePrint=async function(e){
+                if(e.ctrlKey && e.keyCode == 80){
+                    e.preventDefault();
+                    window.location = buttonImprimir.href;
+                }
+            });
+            window.onkeydown=capturePrint
+            window.onkeyup=capturePrint
+            window.onkeypress=capturePrint
             divResult.appendChild(gridDiv);
             divResult.appendChild(html.br().create());
             divResult.appendChild(gridResult);

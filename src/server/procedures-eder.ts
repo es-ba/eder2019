@@ -405,6 +405,7 @@ export const ProceduresEder : ProcedureDef[] = [
         resultOk:'ls_hdr_cargar',
         // bitacora:{always:true},
         coreFunction:async function(context, parameters){
+            var be = context.be;
             var content = await hdr_contenido(context, parameters);
             var casos:any[]=[];
             async function cargarCasos(encuestas){
@@ -417,7 +418,7 @@ export const ProceduresEder : ProcedureDef[] = [
                     casos.push(caso);
                 };
             }
-            await cargarCasos(resultEncuestas.rows);
+            await cargarCasos(content.encuestas);
             //marcar encuestas como ya cargadas
             await context.client.query(`
                 UPDATE tem 
