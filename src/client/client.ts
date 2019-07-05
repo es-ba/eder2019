@@ -2002,7 +2002,8 @@ myOwn.wScreens.hdr=async function(addrParams){
             };
             var puedeAbrir={
                 encuestador:true,
-                recuperador:true
+                recuperador:true,
+                '-':true
             }
             hdr.encuestas.forEach(function(encuesta){
                 rolVisto[encuesta.carga_rol||'-']=true;
