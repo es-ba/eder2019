@@ -2001,7 +2001,7 @@ myOwn.wScreens.hdr=async function(addrParams){
                 recuperador:true
             }
             hdr.encuestas.forEach(function(encuesta){
-                rolVisto[encuesta.carga_rol]=true;
+                rolVisto[encuesta.carga_rol||'encuestador']=true;
             })
             for (var esteRol of Object.keys(rolVisto)){
                 var titulo=html.div({class:"hdr-eder-titulo"}).create();
