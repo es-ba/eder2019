@@ -44,4 +44,4 @@ eder2019 |hijos_calculada            |hijo      |numero  |interna  |5     |true 
 eder2019 |visitas_personas_calculada |visita_p  |numero  |interna  |5     |true  |true    |claves|5     |                    
 eder2019 |annios_conyuges_calculada  |edad_c    |numero  |interna  |6     |true  |true    |claves|7     |                 
 eder2019 |annios_hijos_calculada     |edad_h    |numero  |interna  |6     |true  |true    |claves|7     |              
-eder2019 |hogares_calculada          |cant_per  |numero  |calculada|6     |true  |true    |claves|7     |informado(p1) OR informado(p2) OR informado(p3a)
+eder2019 |hogares_calculada          |cant_pers |numero  |calculada|6     |true  |true    |claves|7     |informado(p1) OR informado(p2) OR informado(p3a)
