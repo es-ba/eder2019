@@ -2001,12 +2001,16 @@ myOwn.wScreens.hdr=async function(addrParams){
                 recuperador:true
             }
             hdr.encuestas.forEach(function(encuesta){
-                rolVisto[encuesta.carga_rol||'encuestador']=true;
+                rolVisto[encuesta.carga_rol||'encuestador']=true; //HACHAZO, quitar luego
             })
             for (var esteRol of Object.keys(rolVisto)){
                 var titulo=html.div({class:"hdr-eder-titulo"}).create();
-                titulo.textContent="Hoja de ruta, " +esteRol+ " "+hdr.personal.persona+ " "+hdr.personal.nombre+' '+hdr.personal.apellido+
-                    ". Carga "+(hdr.fechaCarga instanceof Date? hdr.fechaCarga : bestGlobals.date.iso(hdr.fechaCarga)).toLocaleDateString();
+                if(hdr.personal && hdr.fechaCarga){ ; //HACHAZO, quitar luego
+                    titulo.textContent="Hoja de ruta, " +esteRol+ " "+hdr.personal.persona+ " "+hdr.personal.nombre+' '+hdr.personal.apellido+
+                        ". Carga "+(hdr.fechaCarga instanceof Date? hdr.fechaCarga : bestGlobals.date.iso(hdr.fechaCarga)).toLocaleDateString();
+                }else{; //HACHAZO, quitar luego
+                    titulo.textContent="Hoja de ruta";
+                }
                 layout.appendChild(titulo);
                 var tabla = html.table(
                     [html.tr(
