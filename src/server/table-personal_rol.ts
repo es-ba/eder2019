@@ -3,7 +3,7 @@
 import {TableDefinition, TableContext} from "./types-eder";
 
 export function personal_rol(context:TableContext):TableDefinition {
-    var admin = context.user.rol === 'admin';
+    var admin = context.user.rol==='admin' || context.user.rol==='coordinador'  || context.user.rol==='subcoordinador' ; 
     return {
         name: 'personal_rol',
         elementName: 'rol de la persona',
