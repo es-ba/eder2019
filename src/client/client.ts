@@ -2375,7 +2375,7 @@ myOwn.wScreens.asignacion_recepcion={
                     e.preventDefault();
                     window.location = buttonImprimir.href;
                 }
-            });
+            };
             window.onkeydown=capturePrint
             window.onkeyup=capturePrint
             window.onkeypress=capturePrint
