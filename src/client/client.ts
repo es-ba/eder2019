@@ -1995,15 +1995,20 @@ myOwn.wScreens.hdr=async function(addrParams){
                 layout.appendChild(tablaCuotas);
                 layout.appendChild(html.div([botonBackup," ",botonDevolverTodo, " ", divClave]).create());
             }
-            var rolVisto={};
+            var rolVisto={
+                encuestador:false,
+                recuperador:false,
+                supervisor:false,
+            };
             var puedeAbrir={
                 encuestador:true,
                 recuperador:true
             }
             hdr.encuestas.forEach(function(encuesta){
-                rolVisto[encuesta.carga_rol]=true;
+                rolVisto[encuesta.carga_rol||'-']=true;
             })
             for (var esteRol of Object.keys(rolVisto)){
+              if(rolVisto[esteRol]){
                 var titulo=html.div({class:"hdr-eder-titulo"}).create();
                 hdr.personal = hdr.personal || {persona:'', nombre:'', apellido:''};
                 hdr.fechaCarga = bestGlobals.date.today();
@@ -2019,7 +2024,7 @@ myOwn.wScreens.hdr=async function(addrParams){
                         ])
                     )].concat(
                         arrayFlat(hdr.encuestas.filter(function(encuesta){
-                            return encuesta.carga_rol == esteRol;
+                            return encuesta.carga_rol||'-' == esteRol;
                         }).map(function(encuesta,i){
                             var botonDevolverEncuesta  = html.button('enviar').create();
                             var botonConsistirEncuesta;
@@ -2077,6 +2082,7 @@ myOwn.wScreens.hdr=async function(addrParams){
                         }
                     }
                 }
+              }
             }
             if(addrParams.up.imprimir){
                 window.print(); 
