@@ -2157,7 +2157,7 @@ myOwn.wScreens.carga_recepcionista={
                     var hdrAnterior = JSON.parse(my.getLocalStorage('eder2019_hdr'));
                     if(hdrAnterior){
                         hdrAnterior.casos.forEach(function(caso){
-                            my.removeLocalStorage(operativo+'_survey_'+caso.id_caso,JSON.stringify(caso.datos_caso));
+                            my.removeLocalStorage(params.operativo+'_survey_'+caso.id_caso,JSON.stringify(caso.datos_caso));
                         })
                     }
                     return myOwn.wScreens.proc.result.ls_hdr_cargar(res,divResult)
