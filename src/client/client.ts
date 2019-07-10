@@ -2481,7 +2481,8 @@ myOwn.clientSides.verificarCaso={
                 await myOwn.ajax.desverificar_encuesta({operativo:depot.row.operativo, enc:depot.row.enc});
             }
             await bestGlobals.sleep(500);
-            await grid.refresh();
+            //await grid.refresh();
+            await grid.retrieveRowAndRefresh(depot);
         }
         depot.rowControls.verificar.addEventListener('update', function(){updateFunc(depot, fieldName)});
     },
