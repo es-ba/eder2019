@@ -6,7 +6,7 @@ export function tem(context:TableContext):TableDefinition {
     var admin=context.user.rol==='admin';
     return {
     "name": "tem",
-    editable: admin,
+    editable: admin || context.user.rol==='coordinador' || context.user.rol==='subcoordinador',
     "fields": [
         {
             "name": "operativo",
@@ -31,6 +31,7 @@ export function tem(context:TableContext):TableDefinition {
         {
             "name": "lote",
             "typeName": "integer",
+            editable: admin,
             "nullable":false
         },
         {
@@ -39,14 +40,17 @@ export function tem(context:TableContext):TableDefinition {
         },
         {
             "name": "carga_rol",
+            editable: admin,
             "typeName": "text"
         },
         {
             "name": "carga_persona",
+            editable: admin,
             "typeName": "integer"
         },
         {
             "name": "carga_fecha",
+            editable: admin,
             "typeName": "date"
         },
         {
