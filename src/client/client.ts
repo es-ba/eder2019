@@ -1480,22 +1480,25 @@ formStructure.SurveyManager.prototype.saveSurvey = async function saveSurvey(){
     self.dirty = true;
     if(!self.saveScheduled){
         self.saveScheduled=true;
-        while(self.dirty){
-            self.dirty=false;
-            my.setLocalStorage(
-                self.surveyMetadata.operative +'_survey_'+self.surveyId, 
-                JSON.stringify(self.surveyData)
-            );
-            if(!my.offline.mode){
-                await myOwn.ajax.caso_guardar({
-                    operativo:self.surveyMetadata.operative, 
-                    id_caso:self.surveyId, 
-                    datos_caso: self.surveyData
-                })
+        try{
+            while(self.dirty){
+                self.dirty=false;
+                my.setLocalStorage(
+                    self.surveyMetadata.operative +'_survey_'+self.surveyId, 
+                    JSON.stringify(self.surveyData)
+                );
+                if(!my.offline.mode){
+                    await myOwn.ajax.caso_guardar({
+                        operativo:self.surveyMetadata.operative, 
+                        id_caso:self.surveyId, 
+                        datos_caso: self.surveyData
+                    })
+                }
+                await bestGlobals.sleep(1000);
             }
-            await bestGlobals.sleep(1000);
+        }finally{
+            self.saveScheduled=false;
         }
-        self.saveScheduled=false;
     }
 }
 
