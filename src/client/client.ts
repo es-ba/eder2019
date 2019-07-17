@@ -8,6 +8,15 @@ var changing = bestGlobals.changing;
 
 TypedControls.VALUE_UNKNOWN_DATA='-9';
 
+interface Estado {
+    editable: boolean,
+    estado: string,
+    nombre: string,
+    orden: number,
+    rol: string,
+    tipo_estado: string
+}
+
 function gotoInnerUrl(innerUrl:string, withRedirect:boolean=true){
     history.pushState(null, '', innerUrl);
     if(withRedirect){
@@ -2450,19 +2459,26 @@ myOwn.clientSides.seleccionarCaso={
     prepare: function(depot, fieldName){
         var grid = depot.manager;
         var params = grid.screenParams;
-        function updateFunc(depot, fieldName){
-            if(depot.rowControls.seleccionar.getTypedValue()){
-                console.log('actualizar base')
-                depot.rowControls.carga_persona.setTypedValue(params.carga_persona, true);
-                depot.rowControls.carga_rol.setTypedValue(params.carga_rol, true);
-                depot.rowControls.carga_fecha.setTypedValue(params.carga_fecha, true);
-            }else{
-                depot.rowControls.carga_persona.setTypedValue(null, true);
-                depot.rowControls.carga_rol.setTypedValue(null, true);
-                depot.rowControls.carga_fecha.setTypedValue(null, true);
+        let rowCtrl = depot.rowControls;
+        async function updateFunc(depot, fieldName){
+            const {operativo, enc} = depot.row;
+            if(rowCtrl.seleccionar.getTypedValue()){
+                await my.ajax.setEstadoViaTipo({operativo, enc, nuevo_rol:params.carga_rol, tipo_estado: 'asignado'});
+                rowCtrl.carga_persona.setTypedValue(params.carga_persona, true);
+                rowCtrl.carga_rol.setTypedValue(params.carga_rol, true);
+                rowCtrl.carga_fecha.setTypedValue(params.carga_fecha, true);
+            } else {
+                //blanquear campos
+                if (rowCtrl.estados__tipo_estado.getTypedValue() == 'asignado'){
+                    await my.ajax.desAsignarEstado({operativo, enc});
+                }
+                rowCtrl.carga_persona.setTypedValue(null, true);
+                rowCtrl.carga_rol.setTypedValue(null, true);
+                rowCtrl.carga_fecha.setTypedValue(null, true);
             }
+            await grid.retrieveRowAndRefresh(depot);
         }
-        depot.rowControls.seleccionar.addEventListener('update', function(){updateFunc(depot, fieldName)});
+        rowCtrl.seleccionar.addEventListener('update', function(){updateFunc(depot, fieldName)});
     },
     update: function(depot, fieldName){
         var grid = depot.manager;
@@ -2500,7 +2516,7 @@ myOwn.clientSides.verificarCaso={
 mostrarComoCachea();
 
 myOwn.autoSetupFunctions.push(
-    function getReferences(){
+    async function getReferences(){
         if(my.config.config['background-img']){
             document.body.style.backgroundImage='url("'+my.path.img+my.config.config['background-img']+'")';
         }
@@ -2513,7 +2529,7 @@ myOwn.autoSetupFunctions.push(
             myOwn.getReference('roles');
             TypedControls.showLupa=0.5;
         }
-
+        
     }
 );
 

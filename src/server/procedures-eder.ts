@@ -354,6 +354,32 @@ export const ProceduresEder : ProcedureDef[] = [
         }
     },
     {
+        action:'desAsignarEstado',
+        parameters:[
+            {name:'operativo'   ,references:'operativos',  typeName:'text'},
+            {name:'enc'                                 ,  typeName:'text'},
+        ],
+        progress:true,
+        coreFunction:async function(context:ProcedureContext, params: coreFunctionParameters){
+            await blanquearEstado(context.client, params);
+            return 'estado_cambiado';
+        }
+    },
+    {
+        action:'setEstadoViaTipo',
+        parameters:[
+            {name:'operativo'   ,references:'operativos',  typeName:'text'},
+            {name:'enc'                                 ,  typeName:'text'},
+            {name:'nuevo_rol'                           ,  typeName:'text'},
+            {name:'tipo_estado'                         ,  typeName:'text'},
+        ],
+        progress:true,
+        coreFunction:async function(context:ProcedureContext, params: coreFunctionParameters){
+            await setEstadoViaTipoYRol(context.client, params);
+            return 'estado_cambiado';
+        }
+    },
+    {
         action:'actualizar_estado',
         parameters:[
             {name:'operativo'         ,references:'operativos',  typeName:'text'},
@@ -516,6 +542,23 @@ export const ProceduresEder : ProcedureDef[] = [
     },
 ];
 
+async function setEstadoViaTipoYRol(client:Client, params: CoreFunctionParameters) {
+    const result = await client.query(`
+                SELECT estado
+                  FROM estados
+                  WHERE rol = $1 AND tipo_estado = $2`, [params.nuevo_rol, params.tipo_estado]).fetchUniqueValue();
+    await cambiarAEstado(client, params.operativo, params.enc, result.value);
+}
+
+async function cambiarAEstado(client: Client, op:string, enc:string, nuevoEstado:string|null) {
+    // TODO: HACER aca LAS VALIDACIONES QUE CORRESPONDAN
+    await client.query(`
+        UPDATE tem
+            set estado = $1
+            WHERE operativo=$2 and enc=$3 
+    `, [nuevoEstado, op, enc]).execute();
+}
+
 async function cambiarVerificacion(client: Client, enc: CoreFunctionParameters, estadoDesde: string, estadoHacia: string) {
     let temConEstado = await client.query(`SELECT tem.*, estados.tipo_estado, estados.rol 
                   FROM tem JOIN estados ON tem.estado = estados.estado
@@ -532,4 +575,6 @@ async function cambiarVerificacion(client: Client, enc: CoreFunctionParameters, 
             `, [enc.operativo, enc.enc, estadoHacia, temConEstado.row.rol]).execute();
     return 'listo';
 }
-
+async function blanquearEstado(client:Client, params: CoreFunctionParameters) {
+    await cambiarAEstado(client, params.operativo,params.enc, null);
+}
