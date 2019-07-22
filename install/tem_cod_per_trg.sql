@@ -4,9 +4,9 @@ $BODY$
 begin
   if new.carga_rol is not null and new.carga_persona is not null then
     case new.carga_rol
-      when 'encuestador' then new.cod_enc=carga_persona;
-      when 'supervisor'  then new.cod_sup=carga_persona;
-      when 'recuperador' then new.cod_recu=carga_persona;
+      when 'encuestador' then new.cod_enc=new.carga_persona;
+      when 'supervisor'  then new.cod_sup=new.carga_persona;
+      when 'recuperador' then new.cod_recu=new.carga_persona;
     end case; 
   end if;
   return new;

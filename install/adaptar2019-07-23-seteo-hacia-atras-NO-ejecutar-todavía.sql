@@ -1,3 +1,6 @@
+set search_path = eder;
+set role to eder2019_owner;
+
 -- para seteo previo de encuestador y recuperador
 
 /*
