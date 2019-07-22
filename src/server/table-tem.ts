@@ -3,10 +3,14 @@
 import {TableDefinition, TableContext} from "backend-plus";
 
 export function tem(context:TableContext):TableDefinition {
-    var admin=context.user.rol==='admin';
+    var isAdmin=context.user.rol==='admin';
+    var isCoordinador=context.user.rol==='coordinador';
+    var isSubCoordinador=context.user.rol==='subcoordinador';
+    var isRecepcionista=context.user.rol==='recepcionista';
+    var isSupervisor=context.user.rol==='supervisor';
     return {
     "name": "tem",
-    editable: admin || context.user.rol==='coordinador' || context.user.rol==='subcoordinador',
+    editable: isAdmin || isCoordinador || isSubCoordinador,
     "fields": [
         {
             "name": "operativo",
@@ -31,7 +35,7 @@ export function tem(context:TableContext):TableDefinition {
         {
             "name": "lote",
             "typeName": "integer",
-            editable: admin,
+            editable: isAdmin,
             "nullable":false
         },
         {
@@ -40,17 +44,17 @@ export function tem(context:TableContext):TableDefinition {
         },
         {
             "name": "carga_rol",
-            editable: admin,
+            editable: isAdmin,
             "typeName": "text"
         },
         {
             "name": "carga_persona",
-            editable: admin,
+            editable: isAdmin,
             "typeName": "integer"
         },
         {
             "name": "carga_fecha",
-            editable: admin,
+            editable: isAdmin,
             "typeName": "date"
         },
         {
@@ -262,6 +266,9 @@ export function tem(context:TableContext):TableDefinition {
             "editable": false,
             "typeName": "text"
         },
+        {name:'result_sup', typeName:'text' ,editable: isRecepcionista || isCoordinador || isSubCoordinador },
+        {name:'obs_sup'   , typeName:'text' ,editable: isSupervisor || isRecepcionista     },
+        {name:'obs_coor'  , typeName:'text' ,editable: isCoordinador || isSubCoordinador   },
         {
             "name": "telefonos",
             "editable": false,
@@ -315,6 +322,7 @@ export function tem(context:TableContext):TableDefinition {
         postCreateSqls:`
             create index "lote 4 tem IDX" ON tem (lote);
             create index "semana 4 tem IDX" ON tem (semana);
+            CREATE TRIGGER tem_cod_per_trg before UPDATE OF carga_rol, carga_persona  ON eder.tem FOR EACH ROW  EXECUTE PROCEDURE eder.tem_cod_per_trg();
         `
     }
 };
