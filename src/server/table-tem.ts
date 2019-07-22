@@ -63,7 +63,10 @@ export function tem(context:TableContext):TableDefinition {
             "editable": false,
             "typeName": "text"
         },
-        { name:'rea'          , typeName:'bigint' ,editable:false      },
+        {name:'cod_enc'       , typeName:'bigint' ,editable:false    },
+        {name:'cod_recu'      , typeName:'bigint' ,editable:false    },
+        {name:'cod_sup'       , typeName:'bigint' ,editable:false    },
+        { name:'rea'          , typeName:'bigint' ,editable:false    },
         { name:'norea'        , typeName:'text'   ,editable:false    },
         { name:'rea_p'        , typeName:'bigint' ,editable:false      },
         { name:'norea_p'      , typeName:'text'   ,editable:false    },
@@ -286,6 +289,9 @@ export function tem(context:TableContext):TableDefinition {
         {references:'estados' , fields:['estado' ], displayAllFields:true},
         {references:'personal' , fields:[{source:'carga_persona', target:'persona'}]},
         {references:'personal_rol' , fields:[{source:'carga_persona', target:'persona'},{source:'carga_rol', target:'rol'}], alias:'pertem', displayFields:[]},
+        {references:'personal' , fields:[{source:'cod_enc', target:'persona'}], alias:'tem per_enc', displayFields:[]},
+        {references:'personal' , fields:[{source:'cod_recu', target:'persona'}], alias:'tem per_recu', displayFields:[]},
+        {references:'personal' , fields:[{source:'cod_sup', target:'persona'}], alias:'tem per_sup', displayFields:[]},
     ], 
     "detailTables": [
         {
