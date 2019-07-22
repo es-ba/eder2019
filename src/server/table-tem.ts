@@ -4,13 +4,14 @@ import {TableDefinition, TableContext} from "backend-plus";
 
 export function tem(context:TableContext):TableDefinition {
     var isAdmin=context.user.rol==='admin';
-    var isCoordinador=context.user.rol==='coordinador';
-    var isSubCoordinador=context.user.rol==='subcoordinador';
-    var isRecepcionista=context.user.rol==='recepcionista';
-    var isSupervisor=context.user.rol==='supervisor';
+    var isCoordinador=context.user.rol==='coordinador' || isAdmin;
+    var isSubCoordinador=context.user.rol==='subcoordinador' || isCoordinador;
+    var isRecepcionista=context.user.rol==='recepcionista' || isSubCoordinador;
+    var isSupervisor=context.user.rol==='supervisor' || isRecepcionista;
+    //var isEncuestador=context.user.rol==='encuestador' || isSupervisor;
     return {
     "name": "tem",
-    editable: isAdmin || isCoordinador || isSubCoordinador,
+    editable: true,
     "fields": [
         {
             "name": "operativo",
@@ -35,26 +36,27 @@ export function tem(context:TableContext):TableDefinition {
         {
             "name": "lote",
             "typeName": "integer",
-            editable: isAdmin,
+            editable: isSubCoordinador,
             "nullable":false
         },
         {
             "name": "semana", //nullable false
+            editable: isSubCoordinador,
             "typeName": "integer"
         },
         {
             "name": "carga_rol",
-            editable: isAdmin,
+            editable: isRecepcionista,
             "typeName": "text"
         },
         {
             "name": "carga_persona",
-            editable: isAdmin,
+            editable: isRecepcionista,
             "typeName": "integer"
         },
         {
             "name": "carga_fecha",
-            editable: isAdmin,
+            editable: isRecepcionista,
             "typeName": "date"
         },
         {
@@ -266,9 +268,9 @@ export function tem(context:TableContext):TableDefinition {
             "editable": false,
             "typeName": "text"
         },
-        {name:'result_sup', typeName:'text' ,editable: isRecepcionista || isCoordinador || isSubCoordinador },
-        {name:'obs_sup'   , typeName:'text' ,editable: isSupervisor || isRecepcionista     },
-        {name:'obs_coor'  , typeName:'text' ,editable: isCoordinador || isSubCoordinador   },
+        {name:'result_sup', typeName:'text' ,editable: isRecepcionista  },
+        {name:'obs_sup'   , typeName:'text' ,editable: isSupervisor     },
+        {name:'obs_coor'  , typeName:'text' ,editable: isSubCoordinador },
         {
             "name": "telefonos",
             "editable": false,
@@ -296,9 +298,9 @@ export function tem(context:TableContext):TableDefinition {
         {references:'estados' , fields:['estado' ], displayAllFields:true},
         {references:'personal' , fields:[{source:'carga_persona', target:'persona'}]},
         {references:'personal_rol' , fields:[{source:'carga_persona', target:'persona'},{source:'carga_rol', target:'rol'}], alias:'pertem', displayFields:[]},
-        {references:'personal' , fields:[{source:'cod_enc', target:'persona'}], alias:'tem per_enc', displayFields:[]},
-        {references:'personal' , fields:[{source:'cod_recu', target:'persona'}], alias:'tem per_recu', displayFields:[]},
-        {references:'personal' , fields:[{source:'cod_sup', target:'persona'}], alias:'tem per_sup', displayFields:[]},
+        {references:'personal' , fields:[{source:'cod_enc', target:'persona'}], alias:'per_enc', displayFields:[]},
+        {references:'personal' , fields:[{source:'cod_recu', target:'persona'}], alias:'per_recu', displayFields:[]},
+        {references:'personal' , fields:[{source:'cod_sup', target:'persona'}], alias:'per_sup', displayFields:[]},
     ], 
     "detailTables": [
         {
