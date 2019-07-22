@@ -15,24 +15,7 @@ CREATE TRIGGER tem_cod_per_trg
   FOR EACH ROW
   EXECUTE PROCEDURE eder.tem_cod_per_trg();
   
-CREATE OR REPLACE FUNCTION eder.tem_cod_per_trg()
-  RETURNS trigger AS
-$BODY$
-begin
-  if new.carga_rol is not null and new.carga_persona is not null then
-    case new.carga_rol
-      when 'encuestador' then new.cod_enc=carga_persona
-      when 'supervisor'  then new.cod_sup=carga_persona
-      when 'recuperador' then new.cod_recu=carga_persona
-    end case; 
-  end if;
-  return new;
-end;
-$BODY$
-  LANGUAGE plpgsql ;
-ALTER FUNCTION eder.tem_cod_per_trg()
-  OWNER TO eder_owner;
-
+  
 -- para seteo previo de encuestador y recuperador
 /*
 with aux as (
@@ -70,7 +53,7 @@ select enc, jsonb_object_agg(carga_rol,last_per) rol_per
   group by enc
 )
 update tem t
-  set cod_enc=rol_per->>'encuestador'
+  set cod_enc=(rol_per->>'encuestador')::bigint
   from aux2 a
   where a.enc= t.enc and a.rol_per?'encuestador' is true;
 
@@ -85,7 +68,7 @@ select enc, jsonb_object_agg(carga_rol,last_per) rol_per
   group by enc
 )
 update tem t
-  set cod_recu=rol_per->>'recuperador'
+  set cod_recu=(rol_per->>'recuperador')::bigint
   from aux2 a
   where a.enc= t.enc and a.rol_per?'recuperador' is true; 
 
