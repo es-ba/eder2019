@@ -10,3 +10,6 @@ rec_verificado |  37 |verificada la tarea del recuperador    |false   |recuperad
 sup_asignado   |  42 |asignado para supervisor               |true    |supervisor   |asignado
 sup_verificado |  49 |verificada la tarea del supervisor     |false   |supervisor   |verificado
 procesamiento  |  70 |procesamiento                          |false   |procesamiento|
+enc_disponible |  21 |disponible para asignar a encuestador  |false   |encuestador  |disponible
+rec_disponible |  31 |disponible para asignar a recuperador  |false   |recuperador  |disponible
+sup_disponible |  41 |disponible para asignar a supervisor   |false   |supervisor   |disponible
