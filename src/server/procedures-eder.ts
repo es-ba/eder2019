@@ -486,10 +486,11 @@ export const ProceduresEder : ProcedureDef[] = [
         parameters:[
             {name:'operativo'         ,references:'operativos',  typeName:'text'   , defaultValue:'eder2019' },
             {name:'enc'               ,references:'tem'       ,  typeName:'text' },
+            {name:'rol'               ,references:'tem'       ,  typeName:'text' }
         ],
         progress:true,
         coreFunction:async function(context:ProcedureContext, parameters: coreFunctionParameters){
-            return await cambiarVerificacion(context.client, parameters, 'descargado', 'verificado');
+            return await cambiarVerificacion(context.client, parameters, estadoAnteriorAVerificado(parameters.rol), 'verificado');
         }
     },
     {
@@ -497,10 +498,11 @@ export const ProceduresEder : ProcedureDef[] = [
         parameters:[
             {name:'operativo'         ,references:'operativos',  typeName:'text'   , defaultValue:'eder2019' },
             {name:'enc'               ,references:'tem'       ,  typeName:'text' },
+            {name:'rol'               ,references:'tem'       ,  typeName:'text' }
         ],
         progress:true,
         coreFunction:async function(context:ProcedureContext, parameters: coreFunctionParameters){
-            return await cambiarVerificacion(context.client, parameters, 'verificado', 'descargado');
+            return await cambiarVerificacion(context.client, parameters, 'verificado', estadoAnteriorAVerificado(parameters.rol));
         }
     },
     {
@@ -541,6 +543,14 @@ export const ProceduresEder : ProcedureDef[] = [
         }
     },
 ];
+
+function estadoAnteriorAVerificado(rol: string) {
+    let estado = 'descargado';
+    if (rol == 'supervisor') {
+        estado = 'asignado';
+    }
+    return estado;
+}
 
 async function setEstadoViaTipoYRol(client:Client, params: CoreFunctionParameters) {
     const result = await client.query(`

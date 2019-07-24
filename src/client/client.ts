@@ -2494,10 +2494,11 @@ myOwn.clientSides.verificarCaso={
     prepare: function(depot, fieldName){
         var grid = depot.manager;
         async function updateFunc(depot, fieldName){
+            let procParams = {operativo:depot.row.operativo, enc:depot.row.enc, rol:depot.row.carga_rol};
             if(depot.rowControls.verificar.getTypedValue()){
-                await myOwn.ajax.verificar_encuesta({operativo:depot.row.operativo, enc:depot.row.enc});
+                await myOwn.ajax.verificar_encuesta(procParams);
             }else{
-                await myOwn.ajax.desverificar_encuesta({operativo:depot.row.operativo, enc:depot.row.enc});
+                await myOwn.ajax.desverificar_encuesta(procParams);
             }
             await bestGlobals.sleep(500);
             //await grid.refresh();
