@@ -37,7 +37,8 @@
     "test": "mocha --reporter spec --bail --check-leaks test/",
     "start": "node dist/server/server-eder.js",
     "dump": "npm start -- --dump-db",
-    "dumpb": "(tsc -p tsconfig-server.json  || echo \"continue w/error\") && npm run dump"
+    "dumpb": "(tsc -p tsconfig-server.json  || echo \"continue w/error\") && npm run dump",
+    "git-diff": "git log -p --branches --not --remotes"
   },
   "qa-control": {
     "package-version": "0.3.0",
