@@ -361,42 +361,20 @@ export const ProceduresEder : ProcedureDef[] = [
         ],
         progress:true,
         coreFunction:async function(context:ProcedureContext, params: coreFunctionParameters){
-            await blanquearEstado(context.client, params);
+            await cambiarATipoEstadoDentroDelMismoRol(context.client, params.operativo, params.enc, 'asignado', 'disponible');
             return 'estado_cambiado';
         }
     },
     {
-        action:'setEstadoViaTipo',
+        action:'asignarCaso',
         parameters:[
             {name:'operativo'   ,references:'operativos',  typeName:'text'},
             {name:'enc'                                 ,  typeName:'text'},
-            {name:'nuevo_rol'                           ,  typeName:'text'},
-            {name:'tipo_estado'                         ,  typeName:'text'},
+            {name:'nuevo_rol'                           ,  typeName:'text'}
         ],
         progress:true,
         coreFunction:async function(context:ProcedureContext, params: coreFunctionParameters){
-            await setEstadoViaTipoYRol(context.client, params);
-            return 'estado_cambiado';
-        }
-    },
-    {
-        action:'actualizar_estado',
-        parameters:[
-            {name:'operativo'         ,references:'operativos',  typeName:'text'},
-            {name:'id_caso'                                   ,  typeName:'text'},
-            {name:'estado_actual'                             ,  typeName:'text'},
-            {name:'proximo_estado'                            ,  typeName:'text'},
-        ],
-        progress:true,
-        // bitacora:{always:true},
-        coreFunction:async function(context, parameters){
-            let be=context.be;
-            await context.client.query(`
-                update hogares
-                    set estado=$4
-                    where operativo=$1 and id_caso=$2 and estado=$3`,
-                [parameters.operativo, parameters.id_caso, parameters.estado_actual, parameters.proximo_estado]
-            ).execute();
+            await setEstadoViaTipoYRol(context.client, params.operativo, params.enc, 'asignado', params.nuevo_rol);
             return 'estado_cambiado';
         }
     },
@@ -441,6 +419,7 @@ export const ProceduresEder : ProcedureDef[] = [
                 };
             }
             await cargarCasos(content.encuestas);
+            //TODO: usar funciones de seteo de estados 
             //marcar encuestas como ya cargadas
             await context.client.query(`
                 UPDATE tem 
@@ -489,8 +468,8 @@ export const ProceduresEder : ProcedureDef[] = [
             {name:'rol'               ,references:'tem'       ,  typeName:'text' }
         ],
         progress:true,
-        coreFunction:async function(context:ProcedureContext, parameters: coreFunctionParameters){
-            return await cambiarVerificacion(context.client, parameters, estadoAnteriorAVerificado(parameters.rol), 'verificado');
+        coreFunction:async function(context:ProcedureContext, params: coreFunctionParameters){
+            return await cambiarATipoEstadoDentroDelMismoRol(context.client, params.operativo, params.enc, tipoEstadoAnteriorAVerificado(parameters.rol), 'verificado');
         }
     },
     {
@@ -501,8 +480,8 @@ export const ProceduresEder : ProcedureDef[] = [
             {name:'rol'               ,references:'tem'       ,  typeName:'text' }
         ],
         progress:true,
-        coreFunction:async function(context:ProcedureContext, parameters: coreFunctionParameters){
-            return await cambiarVerificacion(context.client, parameters, 'verificado', estadoAnteriorAVerificado(parameters.rol));
+        coreFunction:async function(context:ProcedureContext, params: coreFunctionParameters){
+            return await cambiarATipoEstadoDentroDelMismoRol(context.client, params.operativo, params.enc, 'verificado', tipoEstadoAnteriorAVerificado(parameters.rol));
         }
     },
     {
@@ -516,6 +495,7 @@ export const ProceduresEder : ProcedureDef[] = [
                 if(/h1$/.test(encuesta.idCaso)){
                     var enc = encuesta.idCaso.split('h')[0];
                     var cantHogares:number = encuesta.datosCaso.total_h?encuesta.datosCaso.total_h:1;
+                    //TODO: usar funciones de seteo de estados 
                     await context.client.query(`
                         update tem
                             set estado=(select estado from estados where rol = carga_rol and tipo_estado = 'descargado'), dispositivo = null, cant_hogares=$3
@@ -544,23 +524,15 @@ export const ProceduresEder : ProcedureDef[] = [
     },
 ];
 
-function estadoAnteriorAVerificado(rol: string) {
-    let estado = 'descargado';
+function tipoEstadoAnteriorAVerificado(rol: string) {
+    let tipoEstado = 'descargado';
     if (rol == 'supervisor') {
-        estado = 'asignado';
+        tipoEstado = 'asignado';
     }
-    return estado;
+    return tipoEstado;
 }
 
-async function setEstadoViaTipoYRol(client:Client, params: CoreFunctionParameters) {
-    const result = await client.query(`
-                SELECT estado
-                  FROM estados
-                  WHERE rol = $1 AND tipo_estado = $2`, [params.nuevo_rol, params.tipo_estado]).fetchUniqueValue();
-    await cambiarAEstado(client, params.operativo, params.enc, result.value);
-}
-
-async function cambiarAEstado(client: Client, op:string, enc:string, nuevoEstado:string|null) {
+async function setEstado(client: Client, op:string, enc:string, nuevoEstado:string|null) {
     // TODO: HACER aca LAS VALIDACIONES QUE CORRESPONDAN
     await client.query(`
         UPDATE tem
@@ -568,27 +540,30 @@ async function cambiarAEstado(client: Client, op:string, enc:string, nuevoEstado
             WHERE operativo=$2 and enc=$3 
     `, [nuevoEstado, op, enc]).execute();
 }
+
+async function setEstadoViaTipoYRol(client:Client, op:string, enc:string, tipo_estado:string, rol:string) {
+    const result = await client.query(`
+                SELECT estado
+                  FROM estados
+                  WHERE rol = $1 AND tipo_estado = $2`, [rol, tipo_estado]).fetchUniqueValue();
+    await setEstado(client, op, enc, result.value);
+}
+
 /**
- * La verificación no cambia el rol, por eso tomamos el rol del estado actual antes de cambiarlo a verificado
+ * Setea un tipo de estado via tipo dentro del mismo rol del estado anterior
  */
-async function cambiarVerificacion(client: Client, enc: CoreFunctionParameters, estadoDesde: string, estadoHacia: string) {
+async function cambiarATipoEstadoDentroDelMismoRol(client: Client, op:string, enc:string, tipoEstadoDesde: string, tipoEstadoHacia: string) {
     // tomamos el rol del estado actual
     let temConEstado = await client.query(`SELECT tem.*, estados.tipo_estado, estados.rol 
                   FROM tem JOIN estados ON tem.estado = estados.estado
                   WHERE operativo=$1 and enc=$2
-                `, [enc.operativo, enc.enc]).fetchUniqueRow();
-    if (temConEstado.row.tipo_estado != estadoDesde) {
-        throw new Error(`Para poner en estado ${estadoHacia} debe estar en estado ${estadoDesde}.`);
+                `, [op, enc]).fetchUniqueRow();
+    if (temConEstado.row.tipo_estado != tipoEstadoDesde) {
+        throw new Error(`Para poner en estado ${tipoEstadoHacia} debe estar en estado ${tipoEstadoDesde}.`);
     }
-    // se actualiza el estado según el rol obtenido
-    await client.query(`
-                UPDATE tem
-                  set estado = e.estado
-                  FROM estados e 
-                  WHERE operativo=$1 and enc=$2 AND e.tipo_estado = $3 AND e.rol = $4
-            `, [enc.operativo, enc.enc, estadoHacia, temConEstado.row.rol]).execute();
+    setEstadoViaTipoYRol(client, op, enc, tipoEstadoHacia, temConEstado.row.rol)
     return 'listo';
 }
 async function blanquearEstado(client:Client, params: CoreFunctionParameters) {
-    await cambiarAEstado(client, params.operativo,params.enc, null);
+    await setEstado(client, params.operativo,params.enc, null);
 }
