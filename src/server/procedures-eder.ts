@@ -558,8 +558,11 @@ async function cambiarAEstado(client: Client, op:string, enc:string, nuevoEstado
             WHERE operativo=$2 and enc=$3 
     `, [nuevoEstado, op, enc]).execute();
 }
-
+/**
+ * La verificación no cambia el rol, por eso tomamos el rol del estado actual antes de cambiarlo a verificado
+ */
 async function cambiarVerificacion(client: Client, enc: CoreFunctionParameters, estadoDesde: string, estadoHacia: string) {
+    // tomamos el rol del estado actual
     let temConEstado = await client.query(`SELECT tem.*, estados.tipo_estado, estados.rol 
                   FROM tem JOIN estados ON tem.estado = estados.estado
                   WHERE operativo=$1 and enc=$2
@@ -567,6 +570,7 @@ async function cambiarVerificacion(client: Client, enc: CoreFunctionParameters, 
     if (temConEstado.row.tipo_estado != estadoDesde) {
         throw new Error(`Para poner en estado ${estadoHacia} debe estar en estado ${estadoDesde}.`);
     }
+    // se actualiza el estado según el rol obtenido
     await client.query(`
                 UPDATE tem
                   set estado = e.estado
