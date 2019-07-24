@@ -1802,38 +1802,6 @@ myOwn.clientSides.verCaso={
 //     }
 // };    
 
-myOwn.clientSides.cambiarEstados={
-    update:function(depot:myOwn.Depot, fieldName:string){
-        var my=myOwn;
-        let td=depot.rowControls[fieldName];
-        console.log('Valor td: ' + depot.rowControls[fieldName]);
-        td.innerHTML="";
-        likeAr(depot.row.cambio_estado).forEach(function(value){
-            let boton = html.button(value).create();
-            td.appendChild(boton);
-            //funcionalidad es efectuar el cambio de estado. 
-            boton.onclick=async function(){
-                boton.style.title='cambiando...';
-                try{
-                    await my.ajax.actualizar_estado({
-                        operativo: my.config.config.operativo,
-                        id_caso:depot.row.id_caso,
-                        estado_actual:depot.row.estado,
-                        proximo_estado:value,
-                    });
-                    boton.textContent='ok';
-                }catch(err){
-                    boton.textContent='error'
-                    boton.style.title=err.message
-                    throw err;
-                }
-            }
-        });
-    },
-    prepare:function(depot:myOwn.Depot, fieldName:string){
-    }
-};
-
 function localStorageLeerEncuesta(enc){
     var encuestaJSON = localStorage.getItem('eder2019_survey_'+enc);
     if(encuestaJSON != null){
@@ -2463,7 +2431,7 @@ myOwn.clientSides.seleccionarCaso={
         async function updateFunc(depot, fieldName){
             const {operativo, enc} = depot.row;
             if(rowCtrl.seleccionar.getTypedValue()){
-                await my.ajax.setEstadoViaTipo({operativo, enc, nuevo_rol:params.carga_rol, tipo_estado: 'asignado'});
+                await my.ajax.asignarCaso({operativo, enc, nuevo_rol:params.carga_rol});
                 rowCtrl.carga_persona.setTypedValue(params.carga_persona, true);
                 rowCtrl.carga_rol.setTypedValue(params.carga_rol, true);
                 rowCtrl.carga_fecha.setTypedValue(params.carga_fecha, true);
