@@ -67,7 +67,8 @@ export function tem(context:TableContext):TableDefinition {
         {
             "name": "estado",
             "editable": false,
-            "typeName": "text"
+            "typeName": "text",
+            "nullable": false
         },
         {name:'cod_enc'       , typeName:'bigint' ,editable:false    },
         {name:'cod_recu'      , typeName:'bigint' ,editable:false    },
