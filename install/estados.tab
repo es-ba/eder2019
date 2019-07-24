@@ -7,6 +7,6 @@ rec_asignado   |  32 |asignado para recuperador              |false   |recuperad
 rec_cargado    |  33 |cargado en recuperador                 |false   |recuperador  |cargado
 rec_descargado |  35 |descargado desde recuperador           |true    |recuperador  |descargado
 rec_verificado |  37 |verificada la tarea del recuperador    |false   |recuperador  |verificado
-sup_asignado   |  42 |asignado para supervisor               |false   |supervisor   |asignado
+sup_asignado   |  42 |asignado para supervisor               |true    |supervisor   |asignado
 sup_verificado |  49 |verificada la tarea del supervisor     |false   |supervisor   |verificado
 procesamiento  |  70 |procesamiento                          |false   |procesamiento|
