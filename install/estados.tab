@@ -13,3 +13,4 @@ procesamiento  |  70 |procesamiento                          |false   |procesami
 enc_disponible |  21 |disponible para asignar a encuestador  |false   |encuestador  |disponible
 rec_disponible |  31 |disponible para asignar a recuperador  |false   |recuperador  |disponible
 sup_disponible |  41 |disponible para asignar a supervisor   |false   |supervisor   |disponible
+a_revisar      | 100 |debería ser disponible pero es un caso raro |false|supervisor|
