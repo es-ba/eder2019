@@ -374,6 +374,7 @@ export const ProceduresEder : ProcedureDef[] = [
         ],
         progress:true,
         coreFunction:async function(context:ProcedureContext, params: coreFunctionParameters){
+            //acá no cambia de tipo de estado en el mismo rol porque puede cambiar de enc_descargado -> rec_asignado
             await setEstadoViaTipoYRol(context.client, params.operativo, params.enc, 'asignado', params.nuevo_rol);
             return 'estado_cambiado';
         }
@@ -421,12 +422,22 @@ export const ProceduresEder : ProcedureDef[] = [
             await cargarCasos(content.encuestas);
             //TODO: usar funciones de seteo de estados 
             //marcar encuestas como ya cargadas
+            
             await context.client.query(`
                 UPDATE tem 
-                SET dispositivo = 'cargada', estado=(select estado from estados where rol = carga_rol and tipo_estado = 'cargado')
+                SET dispositivo = 'cargada'
                   WHERE operativo=$1 and carga_persona=$2 and carga_fecha=$3`,
                 [parameters.operativo, parameters.persona, parameters.fecha]
             ).execute();
+
+            //TODO: como el supervisor no tiene tipo de estado descargado quedaba en nulo, mejorar
+            await context.client.query(`
+                UPDATE tem 
+                SET estado=(select estado from estados where rol = carga_rol and tipo_estado = 'cargado')
+                  WHERE operativo=$1 and carga_persona=$2 and carga_fecha=$3 and carga_rol <> 'supervisor'`,
+                [parameters.operativo, parameters.persona, parameters.fecha]
+            ).execute();
+            
             return {casos, ...content};
         }
     },
@@ -469,7 +480,7 @@ export const ProceduresEder : ProcedureDef[] = [
         ],
         progress:true,
         coreFunction:async function(context:ProcedureContext, params: coreFunctionParameters){
-            return await cambiarATipoEstadoDentroDelMismoRol(context.client, params.operativo, params.enc, tipoEstadoAnteriorAVerificado(parameters.rol), 'verificado');
+            return await cambiarATipoEstadoDentroDelMismoRol(context.client, params.operativo, params.enc, tipoEstadoAnteriorAVerificado(params.rol), 'verificado');
         }
     },
     {
@@ -481,7 +492,7 @@ export const ProceduresEder : ProcedureDef[] = [
         ],
         progress:true,
         coreFunction:async function(context:ProcedureContext, params: coreFunctionParameters){
-            return await cambiarATipoEstadoDentroDelMismoRol(context.client, params.operativo, params.enc, 'verificado', tipoEstadoAnteriorAVerificado(parameters.rol));
+            return await cambiarATipoEstadoDentroDelMismoRol(context.client, params.operativo, params.enc, 'verificado', tipoEstadoAnteriorAVerificado(params.rol));
         }
     },
     {
@@ -498,9 +509,16 @@ export const ProceduresEder : ProcedureDef[] = [
                     //TODO: usar funciones de seteo de estados 
                     await context.client.query(`
                         update tem
-                            set estado=(select estado from estados where rol = carga_rol and tipo_estado = 'descargado'), dispositivo = null, cant_hogares=$3
+                            set dispositivo = null, cant_hogares=$3
                             where operativo=$1 and enc=$2`,
                         [encuesta.ope, enc, cantHogares]
+                    ).execute();
+                    //TODO: como el supervisor no tiene tipo de estado descargado quedaba en nulo
+                    await context.client.query(`
+                        update tem
+                            set estado=(select estado from estados where rol = carga_rol and tipo_estado = 'descargado')
+                            where operativo=$1 and enc=$2 and carga_rol <> 'supervisor'`,
+                        [encuesta.ope, enc]
                     ).execute();
                 }
             };
