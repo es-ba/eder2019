@@ -132,6 +132,7 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
             {menuType:'menu', name:'recepcion', label:'recepción' ,menuContent:[
                 {menuType:'carga_recepcionista', name:'cargar'},
                 {menuType:'asignacion_recepcion', name:'asignacion', label:'asignación'},
+                {menuType:'acceso_encuestador', name:'encuestador'},
                 {menuType:'table', name:'recepcion', label:'recepción', table:'carga_fechas'},
             ]},
             {menuType:'menu', name:'procesar', menuContent:[

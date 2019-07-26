@@ -1716,6 +1716,7 @@ myOwn.wScreens.editarEncuesta={
         {name:'hogar'    , typeName:'integer'},
     ],
     mainAction:async function(params,divResult){
+        //TODO: para que se llama el table_data si no se usa?
         var rowTem = await my.ajax.table_data({table:'tem',
             fixedFields:[
                 {fieldName:'operativo', value:params.operativo},
@@ -1746,7 +1747,7 @@ myOwn.clientSides.verCaso={
                     label:i==1?'ver':'hog '+i,
                     class:'grid-button',
                     preOnClick:function(){
-                        if (!depot.row.dispositivo || depot.row.estado.includes=='descargado'){ // TODO falta ajustar la condicion
+                        if (!depot.row.dispositivo || depot.row.estado.includes('descargado')){ // TODO falta ajustar la condicion
                             return null;
                         }else{
                             return 'No es posible abrir la encuesta '+depot.row.enc + ' porque está en campo';
@@ -2151,6 +2152,45 @@ myOwn.wScreens.carga_recepcionista={
     }
 }
 
+myOwn.wScreens.acceso_encuestador={
+    parameters:[
+        {name:'operativo', typeName:'text'   , defaultValue:'eder2019'},
+        {name:'enc'      , typeName:'text'   }
+    ],
+    mainAction:async function(params,divResult){
+        return Promise.resolve().then(async function(){
+            try{
+                if (my.config.useragent.isMobile){
+                    throw new Error('Esta función está disponible solo para PC!');
+                }            
+            
+                // var res = await myOwn.ajax.acceso_encuestador(params);
+                var rowTem = await my.ajax.table_data({table:'tem',
+                    fixedFields:[
+                        {fieldName:'operativo', value:params.operativo},
+                        {fieldName:'enc'      , value:params.enc      },
+                    ]
+                });
+                let encuesta = rowTem[0];
+                if (! encuesta.estado.includes('descargado')){ // TODO falta ajustar la condicion
+                    throw new Error('No es posible abrir la encuesta '+params.enc + ' porque no está descargada');
+                }
+
+                let personalLogueado = myOwn.personalData.find(p=>p.usuario == my.config.username);
+
+                if (!personalLogueado || encuesta.carga_persona !== personalLogueado.persona){
+                    throw new Error('Solo puede acceder a encuestas del usuario logueado');
+                }
+
+                await myOwn.wScreens.editarEncuesta.mainAction({...params, hogar: 1});
+            } catch(err){
+                divResult.appendChild(html.p({class:'danger'},err.message).create());
+                throw err;
+            }                           
+        })
+    }
+}
+
 myOwn.wScreens.consistir=function(addrParams){
     let mainLayout = document.getElementById('main_layout')!;
     mainLayout.innerHTML="";
@@ -2497,6 +2537,8 @@ myOwn.autoSetupFunctions.push(
             myOwn.getReference('personal');
             myOwn.getReference('roles');
             TypedControls.showLupa=0.5;
+
+            myOwn.personalData = await myOwn.references.personal.dataReady;
         }
         
     }
