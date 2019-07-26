@@ -194,38 +194,33 @@ export function tem(context:TableContext):TableDefinition {
         {
             "name": "fraccion",
             "editable": false,
-            "typeName": "integer",
-            "nullable": false  
+            "typeName": "integer"
         },
         {
             "name": "radio",
             "editable": false,
-            "typeName": "integer",
-            "nullable": false  
+            "typeName": "integer"
         },
         {
             "name": "manzana",
             "editable": false,
-            "typeName": "integer",
+            "typeName": "text",
             "nullable": false  
         },
         {
             "name": "clado",
             "editable": false,
-            "typeName": "integer",
-            "nullable": false  
+            "typeName": "integer"
         },
         {
             "name": "id_marco",
             "editable": false,
-            "typeName": "bigint",
-            "nullable": false  
+            "typeName": "bigint"
         },
         {
             "name": "ccodigo",
             "editable": false,
-            "typeName": "integer",
-            "nullable": false  
+            "typeName": "integer"
         },
         {
             "name": "cnombre",
@@ -236,8 +231,7 @@ export function tem(context:TableContext):TableDefinition {
         {
             "name": "nrocatastral",
             "editable": false,
-            "typeName": "integer",
-            "nullable": false  
+            "typeName": "integer"
         },
         {
             "name": "piso",
