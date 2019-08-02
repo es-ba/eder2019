@@ -58,7 +58,7 @@ BEGIN
         set 
             rea          = v_rea          ,
             norea        = v_norea        ,
-            cant_hogares = v_cant_hogares ,
+            cant_hogares = coalesce(v_cant_hogares,1) ,
             rea_p        = v_rea_p        ,
             norea_p      = v_norea_p      ,
             cant_p       = v_cant_p       ,
@@ -92,7 +92,7 @@ $BODY$;
 
 -- /*
 CREATE TRIGGER sincronizacion_tem_trg
-  AFTER INSERT OR DELETE OR UPDATE OF entrea,razon,razon_1,razon_2,razon_3,razon_4,razon_5,razon_6,razon_7,razon_8,razon_9 
+  AFTER INSERT OR DELETE OR UPDATE OF entrea,razon,razon_1,razon_2,razon_3,razon_4,razon_5,razon_6,razon_7,razon_8,razon_9, m_selec
   ON hogares
   FOR EACH ROW
   EXECUTE PROCEDURE sincronizacion_tem_trg();
