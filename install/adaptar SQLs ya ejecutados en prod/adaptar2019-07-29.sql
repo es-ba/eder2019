@@ -10,7 +10,6 @@ insert into "consistencias" ("operativo", "consistencia", "precondicion", "postc
 ('eder2019', 'comp_gast', 'v1=2', 'total_h>1', 'true', 'si no comparten los gastos de comida debe haber más de un hogar', null, null, null, null),
 ('eder2019', 'comp_gast_h', 'v1=1', 'total_h=1', 'true', 'si comparten los gastos de comida debe haber un hogar', null, null, null, null),
 ('eder2019', 'ult_lug', 'true', 'hogares.ultimo_2_3=1', 'true', 'el último lugar de residencia debe ser esta ciudad', null, null, null, null),
-('eder2019', 'validTel', 'con_dato(telefono_movil) AND con_dato(telefono_fijo)', 'telefono_movil <> telefono_fijo', 'true', 'Si ambos teléfonos (móvil y fijo) están informados, no deben ser iguales', null, null, null, null),
 ('eder2019', 'con_cliente_1', 'hogares.v1=2', 'hogares.total_h>1', 'true', 'si no comparten los gastos de comida debe haber más de un hogar', null, null, null, null),
 ('eder2019', 'con_cliente_2', 'hogares.v1=1', 'hogares.total_h=1', 'true', 'si comparten los gastos de comida debe haber un hogar', null, null, null, null),
 ('eder2019', 'con_cliente_3', 'con_dato(hogares.total_m)', 'hogares.total_m=cant_pers', 'true', 'no coincide la cantidad de personas informadas', null, null, null, null),
@@ -18,9 +17,9 @@ insert into "consistencias" ("operativo", "consistencia", "precondicion", "postc
 ('eder2019', 'con_cliente_5', 'annios_personas.eder2_3>0 AND annios_personas.edad>0', 'annios_personas.eder3_2=1', 'true', 'por cada cambio en el lugar de residencia debe haber una mudanza', null, null, null, null),
 ('eder2019', 'con_cliente_6', 'con_dato(eder1_1annio) AND con_dato(p3a)', 'date_part(''year'', p3a) = eder1_1annio', 'true', 'no coincide el año con la fecha de nacimiento', null, null, null, null),
 ('eder2019', 'con_cliente_7', 'con_dato(eder7_2b) AND con_dato(eder1_1annio)', 'eder7_2b - eder1_1annio >= 0', 'true', 'el fallecimiento de la madre es anterior al nacimiento del respondiente', null, null, null, null),
-('eder2019', 'con_cliente_8', 'con_dato(eder1_1mes) AND con_dato(p3a)', 'date_part(''month'', p3a)+ 1 = eder1_1mes', 'true', 'no coincide el mes con el informado en la fecha de nacimiento', null, null, null, null),
+('eder2019', 'con_cliente_8', 'con_dato(eder1_1mes) AND con_dato(p3a)', 'date_part(''month'', p3a) = eder1_1mes', 'true', 'no coincide el mes con el informado en la fecha de nacimiento', null, null, null, null),
 ('eder2019', 'con_cliente_9', 'con_dato(eder7_1a) AND con_dato(eder1_1annio)', 'eder7_1a - eder1_1annio >= -1', 'true', 'el fallecimiento del padre es anterior al nacimiento del respondiente', null, null, null, null),
-('eder2019', 'con_cliente_10', 'con_dato(annios_personas.edad) AND con_dato(f_realiz_o) AND con_dato(p3a)', 'date_part(''year'', age(f_realiz_o, p3a))=annios_personas.edad', 'true', 'no coincide la fecha de nacimiento con la edad', null, null, null, null)
+('eder2019', 'con_cliente_10', 'con_dato(p3b) AND con_dato(f_realiz_o) AND con_dato(p3a)', 'date_part(''year'', age(f_realiz_o, p3a))=p3b', 'true', 'no coincide la fecha de nacimiento con la edad', null, null, null, null)
 ON CONFLICT DO NOTHING;
 
 -- table data: install/relaciones.tab
