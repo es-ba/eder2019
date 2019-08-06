@@ -20,8 +20,8 @@ insert into "consistencias" ("operativo", "consistencia", "precondicion", "postc
 ('eder2019', 'con_cliente_7', 'con_dato(eder7_2b) AND con_dato(eder1_1annio)', 'eder7_2b - eder1_1annio >= 0', 'true', 'el fallecimiento de la madre es anterior al nacimiento del respondiente', null, null, null, null),
 ('eder2019', 'con_cliente_8', 'con_dato(eder1_1mes) AND con_dato(p3a)', 'date_part(''month'', p3a)+ 1 = eder1_1mes', 'true', 'no coincide el mes con el informado en la fecha de nacimiento', null, null, null, null),
 ('eder2019', 'con_cliente_9', 'con_dato(eder7_1a) AND con_dato(eder1_1annio)', 'eder7_1a - eder1_1annio >= -1', 'true', 'el fallecimiento del padre es anterior al nacimiento del respondiente', null, null, null, null),
-('eder2019', 'con_cliente_10', 'con_dato(annios_personas.edad) AND con_dato(f_realiz_o) AND con_dato(p3a)', 'date_part('year', age(f_realiz_o, p3a))=annios_personas.edad', 'true', 'no coincide la fecha de nacimiento con la edad', null, null, null, null);
-
+('eder2019', 'con_cliente_10', 'con_dato(annios_personas.edad) AND con_dato(f_realiz_o) AND con_dato(p3a)', 'date_part(''year'', age(f_realiz_o, p3a))=annios_personas.edad', 'true', 'no coincide la fecha de nacimiento con la edad', null, null, null, null)
+ON CONFLICT DO NOTHING;
 
 -- table data: install/relaciones.tab
 insert into "relaciones" ("operativo", "tabla_datos", "tiene", "que_es", "misma_pk", "max") values
@@ -44,7 +44,8 @@ insert into "relaciones" ("operativo", "tabla_datos", "tiene", "que_es", "misma_
 ('eder2019', 'annios_personas', 'annios_personas_calculada', null, '  true', '1'),
 ('eder2019', 'annios_conyuges', 'annios_conyuges_calculada', null, '  true', '1'),
 ('eder2019', 'annios_hijos', 'annios_hijos_calculada', null, '  true', '1'),
-('eder2019', 'hogares', 'respondiente', 'personas', null, '1');
+('eder2019', 'hogares', 'respondiente', 'personas', null, '1')
+ON CONFLICT DO NOTHING;
 
 -- table data: install/rel_vars.tab
 insert into "rel_vars" ("operativo", "tabla_datos", "tiene", "orden", "tabla_relacionada", "campo_datos", "campo_tiene", "dato_fijo") values
@@ -130,4 +131,5 @@ insert into "rel_vars" ("operativo", "tabla_datos", "tiene", "orden", "tabla_rel
 ('eder2019', 'hogares', 'respondiente', '1', 'personas', 'operativo', 'operativo', null),
 ('eder2019', 'hogares', 'respondiente', '2', 'personas', 'enc', 'enc', null),
 ('eder2019', 'hogares', 'respondiente', '3', 'personas', 'hogar', 'hogar', null),
-('eder2019', 'hogares', 'respondiente', '4', 'personas', null, 'p0', '1');
+('eder2019', 'hogares', 'respondiente', '4', 'personas', null, 'p0', '1')
+ON CONFLICT DO NOTHING;
