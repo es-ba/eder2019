@@ -229,7 +229,7 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
         }
         be.appendToTableDefinition('inconsistencias',function(tableDef, context){
             tableDef.fields.splice(2,0,
-                {name:'id_caso'  , typeName:'text'   , label:'caso'   , editable: false},
+                {name:'enc'  , typeName:'text'   , label:'caso'   , editable: false},
                 {name:'hogar'    , typeName:'bigint', label:'hogar', editable: false},  
                 {name:'p0'       , typeName:'bigint', label:'persona', editable: false},
                 {name:'conyuge'  , typeName:'bigint', label:'conyuge', editable: false},    
