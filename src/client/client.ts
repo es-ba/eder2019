@@ -2477,7 +2477,7 @@ myOwn.clientSides.seleccionarCaso={
                 rowCtrl.carga_fecha.setTypedValue(params.carga_fecha, true);
             } else {
                 //blanquear campos
-                if (rowCtrl.estados__tipo_estado.getTypedValue() == 'asignado'){
+                if (rowCtrl.estados__tipo_estado && rowCtrl.estados__tipo_estado.getTypedValue() == 'asignado'){
                     await my.ajax.desAsignarEstado({operativo, enc});
                 }
                 rowCtrl.carga_persona.setTypedValue(null, true);
@@ -2498,28 +2498,73 @@ myOwn.clientSides.seleccionarCaso={
     }
 }
 
+// myOwn.clientSides.verificarCaso={
+//     prepare: function(depot, fieldName){
+//         var grid = depot.manager;
+//         async function updateFunc(depot, fieldName){
+//             let procParams = {operativo:depot.row.operativo, enc:depot.row.enc, rol:depot.row.carga_rol};
+//             if(depot.rowControls.verificar.getTypedValue()){
+//                 await myOwn.ajax.verificar_encuesta(procParams);
+//             }else{
+//                 await myOwn.ajax.desverificar_encuesta(procParams);
+//             }
+//             await bestGlobals.sleep(500);
+//             //await grid.refresh();
+//             await grid.retrieveRowAndRefresh(depot);
+//         }
+//         depot.rowControls.verificar.addEventListener('update', function(){updateFunc(depot, fieldName)});
+//     },
+//     update: async function(depot, fieldName){
+//         //cuando pasa por primera vez chequeo
+//         let value = depot.row.estados__tipo_estado;
+//         value = !!(value && value == 'verificado') || null;
+//         depot.rowControls[fieldName].setTypedValue(value);
+//     }
+// }
+
 myOwn.clientSides.verificarCaso={
-    prepare: function(depot, fieldName){
-        var grid = depot.manager;
-        async function updateFunc(depot, fieldName){
-            let procParams = {operativo:depot.row.operativo, enc:depot.row.enc, rol:depot.row.carga_rol};
-            if(depot.rowControls.verificar.getTypedValue()){
-                await myOwn.ajax.verificar_encuesta(procParams);
-            }else{
-                await myOwn.ajax.desverificar_encuesta(procParams);
-            }
-            await bestGlobals.sleep(500);
-            //await grid.refresh();
-            await grid.retrieveRowAndRefresh(depot);
-        }
-        depot.rowControls.verificar.addEventListener('update', function(){updateFunc(depot, fieldName)});
-    },
-    update: async function(depot, fieldName){
-        //cuando pasa por primera vez chequeo
-        let value = depot.row.estados__tipo_estado;
-        value = !!(value && value == 'verificado') || null;
+    prepare: getPrepareFunction('verificar_caso', 'verificar'),
+    update: getUpdateFunction('verificado')
+}
+
+myOwn.clientSides.finalizarCampo={
+    prepare: getPrepareFunction('finalizar_campo'),
+    update: getUpdateFunction('fin_de_campo')
+}
+
+myOwn.clientSides.pasarAProcesamiento={
+    prepare: getPrepareFunction('pasar_a_procesamiento', 'procesamiento'),
+    update: getUpdateFunction('procesamiento')
+}
+
+function getPrepareFunction(nombreAccion:string, nombreColumna?:string): (depot: myOwn.Depot, fieldName: string) => void {
+    return function (depot, fieldName) {
+        depot.rowControls[fieldName].addEventListener('update', function () { updateFunc(depot, fieldName,nombreAccion, nombreColumna); });
+    };
+}
+
+function getUpdateFunction(nombreEstado:string):(depot: myOwn.Depot, fieldName: string) => void{
+    //función que cuando pasa por primera vez chequea si tiene que poner si, no o null en la celda
+    return async function (depot, fieldName) {
+        // cuando no tiene tipo de estado se usa estado
+        let value = depot.row.estados__tipo_estado || depot.row.estado;
+        value = !!(value && value == nombreEstado) || null;
         depot.rowControls[fieldName].setTypedValue(value);
+    };
+}
+
+async function updateFunc(depot:myOwn.Depot, fieldName:string,nombreAccion:string, nombreColumna?:string) {
+    var grid = depot.manager;
+    let procParams = { operativo: depot.row.operativo, enc: depot.row.enc, rol: depot.row.carga_rol };
+    if (depot.rowControls[nombreColumna || nombreAccion].getTypedValue()) {
+        await myOwn.ajax[nombreAccion](procParams);
     }
+    else {
+        await myOwn.ajax['deshacer_'+nombreAccion](procParams);
+    }
+    await bestGlobals.sleep(500);
+    //await grid.refresh();
+    await grid.retrieveRowAndRefresh(depot);
 }
 
 mostrarComoCachea();
