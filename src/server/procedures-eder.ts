@@ -472,7 +472,7 @@ export const ProceduresEder : ProcedureDef[] = [
         }
     },
     {
-        action:'verificar_encuesta',
+        action:'verificar_caso',
         parameters:[
             {name:'operativo'         ,references:'operativos',  typeName:'text'   , defaultValue:'eder2019' },
             {name:'enc'               ,references:'tem'       ,  typeName:'text' },
@@ -484,7 +484,7 @@ export const ProceduresEder : ProcedureDef[] = [
         }
     },
     {
-    action:'desverificar_encuesta',
+    action:'deshacer_verificar_caso',
         parameters:[
             {name:'operativo'         ,references:'operativos',  typeName:'text'   , defaultValue:'eder2019' },
             {name:'enc'               ,references:'tem'       ,  typeName:'text' },
@@ -493,6 +493,59 @@ export const ProceduresEder : ProcedureDef[] = [
         progress:true,
         coreFunction:async function(context:ProcedureContext, params: coreFunctionParameters){
             return await cambiarATipoEstadoDentroDelMismoRol(context.client, params.operativo, params.enc, 'verificado', tipoEstadoAnteriorAVerificado(params.rol));
+        }
+    },
+    {
+    action:'finalizar_campo',
+        parameters:[
+            {name:'operativo'         ,references:'operativos',  typeName:'text'   , defaultValue:'eder2019' },
+            {name:'enc'               ,references:'tem'       ,  typeName:'text' },
+            {name:'rol'               ,references:'tem'       ,  typeName:'text' }
+        ],
+        progress:true,
+        coreFunction:async function(context:ProcedureContext, params: coreFunctionParameters){
+            await setEstado(context.client, params.operativo, params.enc, 'fin_de_campo');
+            return 'guardado';
+        }
+    },
+    {
+    action:'deshacer_finalizar_campo',
+        parameters:[
+            {name:'operativo'         ,references:'operativos',  typeName:'text'   , defaultValue:'eder2019' },
+            {name:'enc'               ,references:'tem'       ,  typeName:'text' },
+            {name:'rol'               ,references:'tem'       ,  typeName:'text' }
+        ],
+        progress:true,
+        coreFunction:async function(context:ProcedureContext, params: coreFunctionParameters){
+            //return await cambiarATipoEstadoDentroDelMismoRol(context.client, params.operativo, params.enc, 'fin_de_campo', 'verificar');
+            const result = await context.client.query('SELECT * FROM tem WHERE operativo = $1 AND enc = $2', [params.operativo, params.enc]).fetchUniqueRow();
+            let encu = result.row;
+            let ultimoRolSegunCodigo = encu.cod_sup? 'supervisor' : (encu.cod_recu? 'recuperador' : 'encuestador');
+            return await setEstadoViaTipoYRol(context.client, params.operativo,params.enc, 'verificado', ultimoRolSegunCodigo);
+        }
+    },
+    {action:'pasar_a_procesamiento',
+        parameters:[
+            {name:'operativo'         ,references:'operativos',  typeName:'text'   , defaultValue:'eder2019' },
+            {name:'enc'               ,references:'tem'       ,  typeName:'text' },
+            {name:'rol'               ,references:'tem'       ,  typeName:'text' }
+        ],
+        progress:true,
+        coreFunction:async function(context:ProcedureContext, params: coreFunctionParameters){
+            await setEstado(context.client, params.operativo, params.enc, 'procesamiento');
+            return 'guardado';
+        }
+    },
+    {
+    action:'deshacer_pasar_a_procesamiento',
+        parameters:[
+            {name:'operativo'         ,references:'operativos',  typeName:'text'   , defaultValue:'eder2019' },
+            {name:'enc'               ,references:'tem'       ,  typeName:'text' },
+            {name:'rol'               ,references:'tem'       ,  typeName:'text' }
+        ],
+        progress:true,
+        coreFunction:async function(context:ProcedureContext, params: coreFunctionParameters){
+            return await setEstado(context.client, params.operativo, params.enc, 'fin_de_campo');
         }
     },
     {
@@ -542,6 +595,7 @@ export const ProceduresEder : ProcedureDef[] = [
     },
 ];
 
+//TODO: HACER MAQUINA DE ESTADOS
 function tipoEstadoAnteriorAVerificado(rol: string) {
     let tipoEstado = 'descargado';
     if (rol == 'supervisor') {
@@ -576,7 +630,8 @@ async function cambiarATipoEstadoDentroDelMismoRol(client: Client, op:string, en
                   FROM tem JOIN estados ON tem.estado = estados.estado
                   WHERE operativo=$1 and enc=$2
                 `, [op, enc]).fetchUniqueRow();
-    if (temConEstado.row.tipo_estado != tipoEstadoDesde) {
+    //para los estados que no tienen tipo_estado usamos el parametro tipoEstadoDesde como el "estado desde"
+    if (temConEstado.row.tipo_estado != tipoEstadoDesde && temConEstado.row.estado != tipoEstadoDesde) {
         throw new Error(`Para poner en estado ${tipoEstadoHacia} debe estar en estado ${tipoEstadoDesde}.`);
     }
     setEstadoViaTipoYRol(client, op, enc, tipoEstadoHacia, temConEstado.row.rol)

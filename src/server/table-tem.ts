@@ -73,14 +73,16 @@ export function tem(context:TableContext):TableDefinition {
         {name:'cod_enc'       , typeName:'bigint' ,editable:false    },
         {name:'cod_recu'      , typeName:'bigint' ,editable:false    },
         {name:'cod_sup'       , typeName:'bigint' ,editable:false    },
-        { name:'rea'          , typeName:'bigint' ,editable:false    },
-        { name:'norea'        , typeName:'text'   ,editable:false    },
-        { name:'rea_p'        , typeName:'bigint' ,editable:false      },
-        { name:'norea_p'      , typeName:'text'   ,editable:false    },
-        { name:'cant_p'       , typeName:'bigint' ,editable:false      },
-        { name:'sexo_sel'     , typeName:'text'   ,editable:false    },
-        { name:'cohorte_sel'  , typeName:'text'   ,editable:false    },        
+        {name:'rea'           , typeName:'bigint' ,editable:false    },
+        {name:'norea'         , typeName:'text'   ,editable:false    },
+        {name:'rea_p'         , typeName:'bigint' ,editable:false      },
+        {name:'norea_p'       , typeName:'text'   ,editable:false    },
+        {name:'cant_p'        , typeName:'bigint' ,editable:false      },
+        {name:'sexo_sel'      , typeName:'text'   ,editable:false    },
+        {name:'cohorte_sel'   , typeName:'text'   ,editable:false    },        
         {name: "verificar"    , typeName:'boolean',editable:true, inTable:false, clientSide:'verificarCaso'},
+        {name: "finalizar_campo", typeName:'boolean',editable:true, inTable:false, clientSide:'finalizarCampo'}, //fin_de_campo
+        {name: "procesamiento", typeName:'boolean',editable:true, inTable:false, clientSide:'pasarAProcesamiento', label: 'pasar a procesamiento'}, //procesamiento
         {
             "name": "cohorte",
             "editable": false,
