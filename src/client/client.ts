@@ -1557,35 +1557,35 @@ formStructure.SurveyManager.prototype.saveSurvey = async function saveSurvey(){
     },this)
 }*/
 
-myOwn.clientSides.generarRelevamiento={
-    update:function(_depot:myOwn.Depot, _fieldName:string){
-    },
-    prepare:function(depot:myOwn.Depot, fieldName:string){
-        var my=myOwn;
-        let td=depot.rowControls[fieldName];
-        let boton = html.button('generar').create();
-        td.buttonGenerar=boton;
-        td.innerHTML="";
-        td.appendChild(boton);
-        boton.onclick=async function(){
-            boton.style.title='generando formularios del recorrido '+depot.row.recorrido
-            boton.textContent='generando'
-            try{
-                await my.ajax.generar_formularios({
-                    recorrido:depot.row.recorrido
-                });
-                boton.textContent='ok';
-                setTimeout(function(){
-                    boton.textContent='generar';
-                },3000);
-            }catch(err){
-                boton.textContent='error'
-                boton.style.title=err.message
-                throw err;
-            }
-        }
-    }
-}
+// myOwn.clientSides.generarRelevamiento={
+//     update:function(_depot:myOwn.Depot, _fieldName:string){
+//     },
+//     prepare:function(depot:myOwn.Depot, fieldName:string){
+//         var my=myOwn;
+//         let td=depot.rowControls[fieldName];
+//         let boton = html.button('generar').create();
+//         td.buttonGenerar=boton;
+//         td.innerHTML="";
+//         td.appendChild(boton);
+//         boton.onclick=async function(){
+//             boton.style.title='generando formularios del recorrido '+depot.row.recorrido
+//             boton.textContent='generando'
+//             try{
+//                 await my.ajax.generar_formularios({
+//                     recorrido:depot.row.recorrido
+//                 });
+//                 boton.textContent='ok';
+//                 setTimeout(function(){
+//                     boton.textContent='generar';
+//                 },3000);
+//             }catch(err){
+//                 boton.textContent='error'
+//                 boton.style.title=err.message
+//                 throw err;
+//             }
+//         }
+//     }
+// }
 
 formStructure.globalSaltosABotones.o4={
     1:'boton-nuevo-F2'

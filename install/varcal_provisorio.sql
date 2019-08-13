@@ -12,21 +12,20 @@ CREATE OR REPLACE FUNCTION varcal_provisorio_por_encuesta("p_operativo" text, "p
   LANGUAGE PLPGSQL
 AS
 $BODY$
-declare v_recorrido bigint;
 BEGIN
   --Los inserts siguientes tienen que ir acá porque esta funcion es la que se va a correr 
   -- cuando se ingrese/guarde una encuesta nueva (varcal_provisorio_por_encuesta), ya que cuando se guarda 
   -- una nueva encuesta se consiste, y el consistir llama a esta función, pero como la encuesta es nueva
   -- los registros de la tabla "encuesta_calculada" no existen, entonces se deben insertar
 
-  -- el delete es para poder usar esta misma funcion cuando la encuesta no es nueva, mejorar poniendole
+  -- TODO: el delete es para poder usar esta misma funcion cuando la encuesta no es nueva, mejorar poniendole
   -- a los inserts una condición, por ej ON CONFLICT DO NOTHING/UPDATE , para sacar los delete
 
   -- en varcal_provisorio_total comentamos inserts y deletes porque se asume que están todas las encuestas
   -- reflejadas en la tabla calculada, porque al presionar "devolver" en una encuesta la misma se consiste y se
   -- agrega en calculadas si no existe (ver comentario de mas arriba)
+  -- Pero ojo, en Eder aveces se borran encuestas viejas y siempre llegan nuevas por lo que habría que dejar estos delete e inserts
 
-  -- TODO: ver porque funciona v_recorrido y si lo necesitamos
   RETURN 'OK';
 END;
 $BODY$;

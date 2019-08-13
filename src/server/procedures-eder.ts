@@ -94,48 +94,48 @@ async function hdr_contenido(context, parameters:{operativo:string, fecha:date, 
 
 
 export const ProceduresEder : ProcedureDef[] = [
-    {
-        action:'generar_formularios',
-        parameters:[
-            {name:'recorrido', typeName:'integer', references:'recorridos'}
-        ],
-        coreFunction:async function(context, parameters){
-            var be=context.be;
-            let resultUA = await context.client.query(
-                `select *
-                   from unidad_analisis
-                   where principal = true and operativo = $1
-                `,
-                [OPERATIVO]
-            ).fetchOneRowIfExists();
-            if (resultUA.rowCount === 0){
-                throw new Error('No se configuró una unidad de analisis como principal');
-            }
-            let row = resultUA.row;
-            console.log('xxxxxxxxxxxxxxxxxxxxxxxxx resultUA',resultUA)
-            console.log('xxxxxxxxxxxxxxxxxxxxxxxxx row',row)
-            let resultPreguntas = await be.procedure.preguntas_ua_traer.coreFunction(context, row)
-            var contenedorVacio = {};
-            resultPreguntas.forEach(function(defPregunta){
-                contenedorVacio[defPregunta.var_name] = defPregunta.unidad_analisis?[]:null;
-            });
-            contenedorVacio['u1'] = parameters.recorrido;
+    // {
+    //     action:'generar_formularios',
+    //     parameters:[
+    //         {name:'recorrido', typeName:'integer', references:'recorridos'}
+    //     ],
+    //     coreFunction:async function(context, parameters){
+    //         var be=context.be;
+    //         let resultUA = await context.client.query(
+    //             `select *
+    //                from unidad_analisis
+    //                where principal = true and operativo = $1
+    //             `,
+    //             [OPERATIVO]
+    //         ).fetchOneRowIfExists();
+    //         if (resultUA.rowCount === 0){
+    //             throw new Error('No se configuró una unidad de analisis como principal');
+    //         }
+    //         let row = resultUA.row;
+    //         console.log('xxxxxxxxxxxxxxxxxxxxxxxxx resultUA',resultUA)
+    //         console.log('xxxxxxxxxxxxxxxxxxxxxxxxx row',row)
+    //         let resultPreguntas = await be.procedure.preguntas_ua_traer.coreFunction(context, row)
+    //         var contenedorVacio = {};
+    //         resultPreguntas.forEach(function(defPregunta){
+    //             contenedorVacio[defPregunta.var_name] = defPregunta.unidad_analisis?[]:null;
+    //         });
+    //         contenedorVacio['u1'] = parameters.recorrido;
             
-            var result = await context.client.query(
-                `select debe_haber.id_caso
-                from (select recorrido, armar_id(recorrido, s) as id_caso
-                    from (select recorrido, cant_cues from supervision where recorrido=$1) r, lateral generate_series(1,cant_cues) s
-                ) debe_haber left join grupo_personas hay on hay.id_caso::integer = debe_haber.id_caso and hay.operativo=$2
-                where hay.id_caso is null`,
-                [parameters.recorrido, OPERATIVO]
-            ).execute();
-            var params = {operativo: OPERATIVO};
-            for(var i=0; i < result.rowCount; i++){
-                await be.procedure.caso_guardar.coreFunction(context, changing(params,{id_caso:result.rows[i].id_caso, datos_caso:contenedorVacio}))
-            }
-            return {agregadas:result.rowCount}
-        }
-    },
+    //         var result = await context.client.query(
+    //             `select debe_haber.id_caso
+    //             from (select recorrido, armar_id(recorrido, s) as id_caso
+    //                 from (select recorrido, cant_cues from supervision where recorrido=$1) r, lateral generate_series(1,cant_cues) s
+    //             ) debe_haber left join grupo_personas hay on hay.id_caso::integer = debe_haber.id_caso and hay.operativo=$2
+    //             where hay.id_caso is null`,
+    //             [parameters.recorrido, OPERATIVO]
+    //         ).execute();
+    //         var params = {operativo: OPERATIVO};
+    //         for(var i=0; i < result.rowCount; i++){
+    //             await be.procedure.caso_guardar.coreFunction(context, changing(params,{id_caso:result.rows[i].id_caso, datos_caso:contenedorVacio}))
+    //         }
+    //         return {agregadas:result.rowCount}
+    //     }
+    // },
     {
         action:'caso_guardar',
         parameters:[
