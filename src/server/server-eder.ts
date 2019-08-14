@@ -6,6 +6,7 @@ import { emergeAppEder } from "./app-eder";
 
 OperativoGenerator.mainTD = 'tem';
 OperativoGenerator.mainTDPK = 'enc'; // TODO: hacer esto dinámico en paquete consistencias
+//TODO: solucionar redundancia en el manejo de Tablas de datos/relaciones/unidad de analisis/array en server-app.ts
 OperativoGenerator.orderedIngresoTDNames = [
     OperativoGenerator.mainTD, 'tem_calculada',
     'hogares','hogares_calculada', 
