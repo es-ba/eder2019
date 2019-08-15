@@ -33,6 +33,7 @@ export function tem(context:TableContext):TableDefinition {
             "defaultValue": 1
         },
         { name: "ver", typeName: 'text'    , clientSide:'verCaso', editable:false },
+        { name: "consistir", typeName: 'text'    , clientSide:'consistir', editable:false },
         {
             "name": "lote",
             "typeName": "integer",
@@ -307,7 +308,8 @@ export function tem(context:TableContext):TableDefinition {
                 "enc"
             ],
             "abr": "h"
-        }
+        },
+        {table: "inconsistencias", abr: "I", fields: ['operativo', 'enc']}
     ],
     sql:{
         isTable: true,
