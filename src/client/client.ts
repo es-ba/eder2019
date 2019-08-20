@@ -1777,10 +1777,7 @@ function botonClientSideEnGrilla(opts: { nombreBoton: string, llamada: (depot: m
                 boton.disabled = true;
                 boton.textContent = 'procesando...';
                 opts.llamada(depot).then(function(result){
-                    var grid = depot.manager;
-                    grid.retrieveRowAndRefresh(depot).then(function(){
-                        setTimeout(restaurarBoton,3000);
-                    })
+                    
                     return result;
                 }).then(function (result) {
                     // boton.disabled=false;
@@ -1788,6 +1785,11 @@ function botonClientSideEnGrilla(opts: { nombreBoton: string, llamada: (depot: m
                     boton.title = result;
                     boton.style.backgroundColor = '#8F8';
                     alertPromise(result);
+                    var grid = depot.manager;
+                    // grid.retrieveRowAndRefresh(depot).then(function(){
+                    //     setTimeout(restaurarBoton,3000);
+                    // });
+                    grid.refresh();
                 }, function (err) {
                     boton.textContent = 'error';
                     boton.style.backgroundColor = '#FF8';
