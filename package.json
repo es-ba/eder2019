@@ -13,7 +13,7 @@
     "unlogged"
   ],
   "dependencies": {
-    "backend-plus": "~0.30.27",
+    "backend-plus": "~0.30.29",
     "meta-enc": "~0.7.18",
     "procesamiento": "~0.7.4"
   },
