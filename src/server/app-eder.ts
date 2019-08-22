@@ -228,7 +228,7 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
             formularios_backup
         }
         be.appendToTableDefinition('inconsistencias',function(tableDef, context){
-            const rolHabilitadoEditarJustificacion = ['admin', 'recepcionista', 'subcoordinador', 'coordinador', 'procesamiento'].includes(context.user.rol);
+            const rolHabilitadoEditarJustificacion = ['recepcionista', 'subcoordinador', 'coordinador'].includes(context.user.rol);
             var puede_editar_justificacion=rolHabilitadoEditarJustificacion||(<TableContext>context).forDump;
             tableDef.editable = true;
             tableDef.fields.splice(2,0,
@@ -249,8 +249,8 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
                 if(field.name=='pk_integrada'){
                     field.visible=false;
                 }
-                if(field.name=='justificacion'){
-                    field.editable=puede_editar_justificacion;
+                if(puede_editar_justificacion && ['justificacion','autor_justificacion','observacion'].includes(field.name)){
+                    field.editable=true; //=puede_editar_justificacion;
                     //(<TableContext>context).forDump //|| (<TableContext>context).puede.encuestas.justificar
                 }
             })

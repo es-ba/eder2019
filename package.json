@@ -13,9 +13,8 @@
     "unlogged"
   ],
   "dependencies": {
-    "backend-plus": "~0.30.29",
     "meta-enc": "~0.7.18",
-    "procesamiento": "~0.7.4"
+    "procesamiento": "~0.7.5"
   },
   "devDependencies": {
     "@types/mocha": "~5.2.7",
