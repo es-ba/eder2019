@@ -548,6 +548,346 @@ export const ProceduresEder : ProcedureDef[] = [
             return await setEstado(context.client, params.operativo, params.enc, 'fin_de_campo');
         }
     },
+    {action:'eliminar_conyuge',
+        parameters:[
+            {name:'operativo'         ,references:'operativos', typeName:'text'   , defaultValue: 'eder2019' },
+            {name:'enc'               ,references:'tem'       , typeName:'text'    },
+            {name:'hogar'                                     , typeName:'integer' },
+            {name:'p0'                                        , typeName:'integer' },
+            {name:'conyuge'                                   , typeName:'integer' },
+            {name:'nombre_conyuge', label:'nombre del conyuge', typeName:'text'   , defaultValue: null},
+            {name:'edad_p0'       , label:'edad de p0'        , typeName:'integer' },            
+        ],
+        //roles:['subcoordinador','coordinador','admin'],
+        progress:true,
+        coreFunction: async function(context:ProcedureContext, params: coreFunctionParameters){
+            let rCony = await context.client.query(
+                `SELECT c.*,p.p3b edad_p0 FROM conyuges c join personas p using(operativo, enc,hogar,p0)
+                  WHERE operativo=$1 and enc=$2 and hogar=$3 and p0=$4 and conyuge=$5 `,
+                [params.operativo, params.enc, params.hogar, params.p0, params.conyuge ]
+            ).fetchUniqueRow();
+            let rrCony=rCony.row;
+            if(params.edad_p0!==rrCony.edad_p0){
+                throw new Error('Error, la edad de p0 no concide! ')
+            }
+            if(params.nombre_conyuge==null &&rrCony.eder8_2a!=null
+                ||params.nombre_conyuge!=null && rrCony.eder8_2a==null
+                ||!(params.nombre_conyuge==null && rrCony.eder8_2a==null)
+                ||params.nombre_conyuge.toLowerCase().trim()!==rrCony.eder8_2a.toLowerCase().trim()){
+                throw new Error('Error, el nombre del conyuge  no concide! ')
+            }
+            try{ 
+                await eliminar_data(context, 'conyuges',params)
+                return "conyuge eliminado!";
+            }catch(err){
+                context.informProgress({message:JSON.stringify(err.message)});
+                return "Error!"
+            }
+        }            
+    },
+    {action:'eliminar_hijo',
+        parameters:[
+            {name:'operativo'         ,references:'operativos', typeName:'text'   , defaultValue: OPERATIVO },
+            {name:'enc'               ,references:'tem'       , typeName:'text'    },
+            {name:'hogar'                                     , typeName:'integer' },
+            {name:'p0'                                        , typeName:'integer' },
+            {name:'hijo'                                      , typeName:'integer' },
+            {name:'nombre'                                    , typeName:'text'    },
+            {name:'nombre_hijo'   , label:'nombre del hijo'   , typeName:'text'   , defaultValue: null},
+            {name:'edad_p0'       , label:'edad de p0'        , typeName:'integer' },
+        ],
+        //roles:['subcoordinador','coordinador','admin'],
+        progress:true,
+        coreFunction:async function(context, params){
+            let rHijo = await context.client.query(
+                `SELECT c.*,p.p3b edad_p0 FROM hijos c join personas p using(operativo, enc,hogar,p0)
+                  WHERE operativo=$1 and enc=$2 and hogar=$3 and p0=$4 and hijo=$5 `,
+                [params.operativo, params.enc, params.hogar, params.p0, params.hijo ]
+            ).fetchUniqueRow();
+            let rrHijo=rHijo.row;
+            if(params.edad_p0!==rrHijo.edad_p0){
+                throw new Error('Error, la edad de p0 no concide! ')
+            }
+            if(params.nombre_conyuge==null &&rrHijo.eder10_2a!=null
+                ||params.nombre_conyuge!=null && rrHijo.eder10_2a==null
+                ||!(params.nombre_conyuge==null && rrHijo.eder10_2a==null)
+                ||params.nombre_hijo.toLowerCase().trim()!==rrHijo.eder10_2a.toLowerCase().trim() ){
+                throw new Error('Error, el nombre del hijo  no concide! ')
+            }
+            try{ 
+                await eliminar_data(context, 'hijos',params)
+                return "hijo eliminado!";
+            }catch(err){
+                context.informProgress({message:JSON.stringify(err.message)});
+                return "Error!"
+            }
+        }
+    },
+    {action:'trasladar_formulario_tia',
+        parameters:[
+            {name:'operativo'         ,references:'operativos', typeName:'text'   , defaultValue: OPERATIVO },
+            {name:'enc'               ,references:'tem'       , typeName:'text'    },
+            {name:'hogar'                                     , typeName:'integer' },
+            {name:'p0'                                        , typeName:'integer' },
+            {name:'p0desde'                                   , typeName:'integer' },
+            {name:'vacio?'                                    , typeName:'boolean' , defaultValue:false},
+            {name:'nombreP0'                                  , typeName:'text' },
+            {name:'edadP0'                                    , typeName:'integer' },
+            {name:'nombreP0desde'                             , typeName:'text' },
+            {name:'edadP0desde'                               , typeName:'integer' },
+            {name:'confirma',label:'Confirma perdida de datos TIA de P0? ', typeName:'boolean', defaultValue:false },
+        ],
+        //roles:['subcoordinador','coordinador','admin'],
+        progress:true,
+        coreFunction:async function(context, params){
+            return "Haciendo....."
+        /* controlar que el p0desde tenga datos TIA
+        xenc  =
+xhogar=
+xp0   =
+ep0   =
+--pasar los datos del registro e de personas al registro p
+update personas p set 
+    ti7             = e.ti7          ,
+--  ti1             = e.ti1          ,
+    ti2             = e.ti2          ,
+    ti3             = e.ti3          ,
+--  ti4             = e.ti4          ,
+    ti6             = e.ti6          ,
+    espti6_4        = e.espti6_4     ,
+    eder1_1mes      = e.eder1_1mes   ,
+    eder1_1annio    = e.eder1_1annio ,
+    retro           = e.retro        ,
+    eder13_0        = e.eder13_0     ,
+    eder13_1        = e.eder13_1     ,
+    esp13_1_2       = e.esp13_1_2    ,
+    esp13_1_3       = e.esp13_1_3    ,
+    esp13_1_4       = e.esp13_1_4    ,
+    eder13_2        = e.eder13_2     ,
+    eder13_3        = e.eder13_3     ,
+    eder13_4        = e.eder13_4     ,
+    eder13_5        = e.eder13_5     ,
+    eder13_6        = e.eder13_6     ,
+    eder13_7        = e.eder13_7     ,
+    eder13_7h       = e.eder13_7h    ,
+    eder13_8        = e.eder13_8     ,
+    eder13_9        = e.eder13_9     ,
+    eder13_10       = e.eder13_10    ,
+    eder14_0        = e.eder14_0     ,
+    eder14_1        = e.eder14_1     ,
+    esp14_1_2       = e.esp14_1_2    ,
+    esp_14_1_3      = e.esp_14_1_3   ,
+    esp_14_1_4      = e.esp_14_1_4   ,
+    eder14_2        = e.eder14_2     ,
+    eder14_3        = e.eder14_3     ,
+    eder14_4        = e.eder14_4     ,
+    eder14_5        = e.eder14_5     ,
+    eder14_6        = e.eder14_6     ,
+    eder14_7        = e.eder14_7     ,
+    eder14_7h       = e.eder14_7h    ,
+    eder14_8        = e.eder14_8     ,
+    eder14_9        = e.eder14_9     ,
+    eder14_10       = e.eder14_10    ,
+    eder15_1        = e.eder15_1     ,
+    eder15_2        = e.eder15_2     ,
+    eder16          = e.eder16       ,
+    observaciones   = e.observaciones,
+    ti5             = e.ti5          ,
+    f2_fin          = e.f2_fin       ,
+    f3_fin          = e.f3_fin       ,
+    f4_fin          = e.f4_fin       ,
+    f5_fin          = e.f5_fin       ,
+    f5_10_fin       = e.f5_10_fin    ,
+    f6_2a_fin       = e.f6_2a_fin    ,
+    f6_2b_fin       = e.f6_2b_fin    ,
+    f6_2c_fin       = e.f6_2c_fin    ,
+    f6_2d_fin       = e.f6_2d_fin    ,
+    f6_2e_fin       = e.f6_2e_fin    ,
+    f6_3_fin        = e.f6_3_fin     ,
+    f7_3_fin        = e.f7_3_fin     ,
+    f7_4_fin        = e.f7_4_fin     ,
+    f7_5_fin        = e.f7_5_fin     ,
+    f7_6_fin        = e.f7_6_fin     ,
+    f7_7_fin        = e.f7_7_fin     ,
+    f8_padre_fin    = e.f8_padre_fin ,
+    f9_1_fin        = e.f9_1_fin     ,
+    f9_2_fin        = e.f9_2_fin     ,
+    f9_3_fin        = e.f9_3_fin     ,
+    f10_padre_fin   = e.f10_padre_fin, 
+    f11_fin         = e.f11_fin      ,
+    f12_1_fin       = e.f12_1_fin    ,
+    f12_1b_fin      = e.f12_1b_fin   ,
+    f12_1c_fin      = e.f12_1c_fin   ,
+    f12_1d_fin      = e.f12_1d_fin   ,
+    f12_1e_fin      = e.f12_1e_fin   ,
+    f12_1f_fin      = e.f12_1f_fin   ,
+    f12_3_fin       = e.f12_3_fin    ,
+    eder2_1         = e.eder2_1      ,
+    eder2_1_2_esp   = e.eder2_1_2_esp, 
+    eder2_1_3_esp   = e.eder2_1_3_esp, 
+    eder2_1_4_esp   = e.eder2_1_4_esp, 
+    eder2_2         = e.eder2_2      ,
+    eder3_1         = e.eder3_1      ,
+    eder4_1         = e.eder4_1      ,
+    eder4_4         = e.eder4_4      ,
+    eder4_5         = e.eder4_5      ,
+    eder4_6         = e.eder4_6      ,
+    eder5_1         = e.eder5_1      ,
+    eder6_1         = e.eder6_1      ,
+    eder6_2a_dis    = e.eder6_2a_dis ,
+    eder6_2b_dis    = e.eder6_2b_dis ,
+    eder6_2c_dis    = e.eder6_2c_dis ,
+    eder6_2d_dis    = e.eder6_2d_dis ,
+    eder6_2e_dis    = e.eder6_2e_dis ,
+    eder7_1         = e.eder7_1      ,
+    eder7_1a        = e.eder7_1a     ,
+    eder7_2         = e.eder7_2      ,
+    eder7_2b        = e.eder7_2b     ,
+    eder7_3_dis     = e.eder7_3_dis  ,
+    eder7_4_dis     = e.eder7_4_dis  ,
+    eder7_5_dis     = e.eder7_5_dis  ,
+    eder7_6_dis     = e.eder7_6_dis  ,
+    eder7_7_dis     = e.eder7_7_dis  ,
+    eder8_1         = e.eder8_1      ,
+    f_cony          = e.f_cony       ,
+    eder9_1_dis     = e.eder9_1_dis  ,
+    eder9_2_dis     = e.eder9_2_dis  ,
+    eder9_3_dis     = e.eder9_3_dis  ,
+    eder10_1        = e.eder10_1     ,
+    eder10_1a       = e.eder10_1a    ,
+    f_hijos         = e.f_hijos      ,
+    eder10_9        = e.eder10_9     ,
+    eder11_1        = e.eder11_1     ,
+    eder11_2        = e.eder11_2     ,
+    eder11_2a       = e.eder11_2a    ,
+    eder12_1a_dis   = e.eder12_1a_dis,
+    eder12_1b_dis   = e.eder12_1b_dis,
+    eder12_1c_dis   = e.eder12_1c_dis,
+    eder12_1d_dis   = e.eder12_1d_dis,
+    eder12_1e_dis   = e.eder12_1e_dis,
+    eder12_1f_dis   = e.eder12_1f_dis,
+    eder12_3_dis    = e.eder12_3_dis 
+    from personas e 
+    where           
+        p.enc    =    e.enc    and
+        p.hogar  =    e.hogar  and
+        p.enc    = 'xenc' and p.hogar=xhogar and 
+        p.p0     =xp0    and e.p0= ep0   ;
+
+    update conyuges set p0=ep0
+     where enc='xenc' and hogar=xhogar and p0=xp0; 
+    update hijos set p0=ep0
+     where enc='xenc' and hogar=xhogar and p0=xp0;
+    update annios_personas set p0=ep0
+     where enc='xenc' and hogar=xhogar and p0=xp0;
+    
+    select * from visitas_personas   // QUE HAGO CON LAS VISITAS??
+    where enc='xenc' and hogar=xhogar;
+    -- ver si no hay que agregar las visitas y/o renumerarlas
+
+        */  
+         /*  
+            let rper = await context.client.query(
+                `SELECT * FROM personas 
+                  WHERE operativo=$1 and enc=$2 and hogar=$3 and p0=$4 `,
+                [OPERATIVO, params.enc, params.hogar, params.p0 ]
+            ).fetchUniqueRow();
+            if(params.vacio && (rper.row.p3a ||rper.row.p3b|| rper.row.ti1||rper.row.ti2)){
+                throw new Error('El registro de personas no está vacio')
+            }
+            if( !params.vacio && (params.nombre==null &&rper.row.p1!=null
+                ||params.nombre!=null && rper.row.p1==null
+                ||!(params.nombre==null && rper.row.p1==null)
+                ||params.nombre.toLowerCase().trim()!== rper.row.p1.toLowerCase().trim())){
+                throw new Error('Dijo que el registro no esta vacio y el nombre no coincide')
+            }
+            if(!params.vacio && params.edad!== rper.row.p3b){
+                throw new Error('Dijo que el registro no esta vacio y la edad no coincide')
+            }
+            if (!params.confirma){
+                throw new Error('No confirmó Eliminacion Total de los datos de la persona!')
+            }    
+            try{ 
+                await eliminar_data(context, 'personas',params)
+                return "persona eliminada!";
+            }catch(err){
+                context.informProgress({message:JSON.stringify(err.message)});
+                return "Error "
+            }
+        */
+        } 
+    },
+    {action:'eliminar_persona',
+        parameters:[
+            {name:'operativo'         ,references:'operativos', typeName:'text'   , defaultValue: OPERATIVO },
+            {name:'enc'               ,references:'tem'       , typeName:'text'    },
+            {name:'hogar'                                     , typeName:'integer' },
+            {name:'p0'                                        , typeName:'integer' },
+            {name:'vacio?'                                    , typeName:'boolean' , defaultValue:false},
+            {name:'nombre'                                    , typeName:'text' },
+            {name:'edad'                                      , typeName:'integer' },
+            {name:'confirma',label:'Confirma eliminacion total de los datos incluido F TIa? ', typeName:'boolean', defaultValue:false },
+        ],
+        //roles:['subcoordinador','coordinador','admin'],
+        progress:true,
+        coreFunction:async function(context, params){
+            let rper = await context.client.query(
+                `SELECT * FROM personas 
+                  WHERE operativo=$1 and enc=$2 and hogar=$3 and p0=$4 `,
+                [OPERATIVO, params.enc, params.hogar, params.p0 ]
+            ).fetchUniqueRow();
+            if(params.vacio && (rper.row.p3a ||rper.row.p3b|| rper.row.ti1||rper.row.ti2)){
+                throw new Error('El registro de personas no está vacio')
+            }
+            //if(!params.vacio && !rper.row.p3a && !rper.row.ti1){
+               // throw new Error('El registro de personas  está vacio')
+            //}
+            if( !params.vacio && (params.nombre==null &&rper.row.p1!=null
+                ||params.nombre!=null && rper.row.p1==null
+                ||!(params.nombre==null && rper.row.p1==null)
+                ||params.nombre.toLowerCase().trim()!== rper.row.p1.toLowerCase().trim())){
+                throw new Error('Dijo que el registro no esta vacio y el nombre no coincide')
+            }
+            if(!params.vacio && params.edad!== rper.row.p3b){
+                throw new Error('Dijo que el registro no esta vacio y la edad no coincide')
+            }
+            if (!params.confirma){
+                throw new Error('No confirmó Eliminacion Total de los datos de la persona!')
+            }    
+            try{ 
+                await eliminar_data(context, 'personas',params)
+                return "persona eliminada!";
+            }catch(err){
+                context.informProgress({message:JSON.stringify(err.message)});
+                return "Error "
+            }
+        }        
+    },
+    {
+        action:'eliminar_hogar',
+        parameters:[
+            {name:'operativo'         ,references:'operativos', typeName:'text'   , defaultValue: OPERATIVO },
+            {name:'enc'               ,references:'tem'       , typeName:'text'    },
+            {name:'hogar'             ,references:'personas'  , typeName:'integer' },
+            {name:'vacio?'                                    , typeName:'boolean' , defaultValue:false},
+            {name:'total de miembros con nombre'              , typeName:'integer' },
+            {name:'edad de la persona 1'                      , typeName:'integer' },
+            {name:'Confirma eliminacion de todos los datos incluido F TIa? ', typeName:'boolean', defaultValue:false },
+        ],
+        //roles:['subcoordinador','coordinador','admin'],
+        progress:true,
+        coreFunction:async function(context, params){
+            let rhog = await context.client.query(
+                `SELECT * FROM hogar left join personas
+                  WHERE operativo=$1 and enc=$2 and hogar=$3 and p0$4`,
+                [OPERATIVO, params.enc, params.hogar, params.p0 ]
+            ).fetchUniqueRow();
+
+
+            //await eliminar_data(context.be,context.client, 'personas',pk)
+            return "Eliminacion hogar testeando!";
+        }        
+    },
     {
         action:'descargar_dispositivo',
         parameters:
@@ -594,6 +934,70 @@ export const ProceduresEder : ProcedureDef[] = [
         }
     },
 ];
+
+async function eliminar_data(context, ua,params){
+    let pk_uas={}
+    let uas=await context.client.query(
+        `with recursive uas(operativo, unidad_analisis, profundidad, padre, ua_ant,  pk) as (
+                          select ua.operativo, ua.unidad_analisis, 1 as profundidad, ua.padre, ua.padre ua_ant, null as pk
+                            from unidad_analisis ua
+                        union all
+                          select uas.operativo, uas.unidad_analisis, profundidad+1, p.padre, p.unidad_analisis ua_ant, pk_agregada
+                            from uas left join unidad_analisis p on p.unidad_analisis = uas.padre and p.operativo = uas.operativo
+                            where p.unidad_analisis is not null
+            )
+            select operativo, unidad_analisis, orden, array_agg(pk order by profundidad desc) pk_padre-- from uas where pk is not null 
+                , array_agg(ua_ant order by profundidad desc) ua_ancestros
+                , case when count(pk)=0 then string_to_array(replace(pk_agregada,' ',''), ',') 
+                       else array_cat(array_agg(pk order by profundidad desc),string_to_array(replace(pk_agregada,' ',''), ',')) end ua_pk
+                from unidad_analisis ua join uas using(operativo, unidad_analisis)
+                where pk is not null  or 1=(select count(*) from uas where uas.unidad_analisis=ua.unidad_analisis)    
+                group by operativo, unidad_analisis, orden
+                order by operativo, orden;
+        `, []
+    ).fetchAll()
+    uas.rows.forEach(async function(row){
+        pk_uas[row.unidad_analisis]=row.ua_pk
+    })
+    let xparams=[params.operativo]
+    let condicion_pk= 'where operativo=$1 and '
+    pk_uas[ua].forEach(function(field){
+        xparams.push(params[field])
+    })
+    condicion_pk= condicion_pk + pk_uas[ua].map(function(f,i){return f+'=$'+(i+2)}).join(' and ')
+    let ua_to_elim=await context.client.query(
+        `with recursive ua_hijas  as
+        (select * from unidad_analisis
+            where unidad_analisis=$1
+         union
+            select ua.* from ua_hijas h join unidad_analisis ua on ua.padre=h.unidad_analisis and h.operativo=ua.operativo
+        )
+        select * from ua_hijas
+        order by orden desc`, [ua]
+    ).fetchAll()
+    
+    let vIdCaso=params.enc+'h'+params.hogar
+    let be=context.be;
+    let datos = await be.procedure.caso_traer.coreFunction(context, {operativo:params.operativo, id_caso:vIdCaso})
+    await context.client.query(
+        `insert into formularios_backup (operativo,id_caso,fecha_hora,datos_caso) 
+            values($1,$2,current_timestamp,$3) 
+        `, [params.operativo, vIdCaso, datos.datos_caso]
+    ).execute()
+
+    //VER si es mejor trabajar sobre el json    
+    //armar condicion y parametros
+
+    ua_to_elim.rows.forEach(async function(row){
+        let strQ='delete from '+ context.be.db.quoteIdent(row.unidad_analisis)
+            + ' ' + condicion_pk
+        //where operativo=$1 and enc=$2 and hogar=$3 and p0=$4 and conyuge=$5
+        await context.client.query(
+            strQ, xparams
+        ).execute()
+    })
+    return 'Listo'
+}
 
 //TODO: HACER MAQUINA DE ESTADOS
 function tipoEstadoAnteriorAVerificado(rol: string) {
