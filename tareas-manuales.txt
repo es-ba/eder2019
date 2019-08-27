@@ -1,0 +1,7 @@
+tareas manuales para varcal_provisorio:
+
+tablas calculadas
+1) ordenar deletes
+
+variables calculadas
+1)

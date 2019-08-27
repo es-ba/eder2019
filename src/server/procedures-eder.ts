@@ -1,7 +1,7 @@
 "use strict";
 
 import { ProcedureDef } from "./types-eder";
-import { TableDefinition, coreFunctionParameters, ProcedureContext, ForeignKey, CoreFunctionParameters, Client } from "backend-plus";
+import { TableDefinition, coreFunctionParameters, ProcedureContext, ForeignKey, CoreFunctionParameters, Client, ResultOneRow } from "backend-plus";
 export * from "./types-eder";
 
 var changing = require('best-globals').changing;
@@ -565,24 +565,8 @@ export const ProceduresEder : ProcedureDef[] = [
                 `SELECT c.*,p.p3b edad_p0 FROM conyuges c join personas p using(operativo, enc,hogar,p0)
                   WHERE operativo=$1 and enc=$2 and hogar=$3 and p0=$4 and conyuge=$5 `,
                 [params.operativo, params.enc, params.hogar, params.p0, params.conyuge ]
-            ).fetchUniqueRow();
-            let rrCony=rCony.row;
-            if(params.edad_p0!==rrCony.edad_p0){
-                throw new Error('Error, la edad de p0 no concide! ')
-            }
-            if(params.nombre_conyuge==null &&rrCony.eder8_2a!=null
-                ||params.nombre_conyuge!=null && rrCony.eder8_2a==null
-                ||!(params.nombre_conyuge==null && rrCony.eder8_2a==null)
-                ||params.nombre_conyuge.toLowerCase().trim()!==rrCony.eder8_2a.toLowerCase().trim()){
-                throw new Error('Error, el nombre del conyuge  no concide! ')
-            }
-            try{ 
-                await eliminar_data(context, 'conyuges',params)
-                return "conyuge eliminado!";
-            }catch(err){
-                context.informProgress({message:JSON.stringify(err.message)});
-                return "Error!"
-            }
+            ).fetchOneRowIfExists();
+            return eliminar(context, rCony, params, 'conyuge');
         }            
     },
     {action:'eliminar_hijo',
@@ -592,7 +576,6 @@ export const ProceduresEder : ProcedureDef[] = [
             {name:'hogar'                                     , typeName:'integer' },
             {name:'p0'                                        , typeName:'integer' },
             {name:'hijo'                                      , typeName:'integer' },
-            {name:'nombre'                                    , typeName:'text'    },
             {name:'nombre_hijo'   , label:'nombre del hijo'   , typeName:'text'   , defaultValue: null},
             {name:'edad_p0'       , label:'edad de p0'        , typeName:'integer' },
         ],
@@ -603,16 +586,16 @@ export const ProceduresEder : ProcedureDef[] = [
                 `SELECT c.*,p.p3b edad_p0 FROM hijos c join personas p using(operativo, enc,hogar,p0)
                   WHERE operativo=$1 and enc=$2 and hogar=$3 and p0=$4 and hijo=$5 `,
                 [params.operativo, params.enc, params.hogar, params.p0, params.hijo ]
-            ).fetchUniqueRow();
-            let rrHijo=rHijo.row;
-            if(params.edad_p0!==rrHijo.edad_p0){
+            ).fetchOneRowIfExists();
+            if (rHijo.rowCount == 0){
+                throw new Error('Error, no se encontró ningún hijo para los datos ingresados')
+            }
+            let hijo=rHijo.row;
+            if(params.edad_p0!==hijo.edad_p0){
                 throw new Error('Error, la edad de p0 no concide! ')
             }
-            if(params.nombre_conyuge==null &&rrHijo.eder10_2a!=null
-                ||params.nombre_conyuge!=null && rrHijo.eder10_2a==null
-                ||!(params.nombre_conyuge==null && rrHijo.eder10_2a==null)
-                ||params.nombre_hijo.toLowerCase().trim()!==rrHijo.eder10_2a.toLowerCase().trim() ){
-                throw new Error('Error, el nombre del hijo  no concide! ')
+            if(params.nombre_hijo !== hijo.eder10_2a){
+                throw new Error('Error, el nombre del hijo no concide! ')
             }
             try{ 
                 await eliminar_data(context, 'hijos',params)
@@ -622,6 +605,65 @@ export const ProceduresEder : ProcedureDef[] = [
                 return "Error!"
             }
         }
+    },
+    {action:'eliminar_persona',
+        parameters:[
+            {name:'operativo'         ,references:'operativos', typeName:'text'   , defaultValue: OPERATIVO },
+            {name:'enc'               ,references:'tem'       , typeName:'text'    },
+            {name:'hogar'                                     , typeName:'integer' },
+            {name:'p0'                                        , typeName:'integer' },
+            {name:'nombre_p0'                                    , typeName:'text' },
+            {name:'edad_p0'                                      , typeName:'integer' },
+            {name:'confirma',label:'Confirma eliminacion total de los datos incluido F TIa? ', typeName:'boolean', defaultValue:false },
+        ],
+        //roles:['subcoordinador','coordinador','admin'],
+        progress:true,
+        coreFunction:async function(context, params){
+            let rper = await context.client.query(
+                `SELECT * FROM personas WHERE operativo=$1 and enc=$2 and hogar=$3 and p0=$4 `,
+                [OPERATIVO, params.enc, params.hogar, params.p0 ]
+            ).fetchUniqueRow();   
+            if( params.nombre_p0 !== rper.row.p1){
+                throw new Error('Dijo que el registro no esta vacio y el nombre no coincide')
+            }
+            if(params.edad_p0!== rper.row.p3b){
+                throw new Error('Dijo que el registro no esta vacio y la edad no coincide')
+            }
+            if (!params.confirma){
+                throw new Error('No confirmó Eliminacion Total de los datos de la persona!')
+            }    
+            try{ 
+                await eliminar_data(context, 'personas',params)
+                return "persona eliminada!";
+            }catch(err){
+                context.informProgress({message:JSON.stringify(err.message)});
+                return "Error "
+            }
+        }        
+    },
+    {
+        action:'eliminar_hogar',
+        parameters:[
+            {name:'operativo'         ,references:'operativos', typeName:'text'   , defaultValue: OPERATIVO },
+            {name:'enc'               ,references:'tem'       , typeName:'text'    },
+            {name:'hogar'             ,references:'personas'  , typeName:'integer' },
+            {name:'total de miembros con nombre'              , typeName:'integer' },
+            {name:'edad de la persona 1'                      , typeName:'integer' },
+            {name:'Confirma eliminacion de todos los datos incluido F TIa? ', typeName:'boolean', defaultValue:false },
+        ],
+        //roles:['subcoordinador','coordinador','admin'],
+        progress:true,
+        coreFunction:async function(context, params){
+            let rhog = await context.client.query(
+                `SELECT * FROM hogar h left join personas p using (operativo, enc, hogar)
+                  WHERE h.operativo=$1 and h.enc=$2 and h.hogar=$3 and p.p0=1`,
+                [OPERATIVO, params.enc, params.hogar, params.p0 ]
+            ).fetchUniqueRow();
+
+
+            //await eliminar_data(context.be,context.client, 'personas',pk)
+            return "Eliminacion hogar testeando!";
+        }        
     },
     {action:'trasladar_formulario_tia',
         parameters:[
@@ -817,77 +859,6 @@ update personas p set
         */
         } 
     },
-    {action:'eliminar_persona',
-        parameters:[
-            {name:'operativo'         ,references:'operativos', typeName:'text'   , defaultValue: OPERATIVO },
-            {name:'enc'               ,references:'tem'       , typeName:'text'    },
-            {name:'hogar'                                     , typeName:'integer' },
-            {name:'p0'                                        , typeName:'integer' },
-            {name:'vacio?'                                    , typeName:'boolean' , defaultValue:false},
-            {name:'nombre'                                    , typeName:'text' },
-            {name:'edad'                                      , typeName:'integer' },
-            {name:'confirma',label:'Confirma eliminacion total de los datos incluido F TIa? ', typeName:'boolean', defaultValue:false },
-        ],
-        //roles:['subcoordinador','coordinador','admin'],
-        progress:true,
-        coreFunction:async function(context, params){
-            let rper = await context.client.query(
-                `SELECT * FROM personas 
-                  WHERE operativo=$1 and enc=$2 and hogar=$3 and p0=$4 `,
-                [OPERATIVO, params.enc, params.hogar, params.p0 ]
-            ).fetchUniqueRow();
-            if(params.vacio && (rper.row.p3a ||rper.row.p3b|| rper.row.ti1||rper.row.ti2)){
-                throw new Error('El registro de personas no está vacio')
-            }
-            //if(!params.vacio && !rper.row.p3a && !rper.row.ti1){
-               // throw new Error('El registro de personas  está vacio')
-            //}
-            if( !params.vacio && (params.nombre==null &&rper.row.p1!=null
-                ||params.nombre!=null && rper.row.p1==null
-                ||!(params.nombre==null && rper.row.p1==null)
-                ||params.nombre.toLowerCase().trim()!== rper.row.p1.toLowerCase().trim())){
-                throw new Error('Dijo que el registro no esta vacio y el nombre no coincide')
-            }
-            if(!params.vacio && params.edad!== rper.row.p3b){
-                throw new Error('Dijo que el registro no esta vacio y la edad no coincide')
-            }
-            if (!params.confirma){
-                throw new Error('No confirmó Eliminacion Total de los datos de la persona!')
-            }    
-            try{ 
-                await eliminar_data(context, 'personas',params)
-                return "persona eliminada!";
-            }catch(err){
-                context.informProgress({message:JSON.stringify(err.message)});
-                return "Error "
-            }
-        }        
-    },
-    {
-        action:'eliminar_hogar',
-        parameters:[
-            {name:'operativo'         ,references:'operativos', typeName:'text'   , defaultValue: OPERATIVO },
-            {name:'enc'               ,references:'tem'       , typeName:'text'    },
-            {name:'hogar'             ,references:'personas'  , typeName:'integer' },
-            {name:'vacio?'                                    , typeName:'boolean' , defaultValue:false},
-            {name:'total de miembros con nombre'              , typeName:'integer' },
-            {name:'edad de la persona 1'                      , typeName:'integer' },
-            {name:'Confirma eliminacion de todos los datos incluido F TIa? ', typeName:'boolean', defaultValue:false },
-        ],
-        //roles:['subcoordinador','coordinador','admin'],
-        progress:true,
-        coreFunction:async function(context, params){
-            let rhog = await context.client.query(
-                `SELECT * FROM hogar left join personas
-                  WHERE operativo=$1 and enc=$2 and hogar=$3 and p0$4`,
-                [OPERATIVO, params.enc, params.hogar, params.p0 ]
-            ).fetchUniqueRow();
-
-
-            //await eliminar_data(context.be,context.client, 'personas',pk)
-            return "Eliminacion hogar testeando!";
-        }        
-    },
     {
         action:'descargar_dispositivo',
         parameters:
@@ -935,8 +906,28 @@ update personas p set
     },
 ];
 
-async function eliminar_data(context, ua,params){
-    let pk_uas={}
+async function eliminar(context:ProcedureContext, queyResult: ResultOneRow, params: CoreFunctionParameters, uaSingular: string) {
+    if (queyResult.rowCount == 0) {
+        throw new Error('Error, no se encontró ningún '+uaSingular+' para los datos ingresados');
+    }
+    let row = queyResult.row;
+    if (params.edad_p0 !== row.edad_p0) {
+        throw new Error('Error, la edad no concide! ');
+    }
+    if (params.nombre_conyuge !== row.eder8_2a) {
+        throw new Error('Error, el nombre no concide! ');
+    }
+    try{ 
+        await eliminar_data(context, params, uaSingular)
+        return uaSingular+" eliminado!";
+    }catch(err){
+        context.informProgress({message:JSON.stringify(err.message)});
+        return "Error!"
+    }
+}
+
+async function eliminar_data(context:ProcedureContext, params:coreFunctionParameters, uaSingular:string){
+    
     let uas=await context.client.query(
         `with recursive uas(operativo, unidad_analisis, profundidad, padre, ua_ant,  pk) as (
                           select ua.operativo, ua.unidad_analisis, 1 as profundidad, ua.padre, ua.padre ua_ant, null as pk
@@ -949,22 +940,17 @@ async function eliminar_data(context, ua,params){
             select operativo, unidad_analisis, orden, array_agg(pk order by profundidad desc) pk_padre-- from uas where pk is not null 
                 , array_agg(ua_ant order by profundidad desc) ua_ancestros
                 , case when count(pk)=0 then string_to_array(replace(pk_agregada,' ',''), ',') 
-                       else array_cat(array_agg(pk order by profundidad desc),string_to_array(replace(pk_agregada,' ',''), ',')) end ua_pk
+                       else array_cat(array_agg(pk order by profundidad desc),string_to_array(replace(pk_agregada,' ',''), ',')) end ua_pks
                 from unidad_analisis ua join uas using(operativo, unidad_analisis)
                 where pk is not null  or 1=(select count(*) from uas where uas.unidad_analisis=ua.unidad_analisis)    
                 group by operativo, unidad_analisis, orden
                 order by operativo, orden;
         `, []
     ).fetchAll()
-    uas.rows.forEach(async function(row){
-        pk_uas[row.unidad_analisis]=row.ua_pk
-    })
-    let xparams=[params.operativo]
-    let condicion_pk= 'where operativo=$1 and '
-    pk_uas[ua].forEach(function(field){
-        xparams.push(params[field])
-    })
-    condicion_pk= condicion_pk + pk_uas[ua].map(function(f,i){return f+'=$'+(i+2)}).join(' and ')
+    let uaPks=uas.rows.find(row=>row.unidad_analisis == uaSingular+'s').ua_pks;
+
+    let xparams=[params.operativo].concat(uaPks.map(uaPk => params[uaPk]))
+    let condicion_pk = ' where operativo=$1 and ' + uaPks.map((pk:string,i:number) => pk+'=$'+(i+2)).join(' and ')
     let ua_to_elim=await context.client.query(
         `with recursive ua_hijas  as
         (select * from unidad_analisis
@@ -973,12 +959,11 @@ async function eliminar_data(context, ua,params){
             select ua.* from ua_hijas h join unidad_analisis ua on ua.padre=h.unidad_analisis and h.operativo=ua.operativo
         )
         select * from ua_hijas
-        order by orden desc`, [ua]
+        order by orden desc`, [uaSingular]
     ).fetchAll()
     
     let vIdCaso=params.enc+'h'+params.hogar
-    let be=context.be;
-    let datos = await be.procedure.caso_traer.coreFunction(context, {operativo:params.operativo, id_caso:vIdCaso})
+    let datos = await context.be.procedure.caso_traer.coreFunction(context, {operativo:params.operativo, id_caso:vIdCaso})
     await context.client.query(
         `insert into formularios_backup (operativo,id_caso,fecha_hora,datos_caso) 
             values($1,$2,current_timestamp,$3) 
@@ -989,12 +974,8 @@ async function eliminar_data(context, ua,params){
     //armar condicion y parametros
 
     ua_to_elim.rows.forEach(async function(row){
-        let strQ='delete from '+ context.be.db.quoteIdent(row.unidad_analisis)
-            + ' ' + condicion_pk
         //where operativo=$1 and enc=$2 and hogar=$3 and p0=$4 and conyuge=$5
-        await context.client.query(
-            strQ, xparams
-        ).execute()
+        await context.client.query('delete from ' + context.be.db.quoteIdent(row.unidad_analisis) + condicion_pk, xparams).execute()
     })
     return 'Listo'
 }
