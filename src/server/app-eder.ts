@@ -172,11 +172,11 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
                 ]},
             ]},
             {menuType:'menu', name:'eliminacion', label:'Eliminación', menuContent:[
-                {menuType:'proc', name:'eliminar_conyuges'  },
-                {menuType:'proc', name:'eliminar_hijos'},
-                {menuType:'proc', name:'eliminar_personas'      },
-                // {menuType:'proc', name:'eliminar_hogares'    },
-                // {menuType:'proc', name:'combinar_personas'    },
+                {menuType:'proc', name:'eliminar_conyuge',label:'Eliminar conyuge', proc:'eliminar_conyuge'  },
+                {menuType:'proc', name:'eliminar_hijo',label:'Eliminar hijo', proc:'eliminar_hijo'},
+                {menuType:'proc', name:'eliminar_persona',label:'Eliminar persona', proc:'eliminar_persona'      },
+                // {menuType:'proc', name:'eliminar_hogar', label:'Eliminar_hogar', proc:'eliminar_hogar'    },
+                // {menuType:'proc', name:'combinar_personas', label:'Combinar_personas', proc:'combinar_personas'    },
             ]},
             /* FALTA incluir permisos por roles
             -- esta opcion de menu es del coordinador de campo
