@@ -614,6 +614,99 @@ export const ProceduresEder : ProcedureDef[] = [
             return await eliminar_data(context, params, 'hogares');
         }        
     },
+    {action:'trasladar_formulario_chom',
+        parameters:[
+            {name:'operativo'         ,references:'operativos', typeName:'text'   , defaultValue: OPERATIVO },
+            {name:'enc'               ,references:'tem'       , typeName:'text'    },
+            {name:'hogar'                                     , typeName:'integer' },
+            {name:'p0'        , label:'p0 de TIa'             , typeName:'integer' },
+            {name:'p0desde'   , label:'p0 desde donde tomar CHOM', typeName:'integer' },
+            {name:'nombreP0'  ,label: 'nombre de P0 correspondiente al Tia' , typeName:'text'     , defaultValue:null},
+            {name:'edadP0'    ,label: 'edad de P0 correspondiente al Tia' , typeName:'integer'  , defaultValue:null},
+            {name:'nombreP0desde'                             , typeName:'text'       },
+            {name:'edadP0desde'                               , typeName:'integer'    },
+            {name:'confirma'  ,label:'Confirma perdida de datos chom y tiaTIA de P0desde? ', typeName:'boolean', defaultValue:false },
+        ],
+        //roles:['subcoordinador','coordinador','admin'],
+        progress:true,
+        coreFunction:async function(context, params){
+            let rp0 = await context.client.query(
+                `SELECT * FROM personas 
+                  WHERE operativo=$1 and enc=$2 and hogar=$3 and p0=$4 `,
+                [OPERATIVO, params.enc, params.hogar, params.p0 ]
+            ).fetchOneRowIfExists();
+            let rp0desde = await context.client.query(
+                `SELECT * FROM personas 
+                  WHERE operativo=$1 and enc=$2 and hogar=$3 and p0=$4 `,
+                [OPERATIVO, params.enc, params.hogar, params.p0desde ]
+            ).fetchOneRowIfExists();
+            if(rp0.rowCount==0){
+                throw new Error('No se encuentra la persona '+params.p0)
+            }
+            if(rp0desde.rowCount==0){
+                throw new Error('No se encuentra la persona '+params.p0desde)
+            }
+            if(params.nombreP0!==rp0.row.p1){
+                throw new Error('El nombre de P0 no coincide')
+            }
+            if(params.edadP0!== rp0.row.p3b){
+                throw new Error('La edad de P0 no coincide')
+            }
+            if(params.nombreP0desde!==rp0desde.row.p1){
+                throw new Error('El nombre de P0desde no coincide')
+            }
+            if(params.edadP0desde!== rp0desde.row.p3b){
+                throw new Error('La edad de P0desde no coincide')
+            }
+            if (!params.confirma){
+                throw new Error('No confirmó traslado de los datos!')
+            }
+            if (!rp0desde.row.p1 && !rp0desde.row.p2){
+                throw new Error('preguntas p1, p2  vacias en p0desde!')
+            }
+            try{ 
+                let varPer = await context.client.query(
+                `SELECT variable FROM variables 
+                  WHERE operativo=$1 and tabla_datos=$2
+                    and es_pk is null
+                    and variable in ('p1', 'p2','p3a','p3b','seleccion','p4','e2','e6a','e12a','e13','e16a' ) `,
+                    [OPERATIVO, 'personas' ]
+                ).fetchAll();
+                let setClause=varPer.rows.map(row=> row.variable +'= e.'+row.variable).join(',\n')
+                //console.debug('%%%%%%%%%%%%% setClause '+ setClause)
+                await context.client.query(
+                    `Update personas p set 
+                            ${setClause}
+                            from personas e 
+                            where
+                                p.operativo = e.operativo and
+                                p.enc   = e.enc    and
+                                p.hogar = e.hogar  and
+                                p.operativo= $1    and 
+                                p.enc   = $2   and p.hogar=$3 and 
+                                p.p0    =$4    and e.p0= $5   ;
+                    `, [params.operativo, params.enc, params.hogar, params.p0, params.p0desde]
+                ).execute();
+                await context.client.query(
+                    'delete from personas where operativo = $1 and enc = $2 and hogar=$3 and p0=$4'
+                        , [params.operativo, params.enc, params.hogar, params.p0desde]
+                ).execute();
+                await context.client.query(
+                            'update personas set p0=$1  where operativo = $2 and enc = $3 and hogar=$4 and p0=$5'
+                                , [params.p0desde,params.operativo, params.enc, params.hogar, params.p0 ]).execute();
+                /*
+                select * from visitas_personas   // QUE HAGO CON LAS VISITAS??
+                where enc='xenc' and hogar=xhogar;
+                -- ver si no hay que agregar las visitas y/o renumerarlas
+                */
+                
+                return "P0 queda completo y p0desde se elimino"
+            }catch(err){
+                context.informProgress({message:JSON.stringify(err.message)});
+                return "Error "
+            }
+        }    
+    },
     {action:'trasladar_formulario_tia',
         parameters:[
             {name:'operativo'         ,references:'operativos', typeName:'text'   , defaultValue: OPERATIVO },
@@ -621,191 +714,91 @@ export const ProceduresEder : ProcedureDef[] = [
             {name:'hogar'                                     , typeName:'integer' },
             {name:'p0'                                        , typeName:'integer' },
             {name:'p0desde'                                   , typeName:'integer' },
-            {name:'vacio?'                                    , typeName:'boolean' , defaultValue:false},
             {name:'nombreP0'                                  , typeName:'text' },
             {name:'edadP0'                                    , typeName:'integer' },
-            {name:'nombreP0desde'                             , typeName:'text' },
-            {name:'edadP0desde'                               , typeName:'integer' },
+            {name:'nombreP0desde'                             , typeName:'text'      , defaultValue:null },
+            {name:'edadP0desde'                               , typeName:'integer'   , defaultValue:null },
             {name:'confirma',label:'Confirma perdida de datos TIA de P0? ', typeName:'boolean', defaultValue:false },
         ],
         //roles:['subcoordinador','coordinador','admin'],
         progress:true,
         coreFunction:async function(context, params){
-            return "Haciendo....."
-        /* controlar que el p0desde tenga datos TIA
-        xenc  =
-xhogar=
-xp0   =
-ep0   =
---pasar los datos del registro e de personas al registro p
-update personas p set 
-    ti7             = e.ti7          ,
---  ti1             = e.ti1          ,
-    ti2             = e.ti2          ,
-    ti3             = e.ti3          ,
---  ti4             = e.ti4          ,
-    ti6             = e.ti6          ,
-    espti6_4        = e.espti6_4     ,
-    eder1_1mes      = e.eder1_1mes   ,
-    eder1_1annio    = e.eder1_1annio ,
-    retro           = e.retro        ,
-    eder13_0        = e.eder13_0     ,
-    eder13_1        = e.eder13_1     ,
-    esp13_1_2       = e.esp13_1_2    ,
-    esp13_1_3       = e.esp13_1_3    ,
-    esp13_1_4       = e.esp13_1_4    ,
-    eder13_2        = e.eder13_2     ,
-    eder13_3        = e.eder13_3     ,
-    eder13_4        = e.eder13_4     ,
-    eder13_5        = e.eder13_5     ,
-    eder13_6        = e.eder13_6     ,
-    eder13_7        = e.eder13_7     ,
-    eder13_7h       = e.eder13_7h    ,
-    eder13_8        = e.eder13_8     ,
-    eder13_9        = e.eder13_9     ,
-    eder13_10       = e.eder13_10    ,
-    eder14_0        = e.eder14_0     ,
-    eder14_1        = e.eder14_1     ,
-    esp14_1_2       = e.esp14_1_2    ,
-    esp_14_1_3      = e.esp_14_1_3   ,
-    esp_14_1_4      = e.esp_14_1_4   ,
-    eder14_2        = e.eder14_2     ,
-    eder14_3        = e.eder14_3     ,
-    eder14_4        = e.eder14_4     ,
-    eder14_5        = e.eder14_5     ,
-    eder14_6        = e.eder14_6     ,
-    eder14_7        = e.eder14_7     ,
-    eder14_7h       = e.eder14_7h    ,
-    eder14_8        = e.eder14_8     ,
-    eder14_9        = e.eder14_9     ,
-    eder14_10       = e.eder14_10    ,
-    eder15_1        = e.eder15_1     ,
-    eder15_2        = e.eder15_2     ,
-    eder16          = e.eder16       ,
-    observaciones   = e.observaciones,
-    ti5             = e.ti5          ,
-    f2_fin          = e.f2_fin       ,
-    f3_fin          = e.f3_fin       ,
-    f4_fin          = e.f4_fin       ,
-    f5_fin          = e.f5_fin       ,
-    f5_10_fin       = e.f5_10_fin    ,
-    f6_2a_fin       = e.f6_2a_fin    ,
-    f6_2b_fin       = e.f6_2b_fin    ,
-    f6_2c_fin       = e.f6_2c_fin    ,
-    f6_2d_fin       = e.f6_2d_fin    ,
-    f6_2e_fin       = e.f6_2e_fin    ,
-    f6_3_fin        = e.f6_3_fin     ,
-    f7_3_fin        = e.f7_3_fin     ,
-    f7_4_fin        = e.f7_4_fin     ,
-    f7_5_fin        = e.f7_5_fin     ,
-    f7_6_fin        = e.f7_6_fin     ,
-    f7_7_fin        = e.f7_7_fin     ,
-    f8_padre_fin    = e.f8_padre_fin ,
-    f9_1_fin        = e.f9_1_fin     ,
-    f9_2_fin        = e.f9_2_fin     ,
-    f9_3_fin        = e.f9_3_fin     ,
-    f10_padre_fin   = e.f10_padre_fin, 
-    f11_fin         = e.f11_fin      ,
-    f12_1_fin       = e.f12_1_fin    ,
-    f12_1b_fin      = e.f12_1b_fin   ,
-    f12_1c_fin      = e.f12_1c_fin   ,
-    f12_1d_fin      = e.f12_1d_fin   ,
-    f12_1e_fin      = e.f12_1e_fin   ,
-    f12_1f_fin      = e.f12_1f_fin   ,
-    f12_3_fin       = e.f12_3_fin    ,
-    eder2_1         = e.eder2_1      ,
-    eder2_1_2_esp   = e.eder2_1_2_esp, 
-    eder2_1_3_esp   = e.eder2_1_3_esp, 
-    eder2_1_4_esp   = e.eder2_1_4_esp, 
-    eder2_2         = e.eder2_2      ,
-    eder3_1         = e.eder3_1      ,
-    eder4_1         = e.eder4_1      ,
-    eder4_4         = e.eder4_4      ,
-    eder4_5         = e.eder4_5      ,
-    eder4_6         = e.eder4_6      ,
-    eder5_1         = e.eder5_1      ,
-    eder6_1         = e.eder6_1      ,
-    eder6_2a_dis    = e.eder6_2a_dis ,
-    eder6_2b_dis    = e.eder6_2b_dis ,
-    eder6_2c_dis    = e.eder6_2c_dis ,
-    eder6_2d_dis    = e.eder6_2d_dis ,
-    eder6_2e_dis    = e.eder6_2e_dis ,
-    eder7_1         = e.eder7_1      ,
-    eder7_1a        = e.eder7_1a     ,
-    eder7_2         = e.eder7_2      ,
-    eder7_2b        = e.eder7_2b     ,
-    eder7_3_dis     = e.eder7_3_dis  ,
-    eder7_4_dis     = e.eder7_4_dis  ,
-    eder7_5_dis     = e.eder7_5_dis  ,
-    eder7_6_dis     = e.eder7_6_dis  ,
-    eder7_7_dis     = e.eder7_7_dis  ,
-    eder8_1         = e.eder8_1      ,
-    f_cony          = e.f_cony       ,
-    eder9_1_dis     = e.eder9_1_dis  ,
-    eder9_2_dis     = e.eder9_2_dis  ,
-    eder9_3_dis     = e.eder9_3_dis  ,
-    eder10_1        = e.eder10_1     ,
-    eder10_1a       = e.eder10_1a    ,
-    f_hijos         = e.f_hijos      ,
-    eder10_9        = e.eder10_9     ,
-    eder11_1        = e.eder11_1     ,
-    eder11_2        = e.eder11_2     ,
-    eder11_2a       = e.eder11_2a    ,
-    eder12_1a_dis   = e.eder12_1a_dis,
-    eder12_1b_dis   = e.eder12_1b_dis,
-    eder12_1c_dis   = e.eder12_1c_dis,
-    eder12_1d_dis   = e.eder12_1d_dis,
-    eder12_1e_dis   = e.eder12_1e_dis,
-    eder12_1f_dis   = e.eder12_1f_dis,
-    eder12_3_dis    = e.eder12_3_dis 
-    from personas e 
-    where           
-        p.enc    =    e.enc    and
-        p.hogar  =    e.hogar  and
-        p.enc    = 'xenc' and p.hogar=xhogar and 
-        p.p0     =xp0    and e.p0= ep0   ;
-
-    update conyuges set p0=ep0
-     where enc='xenc' and hogar=xhogar and p0=xp0; 
-    update hijos set p0=ep0
-     where enc='xenc' and hogar=xhogar and p0=xp0;
-    update annios_personas set p0=ep0
-     where enc='xenc' and hogar=xhogar and p0=xp0;
-    
-    select * from visitas_personas   // QUE HAGO CON LAS VISITAS??
-    where enc='xenc' and hogar=xhogar;
-    -- ver si no hay que agregar las visitas y/o renumerarlas
-
-        */  
-         /*  
-            let rper = await context.client.query(
+            /*
+            let rp0 = await context.client.query(
                 `SELECT * FROM personas 
                   WHERE operativo=$1 and enc=$2 and hogar=$3 and p0=$4 `,
                 [OPERATIVO, params.enc, params.hogar, params.p0 ]
-            ).fetchUniqueRow();
-            if(params.vacio && (rper.row.p3a ||rper.row.p3b|| rper.row.ti1||rper.row.ti2)){
-                throw new Error('El registro de personas no está vacio')
+            ).fetchOneRowIfExists();
+            let rp0desde = await context.client.query(
+                `SELECT * FROM personas 
+                  WHERE operativo=$1 and enc=$2 and hogar=$3 and p0=$4 `,
+                [OPERATIVO, params.enc, params.hogar, params.p0desde ]
+            ).fetchOneRowIfExists();
+            if( (rp0.rowCount==0){
+                throw new Error('No se encuentra la persona '+params.p0)
             }
-            if( !params.vacio && (params.nombre==null &&rper.row.p1!=null
-                ||params.nombre!=null && rper.row.p1==null
-                ||!(params.nombre==null && rper.row.p1==null)
-                ||params.nombre.toLowerCase().trim()!== rper.row.p1.toLowerCase().trim())){
-                throw new Error('el nombre no coincide')
+            if( (rp0desde.rowCount==0){
+                throw new Error('No se encuentra la persona '+params.p0desde)
             }
-            if(!params.vacio && params.edad!== rper.row.p3b){
-                throw new Error('la edad no coincide')
+            if( (params.nombreP0!==rp0.row.p1){
+                throw new Error('El nombre de P0 no coincide')
+            }
+            if(params.edadP0!== rp0.row.p3b){
+                throw new Error('La edad de P0 no coincide')
+            }
+            if( (params.nombreP0desde!==rp0desde.row.p1){
+                throw new Error('El nombre de P0desde no coincide')
+            }
+            if(params.edadP0desde!== rp0desde.row.p3b){
+                throw new Error('La edad de P0desde no coincide')
             }
             if (!params.confirma){
-                throw new Error('No confirmó Eliminacion Total de los datos de la persona!')
-            }    
-            try{ 
-                await eliminar_data(context, 'personas',params)
-                return "persona eliminada!";
-            }catch(err){
-                context.informProgress({message:JSON.stringify(err.message)});
-                return "Error "
+                throw new Error('No confirmó traslado de los datos!')
             }
-        */
+            if (!rp0desde.row.ti1 && !rp0desde.row.ti2){
+                throw new Error('El primero datos ti1, ti2 esta vacio en p0desde!')
+            }
+            try{ 
+                let varPer = await context.client.query(
+                `SELECT variable FROM variables 
+                  WHERE operativo=$1 and tabla_datos=$2
+                    and es_pk is null
+                    and variable not in ('p1', 'p2','p3a','p3b','seleccion','p4','e2','e6a','e12a','e13','e16a' ) `,
+                    [OPERATIVO, 'personas' ]
+                ).fetchAll();
+             pasar los datos del registro e de personas al registro p
+            update personas p set 
+                ti7             = e.ti7          ,
+                ....--  ti1             = e.ti1          ,
+                ......los otros campos
+                eder12_3_dis    = e.eder12_3_dis 
+                from personas e 
+                where           
+                    p.enc    =    e.enc    and
+                    p.hogar  =    e.hogar  and
+                    p.enc    = 'xenc' and p.hogar=xhogar and 
+                    p.p0     =xp0    and e.p0= ep0   ;
+
+                update conyuges set p0=ep0
+                where enc='xenc' and hogar=xhogar and p0=xp0; 
+                update hijos set p0=ep0
+                where enc='xenc' and hogar=xhogar and p0=xp0;
+                update annios_personas set p0=ep0
+                where enc='xenc' and hogar=xhogar and p0=xp0;
+
+                select * from visitas_personas   // QUE HAGO CON LAS VISITAS??
+                where enc='xenc' and hogar=xhogar;
+                -- ver si no hay que agregar las visitas y/o renumerarlas
+            
+                //  await eliminar_data(context, 'personas',params)
+                
+            
+            }catch(err){
+                    context.informProgress({message:JSON.stringify(err.message)});
+                    return "Error "
+            }
+            */
+                return "en implementacion ....";
         } 
     },
     {
