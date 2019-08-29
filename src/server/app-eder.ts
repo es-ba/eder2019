@@ -171,6 +171,13 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
                     {menuType:'table', name:'tipoc_tipoc' , label:'inclusiones de celdas'},
                 ]},
             ]},
+            {menuType:'menu', name:'eliminacion', label:'Eliminación', menuContent:[
+                {menuType:'proc', name:'eliminar_conyuges'  },
+                {menuType:'proc', name:'eliminar_hijos'},
+                {menuType:'proc', name:'eliminar_personas'      },
+                // {menuType:'proc', name:'eliminar_hogares'    },
+                // {menuType:'proc', name:'combinar_personas'    },
+            ]},
             /* FALTA incluir permisos por roles
             -- esta opcion de menu es del coordinador de campo
             {menuType:'menu', name:'operaciones_especiales', label:'operaciones-especiales' ,menuContent:[
