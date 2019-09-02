@@ -1,7 +1,12 @@
 tareas manuales para varcal_provisorio:
 
-tablas calculadas
-1) ordenar deletes
-
-variables calculadas
-1)
+tablas manuales
+1) ordenar drops - HECHO
+2) ordenar inserts - HECHO
+3) agregar condicion por encuesta al WHERE de los inserts 
+4) poner inserts dentro de gen_fun_var_calc
+5) agregar deletes antes de los inserts en gen_fun_var_calc
+6) separar por tabla agrupada
+7) sacar el varcal_provisorio del defconfig.yaml
+8) agregar funciones sql varcal_provisorio_por_encuesta y _total
+9) cambiar nombres de funciones sql varcal_provisorio por "update_calculated_vars" o algo asi
