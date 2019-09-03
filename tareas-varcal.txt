@@ -22,3 +22,4 @@ DONE
 TODO
     * separar creación de tablas calculadas de actualización de variables calculadas
     * ¿sacar el varcal_provisorio del defconfig.yaml?
+    * ¿sacar laterals? 
