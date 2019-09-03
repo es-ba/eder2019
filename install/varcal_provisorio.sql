@@ -23,8 +23,8 @@ create table "eder2019_annios_conyuges_calculada" (
   "edad_c" bigint
 , primary key ("operativo", "enc", "hogar", "p0", "conyuge", "edad_c")
 );
-grant select, insert, update, references on "eder2019_annios_conyuges_calculada" to eder2019_admin;
-grant all on "eder2019_annios_conyuges_calculada" to eder2019_admin;
+grant select, insert, update, references on "eder2019_annios_conyuges_calculada" to eder_owner;
+grant all on "eder2019_annios_conyuges_calculada" to eder_owner;
 
 
 
@@ -37,8 +37,8 @@ create table "eder2019_annios_hijos_calculada" (
   "edad_h" bigint
 , primary key ("operativo", "enc", "hogar", "p0", "hijo", "edad_h")
 );
-grant select, insert, update, references on "eder2019_annios_hijos_calculada" to eder2019_admin;
-grant all on "eder2019_annios_hijos_calculada" to eder2019_admin;
+grant select, insert, update, references on "eder2019_annios_hijos_calculada" to eder_owner;
+grant all on "eder2019_annios_hijos_calculada" to eder_owner;
 
 
 
@@ -50,8 +50,8 @@ create table "eder2019_annios_personas_calculada" (
   "edad" bigint
 , primary key ("operativo", "enc", "hogar", "p0", "edad")
 );
-grant select, insert, update, references on "eder2019_annios_personas_calculada" to eder2019_admin;
-grant all on "eder2019_annios_personas_calculada" to eder2019_admin;
+grant select, insert, update, references on "eder2019_annios_personas_calculada" to eder_owner;
+grant all on "eder2019_annios_personas_calculada" to eder_owner;
 
 
 
@@ -63,8 +63,8 @@ create table "eder2019_conyuges_calculada" (
   "conyuge" bigint
 , primary key ("operativo", "enc", "hogar", "p0", "conyuge")
 );
-grant select, insert, update, references on "eder2019_conyuges_calculada" to eder2019_admin;
-grant all on "eder2019_conyuges_calculada" to eder2019_admin;
+grant select, insert, update, references on "eder2019_conyuges_calculada" to eder_owner;
+grant all on "eder2019_conyuges_calculada" to eder_owner;
 
 
 
@@ -76,8 +76,8 @@ create table "eder2019_hijos_calculada" (
   "hijo" bigint
 , primary key ("operativo", "enc", "hogar", "p0", "hijo")
 );
-grant select, insert, update, references on "eder2019_hijos_calculada" to eder2019_admin;
-grant all on "eder2019_hijos_calculada" to eder2019_admin;
+grant select, insert, update, references on "eder2019_hijos_calculada" to eder_owner;
+grant all on "eder2019_hijos_calculada" to eder_owner;
 
 
 
@@ -89,8 +89,8 @@ create table "eder2019_hogares_calculada" (
   "cant_tia" bigint
 , primary key ("operativo", "enc", "hogar")
 );
-grant select, insert, update, references on "eder2019_hogares_calculada" to eder2019_admin;
-grant all on "eder2019_hogares_calculada" to eder2019_admin;
+grant select, insert, update, references on "eder2019_hogares_calculada" to eder_owner;
+grant all on "eder2019_hogares_calculada" to eder_owner;
 
 
 
@@ -111,8 +111,8 @@ create table "eder2019_personas_calculada" (
   "cant_eder5_10_con_dato" bigint
 , primary key ("operativo", "enc", "hogar", "p0")
 );
-grant select, insert, update, references on "eder2019_personas_calculada" to eder2019_admin;
-grant all on "eder2019_personas_calculada" to eder2019_admin;
+grant select, insert, update, references on "eder2019_personas_calculada" to eder_owner;
+grant all on "eder2019_personas_calculada" to eder_owner;
 
 
 
@@ -122,8 +122,8 @@ create table "eder2019_tem_calculada" (
   "cant_hog" bigint
 , primary key ("operativo", "enc")
 );
-grant select, insert, update, references on "eder2019_tem_calculada" to eder2019_admin;
-grant all on "eder2019_tem_calculada" to eder2019_admin;
+grant select, insert, update, references on "eder2019_tem_calculada" to eder_owner;
+grant all on "eder2019_tem_calculada" to eder_owner;
 
 
 
@@ -134,8 +134,8 @@ create table "eder2019_visitas_hogar_calculada" (
   "visita" bigint
 , primary key ("operativo", "enc", "hogar", "visita")
 );
-grant select, insert, update, references on "eder2019_visitas_hogar_calculada" to eder2019_admin;
-grant all on "eder2019_visitas_hogar_calculada" to eder2019_admin;
+grant select, insert, update, references on "eder2019_visitas_hogar_calculada" to eder_owner;
+grant all on "eder2019_visitas_hogar_calculada" to eder_owner;
 
 
 
@@ -147,8 +147,8 @@ create table "eder2019_visitas_personas_calculada" (
   "visita_p" bigint
 , primary key ("operativo", "enc", "hogar", "p0", "visita_p")
 );
-grant select, insert, update, references on "eder2019_visitas_personas_calculada" to eder2019_admin;
-grant all on "eder2019_visitas_personas_calculada" to eder2019_admin;
+grant select, insert, update, references on "eder2019_visitas_personas_calculada" to eder_owner;
+grant all on "eder2019_visitas_personas_calculada" to eder_owner;
 
 
 
@@ -244,16 +244,16 @@ BEGIN
     DELETE FROM "eder2019_annios_conyuges_calculada" WHERE operativo=p_operativo AND "enc"=p_id_caso;
     DELETE FROM "eder2019_annios_hijos_calculada" WHERE operativo=p_operativo AND "enc"=p_id_caso;
     ----
-    INSERT INTO "eder2019_tem_calculada" ("operativo","enc") SELECT "operativo","enc" FROM "tem";
-    INSERT INTO "eder2019_hogares_calculada" ("operativo","enc","hogar") SELECT "operativo","enc","hogar" FROM "hogares";
-    INSERT INTO "eder2019_personas_calculada" ("operativo","enc","hogar","p0") SELECT "operativo","enc","hogar","p0" FROM "personas";
-    INSERT INTO "eder2019_conyuges_calculada" ("operativo","enc","hogar","p0","conyuge") SELECT "operativo","enc","hogar","p0","conyuge" FROM "conyuges";
-    INSERT INTO "eder2019_hijos_calculada" ("operativo","enc","hogar","p0","hijo") SELECT "operativo","enc","hogar","p0","hijo" FROM "hijos";
-    INSERT INTO "eder2019_visitas_hogar_calculada" ("operativo","enc","hogar","visita") SELECT "operativo","enc","hogar","visita" FROM "visitas_hogar";
-    INSERT INTO "eder2019_visitas_personas_calculada" ("operativo","enc","hogar","p0","visita_p") SELECT "operativo","enc","hogar","p0","visita_p" FROM "visitas_personas";
-    INSERT INTO "eder2019_annios_personas_calculada" ("operativo","enc","hogar","p0","edad") SELECT "operativo","enc","hogar","p0","edad" FROM "annios_personas";
-    INSERT INTO "eder2019_annios_conyuges_calculada" ("operativo","enc","hogar","p0","conyuge","edad_c") SELECT "operativo","enc","hogar","p0","conyuge","edad_c" FROM "annios_conyuges";
-    INSERT INTO "eder2019_annios_hijos_calculada" ("operativo","enc","hogar","p0","hijo","edad_h") SELECT "operativo","enc","hogar","p0","hijo","edad_h" FROM "annios_hijos";
+    INSERT INTO "eder2019_tem_calculada" ("operativo","enc") SELECT "operativo","enc" FROM "tem" WHERE operativo=p_operativo AND "enc"=p_id_caso;
+    INSERT INTO "eder2019_hogares_calculada" ("operativo","enc","hogar") SELECT "operativo","enc","hogar" FROM "hogares" WHERE operativo=p_operativo AND "enc"=p_id_caso;
+    INSERT INTO "eder2019_personas_calculada" ("operativo","enc","hogar","p0") SELECT "operativo","enc","hogar","p0" FROM "personas" WHERE operativo=p_operativo AND "enc"=p_id_caso;
+    INSERT INTO "eder2019_conyuges_calculada" ("operativo","enc","hogar","p0","conyuge") SELECT "operativo","enc","hogar","p0","conyuge" FROM "conyuges" WHERE operativo=p_operativo AND "enc"=p_id_caso;
+    INSERT INTO "eder2019_hijos_calculada" ("operativo","enc","hogar","p0","hijo") SELECT "operativo","enc","hogar","p0","hijo" FROM "hijos" WHERE operativo=p_operativo AND "enc"=p_id_caso;
+    INSERT INTO "eder2019_visitas_hogar_calculada" ("operativo","enc","hogar","visita") SELECT "operativo","enc","hogar","visita" FROM "visitas_hogar" WHERE operativo=p_operativo AND "enc"=p_id_caso;
+    INSERT INTO "eder2019_visitas_personas_calculada" ("operativo","enc","hogar","p0","visita_p") SELECT "operativo","enc","hogar","p0","visita_p" FROM "visitas_personas" WHERE operativo=p_operativo AND "enc"=p_id_caso;
+    INSERT INTO "eder2019_annios_personas_calculada" ("operativo","enc","hogar","p0","edad") SELECT "operativo","enc","hogar","p0","edad" FROM "annios_personas" WHERE operativo=p_operativo AND "enc"=p_id_caso;
+    INSERT INTO "eder2019_annios_conyuges_calculada" ("operativo","enc","hogar","p0","conyuge","edad_c") SELECT "operativo","enc","hogar","p0","conyuge","edad_c" FROM "annios_conyuges" WHERE operativo=p_operativo AND "enc"=p_id_caso;
+    INSERT INTO "eder2019_annios_hijos_calculada" ("operativo","enc","hogar","p0","hijo","edad_h") SELECT "operativo","enc","hogar","p0","hijo","edad_h" FROM "annios_hijos" WHERE operativo=p_operativo AND "enc"=p_id_caso;
   UPDATE annios_personas
     SET 
       cant_cony_annio = annios_conyuges_agg.cant_cony_annio
@@ -342,7 +342,7 @@ begin
 end;
 $GENERATOR$;        
 ----
-select gen_fun_var_calc();
+perform gen_fun_var_calc();
 ----
 UPDATE operativos SET calculada=now()::timestamp(0) WHERE operativo='eder2019';
 UPDATE tabla_datos SET generada=now()::timestamp(0) WHERE operativo='eder2019' AND tipo='calculada';
