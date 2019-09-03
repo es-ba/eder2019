@@ -119,6 +119,7 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
         return {puede:{}, ...fatherContext};*/
     }
     
+    //TODO: ojo falta reemplazar el caso_traer_o_guardar.... que está sobre-escrito en procedures-eder
     async getProcedures(){
         var procedimientoAReemplazar=["caso_guardar","caso_traer"];
         var parentProc = await super.getProcedures();
