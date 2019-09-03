@@ -1,0 +1,24 @@
+Tareas manuales para varcal_provisorio cada vez que se copia desde local_miro_por_ahora:
+
+    * copiar drops, deletes e inserts desde archivo drops-deletes-inserts-ordenados.sql en donde corresponda
+    * separar por tabla agrupada
+    * copiar y pegar en varcal_provisorio
+    * ejecutar varcal_provisorio
+
+#################################
+#################################
+#################################
+
+Tareas programación (se hace una vez o se automatiza con var-calculator)
+
+DONE
+    * agregar funciones sql update_varcal_por_encuesta y _total
+    * poner inserts dentro de gen_fun_var_calc
+    * cambiar nombres de funciones sql varcal_provisorio por "update_calculated_vars" o algo asi
+    * agregar condicion por encuesta al WHERE de los inserts 
+    * agregar deletes antes de los inserts en gen_fun_var_calc con condición adecuada
+    * ordenar drops, inserts y deletes
+
+TODO
+    * separar creación de tablas calculadas de actualización de variables calculadas
+    * ¿sacar el varcal_provisorio del defconfig.yaml?
