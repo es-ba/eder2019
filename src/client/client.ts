@@ -1777,10 +1777,16 @@ function botonClientSideEnGrilla(opts: { nombreBoton: string, llamada: (depot: m
                 boton.disabled = true;
                 boton.textContent = 'procesando...';
                 opts.llamada(depot).then(function(result){
-                    depot.detailControls.inconsistencias.forceDisplayDetailGrid({});
-                    boton.textContent = '¡listo!';
-                    boton.title = result;
-                    boton.style.backgroundColor = '#8F8';
+                    if(result && 'ok' in result){
+                        if(result.ok){
+                            depot.detailControls.inconsistencias.forceDisplayDetailGrid({});
+                            boton.textContent =  result.message;
+                            boton.title = result;
+                            boton.style.backgroundColor = '#8F8';
+                        }else{
+                            throw new Error(result.message);
+                        }
+                    }
                     setTimeout(restaurarBoton, 2500);
                 }, function (err) {
                     boton.textContent = 'error';
