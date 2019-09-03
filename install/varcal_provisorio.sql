@@ -24,7 +24,7 @@ create table "eder2019_annios_conyuges_calculada" (
 , primary key ("operativo", "enc", "hogar", "p0", "conyuge", "edad_c")
 );
 grant select, insert, update, references on "eder2019_annios_conyuges_calculada" to eder2019_admin;
-grant all on "eder2019_annios_conyuges_calculada" to eder_owner;
+grant all on "eder2019_annios_conyuges_calculada" to eder2019_admin;
 
 
 
@@ -38,7 +38,7 @@ create table "eder2019_annios_hijos_calculada" (
 , primary key ("operativo", "enc", "hogar", "p0", "hijo", "edad_h")
 );
 grant select, insert, update, references on "eder2019_annios_hijos_calculada" to eder2019_admin;
-grant all on "eder2019_annios_hijos_calculada" to eder_owner;
+grant all on "eder2019_annios_hijos_calculada" to eder2019_admin;
 
 
 
@@ -51,7 +51,7 @@ create table "eder2019_annios_personas_calculada" (
 , primary key ("operativo", "enc", "hogar", "p0", "edad")
 );
 grant select, insert, update, references on "eder2019_annios_personas_calculada" to eder2019_admin;
-grant all on "eder2019_annios_personas_calculada" to eder_owner;
+grant all on "eder2019_annios_personas_calculada" to eder2019_admin;
 
 
 
@@ -64,7 +64,7 @@ create table "eder2019_conyuges_calculada" (
 , primary key ("operativo", "enc", "hogar", "p0", "conyuge")
 );
 grant select, insert, update, references on "eder2019_conyuges_calculada" to eder2019_admin;
-grant all on "eder2019_conyuges_calculada" to eder_owner;
+grant all on "eder2019_conyuges_calculada" to eder2019_admin;
 
 
 
@@ -77,7 +77,7 @@ create table "eder2019_hijos_calculada" (
 , primary key ("operativo", "enc", "hogar", "p0", "hijo")
 );
 grant select, insert, update, references on "eder2019_hijos_calculada" to eder2019_admin;
-grant all on "eder2019_hijos_calculada" to eder_owner;
+grant all on "eder2019_hijos_calculada" to eder2019_admin;
 
 
 
@@ -90,7 +90,7 @@ create table "eder2019_hogares_calculada" (
 , primary key ("operativo", "enc", "hogar")
 );
 grant select, insert, update, references on "eder2019_hogares_calculada" to eder2019_admin;
-grant all on "eder2019_hogares_calculada" to eder_owner;
+grant all on "eder2019_hogares_calculada" to eder2019_admin;
 
 
 
@@ -112,7 +112,7 @@ create table "eder2019_personas_calculada" (
 , primary key ("operativo", "enc", "hogar", "p0")
 );
 grant select, insert, update, references on "eder2019_personas_calculada" to eder2019_admin;
-grant all on "eder2019_personas_calculada" to eder_owner;
+grant all on "eder2019_personas_calculada" to eder2019_admin;
 
 
 
@@ -123,7 +123,7 @@ create table "eder2019_tem_calculada" (
 , primary key ("operativo", "enc")
 );
 grant select, insert, update, references on "eder2019_tem_calculada" to eder2019_admin;
-grant all on "eder2019_tem_calculada" to eder_owner;
+grant all on "eder2019_tem_calculada" to eder2019_admin;
 
 
 
@@ -135,7 +135,7 @@ create table "eder2019_visitas_hogar_calculada" (
 , primary key ("operativo", "enc", "hogar", "visita")
 );
 grant select, insert, update, references on "eder2019_visitas_hogar_calculada" to eder2019_admin;
-grant all on "eder2019_visitas_hogar_calculada" to eder_owner;
+grant all on "eder2019_visitas_hogar_calculada" to eder2019_admin;
 
 
 
@@ -148,7 +148,7 @@ create table "eder2019_visitas_personas_calculada" (
 , primary key ("operativo", "enc", "hogar", "p0", "visita_p")
 );
 grant select, insert, update, references on "eder2019_visitas_personas_calculada" to eder2019_admin;
-grant all on "eder2019_visitas_personas_calculada" to eder_owner;
+grant all on "eder2019_visitas_personas_calculada" to eder2019_admin;
 
 
 

@@ -1,3 +1,5 @@
+set role to eder.......;
+
 drop table if exists "eder2019_annios_hijos_calculada";
 drop table if exists "eder2019_annios_conyuges_calculada";
 drop table if exists "eder2019_annios_personas_calculada";
