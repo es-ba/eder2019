@@ -3,6 +3,7 @@ Tareas manuales y repetitivas para hacer en varcal_provisorio cada vez que se co
     * copiar drops, deletes e inserts desde archivo drops-deletes-inserts-ordenados.sql en donde corresponda
     * separar por tabla agrupada
     * cambiar grant de tablas calculadas a eder2019_admin
+    * hacer los cambios manuales en las sentencias update
     * copiar y pegar en varcal_provisorio
     * ejecutar varcal_provisorio
 
@@ -22,6 +23,18 @@ DONE
     * ordenar drops, inserts y deletes
 
 TODO
+    * Entender update compuesto Raquel
+    * Hacer que var-calulator construya algo mas parecido a lo de Raquel
+        - que construya los on del where del lateral
+    * probar en pg-admin que esos updates no rompan
+    * Probar consistir
+        * que corra bien
+        * performance
+    * Ver que siga generando inconsistencias correctamente
+    * ver inconsistencias que usan variables calculadas
+    * mejorar generación para que ponga los grant adecuadamente
+
+
     * Al correr una consistencia falla porque no encuentra el FROM para personas
     * al consistir una encuesta falla porque dice que no tiene permisos para la tabla eder2019_tem_calculada
     * Agregar drops de funciones al principio del local-local_miro_por_ahora
