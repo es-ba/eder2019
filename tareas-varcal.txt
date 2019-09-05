@@ -21,18 +21,21 @@ DONE
     * agregar condicion por encuesta al WHERE de los inserts 
     * agregar deletes antes de los inserts en gen_fun_var_calc con condición adecuada
     * ordenar drops, inserts y deletes
+    * probar en pg-admin que esos updates no rompan
 
 TODO
-    * Entender update compuesto Raquel
-    * Hacer que var-calulator construya algo mas parecido a lo de Raquel
-        - que construya los on del where del lateral
-    * probar en pg-admin que esos updates no rompan
+    
     * Probar consistir
         * que corra bien
         * performance
     * Ver que siga generando inconsistencias correctamente
     * ver inconsistencias que usan variables calculadas
-    * mejorar generación para que ponga los grant adecuadamente
+
+    * Entender update compuesto Raquel
+    * Hacer que var-calulator construya algo mas parecido a lo de Raquel
+        - que construya los on del where del lateral (unificar el operativo-generator el método recursivo para armar condiciones de joins y wheres)
+        - mejorar generación para que ponga los grant adecuadamente
+        - Que le agregue filtro por encuesta a las sentencias update
 
 
     * Al correr una consistencia falla porque no encuentra el FROM para personas
