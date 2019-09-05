@@ -334,7 +334,7 @@ begin
   execute replace(replace(replace(replace(replace(
     v_sql,
     $$update_varcal_por_encuesta("p_operativo" text, "p_id_caso" text) RETURNS TEXT$$, $$update_varcal("p_operativo" text) RETURNS TEXT$$),
-    $$tem.id_caso=p_id_caso$$, $$TRUE$$),
+    $$"tem"."enc"=p_id_caso$$, $$TRUE$$),
     $$id_caso=p_id_caso$$, $$TRUE$$),
     $$DELETE FROM$$, $$--DELETE FROM$$),
     $$INSERT INTO$$, $$--INSERT INTO$$);
