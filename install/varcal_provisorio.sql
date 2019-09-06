@@ -2,7 +2,8 @@ do $SQL_DUMP$
  begin
 ----
 set search_path = eder;
-----
+set role to eder2019_admin;
+
 drop table if exists "eder2019_annios_hijos_calculada";
 drop table if exists "eder2019_annios_conyuges_calculada";
 drop table if exists "eder2019_annios_personas_calculada";
@@ -23,8 +24,8 @@ create table "eder2019_annios_conyuges_calculada" (
   "edad_c" bigint
 , primary key ("operativo", "enc", "hogar", "p0", "conyuge", "edad_c")
 );
-grant select, insert, update, references on "eder2019_annios_conyuges_calculada" to eder_owner;
-grant all on "eder2019_annios_conyuges_calculada" to eder_owner;
+grant select, insert, update, references on "eder2019_annios_conyuges_calculada" to eder2019_admin;
+grant all on "eder2019_annios_conyuges_calculada" to eder2019_owner;
 
 
 
@@ -37,8 +38,8 @@ create table "eder2019_annios_hijos_calculada" (
   "edad_h" bigint
 , primary key ("operativo", "enc", "hogar", "p0", "hijo", "edad_h")
 );
-grant select, insert, update, references on "eder2019_annios_hijos_calculada" to eder_owner;
-grant all on "eder2019_annios_hijos_calculada" to eder_owner;
+grant select, insert, update, references on "eder2019_annios_hijos_calculada" to eder2019_admin;
+grant all on "eder2019_annios_hijos_calculada" to eder2019_owner;
 
 
 
@@ -50,8 +51,8 @@ create table "eder2019_annios_personas_calculada" (
   "edad" bigint
 , primary key ("operativo", "enc", "hogar", "p0", "edad")
 );
-grant select, insert, update, references on "eder2019_annios_personas_calculada" to eder_owner;
-grant all on "eder2019_annios_personas_calculada" to eder_owner;
+grant select, insert, update, references on "eder2019_annios_personas_calculada" to eder2019_admin;
+grant all on "eder2019_annios_personas_calculada" to eder2019_owner;
 
 
 
@@ -63,8 +64,8 @@ create table "eder2019_conyuges_calculada" (
   "conyuge" bigint
 , primary key ("operativo", "enc", "hogar", "p0", "conyuge")
 );
-grant select, insert, update, references on "eder2019_conyuges_calculada" to eder_owner;
-grant all on "eder2019_conyuges_calculada" to eder_owner;
+grant select, insert, update, references on "eder2019_conyuges_calculada" to eder2019_admin;
+grant all on "eder2019_conyuges_calculada" to eder2019_owner;
 
 
 
@@ -76,8 +77,8 @@ create table "eder2019_hijos_calculada" (
   "hijo" bigint
 , primary key ("operativo", "enc", "hogar", "p0", "hijo")
 );
-grant select, insert, update, references on "eder2019_hijos_calculada" to eder_owner;
-grant all on "eder2019_hijos_calculada" to eder_owner;
+grant select, insert, update, references on "eder2019_hijos_calculada" to eder2019_admin;
+grant all on "eder2019_hijos_calculada" to eder2019_owner;
 
 
 
@@ -89,8 +90,8 @@ create table "eder2019_hogares_calculada" (
   "cant_tia" bigint
 , primary key ("operativo", "enc", "hogar")
 );
-grant select, insert, update, references on "eder2019_hogares_calculada" to eder_owner;
-grant all on "eder2019_hogares_calculada" to eder_owner;
+grant select, insert, update, references on "eder2019_hogares_calculada" to eder2019_admin;
+grant all on "eder2019_hogares_calculada" to eder2019_owner;
 
 
 
@@ -111,8 +112,8 @@ create table "eder2019_personas_calculada" (
   "cant_eder5_10_con_dato" bigint
 , primary key ("operativo", "enc", "hogar", "p0")
 );
-grant select, insert, update, references on "eder2019_personas_calculada" to eder_owner;
-grant all on "eder2019_personas_calculada" to eder_owner;
+grant select, insert, update, references on "eder2019_personas_calculada" to eder2019_admin;
+grant all on "eder2019_personas_calculada" to eder2019_owner;
 
 
 
@@ -122,8 +123,8 @@ create table "eder2019_tem_calculada" (
   "cant_hog" bigint
 , primary key ("operativo", "enc")
 );
-grant select, insert, update, references on "eder2019_tem_calculada" to eder_owner;
-grant all on "eder2019_tem_calculada" to eder_owner;
+grant select, insert, update, references on "eder2019_tem_calculada" to eder2019_admin;
+grant all on "eder2019_tem_calculada" to eder2019_owner;
 
 
 
@@ -134,8 +135,8 @@ create table "eder2019_visitas_hogar_calculada" (
   "visita" bigint
 , primary key ("operativo", "enc", "hogar", "visita")
 );
-grant select, insert, update, references on "eder2019_visitas_hogar_calculada" to eder_owner;
-grant all on "eder2019_visitas_hogar_calculada" to eder_owner;
+grant select, insert, update, references on "eder2019_visitas_hogar_calculada" to eder2019_admin;
+grant all on "eder2019_visitas_hogar_calculada" to eder2019_owner;
 
 
 
@@ -147,8 +148,8 @@ create table "eder2019_visitas_personas_calculada" (
   "visita_p" bigint
 , primary key ("operativo", "enc", "hogar", "p0", "visita_p")
 );
-grant select, insert, update, references on "eder2019_visitas_personas_calculada" to eder_owner;
-grant all on "eder2019_visitas_personas_calculada" to eder_owner;
+grant select, insert, update, references on "eder2019_visitas_personas_calculada" to eder2019_admin;
+grant all on "eder2019_visitas_personas_calculada" to eder2019_owner;
 
 
 
@@ -233,7 +234,7 @@ BEGIN
   -- agrega en calculadas si no existe (ver comentario de mas arriba)
   -- ojo!! En eder no tenemos la funcionalidad de que toda encuesta se consista automaticamente al salir
   -- Pero ojo, además, en Eder aveces se borran encuestas viejas y siempre llegan nuevas por lo que habría que dejar estos delete e inserts
-    DELETE FROM "eder2019_tem_calculada" WHERE operativo=p_operativo AND "enc"=p_id_caso;
+DELETE FROM "eder2019_tem_calculada" WHERE operativo=p_operativo AND "enc"=p_id_caso;
     DELETE FROM "eder2019_hogares_calculada" WHERE operativo=p_operativo AND "enc"=p_id_caso;
     DELETE FROM "eder2019_personas_calculada" WHERE operativo=p_operativo AND "enc"=p_id_caso;
     DELETE FROM "eder2019_conyuges_calculada" WHERE operativo=p_operativo AND "enc"=p_id_caso;
@@ -254,29 +255,19 @@ BEGIN
     INSERT INTO "eder2019_annios_personas_calculada" ("operativo","enc","hogar","p0","edad") SELECT "operativo","enc","hogar","p0","edad" FROM "annios_personas" WHERE operativo=p_operativo AND "enc"=p_id_caso;
     INSERT INTO "eder2019_annios_conyuges_calculada" ("operativo","enc","hogar","p0","conyuge","edad_c") SELECT "operativo","enc","hogar","p0","conyuge","edad_c" FROM "annios_conyuges" WHERE operativo=p_operativo AND "enc"=p_id_caso;
     INSERT INTO "eder2019_annios_hijos_calculada" ("operativo","enc","hogar","p0","hijo","edad_h") SELECT "operativo","enc","hogar","p0","hijo","edad_h" FROM "annios_hijos" WHERE operativo=p_operativo AND "enc"=p_id_caso;
-  UPDATE annios_personas
-    SET 
-      cant_cony_annio = annios_conyuges_agg.cant_cony_annio
-    FROM "tem"
-      ,LATERAL (
-        SELECT
-            count(nullif(true,false)) as cant_cony_annio
-        FROM "tem"
-      ) annios_conyuges_agg
-    WHERE "personas"."operativo"="annios_personas"."operativo" AND "personas"."enc"="annios_personas"."enc" AND "personas"."hogar"="annios_personas"."hogar" AND "personas"."p0"="annios_personas"."p0";
-  UPDATE eder2019_hogares_calculada
+    UPDATE eder2019_hogares_calculada
     SET 
       cant_pers = personas_agg.cant_pers,
       cant_tia = personas_agg.cant_tia
-    FROM "tem" JOIN "hogares" ON "tem"."operativo"="hogares"."operativo" AND "tem"."enc"="hogares"."enc" JOIN "personas" ON "hogares"."operativo"="personas"."operativo" AND "hogares"."enc"="personas"."enc" AND "hogares"."hogar"="personas"."hogar"
-      ,LATERAL (
-        SELECT
-            count(nullif(true,false)) as cant_pers,
-            count(nullif(CASE WHEN informado("personas"."ti1") THEN true ELSE NULL END,false)) as cant_tia
-        FROM "tem" JOIN "hogares" ON "tem"."operativo"="hogares"."operativo" AND "tem"."enc"="hogares"."enc" JOIN "personas" ON "hogares"."operativo"="personas"."operativo" AND "hogares"."enc"="personas"."enc" AND "hogares"."hogar"="personas"."hogar"
-        --WHERE/*this dont work -- this.relVarPKsConditions(involvedTDs[0], involvedTDs[involvedTDs.length-1])*/
+    FROM "tem" JOIN "hogares" ON "tem".operativo="hogares"."operativo" AND "tem"."enc"="hogares"."enc" 
+    ,LATERAL (
+      SELECT
+        count(nullif(true,false)) as cant_pers,
+        count(nullif(CASE WHEN informado("personas"."ti1") THEN true ELSE NULL END,false)) as cant_tia
+        FROM "personas" 
+        where "hogares"."operativo"="personas"."operativo" AND "hogares"."enc"="personas"."enc" AND "hogares"."hogar"="personas"."hogar"
       ) personas_agg
-    WHERE "hogares"."operativo"="eder2019_hogares_calculada"."operativo" AND "hogares"."enc"="eder2019_hogares_calculada"."enc" AND "hogares"."hogar"="eder2019_hogares_calculada"."hogar";
+    WHERE "hogares"."operativo"="eder2019_hogares_calculada"."operativo" AND "hogares"."enc"="eder2019_hogares_calculada"."enc" AND "hogares"."hogar"="eder2019_hogares_calculada"."hogar" AND "tem".operativo=p_operativo AND "tem"."enc"=p_id_caso;
   UPDATE eder2019_personas_calculada
     SET 
       cant_cony = conyuges_agg.cant_cony,
@@ -289,31 +280,33 @@ BEGIN
       cant_eder6_2d_con_dato = annios_personas_agg.cant_eder6_2d_con_dato,
       cant_eder6_2e_con_dato = annios_personas_agg.cant_eder6_2e_con_dato,
       cant_eder5_10_con_dato = annios_personas_agg.cant_eder5_10_con_dato
-    FROM "tem" JOIN "hogares" ON "tem"."operativo"="hogares"."operativo" AND "tem"."enc"="hogares"."enc" JOIN "personas" ON "hogares"."operativo"="personas"."operativo" AND "hogares"."enc"="personas"."enc" AND "hogares"."hogar"="personas"."hogar" JOIN "annios_personas" ON "personas"."operativo"="annios_personas"."operativo" AND "personas"."enc"="annios_personas"."enc" AND "personas"."hogar"="annios_personas"."hogar" AND "personas"."p0"="annios_personas"."p0"
+    FROM "tem" JOIN "hogares" ON "tem".operativo="hogares"."operativo" AND "tem"."enc"="hogares"."enc" JOIN "personas" ON "hogares"."operativo"="personas"."operativo" AND "hogares"."enc"="personas"."enc" AND "hogares"."hogar"="personas"."hogar"
       ,LATERAL (
         SELECT
-            count(nullif(true,false)) as cant_cony
-        FROM "tem"
+          count(nullif(true,false)) as cant_cony
+          FROM "conyuges" 
+          WHERE "personas"."operativo"="conyuges"."operativo" AND "personas"."enc"="conyuges"."enc" AND "personas"."hogar"="conyuges"."hogar" AND "personas"."p0"="conyuges"."p0"             
       ) conyuges_agg
       ,LATERAL (
         SELECT
-            count(nullif(true,false)) as cant_hijo
-        FROM "tem"
+          count(nullif(true,false)) as cant_hijo
+          FROM "hijos" 
+          WHERE "personas"."operativo"="hijos"."operativo" AND "personas"."enc"="hijos"."enc" AND "personas"."hogar"="hijos"."hogar" AND "personas"."p0"="hijos"."p0"
       ) hijos_agg
       ,LATERAL (
         SELECT
-            count(nullif(CASE WHEN informado("annios_personas"."eder4_2") and informado("annios_personas"."eder4_3") THEN true ELSE NULL END,false)) as cant_eder4_2y3_con_dato,
-            count(nullif(CASE WHEN informado("annios_personas"."eder6_3") THEN true ELSE NULL END,false)) as cant_eder6_3_con_dato,
-            count(nullif(CASE WHEN informado("annios_personas"."eder6_2a") THEN true ELSE NULL END,false)) as cant_eder6_2a_con_dato,
-            count(nullif(CASE WHEN informado("annios_personas"."eder6_2b") THEN true ELSE NULL END,false)) as cant_eder6_2b_con_dato,
-            count(nullif(CASE WHEN informado("annios_personas"."eder6_2c") THEN true ELSE NULL END,false)) as cant_eder6_2c_con_dato,
-            count(nullif(CASE WHEN informado("annios_personas"."eder6_2d") THEN true ELSE NULL END,false)) as cant_eder6_2d_con_dato,
-            count(nullif(CASE WHEN informado("annios_personas"."eder6_2e") THEN true ELSE NULL END,false)) as cant_eder6_2e_con_dato,
-            count(nullif(CASE WHEN informado("annios_personas"."eder5_10") THEN true ELSE NULL END,false)) as cant_eder5_10_con_dato
-        FROM "tem" JOIN "hogares" ON "tem"."operativo"="hogares"."operativo" AND "tem"."enc"="hogares"."enc" JOIN "personas" ON "hogares"."operativo"="personas"."operativo" AND "hogares"."enc"="personas"."enc" AND "hogares"."hogar"="personas"."hogar" JOIN "annios_personas" ON "personas"."operativo"="annios_personas"."operativo" AND "personas"."enc"="annios_personas"."enc" AND "personas"."hogar"="annios_personas"."hogar" AND "personas"."p0"="annios_personas"."p0"
-        --WHERE/*this dont work -- this.relVarPKsConditions(involvedTDs[0], involvedTDs[involvedTDs.length-1])*/
-      ) annios_personas_agg
-    WHERE "personas"."operativo"="eder2019_personas_calculada"."operativo" AND "personas"."enc"="eder2019_personas_calculada"."enc" AND "personas"."hogar"="eder2019_personas_calculada"."hogar" AND "personas"."p0"="eder2019_personas_calculada"."p0";
+          count(nullif(CASE WHEN informado("annios_personas"."eder4_2") and informado("annios_personas"."eder4_3") THEN true ELSE NULL END,false)) as cant_eder4_2y3_con_dato,
+          count(nullif(CASE WHEN informado("annios_personas"."eder6_3") THEN true ELSE NULL END,false)) as cant_eder6_3_con_dato,
+          count(nullif(CASE WHEN informado("annios_personas"."eder6_2a") THEN true ELSE NULL END,false)) as cant_eder6_2a_con_dato,
+          count(nullif(CASE WHEN informado("annios_personas"."eder6_2b") THEN true ELSE NULL END,false)) as cant_eder6_2b_con_dato,
+          count(nullif(CASE WHEN informado("annios_personas"."eder6_2c") THEN true ELSE NULL END,false)) as cant_eder6_2c_con_dato,
+          count(nullif(CASE WHEN informado("annios_personas"."eder6_2d") THEN true ELSE NULL END,false)) as cant_eder6_2d_con_dato,
+          count(nullif(CASE WHEN informado("annios_personas"."eder6_2e") THEN true ELSE NULL END,false)) as cant_eder6_2e_con_dato,
+          count(nullif(CASE WHEN informado("annios_personas"."eder5_10") THEN true ELSE NULL END,false)) as cant_eder5_10_con_dato
+        FROM "annios_personas" 
+        where "personas"."operativo"="annios_personas"."operativo" AND "personas"."enc"="annios_personas"."enc" AND "personas"."hogar"="annios_personas"."hogar" AND "personas"."p0"="annios_personas"."p0"
+      ) annios_personas_agg      
+    WHERE "personas"."operativo"="eder2019_personas_calculada"."operativo" AND "personas"."enc"="eder2019_personas_calculada"."enc" AND "personas"."hogar"="eder2019_personas_calculada"."hogar" AND "personas"."p0"="eder2019_personas_calculada"."p0" AND "tem".operativo=p_operativo AND "tem"."enc"=p_id_caso;
   UPDATE eder2019_tem_calculada
     SET 
       cant_hog = hogares_agg.cant_hog
@@ -321,9 +314,10 @@ BEGIN
       ,LATERAL (
         SELECT
             count(nullif(true,false)) as cant_hog
-        FROM "tem"
+        FROM "hogares"
+        WHERE tem.operativo = hogares.operativo AND tem.enc = hogares.enc 
       ) hogares_agg
-    WHERE "tem"."operativo"="eder2019_tem_calculada"."operativo" AND "tem"."enc"="eder2019_tem_calculada"."enc";
+    WHERE "tem".operativo="eder2019_tem_calculada"."operativo" AND "tem"."enc"="eder2019_tem_calculada"."enc" AND "tem".operativo=p_operativo AND "tem"."enc"=p_id_caso;
   RETURN 'OK';
 END;
 $BODY$;
@@ -335,7 +329,7 @@ begin
     v_sql,
     $$update_varcal_por_encuesta("p_operativo" text, "p_id_caso" text) RETURNS TEXT$$, $$update_varcal("p_operativo" text) RETURNS TEXT$$),
     $$"tem"."enc"=p_id_caso$$, $$TRUE$$),
-    $$id_caso=p_id_caso$$, $$TRUE$$),
+    $$enc=p_id_caso$$, $$TRUE$$),
     $$DELETE FROM$$, $$--DELETE FROM$$),
     $$INSERT INTO$$, $$--INSERT INTO$$);
   return '2GENERATED';
@@ -348,4 +342,4 @@ UPDATE operativos SET calculada=now()::timestamp(0) WHERE operativo='eder2019';
 UPDATE tabla_datos SET generada=now()::timestamp(0) WHERE operativo='eder2019' AND tipo='calculada';
 ----
 end
-$SQL_DUMP$--- generado: Tue Sep 03 2019 15:10:05 GMT-0300 (Argentina Standard Time)
+$SQL_DUMP$--- generado: Fri Sep 06 2019 13:23:56 GMT-0300 (GMT-03:00)

@@ -1,4 +1,4 @@
-set role to eder.......;
+set role to eder2019_admin;
 
 drop table if exists "eder2019_annios_hijos_calculada";
 drop table if exists "eder2019_annios_conyuges_calculada";

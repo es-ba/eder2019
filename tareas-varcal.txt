@@ -1,11 +1,11 @@
 Tareas manuales y repetitivas para hacer en varcal_provisorio cada vez que se copia desde local_miro_por_ahora:
 
+    * agregar set role to eder2019_admin
     * copiar drops, deletes e inserts desde archivo drops-deletes-inserts-ordenados.sql en donde corresponda
     * separar por tabla agrupada
-    * cambiar grant de tablas calculadas a eder2019_admin
     * hacer los cambios manuales en las sentencias update
-    * copiar y pegar en varcal_provisorio
-    * ejecutar varcal_provisorio
+    * copiar y pegar en varcal_provisorio.sql
+    * ejecutar varcal_provisorio.sql en postgres
 
 #################################
 #################################
@@ -22,28 +22,29 @@ DONE
     * agregar deletes antes de los inserts en gen_fun_var_calc con condición adecuada
     * ordenar drops, inserts y deletes
     * probar en pg-admin que esos updates no rompan
+    * mejorar generación para que ponga los grant adecuadamente
+    * Que le agregue filtro por encuesta a los where de las sentencias update
+    * Al correr una consistencia falla porque no encuentra el FROM para personas
+    * al consistir una encuesta falla porque dice que no tiene permisos para la tabla eder2019_tem_calculada
 
 TODO
-    
-    * Probar consistir
-        * que corra bien
-        * performance
-    * Ver que siga generando inconsistencias correctamente
-    * ver inconsistencias que usan variables calculadas
+    Test:
+        * Probar consistir
+            * que corra bien
+            * performance
+        * Ver que siga generando inconsistencias correctamente
+        * ver inconsistencias que usan variables calculadas
 
     * Entender update compuesto Raquel
     * Hacer que var-calulator construya algo mas parecido a lo de Raquel
         - que construya los on del where del lateral (unificar el operativo-generator el método recursivo para armar condiciones de joins y wheres)
-        - mejorar generación para que ponga los grant adecuadamente
-        - Que le agregue filtro por encuesta a las sentencias update
 
 
-    * Al correr una consistencia falla porque no encuentra el FROM para personas
-    * al consistir una encuesta falla porque dice que no tiene permisos para la tabla eder2019_tem_calculada
+a futuro, quizá:
+    * separar creación de tablas calculadas de actualización de variables calculadas
+    * ¿sacar el varcal_provisorio del defconfig.yaml?
+    * ¿sacar laterals? 
     * Agregar drops de funciones al principio del local-local_miro_por_ahora
         drop function if exists "gen_fun_var_calc";
         drop function if exists "update_varcal_por_encuesta";
         drop function if exists "update_varcal";
-    * separar creación de tablas calculadas de actualización de variables calculadas
-    * ¿sacar el varcal_provisorio del defconfig.yaml?
-    * ¿sacar laterals? 
