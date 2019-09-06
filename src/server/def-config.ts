@@ -44,6 +44,7 @@ install:
       - esquema_dbo.sql 
       - varcal_provisorio.sql
       - desintegrarpk.sql
+      - ../node_modules/consistencias/install/update_var_names.sql
       - actualizar_inconvar.sql
       - agregar_adjunto_carto_trg
       - estados_permisos_trg.sql
