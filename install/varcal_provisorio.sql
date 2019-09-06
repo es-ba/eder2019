@@ -223,38 +223,18 @@ CREATE OR REPLACE FUNCTION update_varcal_por_encuesta("p_operativo" text, "p_id_
   LANGUAGE PLPGSQL AS
 $BODY$
 BEGIN
-  --Los inserts siguientes tienen que ir acá porque esta funcion es la que se va a correr 
-  -- cuando se ingrese/guarde una encuesta nueva (update_varcal_por_encuesta), ya que cuando se guarda 
-  -- una nueva encuesta se consiste, y el consistir llama a esta función, pero como la encuesta es nueva
-  -- los registros de la tabla "encuesta_calculada" no existen, entonces se deben insertar
-  -- TODO: el delete es para poder usar esta misma funcion cuando la encuesta no es nueva, mejorar poniendole
-  -- a los inserts una condición, por ej ON CONFLICT DO NOTHING/UPDATE , para sacar los delete
-  -- en update_varcal comentamos inserts y deletes porque se asume que están todas las encuestas
-  -- reflejadas en la tabla calculada, porque al presionar "devolver" en una encuesta la misma se consiste y se
-  -- agrega en calculadas si no existe (ver comentario de mas arriba)
-  -- ojo!! En eder no tenemos la funcionalidad de que toda encuesta se consista automaticamente al salir
-  -- Pero ojo, además, en Eder aveces se borran encuestas viejas y siempre llegan nuevas por lo que habría que dejar estos delete e inserts
-DELETE FROM "eder2019_tem_calculada" WHERE operativo=p_operativo AND "enc"=p_id_caso;
-    DELETE FROM "eder2019_hogares_calculada" WHERE operativo=p_operativo AND "enc"=p_id_caso;
-    DELETE FROM "eder2019_personas_calculada" WHERE operativo=p_operativo AND "enc"=p_id_caso;
-    DELETE FROM "eder2019_conyuges_calculada" WHERE operativo=p_operativo AND "enc"=p_id_caso;
-    DELETE FROM "eder2019_hijos_calculada" WHERE operativo=p_operativo AND "enc"=p_id_caso;
-    DELETE FROM "eder2019_visitas_hogar_calculada" WHERE operativo=p_operativo AND "enc"=p_id_caso;
-    DELETE FROM "eder2019_visitas_personas_calculada" WHERE operativo=p_operativo AND "enc"=p_id_caso;
-    DELETE FROM "eder2019_annios_personas_calculada" WHERE operativo=p_operativo AND "enc"=p_id_caso;
-    DELETE FROM "eder2019_annios_conyuges_calculada" WHERE operativo=p_operativo AND "enc"=p_id_caso;
-    DELETE FROM "eder2019_annios_hijos_calculada" WHERE operativo=p_operativo AND "enc"=p_id_caso;
-    ----
-    INSERT INTO "eder2019_tem_calculada" ("operativo","enc") SELECT "operativo","enc" FROM "tem" WHERE operativo=p_operativo AND "enc"=p_id_caso;
-    INSERT INTO "eder2019_hogares_calculada" ("operativo","enc","hogar") SELECT "operativo","enc","hogar" FROM "hogares" WHERE operativo=p_operativo AND "enc"=p_id_caso;
-    INSERT INTO "eder2019_personas_calculada" ("operativo","enc","hogar","p0") SELECT "operativo","enc","hogar","p0" FROM "personas" WHERE operativo=p_operativo AND "enc"=p_id_caso;
-    INSERT INTO "eder2019_conyuges_calculada" ("operativo","enc","hogar","p0","conyuge") SELECT "operativo","enc","hogar","p0","conyuge" FROM "conyuges" WHERE operativo=p_operativo AND "enc"=p_id_caso;
-    INSERT INTO "eder2019_hijos_calculada" ("operativo","enc","hogar","p0","hijo") SELECT "operativo","enc","hogar","p0","hijo" FROM "hijos" WHERE operativo=p_operativo AND "enc"=p_id_caso;
-    INSERT INTO "eder2019_visitas_hogar_calculada" ("operativo","enc","hogar","visita") SELECT "operativo","enc","hogar","visita" FROM "visitas_hogar" WHERE operativo=p_operativo AND "enc"=p_id_caso;
-    INSERT INTO "eder2019_visitas_personas_calculada" ("operativo","enc","hogar","p0","visita_p") SELECT "operativo","enc","hogar","p0","visita_p" FROM "visitas_personas" WHERE operativo=p_operativo AND "enc"=p_id_caso;
-    INSERT INTO "eder2019_annios_personas_calculada" ("operativo","enc","hogar","p0","edad") SELECT "operativo","enc","hogar","p0","edad" FROM "annios_personas" WHERE operativo=p_operativo AND "enc"=p_id_caso;
-    INSERT INTO "eder2019_annios_conyuges_calculada" ("operativo","enc","hogar","p0","conyuge","edad_c") SELECT "operativo","enc","hogar","p0","conyuge","edad_c" FROM "annios_conyuges" WHERE operativo=p_operativo AND "enc"=p_id_caso;
-    INSERT INTO "eder2019_annios_hijos_calculada" ("operativo","enc","hogar","p0","hijo","edad_h") SELECT "operativo","enc","hogar","p0","hijo","edad_h" FROM "annios_hijos" WHERE operativo=p_operativo AND "enc"=p_id_caso;
+  -- Cada vez que se actualizan las variables calculadas, previamente se deben insertar los registros que no existan (on conflict do nothing)
+  -- de las tablas base (solo los campos pks), sin filtrar por p_id_caso para update_varcal o con dicho filtro para update_varcal_por_encuesta
+    INSERT INTO "eder2019_tem_calculada" ("operativo","enc") SELECT "operativo","enc" FROM "tem" WHERE operativo=p_operativo AND "enc"=p_id_caso ON CONFLICT DO NOTHING;
+    INSERT INTO "eder2019_hogares_calculada" ("operativo","enc","hogar") SELECT "operativo","enc","hogar" FROM "hogares" WHERE operativo=p_operativo AND "enc"=p_id_caso ON CONFLICT DO NOTHING;
+    INSERT INTO "eder2019_personas_calculada" ("operativo","enc","hogar","p0") SELECT "operativo","enc","hogar","p0" FROM "personas" WHERE operativo=p_operativo AND "enc"=p_id_caso ON CONFLICT DO NOTHING;
+    INSERT INTO "eder2019_conyuges_calculada" ("operativo","enc","hogar","p0","conyuge") SELECT "operativo","enc","hogar","p0","conyuge" FROM "conyuges" WHERE operativo=p_operativo AND "enc"=p_id_caso ON CONFLICT DO NOTHING;
+    INSERT INTO "eder2019_hijos_calculada" ("operativo","enc","hogar","p0","hijo") SELECT "operativo","enc","hogar","p0","hijo" FROM "hijos" WHERE operativo=p_operativo AND "enc"=p_id_caso ON CONFLICT DO NOTHING;
+    INSERT INTO "eder2019_visitas_hogar_calculada" ("operativo","enc","hogar","visita") SELECT "operativo","enc","hogar","visita" FROM "visitas_hogar" WHERE operativo=p_operativo AND "enc"=p_id_caso ON CONFLICT DO NOTHING;
+    INSERT INTO "eder2019_visitas_personas_calculada" ("operativo","enc","hogar","p0","visita_p") SELECT "operativo","enc","hogar","p0","visita_p" FROM "visitas_personas" WHERE operativo=p_operativo AND "enc"=p_id_caso ON CONFLICT DO NOTHING;
+    INSERT INTO "eder2019_annios_personas_calculada" ("operativo","enc","hogar","p0","edad") SELECT "operativo","enc","hogar","p0","edad" FROM "annios_personas" WHERE operativo=p_operativo AND "enc"=p_id_caso ON CONFLICT DO NOTHING;
+    INSERT INTO "eder2019_annios_conyuges_calculada" ("operativo","enc","hogar","p0","conyuge","edad_c") SELECT "operativo","enc","hogar","p0","conyuge","edad_c" FROM "annios_conyuges" WHERE operativo=p_operativo AND "enc"=p_id_caso ON CONFLICT DO NOTHING;
+    INSERT INTO "eder2019_annios_hijos_calculada" ("operativo","enc","hogar","p0","hijo","edad_h") SELECT "operativo","enc","hogar","p0","hijo","edad_h" FROM "annios_hijos" WHERE operativo=p_operativo AND "enc"=p_id_caso ON CONFLICT DO NOTHING;
     UPDATE eder2019_hogares_calculada
     SET 
       cant_pers = personas_agg.cant_pers,
@@ -325,13 +305,11 @@ $THE_FUN$;
 begin 
   -- TODO: hacer este reemplazo en JS
   execute v_sql;
-  execute replace(replace(replace(replace(replace(
+  execute replace(replace(replace(
     v_sql,
     $$update_varcal_por_encuesta("p_operativo" text, "p_id_caso" text) RETURNS TEXT$$, $$update_varcal("p_operativo" text) RETURNS TEXT$$),
     $$"tem"."enc"=p_id_caso$$, $$TRUE$$),
-    $$enc=p_id_caso$$, $$TRUE$$),
-    $$DELETE FROM$$, $$--DELETE FROM$$),
-    $$INSERT INTO$$, $$--INSERT INTO$$);
+    $$"enc"=p_id_caso$$, $$TRUE$$);
   return '2GENERATED';
 end;
 $GENERATOR$;        

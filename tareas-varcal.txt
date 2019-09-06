@@ -34,7 +34,8 @@ TODO
             * performance
         * Ver que siga generando inconsistencias correctamente
         * ver inconsistencias que usan variables calculadas
-
+    
+    *  mejorar poniendole a los inserts una condición, por ej ON CONFLICT DO NOTHING/UPDATE , para sacar los delete
     * Entender update compuesto Raquel
     * Hacer que var-calulator construya algo mas parecido a lo de Raquel
         - que construya los on del where del lateral (unificar el operativo-generator el método recursivo para armar condiciones de joins y wheres)
