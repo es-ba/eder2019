@@ -1059,7 +1059,8 @@ function agregarBotonesVolverHdr(){
     }
 }
 function age(currentDate, birthDate){
-    var diff = currentDate.sub(birthDate);
+    const currentDatePreviousDay = currentDate.add(bestGlobals.timeInterval({days:1})); // le agrego un dia a current date para que de bien la cuenta
+    var diff = currentDatePreviousDay.sub(birthDate);
     var fechaRelativa = bestGlobals.datetime.ms(diff.getTime());
     return fechaRelativa.getFullYear() - 1970;
 }
