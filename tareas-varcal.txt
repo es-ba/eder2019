@@ -6,6 +6,7 @@ Tareas manuales y repetitivas para hacer en varcal_provisorio cada vez que se co
     * hacer los cambios manuales en las sentencias update
     * copiar y pegar en varcal_provisorio.sql
     * ejecutar varcal_provisorio.sql en postgres
+    * habilitar consistencias que usaban esas variables y probar todo
 
 #################################
 #################################
