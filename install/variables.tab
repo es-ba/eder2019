@@ -45,3 +45,18 @@ eder2019 |visitas_personas_calculada |visita_p  |numero  |interna  |5     |true 
 eder2019 |annios_conyuges_calculada  |edad_c    |numero  |interna  |6     |true  |true    |claves|7     |                 
 eder2019 |annios_hijos_calculada     |edad_h    |numero  |interna  |6     |true  |true    |claves|7     |              
 eder2019 |hogares_calculada          |cant_pers |numero  |calculada|6     |true  |true    |claves|7     |informado(p1) OR informado(p2) OR informado(p3a)
+eder2019|hogares_calculada|  cant_pers||                     Cantidad de miembros entrevistados|  numero|calculada||true|true||true|||true|contar|personas||1                                             
+eder2019|hogares_calculada|  cant_tia||                      Cant Tia|                            numero|calculada||true|true|informado(ti1)|true|||true|contar|personas||2                 
+eder2019|personas_calculada| cant_cony||                     Cantidad de registros conyuges|      numero|calculada||true|true||true|||true|contar|conyuges||1                                          
+eder2019|personas_calculada| cant_eder4_2y3_con_dato|||                                           numero|calculada||true|true|informado(eder4_2) and informado(eder4_3)|true|||true|contar|annios_personas||2                                          
+eder2019|personas_calculada| cant_eder5_10_con_dato|||                                            numero|calculada|||true|informado(eder5_10)|true|||true|contar|annios_personas||9                                      
+eder2019|personas_calculada| cant_eder6_2a_con_dato|||                                            numero|calculada||true|true|informado(eder6_2a)|true|||true|contar|annios_personas||4                                      
+eder2019|personas_calculada| cant_eder6_2b_con_dato|||                                            numero|calculada|||true|informado(eder6_2b)|true|||true|contar|annios_personas||5                                      
+eder2019|personas_calculada| cant_eder6_2c_con_dato|||                                            numero|calculada|||true|informado(eder6_2c)|true|||true|contar|annios_personas||6                                      
+eder2019|personas_calculada| cant_eder6_2d_con_dato|||                                            numero|calculada|||true|informado(eder6_2d)|true|||true|contar|annios_personas||7                                      
+eder2019|personas_calculada| cant_eder6_2e_con_dato|||                                            numero|calculada|||true|informado(eder6_2e)|true|||true|contar|annios_personas||8                                      
+eder2019|personas_calculada| cant_eder6_3_con_dato|||                                             numero|calculada||true|true|informado(eder6_3)|true|||true|contar|annios_personas||3                                    
+eder2019|personas_calculada| cant_hijo||                     Cantidad de registros de hijos|      numero|calculada||true|true||true|||true|contar|hijos||1                                          
+eder2019|personas_calculada| ultimo_2_3||                    Ultima residencia cronologica|       numero|calculada||true|false|eder2_3, p0, edad????|true|||true|ultimo|annios_personas||1                                           
+eder2019|personas_calculada| ultimo_cony||                   Ultimo conyuge en orden cronologico| numero|calculada||true|false|conyuge,p0,annio|true|||true|ultimo|annios_conyuges||1                                                   
+eder2019|tem_calculada|      cant_hog||                      Cantidad de hogares abiertos|        numero|calculada||true|true||true|||true|contar|hogares||1                                 
