@@ -176,7 +176,7 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
                 {menuType:'proc', name:'eliminar_conyuge',label:'Eliminar conyuge', proc:'eliminar_conyuge'  },
                 {menuType:'proc', name:'eliminar_hijo',label:'Eliminar hijo', proc:'eliminar_hijo'},
                 {menuType:'proc', name:'eliminar_persona',label:'Eliminar persona', proc:'eliminar_persona'      },
-                {menuType:'proc', name:'eliminar_hogar', label:'Eliminar_hogar', proc:'eliminar_hogar'    },
+                //{menuType:'proc', name:'eliminar_hogar', label:'Eliminar_hogar', proc:'eliminar_hogar'    },
                 {menuType:'proc', name:'combinar_personas', label:'Combinar_personas', proc:'combinar_personas'    },
             ]},
             /* FALTA incluir permisos por roles
