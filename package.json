@@ -14,7 +14,8 @@
   ],
   "dependencies": {
     "meta-enc": "~0.7.19",
-    "procesamiento": "~0.7.7"
+    "procesamiento": "~0.7.7",
+    "consistencias": "~0.7.9"
   },
   "devDependencies": {
     "@types/mocha": "~5.2.7",
