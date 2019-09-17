@@ -256,7 +256,7 @@ BEGIN
       SELECT "operativo","enc","hogar","p0","hijo","edad_h" FROM "annios_hijos" WHERE operativo=p_operativo AND "enc"=p_id_caso 
       ON CONFLICT DO NOTHING;
     ----
-    UPDATE eder2019_hogares_calculada
+  UPDATE eder2019_hogares_calculada
     SET 
       cant_pers = personas_agg.cant_pers,
       cant_tia = personas_agg.cant_tia
