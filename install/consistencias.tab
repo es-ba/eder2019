@@ -13,8 +13,6 @@ eder2019|compl_TIA|seleccion=1 and m_selec=personas.p0|ti1='2' and informado(ti6
 eder2019|con_cliente_1|hogares.v1=2 and entrea=1|hogares.total_h>1|true||true|si no comparten los gastos de comida debe haber más de un hogar||||||
 eder2019|con_cliente_10|con_dato(p3b) AND con_dato(f_realiz_o) AND con_dato(p3a)|date_part('year', age(f_realiz_o, p3a))=p3b|true||true|no coincide la fecha de nacimiento con la edad||||||
 eder2019|con_cliente_2|hogares.v1=1 and entrea=1|hogares.total_h=1|true||true|si comparten los gastos de comida debe haber un hogar||||||
-eder2019|con_cliente_3|con_dato(hogares.total_m)|hogares.total_m=cant_pers|false||true|(repetida) no coincide la cantidad de personas informadas||||||
-eder2019|con_cliente_4|true|hogares.ultimo_2_3=1|false|La variable "hogares.ultimo_2_3" no se encontró en la lista de variables.|false|el último lugar de residencia debe ser esta ciudad|||||||
 eder2019|con_cliente_5|annios_personas.eder2_3>0 AND annios_personas.edad>0|annios_personas.eder3_2=1|true||true|por cada cambio en el lugar de residencia debe haber una mudanza||||||
 eder2019|con_cliente_6|con_dato(eder1_1annio) AND con_dato(p3a)|date_part('year', p3a) = eder1_1annio|true||true|no coincide el año con la fecha de nacimiento||||||
 eder2019|con_cliente_7|con_dato(eder7_2b) AND con_dato(eder1_1annio)|eder7_2b - eder1_1annio >= 0|true||true|el fallecimiento de la madre es anterior al nacimiento del respondiente||||||
