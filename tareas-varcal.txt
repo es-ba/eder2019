@@ -1,12 +1,18 @@
 Tareas manuales y repetitivas para hacer en varcal_provisorio cada vez que se copia desde local_miro_por_ahora:
 
-    * agregar set role to eder2019_admin
-    * copiar drops, deletes e inserts desde archivo drops-deletes-inserts-ordenados.sql en donde corresponda
-    * separar por tabla agrupada
-    * hacer los cambios manuales en las sentencias update
-    * copiar y pegar en varcal_provisorio.sql
-    * ejecutar varcal_provisorio.sql en postgres
-    * habilitar consistencias que usaban esas variables y probar todo
+    solo si hay variables nuevas
+        * agregar set role to eder2019_admin
+        * copiar drops e inserts desde archivo drops-deletes-inserts-ordenados.sql en donde corresponda
+        * copiar y pegar en varcal_provisorio.sql
+        * ejecutar varcal_provisorio.sql en postgres
+
+    solo cuando se modifica la expression de una variable calculada (cambia la sentencia update), además:
+        * separar por tabla agrupada
+        * hacer los cambios manuales en las sentencias update
+        * copiar y pegar en varcal_provisorio.sql
+        * ejecutar varcal_provisorio.sql en postgres
+    
+    * habilitar consistencias que usaban esas variables y probar TODO
 
 #################################
 #################################
