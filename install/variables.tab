@@ -60,3 +60,4 @@ eder2019|personas_calculada| cant_hijo||                     Cantidad de registr
 eder2019|personas_calculada| ultimo_2_3||                    Ultima residencia cronologica|       numero|calculada||true|false|eder2_3, p0, edad????|true|||true|ultimo|annios_personas||1                                           
 eder2019|personas_calculada| ultimo_cony||                   Ultimo conyuge en orden cronologico| numero|calculada||true|false|conyuge,p0,annio|true|||true|ultimo|annios_conyuges||1                                                   
 eder2019|tem_calculada|      cant_hog||                      Cantidad de hogares abiertos|        numero|calculada||true|true||true|||true|contar|hogares||1                                 
+eder2019|hogares_calculada|ultimo_p0||Ultimo p0|numero|calculada||true|true||personas.p0 order by operativo,enc,hogar,p0|||true|ultimo|personas||6

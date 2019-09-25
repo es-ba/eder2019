@@ -87,7 +87,8 @@ create table "eder2019_hogares_calculada" (
   "enc" text, 
   "hogar" bigint, 
   "cant_pers" bigint, 
-  "cant_tia" bigint
+  "cant_tia" bigint, 
+  "ultimo_p0" bigint
 , primary key ("operativo", "enc", "hogar")
 );
 grant select, insert, update, references on "eder2019_hogares_calculada" to eder2019_admin;
@@ -226,7 +227,7 @@ $BODY$
 BEGIN
 -- Cada vez que se actualizan las variables calculadas, previamente se deben insertar los registros que no existan (on conflict do nothing)
 -- de las tablas base (solo los campos pks), sin filtrar por p_id_caso para update_varcal o con dicho filtro para update_varcal_por_encuesta
-    INSERT INTO "eder2019_tem_calculada" ("operativo","enc") 
+INSERT INTO "eder2019_tem_calculada" ("operativo","enc") 
       SELECT "operativo","enc" FROM "tem" WHERE operativo=p_operativo AND "enc"=p_id_caso 
       ON CONFLICT DO NOTHING;
     INSERT INTO "eder2019_hogares_calculada" ("operativo","enc","hogar") 
@@ -256,16 +257,17 @@ BEGIN
     INSERT INTO "eder2019_annios_hijos_calculada" ("operativo","enc","hogar","p0","hijo","edad_h") 
       SELECT "operativo","enc","hogar","p0","hijo","edad_h" FROM "annios_hijos" WHERE operativo=p_operativo AND "enc"=p_id_caso 
       ON CONFLICT DO NOTHING;
-    ----
   UPDATE eder2019_hogares_calculada
     SET 
       cant_pers = personas_agg.cant_pers,
-      cant_tia = personas_agg.cant_tia
+      cant_tia = personas_agg.cant_tia,
+      ultimo_p0 = personas_agg.ultimo_p0
     FROM "tem" JOIN "hogares" ON "tem"."operativo"="hogares"."operativo" AND "tem"."enc"="hogares"."enc"  
       ,LATERAL (
         SELECT
             count(nullif(true,false)) as cant_pers,
-            count(nullif(CASE WHEN informado("personas"."ti1") THEN true ELSE NULL END,false)) as cant_tia
+            count(nullif(CASE WHEN informado("personas"."ti1") THEN true ELSE NULL END,false)) as cant_tia,
+            last_agg("personas"."p0" order by operativo,enc,hogar,p0) as ultimo_p0
         FROM "personas"
         WHERE "hogares"."operativo"="personas"."operativo" AND "hogares"."enc"="personas"."enc" AND "hogares"."hogar"="personas"."hogar"
       ) personas_agg
@@ -344,4 +346,4 @@ UPDATE operativos SET calculada=now()::timestamp(0) WHERE operativo='eder2019';
 UPDATE tabla_datos SET generada=now()::timestamp(0) WHERE operativo='eder2019' AND tipo='calculada';
 ----
 end
-$SQL_DUMP$
+$SQL_DUMP$--- generado: Wed Sep 25 2019 16:24:22 GMT-0300 (GMT-03:00)
