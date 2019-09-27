@@ -617,6 +617,123 @@ export const ProceduresEder : ProcedureDef[] = [
             return await eliminar_data(context, params, 'hogares');
         }        
     },
+    {
+        action:'intercambiar_personas',
+        parameters:[
+            {name:'operativo'         ,references:'operativos', typeName:'text'   , defaultValue: OPERATIVO },
+            {name:'enc'               ,references:'tem'       , typeName:'text'    },
+            {name:'hogar'             , label:'hogar del cual intercambiar personas (se actualizarán también m_selec, respond)', references:'personas'  , typeName:'integer' },
+            {name:'total_filas_chom', label:'total de filas del CHo-M del hogar (para verificación)'              , typeName:'integer' },
+            {name:'primer_p0_a_int', label:'primer p0 a intercambiar'                      , typeName:'integer' },
+            {name:'edad_primer_p0', label:'edad del primer p0 a intercambiar'                      , typeName:'integer' },
+            {name:'segundo_p0_a_int', label:'segundo p0 a intercambiar'                      , typeName:'integer' },
+            {name:'edad_segundo_p0', label:'edad del segundo p0 a intercambiar'                      , typeName:'integer' },
+            {name:'confirma'  ,label:'Confirma intercambio entre el primer y segundo p0 ingresados? (se actualizarán también ti3 si corresponde)', typeName:'boolean', defaultValue:false },
+        ],
+        roles:['subcoordinador','coordinador','admin'],
+        progress:true,
+        coreFunction:async function(context:ProcedureContext, params: coreFunctionParameters){
+            await getAndCheckForHogar(context, params);
+            if (!params.confirma){
+                throw new Error('No confirmó el intercambio')
+            }
+
+            // validations
+            const validP0Query=`SELECT p0,p3b, pi3, m_selec, respond FROM hogares join personas using (operativo, enc, hogar) p WHERE p.operativo=$1 and p.enc=$2 and p.hogar=$3 and p.p0=$4`
+            await context.client.query(validP0Query,[OPERATIVO, params.enc, params.hogar, params.primer_p0_a_int]).fetchUniqueRow();
+            await context.client.query(validP0Query,[OPERATIVO, params.enc, params.hogar, params.segundo_p0_a_int]).fetchUniqueRow();
+            
+            // checkear ambas edades
+            const firstPerson = (await context.client.query(validP0Query,[OPERATIVO, params.enc, params.hogar, params.primer_p0_a_int]).fetchUniqueRow()).row;
+            if (params.edad_primer_p0 !== firstPerson.p3b) {
+                throw new Error('Error, la edad de la primer persona a intercambiar no concide!');
+            }
+            const secondPerson = (await context.client.query(validP0Query,[OPERATIVO, params.enc, params.hogar, params.segundo_p0_a_int]).fetchUniqueRow()).row;
+            if (params.edad_segundo_p0 !== secondPerson.p3b) {
+                throw new Error('Error, la edad de la segunda persona a intercambiar no concide!');
+            }
+            
+            //busco un p0 libre
+            let pibotP0 = 98722789;
+            let busy = true;
+            while (busy) {
+                let queryResult = await context.client.query(`SELECT p0 FROM personas WHERE p0=$1`,[pibotP0]).fetchOneRowIfExists();
+                if (queryResult.rowCount == 0){
+                    busy = false;
+                } else {
+                    pibotP0++;
+                }
+            }
+            
+            // first p0 to pibot
+            await context.client.query(`
+                UPDATE personas
+                  set p0 = $4
+                  where operativo=$1 and enc=$2 and hogar=$3 and p0=$5`,
+                [OPERATIVO, params.enc, params.hogar, pibotP0, params.primer_p0_a_int]
+            ).execute();
+
+            // second p0 to first
+            await context.client.query(`
+                UPDATE personas
+                  set p0 = $4
+                  where operativo=$1 and enc=$2 and hogar=$3 and p0=$5`,
+                [OPERATIVO, params.enc, params.hogar, params.primer_p0_a_int, params.segundo_p0_a_int]
+            ).execute();
+
+            // pibot p0 to second
+            await context.client.query(`
+                UPDATE personas
+                  set p0 = $4
+                  where operativo=$1 and enc=$2 and hogar=$3 and p0=$5`,
+                [OPERATIVO, params.enc, params.hogar, params.segundo_p0_a_int, pibotP0]
+            ).execute();
+
+            //update TIA respondente (ti3)
+            if (firstPerson.ti3){
+                await context.client.query(`
+                    UPDATE personas
+                      set ti3 = $4
+                      where operativo=$1 and enc=$2 and hogar=$3 and p0=$4`,
+                   [OPERATIVO, params.enc, params.hogar, params.primer_p0_a_int]
+                ).execute();
+            }
+            if (secondPerson.ti3){
+                await context.client.query(`
+                    UPDATE personas
+                      set ti3 = $4
+                      where operativo=$1 and enc=$2 and hogar=$3 and p0=$4`,
+                   [OPERATIVO, params.enc, params.hogar, params.segundo_p0_a_int]
+                ).execute();
+            }
+
+            //update m_selec and respond
+            let newMSelec, newRespond;
+            if (firstPerson.m_selec == params.primer_p0_a_int){
+                newMSelec=params.segundo_p0_a_int;
+            } else if (firstPerson.m_selec == params.segundo_p0_a_int){
+                newMSelec=params.primer_p0_a_int;
+            } 
+            if (firstPerson.respond == params.primer_p0_a_int){
+                newRespond=params.segundo_p0_a_int;
+            } else if (firstPerson.m_selec == params.segundo_p0_a_int){
+                newRespond=params.primer_p0_a_int;
+            } 
+
+            if (firstPerson.m_selec != newMSelec || firstPerson.respond != newRespond){
+                await context.client.query(`
+                    UPDATE hogares
+                      set 
+                        m_selec = $4,
+                        respond = $5
+                      where operativo=$1 and enc=$2 and hogar=$3`,
+                   [OPERATIVO, params.enc, params.hogar, newMSelec, newRespond]
+                ).execute();
+            }
+
+
+        }        
+    },
     {action:'combinar_personas',
         parameters:[
             {name:'operativo'         ,references:'operativos', typeName:'text'   , defaultValue: OPERATIVO },
@@ -766,7 +883,7 @@ async function getAndCheckForHogar(context: ProcedureContext, params: CoreFuncti
     }
     const row = queryResult.row;
     
-    if (params.edad_persona_1 !== row.p3b) {
+    if (params.edad_persona_1 && params.edad_persona_1 !== row.p3b) {
         throw new Error('Error, la edad de la persona 1 no concide!');
     }
     
