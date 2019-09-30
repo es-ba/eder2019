@@ -639,9 +639,10 @@ export const ProceduresEder : ProcedureDef[] = [
             }
 
             // validations
-            const validP0Query=`SELECT p0,p3b, pi3, m_selec, respond FROM hogares join personas using (operativo, enc, hogar) p WHERE p.operativo=$1 and p.enc=$2 and p.hogar=$3 and p.p0=$4`
-            await context.client.query(validP0Query,[OPERATIVO, params.enc, params.hogar, params.primer_p0_a_int]).fetchUniqueRow();
-            await context.client.query(validP0Query,[OPERATIVO, params.enc, params.hogar, params.segundo_p0_a_int]).fetchUniqueRow();
+            const validP0Query=`
+                SELECT p0, p3b, ti3, h.m_selec, h.respond 
+                  FROM hogares h join personas p using (operativo, enc, hogar) 
+                  WHERE p.operativo=$1 and p.enc=$2 and p.hogar=$3 and p.p0=$4`
             
             // checkear ambas edades
             const firstPerson = (await context.client.query(validP0Query,[OPERATIVO, params.enc, params.hogar, params.primer_p0_a_int]).fetchUniqueRow()).row;
@@ -657,7 +658,9 @@ export const ProceduresEder : ProcedureDef[] = [
             let pibotP0 = 98722789;
             let busy = true;
             while (busy) {
-                let queryResult = await context.client.query(`SELECT p0 FROM personas WHERE p0=$1`,[pibotP0]).fetchOneRowIfExists();
+                let queryResult = await context.client.query(`
+                    SELECT p0 FROM personas p
+                      WHERE p.operativo=$1 and p.enc=$2 and p.hogar=$3 and p.p0=$4`,[OPERATIVO, params.enc, params.hogar, pibotP0]).fetchOneRowIfExists();
                 if (queryResult.rowCount == 0){
                     busy = false;
                 } else {
@@ -665,62 +668,37 @@ export const ProceduresEder : ProcedureDef[] = [
                 }
             }
             
+            // exchanging p0
+            const updateP0Query = `UPDATE personas SET p0 = $4 WHERE operativo=$1 and enc=$2 and hogar=$3 and p0=$5`;
             // first p0 to pibot
-            await context.client.query(`
-                UPDATE personas
-                  set p0 = $4
-                  where operativo=$1 and enc=$2 and hogar=$3 and p0=$5`,
-                [OPERATIVO, params.enc, params.hogar, pibotP0, params.primer_p0_a_int]
-            ).execute();
-
+            await context.client.query(updateP0Query, [OPERATIVO, params.enc, params.hogar, pibotP0, params.primer_p0_a_int]).execute();
             // second p0 to first
-            await context.client.query(`
-                UPDATE personas
-                  set p0 = $4
-                  where operativo=$1 and enc=$2 and hogar=$3 and p0=$5`,
-                [OPERATIVO, params.enc, params.hogar, params.primer_p0_a_int, params.segundo_p0_a_int]
-            ).execute();
-
+            await context.client.query(updateP0Query, [OPERATIVO, params.enc, params.hogar, params.primer_p0_a_int, params.segundo_p0_a_int]).execute();
             // pibot p0 to second
-            await context.client.query(`
-                UPDATE personas
-                  set p0 = $4
-                  where operativo=$1 and enc=$2 and hogar=$3 and p0=$5`,
-                [OPERATIVO, params.enc, params.hogar, params.segundo_p0_a_int, pibotP0]
-            ).execute();
+            await context.client.query(updateP0Query, [OPERATIVO, params.enc, params.hogar, params.segundo_p0_a_int, pibotP0]).execute();
 
-            //update TIA respondente (ti3)
-            if (firstPerson.ti3){
-                await context.client.query(`
-                    UPDATE personas
-                      set ti3 = $4
-                      where operativo=$1 and enc=$2 and hogar=$3 and p0=$4`,
-                   [OPERATIVO, params.enc, params.hogar, params.primer_p0_a_int]
-                ).execute();
-            }
-            if (secondPerson.ti3){
-                await context.client.query(`
-                    UPDATE personas
-                      set ti3 = $4
-                      where operativo=$1 and enc=$2 and hogar=$3 and p0=$4`,
-                   [OPERATIVO, params.enc, params.hogar, params.segundo_p0_a_int]
-                ).execute();
-            }
+            //update TIA respondente (ti3) equal to his current p0 (only for the tia that )
+            const updateTi3Query = `UPDATE personas SET ti3 = $4 WHERE operativo=$1 and enc=$2 and hogar=$3 AND p0=$4 AND ti3 = $5`;
+            await context.client.query(updateTi3Query,[OPERATIVO, params.enc, params.hogar, params.primer_p0_a_int, params.segundo_p0_a_int]).execute();
+            await context.client.query(updateTi3Query, [OPERATIVO, params.enc, params.hogar, params.segundo_p0_a_int, params.primer_p0_a_int]).execute();
 
             //update m_selec and respond
-            let newMSelec, newRespond;
-            if (firstPerson.m_selec == params.primer_p0_a_int){
+            let newMSelec, newRespond = null;
+            const hogarOldMSelec = firstPerson.m_selec;
+            const hogarOldRespond = firstPerson.respond;
+
+            if (hogarOldMSelec == params.primer_p0_a_int){
                 newMSelec=params.segundo_p0_a_int;
-            } else if (firstPerson.m_selec == params.segundo_p0_a_int){
+            } else if (hogarOldMSelec == params.segundo_p0_a_int){
                 newMSelec=params.primer_p0_a_int;
             } 
-            if (firstPerson.respond == params.primer_p0_a_int){
+            if (hogarOldRespond == params.primer_p0_a_int){
                 newRespond=params.segundo_p0_a_int;
-            } else if (firstPerson.m_selec == params.segundo_p0_a_int){
+            } else if (hogarOldMSelec == params.segundo_p0_a_int){
                 newRespond=params.primer_p0_a_int;
             } 
 
-            if (firstPerson.m_selec != newMSelec || firstPerson.respond != newRespond){
+            if (hogarOldMSelec != newMSelec || hogarOldRespond != newRespond){
                 await context.client.query(`
                     UPDATE hogares
                       set 
@@ -730,8 +708,7 @@ export const ProceduresEder : ProcedureDef[] = [
                    [OPERATIVO, params.enc, params.hogar, newMSelec, newRespond]
                 ).execute();
             }
-
-
+            return 'personas intercambiadas';
         }        
     },
     {action:'combinar_personas',
