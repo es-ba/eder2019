@@ -19,9 +19,6 @@ OperativoGenerator.orderedIngresoTDNames = [
     'annios_conyuges', 'annios_conyuges_calculada',
     'annios_hijos', 'annios_hijos_calculada',
 ];
-OperativoGenerator.orderedReferencialesTDNames = ['sexo', 'zonas', 'personal', 'cohortes', 'cuotas'];
-
-comunSquemaWhiteList.push(...['con_dato', 'sin_dato', 'nsnc'])
 
 var AppEder = emergeAppEder(
     emergeAppProcesamiento(
