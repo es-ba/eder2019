@@ -683,22 +683,21 @@ export const ProceduresEder : ProcedureDef[] = [
             await context.client.query(updateTi3Query, [OPERATIVO, params.enc, params.hogar, params.segundo_p0_a_int, params.primer_p0_a_int]).execute();
 
             //update m_selec and respond
-            let newMSelec, newRespond = null;
-            const hogarOldMSelec = firstPerson.m_selec;
-            const hogarOldRespond = firstPerson.respond;
+            let newMSelec= firstPerson.m_selec;
+            let newRespond= firstPerson.respond;
 
-            if (hogarOldMSelec == params.primer_p0_a_int){
+            if (firstPerson.m_selec == params.primer_p0_a_int){
                 newMSelec=params.segundo_p0_a_int;
-            } else if (hogarOldMSelec == params.segundo_p0_a_int){
+            } else if (firstPerson.m_selec == params.segundo_p0_a_int){
                 newMSelec=params.primer_p0_a_int;
             } 
-            if (hogarOldRespond == params.primer_p0_a_int){
+            if (firstPerson.respond == params.primer_p0_a_int){
                 newRespond=params.segundo_p0_a_int;
-            } else if (hogarOldMSelec == params.segundo_p0_a_int){
+            } else if (firstPerson.respond == params.segundo_p0_a_int){
                 newRespond=params.primer_p0_a_int;
             } 
 
-            if (hogarOldMSelec != newMSelec || hogarOldRespond != newRespond){
+            if (firstPerson.m_selec != newMSelec || firstPerson.respond != newRespond){
                 await context.client.query(`
                     UPDATE hogares
                       set 
