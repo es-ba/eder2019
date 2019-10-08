@@ -263,6 +263,95 @@ BEGIN
   INSERT INTO "eder2019_annios_hijos_calculada" ("operativo","enc","hogar","p0","hijo","edad_h") 
     SELECT "operativo","enc","hogar","p0","hijo","edad_h" FROM "annios_hijos" WHERE operativo=p_operativo AND "enc"=p_id_caso 
     ON CONFLICT DO NOTHING;
+  UPDATE eder2019_annios_personas_calculada apcalc
+    SET 
+    	eder2_3c = ap_comp.eder2_3c
+      eder3_2c = ap_comp.eder3_2c
+      eder3_3c = ap_comp.eder3_3c
+      eder3_4c = ap_comp.eder3_4c
+      eder3_5c = ap_comp.eder3_5c
+      eder3_6c = ap_comp.eder3_6c
+      eder3_7c = ap_comp.eder3_7c
+      eder4_2c = ap_comp.eder4_2c
+      eder4_3c = ap_comp.eder4_3c
+      eder5_2c = ap_comp.eder5_2c
+      eder5_3c = ap_comp.eder5_3c
+      eder5_3hc = ap_comp.eder5_3hc
+      eder5_4c = ap_comp.eder5_4c
+      eder5_5c = ap_comp.eder5_5c
+      eder5_6c = ap_comp.eder5_6c
+      eder5_7c = ap_comp.eder5_7c
+      eder5_8c = ap_comp.eder5_8c
+      eder5_9c = ap_comp.eder5_9c
+      eder5_10c = ap_comp.eder5_10c
+      eder6_2ac = ap_comp.eder6_2ac
+      eder6_2bc = ap_comp.eder6_2bc
+      eder6_2cc = ap_comp.eder6_2cc
+      eder6_2dc = ap_comp.eder6_2dc
+      eder6_2ec = ap_comp.eder6_2ec
+      eder6_3c = ap_comp.eder6_3c
+      eder7_3c = ap_comp.eder7_3c
+      eder7_4c = ap_comp.eder7_4c
+      eder7_5c = ap_comp.eder7_5c
+      eder7_6c = ap_comp.eder7_6c
+      eder7_7c = ap_comp.eder7_7c
+      eder9_1c = ap_comp.eder9_1c
+      eder9_2c = ap_comp.eder9_2c
+      eder9_3c = ap_comp.eder9_3c
+      eder11_3c = ap_comp.eder11_3c
+      eder12_1ac = ap_comp.eder12_1ac
+      eder12_1bc = ap_comp.eder12_1bc
+      eder12_1cc = ap_comp.eder12_1cc
+      eder12_1dc = ap_comp.eder12_1dc
+      eder12_1ec = ap_comp.eder12_1ec
+      eder12_1fc = ap_comp.eder12_1fc
+      eder12_4c = ap_comp.eder12_4c
+    FROM (
+      SELECT operativo, enc, hogar, p0, annio, edad,
+        last_agg(eder2_3) OVER (PARTITION BY operativo, enc, hogar, p0 order by edad) eder2_3c,
+        last_agg(eder3_2) OVER (PARTITION BY operativo, enc, hogar, p0 order by edad) eder3_2c,
+        last_agg(eder3_3) OVER (PARTITION BY operativo, enc, hogar, p0 order by edad) eder3_3c,
+        last_agg(eder3_4) OVER (PARTITION BY operativo, enc, hogar, p0 ORDER BY edad) eder3_4c,
+        last_agg(eder3_5) OVER (PARTITION BY operativo, enc, hogar, p0 ORDER BY edad) eder3_5c,
+        last_agg(eder3_6) OVER (PARTITION BY operativo, enc, hogar, p0 ORDER BY edad) eder3_6c,
+        last_agg(eder3_7) OVER (PARTITION BY operativo, enc, hogar, p0 ORDER BY edad) eder3_7c,
+        last_agg(eder4_2) OVER (PARTITION BY operativo, enc, hogar, p0 ORDER BY edad) eder4_2c,
+        last_agg(eder4_3) OVER (PARTITION BY operativo, enc, hogar, p0 ORDER BY edad) eder4_3c,
+        last_agg(eder5_2) OVER (PARTITION BY operativo, enc, hogar, p0 ORDER BY edad) eder5_2c,
+        last_agg(eder5_3) OVER (PARTITION BY operativo, enc, hogar, p0 ORDER BY edad) eder5_3c,
+        last_agg(eder5_3h) OVER (PARTITION BY operativo, enc, hogar, p0 ORDER BY edad) eder5_3hc,
+        last_agg(eder5_4) OVER (PARTITION BY operativo, enc, hogar, p0 ORDER BY edad) eder5_4c,
+        last_agg(eder5_5) OVER (PARTITION BY operativo, enc, hogar, p0 ORDER BY edad) eder5_5c,
+        last_agg(eder5_6) OVER (PARTITION BY operativo, enc, hogar, p0 ORDER BY edad) eder5_6c,
+        last_agg(eder5_7) OVER (PARTITION BY operativo, enc, hogar, p0 ORDER BY edad) eder5_7c,
+        last_agg(eder5_8) OVER (PARTITION BY operativo, enc, hogar, p0 ORDER BY edad) eder5_8c,
+        last_agg(eder5_9) OVER (PARTITION BY operativo, enc, hogar, p0 ORDER BY edad) eder5_9c,
+        last_agg(eder5_10) OVER (PARTITION BY operativo, enc, hogar, p0 ORDER BY edad) eder5_10c,
+        last_agg(eder6_2a) OVER (PARTITION BY operativo, enc, hogar, p0 ORDER BY edad) eder6_2ac,
+        last_agg(eder6_2b) OVER (PARTITION BY operativo, enc, hogar, p0 ORDER BY edad) eder6_2bc,
+        last_agg(eder6_2c) OVER (PARTITION BY operativo, enc, hogar, p0 ORDER BY edad) eder6_2cc,
+        last_agg(eder6_2d) OVER (PARTITION BY operativo, enc, hogar, p0 ORDER BY edad) eder6_2dc,
+        last_agg(eder6_2e) OVER (PARTITION BY operativo, enc, hogar, p0 ORDER BY edad) eder6_2ec,
+        last_agg(eder6_3) OVER (PARTITION BY operativo, enc, hogar, p0 ORDER BY edad) eder6_3c,
+        last_agg(eder7_3) OVER (PARTITION BY operativo, enc, hogar, p0 ORDER BY edad) eder7_3c,
+        last_agg(eder7_4) OVER (PARTITION BY operativo, enc, hogar, p0 ORDER BY edad) eder7_4c,
+        last_agg(eder7_5) OVER (PARTITION BY operativo, enc, hogar, p0 ORDER BY edad) eder7_5c,
+        last_agg(eder7_6) OVER (PARTITION BY operativo, enc, hogar, p0 ORDER BY edad) eder7_6c,
+        last_agg(eder7_7) OVER (PARTITION BY operativo, enc, hogar, p0 ORDER BY edad) eder7_7c,
+        last_agg(eder9_1) OVER (PARTITION BY operativo, enc, hogar, p0 ORDER BY edad) eder9_1c,
+        last_agg(eder9_2) OVER (PARTITION BY operativo, enc, hogar, p0 ORDER BY edad) eder9_2c,
+        last_agg(eder9_3) OVER (PARTITION BY operativo, enc, hogar, p0 ORDER BY edad) eder9_3c,
+        last_agg(eder11_3) OVER (PARTITION BY operativo, enc, hogar, p0 ORDER BY edad) eder11_3c,
+        last_agg(eder12_1a) OVER (PARTITION BY operativo, enc, hogar, p0 ORDER BY edad) eder12_1ac,
+        last_agg(eder12_1b) OVER (PARTITION BY operativo, enc, hogar, p0 ORDER BY edad) eder12_1bc,
+        last_agg(eder12_1c) OVER (PARTITION BY operativo, enc, hogar, p0 ORDER BY edad) eder12_1cc,
+        last_agg(eder12_1d) OVER (PARTITION BY operativo, enc, hogar, p0 ORDER BY edad) eder12_1dc,
+        last_agg(eder12_1e) OVER (PARTITION BY operativo, enc, hogar, p0 ORDER BY edad) eder12_1ec,
+        last_agg(eder12_1f) OVER (PARTITION BY operativo, enc, hogar, p0 ORDER BY edad) eder12_1fc,
+        last_agg(eder12_4) OVER (PARTITION BY operativo, enc, hogar, p0 ORDER BY edad) eder12_4c
+      FROM annios_personas
+    ) ap_comp
+    WHERE apcalc.operativo = ap_comp.operativo AND apcalc.enc = ap_comp.enc AND apcalc.hogar = ap_comp.hogar AND apcalc.p0 = ap_comp.p0 AND apcalc.edad = ap_comp.edad;
   UPDATE eder2019_hogares_calculada
     SET 
       cant_pers = personas_agg.cant_pers,
