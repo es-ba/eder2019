@@ -10,3 +10,7 @@ select sql2tabla_datos('eder', 'visitas_personas', 'eder2019');
 select sql2tabla_datos('eder', 'annios_personas', 'eder2019');
 select sql2tabla_datos('eder', 'annios_conyuges', 'eder2019');
 select sql2tabla_datos('eder', 'annios_hijos', 'eder2019');
+
+select sql2complete_varcal('annios_personas', 'eder2019');
+select sql2complete_varcal('annios_conyuges', 'eder2019');
+select sql2complete_varcal('annios_hijos', 'eder2019');
