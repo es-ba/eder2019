@@ -199,23 +199,7 @@ create index "operativo,enc 4 eder2019_tem_calculada IDX" ON "eder2019_tem_calcu
 create index "eder2019_visitas_hogar_calculada visitas_hogar IDX" ON "eder2019_visitas_hogar_calculada" ("operativo", "enc", "hogar", "visita");
 create index "eder2019_visitas_personas_calculada visitas_personas IDX" ON "eder2019_visitas_personas_calculada" ("operativo", "enc", "hogar", "p0", "visita_p");
 -- functions
-
 ----
-do $SQL_ENANCE$
- begin
-PERFORM enance_table('eder2019_annios_conyuges_calculada','operativo,enc,hogar,p0,conyuge,edad_c');
-PERFORM enance_table('eder2019_annios_hijos_calculada','operativo,enc,hogar,p0,hijo,edad_h');
-PERFORM enance_table('eder2019_annios_personas_calculada','operativo,enc,hogar,p0,edad');
-PERFORM enance_table('eder2019_conyuges_calculada','operativo,enc,hogar,p0,conyuge');
-PERFORM enance_table('eder2019_hijos_calculada','operativo,enc,hogar,p0,hijo');
-PERFORM enance_table('eder2019_hogares_calculada','operativo,enc,hogar');
-PERFORM enance_table('eder2019_personas_calculada','operativo,enc,hogar,p0');
-PERFORM enance_table('eder2019_tem_calculada','operativo,enc');
-PERFORM enance_table('eder2019_visitas_hogar_calculada','operativo,enc,hogar,visita');
-PERFORM enance_table('eder2019_visitas_personas_calculada','operativo,enc,hogar,p0,visita_p');
-end
-$SQL_ENANCE$;
----- initial inserts
 INSERT INTO "eder2019_tem_calculada" ("operativo","enc") 
   SELECT "operativo","enc" FROM "tem";
 INSERT INTO "eder2019_hogares_calculada" ("operativo","enc","hogar") 
