@@ -22,7 +22,6 @@ create table "eder2019_annios_conyuges_calculada" (
   "p0" bigint, 
   "conyuge" bigint, 
   "edad_c" bigint, 
-  "annio_c_comp" bigint, 
   "eder8_3_comp" bigint, 
   "eder8_6_comp" bigint
 , primary key ("operativo", "enc", "hogar", "p0", "conyuge", "edad_c")
@@ -39,7 +38,6 @@ create table "eder2019_annios_hijos_calculada" (
   "p0" bigint, 
   "hijo" bigint, 
   "edad_h" bigint, 
-  "annio_h_comp" bigint, 
   "eder10_7_comp" bigint
 , primary key ("operativo", "enc", "hogar", "p0", "hijo", "edad_h")
 );
@@ -54,7 +52,6 @@ create table "eder2019_annios_personas_calculada" (
   "hogar" bigint, 
   "p0" bigint, 
   "edad" bigint, 
-  "annio_comp" bigint, 
   "eder2_3_comp" bigint, 
   "eder2_3_2_esp_comp" text, 
   "eder2_3_3_esp_comp" text, 
@@ -312,24 +309,17 @@ BEGIN
       SELECT "operativo","enc","hogar","p0","hijo","edad_h" FROM "annios_hijos" WHERE operativo=p_operativo AND "enc"=p_id_caso ON CONFLICT DO NOTHING;
   UPDATE eder2019_annios_conyuges_calculada
     SET 
-      annio_c_comp = annios_conyuges_agg.annio_c_comp
-    FROM "tem" JOIN "hogares" ON "tem"."operativo"="hogares"."operativo" AND "tem"."enc"="hogares"."enc" JOIN "personas" ON "hogares"."operativo"="personas"."operativo" AND "hogares"."enc"="personas"."enc" AND "hogares"."hogar"="personas"."hogar" JOIN "conyuges" ON "personas"."operativo"="conyuges"."operativo" AND "personas"."enc"="conyuges"."enc" AND "personas"."hogar"="conyuges"."hogar" AND "personas"."p0"="conyuges"."p0" JOIN "annios_conyuges" ON "conyuges"."operativo"="annios_conyuges"."operativo" AND "conyuges"."enc"="annios_conyuges"."enc" AND "conyuges"."hogar"="annios_conyuges"."hogar" AND "conyuges"."p0"="annios_conyuges"."p0" AND "conyuges"."conyuge"="annios_conyuges"."conyuge"  
-    WHERE "annios_conyuges"."operativo"="eder2019_annios_conyuges_calculada"."operativo" AND "annios_conyuges"."enc"="eder2019_annios_conyuges_calculada"."enc" AND "annios_conyuges"."hogar"="eder2019_annios_conyuges_calculada"."hogar" AND "annios_conyuges"."p0"="eder2019_annios_conyuges_calculada"."p0" AND "annios_conyuges"."conyuge"="eder2019_annios_conyuges_calculada"."conyuge" AND "annios_conyuges"."edad_c"="eder2019_annios_conyuges_calculada"."edad_c" AND "tem"."operativo"=p_operativo AND "tem"."enc"=p_id_caso;
-  UPDATE eder2019_annios_conyuges_calculada
-    SET 
       eder8_3_comp = annios_conyuges_agg.eder8_3_comp,
       eder8_6_comp = annios_conyuges_agg.eder8_6_comp
     FROM "tem" JOIN "hogares" ON "tem"."operativo"="hogares"."operativo" AND "tem"."enc"="hogares"."enc" JOIN "personas" ON "hogares"."operativo"="personas"."operativo" AND "hogares"."enc"="personas"."enc" AND "hogares"."hogar"="personas"."hogar" JOIN "conyuges" ON "personas"."operativo"="conyuges"."operativo" AND "personas"."enc"="conyuges"."enc" AND "personas"."hogar"="conyuges"."hogar" AND "personas"."p0"="conyuges"."p0" JOIN "annios_conyuges" ON "conyuges"."operativo"="annios_conyuges"."operativo" AND "conyuges"."enc"="annios_conyuges"."enc" AND "conyuges"."hogar"="annios_conyuges"."hogar" AND "conyuges"."p0"="annios_conyuges"."p0" AND "conyuges"."conyuge"="annios_conyuges"."conyuge"  
     WHERE "annios_conyuges"."operativo"="eder2019_annios_conyuges_calculada"."operativo" AND "annios_conyuges"."enc"="eder2019_annios_conyuges_calculada"."enc" AND "annios_conyuges"."hogar"="eder2019_annios_conyuges_calculada"."hogar" AND "annios_conyuges"."p0"="eder2019_annios_conyuges_calculada"."p0" AND "annios_conyuges"."conyuge"="eder2019_annios_conyuges_calculada"."conyuge" AND "annios_conyuges"."edad_c"="eder2019_annios_conyuges_calculada"."edad_c" AND "tem"."operativo"=p_operativo AND "tem"."enc"=p_id_caso;
   UPDATE eder2019_annios_hijos_calculada
     SET 
-      annio_h_comp = annios_hijos_agg.annio_h_comp,
       eder10_7_comp = annios_hijos_agg.eder10_7_comp
     FROM "tem" JOIN "hogares" ON "tem"."operativo"="hogares"."operativo" AND "tem"."enc"="hogares"."enc" JOIN "personas" ON "hogares"."operativo"="personas"."operativo" AND "hogares"."enc"="personas"."enc" AND "hogares"."hogar"="personas"."hogar" JOIN "hijos" ON "personas"."operativo"="hijos"."operativo" AND "personas"."enc"="hijos"."enc" AND "personas"."hogar"="hijos"."hogar" AND "personas"."p0"="hijos"."p0" JOIN "annios_hijos" ON "hijos"."operativo"="annios_hijos"."operativo" AND "hijos"."enc"="annios_hijos"."enc" AND "hijos"."hogar"="annios_hijos"."hogar" AND "hijos"."p0"="annios_hijos"."p0" AND "hijos"."hijo"="annios_hijos"."hijo"  
     WHERE "annios_hijos"."operativo"="eder2019_annios_hijos_calculada"."operativo" AND "annios_hijos"."enc"="eder2019_annios_hijos_calculada"."enc" AND "annios_hijos"."hogar"="eder2019_annios_hijos_calculada"."hogar" AND "annios_hijos"."p0"="eder2019_annios_hijos_calculada"."p0" AND "annios_hijos"."hijo"="eder2019_annios_hijos_calculada"."hijo" AND "annios_hijos"."edad_h"="eder2019_annios_hijos_calculada"."edad_h" AND "tem"."operativo"=p_operativo AND "tem"."enc"=p_id_caso;
   UPDATE eder2019_annios_personas_calculada
     SET 
-      annio_comp = annios_personas_agg.annio_comp,
       eder2_3_comp = annios_personas_agg.eder2_3_comp,
       eder2_3_2_esp_comp = annios_personas_agg.eder2_3_2_esp_comp,
       eder2_3_3_esp_comp = annios_personas_agg.eder2_3_3_esp_comp,
