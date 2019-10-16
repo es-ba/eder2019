@@ -409,7 +409,7 @@ BEGIN
       ) hijos_agg
       ,LATERAL (
         SELECT
-            last_agg("annios_personas"."eder2_3" order by operativo,enc,hogar,p0, edad) as ultimo_eder2_3,
+            last_agg("annios_personas"."eder2_3" order by operativo,enc,hogar,p0,edad) as ultimo_eder2_3,
             count(nullif(CASE WHEN informado("annios_personas"."eder4_2") and informado("annios_personas"."eder4_3") THEN true ELSE NULL END,false)) as cant_eder4_2y3_con_dato,
             count(nullif(CASE WHEN informado("annios_personas"."eder6_3") THEN true ELSE NULL END,false)) as cant_eder6_3_con_dato,
             count(nullif(CASE WHEN informado("annios_personas"."eder6_2a") THEN true ELSE NULL END,false)) as cant_eder6_2a_con_dato,
