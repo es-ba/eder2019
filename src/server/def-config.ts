@@ -43,7 +43,7 @@ install:
       - ../node_modules/meta-enc/install/casilleros_jerarquizados_fun.sql
       - ../node_modules/consistencias/install/try_sql.sql
       - esquema_dbo.sql 
-      - varcal_provisorio.sql
+      - varcal_manual.sql
       - desintegrarpk.sql
       - ../node_modules/consistencias/install/update_var_names.sql
       - actualizar_inconvar.sql

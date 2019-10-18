@@ -1,16 +1,17 @@
-Tareas manuales y repetitivas para hacer en varcal_provisorio cada vez que se copia desde local_miro_por_ahora:
+Tareas manuales y repetitivas para hacer en varcal_manual cada vez que se copia desde local_miro_por_ahora:
 
     solo si hay variables nuevas
         * agregar set role to eder2019_admin
         * copiar drops e inserts desde archivo drops-deletes-inserts-ordenados.sql en donde corresponda
-        * copiar y pegar en varcal_provisorio.sql
-        * ejecutar varcal_provisorio.sql en postgres
+        * copiar y pegar en varcal_manual.sql
+        * ejecutar varcal_manual.sql en postgres
 
     solo cuando se modifica la expression de una variable calculada (cambia la sentencia update), además:
         * separar por tabla agrupada
         * hacer los cambios manuales en las sentencias update
-        * copiar y pegar en varcal_provisorio.sql
-        * ejecutar varcal_provisorio.sql en postgres
+        * modificar a mano el where de los complete
+        * copiar y pegar en varcal_manual.sql
+        * ejecutar varcal_manual.sql en postgres
     
     * habilitar consistencias que usaban esas variables y probar TODO
 
@@ -24,7 +25,7 @@ DONE
     * Mejorar los SQL 
     * agregar funciones sql update_varcal_por_encuesta y _total
     * poner inserts dentro de gen_fun_var_calc
-    * cambiar nombres de funciones sql varcal_provisorio por "update_calculated_vars" o algo asi
+    * cambiar nombres de funciones sql varcal_manual por "update_calculated_vars" o algo asi
     * agregar condicion por encuesta al WHERE de los inserts 
     * agregar deletes antes de los inserts en gen_fun_var_calc con condición adecuada
     * ordenar drops, inserts y deletes
@@ -50,7 +51,7 @@ TODO
 
 a futuro, quizá:
     * separar creación de tablas calculadas de actualización de variables calculadas
-    * ¿sacar el varcal_provisorio del defconfig.yaml?
+    * ¿sacar el varcal_manual del defconfig.yaml?
     * ¿sacar laterals? 
     * Agregar drops de funciones al principio del local-local_miro_por_ahora
         drop function if exists "gen_fun_var_calc";
