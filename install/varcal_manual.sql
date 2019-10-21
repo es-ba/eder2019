@@ -309,63 +309,119 @@ BEGIN
       SELECT "operativo","enc","hogar","p0","hijo","edad_h" FROM "annios_hijos" WHERE operativo=p_operativo AND "enc"=p_id_caso ON CONFLICT DO NOTHING;
   UPDATE eder2019_annios_conyuges_calculada
     SET 
-      eder8_3_comp = annios_conyuges_agg.eder8_3_comp,
-      eder8_6_comp = annios_conyuges_agg.eder8_6_comp
+        eder8_3_comp = annios_conyuges_comp.eder8_3_comp,
+        eder8_6_comp = annios_conyuges_comp.eder8_6_comp
     FROM "tem" JOIN "hogares" ON "tem"."operativo"="hogares"."operativo" AND "tem"."enc"="hogares"."enc" JOIN "personas" ON "hogares"."operativo"="personas"."operativo" AND "hogares"."enc"="personas"."enc" AND "hogares"."hogar"="personas"."hogar" JOIN "conyuges" ON "personas"."operativo"="conyuges"."operativo" AND "personas"."enc"="conyuges"."enc" AND "personas"."hogar"="conyuges"."hogar" AND "personas"."p0"="conyuges"."p0" JOIN "annios_conyuges" ON "conyuges"."operativo"="annios_conyuges"."operativo" AND "conyuges"."enc"="annios_conyuges"."enc" AND "conyuges"."hogar"="annios_conyuges"."hogar" AND "conyuges"."p0"="annios_conyuges"."p0" AND "conyuges"."conyuge"="annios_conyuges"."conyuge"  
-    WHERE "annios_conyuges"."operativo"="eder2019_annios_conyuges_calculada"."operativo" AND "annios_conyuges"."enc"="eder2019_annios_conyuges_calculada"."enc" AND "annios_conyuges"."hogar"="eder2019_annios_conyuges_calculada"."hogar" AND "annios_conyuges"."p0"="eder2019_annios_conyuges_calculada"."p0" AND "annios_conyuges"."conyuge"="eder2019_annios_conyuges_calculada"."conyuge" AND "annios_conyuges"."edad_c"="eder2019_annios_conyuges_calculada"."edad_c" AND "tem"."operativo"=p_operativo AND "tem"."enc"=p_id_caso;
+      ,(SELECT "operativo","enc","hogar","p0","conyuge","edad_c",
+          last_agg("annios_conyuges"."eder8_3") OVER (PARTITION BY operativo,enc,hogar,p0,conyuge order by edad_c) as eder8_3_comp,
+          last_agg("annios_conyuges"."eder8_6") OVER (PARTITION BY operativo,enc,hogar,p0,conyuge order by edad_c) as eder8_6_comp
+        FROM "annios_conyuges") as annios_conyuges_comp
+    WHERE "annios_conyuges"."operativo"="eder2019_annios_conyuges_calculada"."operativo" AND "annios_conyuges"."enc"="eder2019_annios_conyuges_calculada"."enc" AND "annios_conyuges"."hogar"="eder2019_annios_conyuges_calculada"."hogar" AND "annios_conyuges"."p0"="eder2019_annios_conyuges_calculada"."p0" AND "annios_conyuges"."conyuge"="eder2019_annios_conyuges_calculada"."conyuge" AND "annios_conyuges"."edad_c"="eder2019_annios_conyuges_calculada"."edad_c" AND "tem"."operativo"=p_operativo AND "tem"."enc"=p_id_caso
+      AND "annios_conyuges_comp"."operativo"="eder2019_annios_conyuges_calculada"."operativo" AND "annios_conyuges_comp"."enc"="eder2019_annios_conyuges_calculada"."enc" AND "annios_conyuges_comp"."hogar"="eder2019_annios_conyuges_calculada"."hogar" AND "annios_conyuges_comp"."p0"="eder2019_annios_conyuges_calculada"."p0" AND "annios_conyuges_comp"."conyuge"="eder2019_annios_conyuges_calculada"."conyuge" AND "annios_conyuges_comp"."edad_c"="eder2019_annios_conyuges_calculada"."edad_c" ;
   UPDATE eder2019_annios_hijos_calculada
     SET 
-      eder10_7_comp = annios_hijos_agg.eder10_7_comp
+        eder10_7_comp = annios_hijos_comp.eder10_7_comp
     FROM "tem" JOIN "hogares" ON "tem"."operativo"="hogares"."operativo" AND "tem"."enc"="hogares"."enc" JOIN "personas" ON "hogares"."operativo"="personas"."operativo" AND "hogares"."enc"="personas"."enc" AND "hogares"."hogar"="personas"."hogar" JOIN "hijos" ON "personas"."operativo"="hijos"."operativo" AND "personas"."enc"="hijos"."enc" AND "personas"."hogar"="hijos"."hogar" AND "personas"."p0"="hijos"."p0" JOIN "annios_hijos" ON "hijos"."operativo"="annios_hijos"."operativo" AND "hijos"."enc"="annios_hijos"."enc" AND "hijos"."hogar"="annios_hijos"."hogar" AND "hijos"."p0"="annios_hijos"."p0" AND "hijos"."hijo"="annios_hijos"."hijo"  
-    WHERE "annios_hijos"."operativo"="eder2019_annios_hijos_calculada"."operativo" AND "annios_hijos"."enc"="eder2019_annios_hijos_calculada"."enc" AND "annios_hijos"."hogar"="eder2019_annios_hijos_calculada"."hogar" AND "annios_hijos"."p0"="eder2019_annios_hijos_calculada"."p0" AND "annios_hijos"."hijo"="eder2019_annios_hijos_calculada"."hijo" AND "annios_hijos"."edad_h"="eder2019_annios_hijos_calculada"."edad_h" AND "tem"."operativo"=p_operativo AND "tem"."enc"=p_id_caso;
+      ,(SELECT "operativo","enc","hogar","p0","hijo","edad_h",
+          last_agg("annios_hijos"."eder10_7") OVER (PARTITION BY operativo,enc,hogar,p0,hijo order by edad_h) as eder10_7_comp
+        FROM "annios_hijos") as annios_hijos_comp
+    WHERE "annios_hijos"."operativo"="eder2019_annios_hijos_calculada"."operativo" AND "annios_hijos"."enc"="eder2019_annios_hijos_calculada"."enc" AND "annios_hijos"."hogar"="eder2019_annios_hijos_calculada"."hogar" AND "annios_hijos"."p0"="eder2019_annios_hijos_calculada"."p0" AND "annios_hijos"."hijo"="eder2019_annios_hijos_calculada"."hijo" AND "annios_hijos"."edad_h"="eder2019_annios_hijos_calculada"."edad_h" AND "tem"."operativo"=p_operativo AND "tem"."enc"=p_id_caso
+      AND "annios_hijos_comp"."operativo"="eder2019_annios_hijos_calculada"."operativo" AND "annios_hijos_comp"."enc"="eder2019_annios_hijos_calculada"."enc" AND "annios_hijos_comp"."hogar"="eder2019_annios_hijos_calculada"."hogar" AND "annios_hijos_comp"."p0"="eder2019_annios_hijos_calculada"."p0" AND "annios_hijos_comp"."hijo"="eder2019_annios_hijos_calculada"."hijo" AND "annios_hijos"."edad_h"="eder2019_annios_hijos_calculada"."edad_h";
   UPDATE eder2019_annios_personas_calculada
     SET 
-      eder2_3_comp = annios_personas_agg.eder2_3_comp,
-      eder2_3_2_esp_comp = annios_personas_agg.eder2_3_2_esp_comp,
-      eder2_3_3_esp_comp = annios_personas_agg.eder2_3_3_esp_comp,
-      eder2_3_4_esp_comp = annios_personas_agg.eder2_3_4_esp_comp,
-      eder3_2_comp = annios_personas_agg.eder3_2_comp,
-      eder3_3_comp = annios_personas_agg.eder3_3_comp,
-      eder3_4_comp = annios_personas_agg.eder3_4_comp,
-      eder3_5_comp = annios_personas_agg.eder3_5_comp,
-      eder3_6_comp = annios_personas_agg.eder3_6_comp,
-      eder3_7_comp = annios_personas_agg.eder3_7_comp,
-      eder4_2_comp = annios_personas_agg.eder4_2_comp,
-      eder4_3_comp = annios_personas_agg.eder4_3_comp,
-      eder5_2_comp = annios_personas_agg.eder5_2_comp,
-      eder5_3_comp = annios_personas_agg.eder5_3_comp,
-      eder5_3h_comp = annios_personas_agg.eder5_3h_comp,
-      eder5_4_comp = annios_personas_agg.eder5_4_comp,
-      eder5_5_comp = annios_personas_agg.eder5_5_comp,
-      eder5_6_comp = annios_personas_agg.eder5_6_comp,
-      eder5_7_comp = annios_personas_agg.eder5_7_comp,
-      eder5_8_comp = annios_personas_agg.eder5_8_comp,
-      eder5_9_comp = annios_personas_agg.eder5_9_comp,
-      eder5_10_comp = annios_personas_agg.eder5_10_comp,
-      eder6_2a_comp = annios_personas_agg.eder6_2a_comp,
-      eder6_2b_comp = annios_personas_agg.eder6_2b_comp,
-      eder6_2c_comp = annios_personas_agg.eder6_2c_comp,
-      eder6_2d_comp = annios_personas_agg.eder6_2d_comp,
-      eder6_2e_comp = annios_personas_agg.eder6_2e_comp,
-      eder6_3_comp = annios_personas_agg.eder6_3_comp,
-      eder7_3_comp = annios_personas_agg.eder7_3_comp,
-      eder7_4_comp = annios_personas_agg.eder7_4_comp,
-      eder7_5_comp = annios_personas_agg.eder7_5_comp,
-      eder7_6_comp = annios_personas_agg.eder7_6_comp,
-      eder7_7_comp = annios_personas_agg.eder7_7_comp,
-      eder9_1_comp = annios_personas_agg.eder9_1_comp,
-      eder9_2_comp = annios_personas_agg.eder9_2_comp,
-      eder9_3_comp = annios_personas_agg.eder9_3_comp,
-      eder11_3_comp = annios_personas_agg.eder11_3_comp,
-      eder12_1a_comp = annios_personas_agg.eder12_1a_comp,
-      eder12_1b_comp = annios_personas_agg.eder12_1b_comp,
-      eder12_1c_comp = annios_personas_agg.eder12_1c_comp,
-      eder12_1d_comp = annios_personas_agg.eder12_1d_comp,
-      eder12_1e_comp = annios_personas_agg.eder12_1e_comp,
-      eder12_1f_comp = annios_personas_agg.eder12_1f_comp,
-      eder12_4_comp = annios_personas_agg.eder12_4_comp
+        eder2_3_comp = annios_personas_comp.eder2_3_comp,
+        eder2_3_2_esp_comp = annios_personas_comp.eder2_3_2_esp_comp,
+        eder2_3_3_esp_comp = annios_personas_comp.eder2_3_3_esp_comp,
+        eder2_3_4_esp_comp = annios_personas_comp.eder2_3_4_esp_comp,
+        eder3_2_comp = annios_personas_comp.eder3_2_comp,
+        eder3_3_comp = annios_personas_comp.eder3_3_comp,
+        eder3_4_comp = annios_personas_comp.eder3_4_comp,
+        eder3_5_comp = annios_personas_comp.eder3_5_comp,
+        eder3_6_comp = annios_personas_comp.eder3_6_comp,
+        eder3_7_comp = annios_personas_comp.eder3_7_comp,
+        eder4_2_comp = annios_personas_comp.eder4_2_comp,
+        eder4_3_comp = annios_personas_comp.eder4_3_comp,
+        eder5_2_comp = annios_personas_comp.eder5_2_comp,
+        eder5_3_comp = annios_personas_comp.eder5_3_comp,
+        eder5_3h_comp = annios_personas_comp.eder5_3h_comp,
+        eder5_4_comp = annios_personas_comp.eder5_4_comp,
+        eder5_5_comp = annios_personas_comp.eder5_5_comp,
+        eder5_6_comp = annios_personas_comp.eder5_6_comp,
+        eder5_7_comp = annios_personas_comp.eder5_7_comp,
+        eder5_8_comp = annios_personas_comp.eder5_8_comp,
+        eder5_9_comp = annios_personas_comp.eder5_9_comp,
+        eder5_10_comp = annios_personas_comp.eder5_10_comp,
+        eder6_2a_comp = annios_personas_comp.eder6_2a_comp,
+        eder6_2b_comp = annios_personas_comp.eder6_2b_comp,
+        eder6_2c_comp = annios_personas_comp.eder6_2c_comp,
+        eder6_2d_comp = annios_personas_comp.eder6_2d_comp,
+        eder6_2e_comp = annios_personas_comp.eder6_2e_comp,
+        eder6_3_comp = annios_personas_comp.eder6_3_comp,
+        eder7_3_comp = annios_personas_comp.eder7_3_comp,
+        eder7_4_comp = annios_personas_comp.eder7_4_comp,
+        eder7_5_comp = annios_personas_comp.eder7_5_comp,
+        eder7_6_comp = annios_personas_comp.eder7_6_comp,
+        eder7_7_comp = annios_personas_comp.eder7_7_comp,
+        eder9_1_comp = annios_personas_comp.eder9_1_comp,
+        eder9_2_comp = annios_personas_comp.eder9_2_comp,
+        eder9_3_comp = annios_personas_comp.eder9_3_comp,
+        eder11_3_comp = annios_personas_comp.eder11_3_comp,
+        eder12_1a_comp = annios_personas_comp.eder12_1a_comp,
+        eder12_1b_comp = annios_personas_comp.eder12_1b_comp,
+        eder12_1c_comp = annios_personas_comp.eder12_1c_comp,
+        eder12_1d_comp = annios_personas_comp.eder12_1d_comp,
+        eder12_1e_comp = annios_personas_comp.eder12_1e_comp,
+        eder12_1f_comp = annios_personas_comp.eder12_1f_comp,
+        eder12_4_comp = annios_personas_comp.eder12_4_comp
     FROM "tem" JOIN "hogares" ON "tem"."operativo"="hogares"."operativo" AND "tem"."enc"="hogares"."enc" JOIN "personas" ON "hogares"."operativo"="personas"."operativo" AND "hogares"."enc"="personas"."enc" AND "hogares"."hogar"="personas"."hogar" JOIN "annios_personas" ON "personas"."operativo"="annios_personas"."operativo" AND "personas"."enc"="annios_personas"."enc" AND "personas"."hogar"="annios_personas"."hogar" AND "personas"."p0"="annios_personas"."p0"  
-    WHERE "annios_personas"."operativo"="eder2019_annios_personas_calculada"."operativo" AND "annios_personas"."enc"="eder2019_annios_personas_calculada"."enc" AND "annios_personas"."hogar"="eder2019_annios_personas_calculada"."hogar" AND "annios_personas"."p0"="eder2019_annios_personas_calculada"."p0" AND "annios_personas"."edad"="eder2019_annios_personas_calculada"."edad" AND "tem"."operativo"=p_operativo AND "tem"."enc"=p_id_caso;
+      ,(SELECT "operativo","enc","hogar","p0","edad",
+               last_agg("annios_personas"."eder2_3") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder2_3_comp,
+last_agg("annios_personas"."eder2_3_2_esp") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder2_3_2_esp_comp,
+last_agg("annios_personas"."eder2_3_3_esp") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder2_3_3_esp_comp,
+last_agg("annios_personas"."eder2_3_4_esp") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder2_3_4_esp_comp,
+last_agg("annios_personas"."eder3_2") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder3_2_comp,
+last_agg("annios_personas"."eder3_3") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder3_3_comp,
+last_agg("annios_personas"."eder3_4") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder3_4_comp,
+last_agg("annios_personas"."eder3_5") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder3_5_comp,
+last_agg("annios_personas"."eder3_6") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder3_6_comp,
+last_agg("annios_personas"."eder3_7") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder3_7_comp,
+last_agg("annios_personas"."eder4_2") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder4_2_comp,
+last_agg("annios_personas"."eder4_3") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder4_3_comp,
+last_agg("annios_personas"."eder5_2") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder5_2_comp,
+last_agg("annios_personas"."eder5_3") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder5_3_comp,
+last_agg("annios_personas"."eder5_3h") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder5_3h_comp,
+last_agg("annios_personas"."eder5_4") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder5_4_comp,
+last_agg("annios_personas"."eder5_5") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder5_5_comp,
+last_agg("annios_personas"."eder5_6") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder5_6_comp,
+last_agg("annios_personas"."eder5_7") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder5_7_comp,
+last_agg("annios_personas"."eder5_8") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder5_8_comp,
+last_agg("annios_personas"."eder5_9") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder5_9_comp,
+last_agg("annios_personas"."eder5_10") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder5_10_comp,
+last_agg("annios_personas"."eder6_2a") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder6_2a_comp,
+last_agg("annios_personas"."eder6_2b") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder6_2b_comp,
+last_agg("annios_personas"."eder6_2c") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder6_2c_comp,
+last_agg("annios_personas"."eder6_2d") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder6_2d_comp,
+last_agg("annios_personas"."eder6_2e") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder6_2e_comp,
+last_agg("annios_personas"."eder6_3") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder6_3_comp,
+last_agg("annios_personas"."eder7_3") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder7_3_comp,
+last_agg("annios_personas"."eder7_4") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder7_4_comp,
+last_agg("annios_personas"."eder7_5") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder7_5_comp,
+last_agg("annios_personas"."eder7_6") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder7_6_comp,
+last_agg("annios_personas"."eder7_7") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder7_7_comp,
+last_agg("annios_personas"."eder9_1") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder9_1_comp,
+last_agg("annios_personas"."eder9_2") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder9_2_comp,
+last_agg("annios_personas"."eder9_3") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder9_3_comp,
+last_agg("annios_personas"."eder11_3") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder11_3_comp,
+last_agg("annios_personas"."eder12_1a") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder12_1a_comp,
+last_agg("annios_personas"."eder12_1b") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder12_1b_comp,
+last_agg("annios_personas"."eder12_1c") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder12_1c_comp,
+last_agg("annios_personas"."eder12_1d") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder12_1d_comp,
+last_agg("annios_personas"."eder12_1e") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder12_1e_comp,
+last_agg("annios_personas"."eder12_1f") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder12_1f_comp,
+last_agg("annios_personas"."eder12_4") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder12_4_comp
+        FROM "annios_personas") as annios_personas_comp
+    WHERE "annios_personas"."operativo"="eder2019_annios_personas_calculada"."operativo" AND "annios_personas"."enc"="eder2019_annios_personas_calculada"."enc" AND "annios_personas"."hogar"="eder2019_annios_personas_calculada"."hogar" AND "annios_personas"."p0"="eder2019_annios_personas_calculada"."p0" AND "annios_personas"."edad"="eder2019_annios_personas_calculada"."edad" AND "tem"."operativo"=p_operativo AND "tem"."enc"=p_id_caso
+      AND "annios_personas_comp"."operativo"="eder2019_annios_personas_calculada"."operativo" AND "annios_personas_comp"."enc"="eder2019_annios_personas_calculada"."enc" AND "annios_personas_comp"."hogar"="eder2019_annios_personas_calculada"."hogar" AND "annios_personas_comp"."p0"="eder2019_annios_personas_calculada"."p0" AND "annios_personas_comp"."edad"="eder2019_annios_personas_calculada"."edad";
   UPDATE eder2019_hogares_calculada
     SET 
       cant_pers = personas_agg.cant_pers,
@@ -379,7 +435,7 @@ BEGIN
             last_agg("personas"."p0" order by operativo,enc,hogar,p0) as ultimo_p0
         FROM "personas"
         WHERE "hogares"."operativo"="personas"."operativo" AND "hogares"."enc"="personas"."enc" AND "hogares"."hogar"="personas"."hogar"
-      ) personas_agg
+      ) as personas_agg
     WHERE "hogares"."operativo"="eder2019_hogares_calculada"."operativo" AND "hogares"."enc"="eder2019_hogares_calculada"."enc" AND "hogares"."hogar"="eder2019_hogares_calculada"."hogar" AND "tem"."operativo"=p_operativo AND "tem"."enc"=p_id_caso;
   UPDATE eder2019_personas_calculada
     SET 
@@ -400,13 +456,13 @@ BEGIN
             count(nullif(true,false)) as cant_cony
         FROM "conyuges"
         WHERE "personas"."operativo"="conyuges"."operativo" AND "personas"."enc"="conyuges"."enc" AND "personas"."hogar"="conyuges"."hogar" AND "personas"."p0"="conyuges"."p0"
-      ) conyuges_agg
+      ) as conyuges_agg
       ,LATERAL (
         SELECT
             count(nullif(true,false)) as cant_hijo
         FROM "hijos"
         WHERE "personas"."operativo"="hijos"."operativo" AND "personas"."enc"="hijos"."enc" AND "personas"."hogar"="hijos"."hogar" AND "personas"."p0"="hijos"."p0"
-      ) hijos_agg
+      ) as hijos_agg
       ,LATERAL (
         SELECT
             last_agg("annios_personas"."eder2_3" order by operativo,enc,hogar,p0,edad) as ultimo_eder2_3,
@@ -420,7 +476,7 @@ BEGIN
             count(nullif(CASE WHEN informado("annios_personas"."eder5_10") THEN true ELSE NULL END,false)) as cant_eder5_10_con_dato
         FROM "annios_personas"
         WHERE "personas"."operativo"="annios_personas"."operativo" AND "personas"."enc"="annios_personas"."enc" AND "personas"."hogar"="annios_personas"."hogar" AND "personas"."p0"="annios_personas"."p0"
-      ) annios_personas_agg
+      ) as annios_personas_agg
     WHERE "personas"."operativo"="eder2019_personas_calculada"."operativo" AND "personas"."enc"="eder2019_personas_calculada"."enc" AND "personas"."hogar"="eder2019_personas_calculada"."hogar" AND "personas"."p0"="eder2019_personas_calculada"."p0" AND "tem"."operativo"=p_operativo AND "tem"."enc"=p_id_caso;
   UPDATE eder2019_tem_calculada
     SET 
@@ -431,7 +487,7 @@ BEGIN
             count(nullif(true,false)) as cant_hog
         FROM "hogares"
         WHERE "tem"."operativo"="hogares"."operativo" AND "tem"."enc"="hogares"."enc"
-      ) hogares_agg
+      ) as hogares_agg
     WHERE "tem"."operativo"="eder2019_tem_calculada"."operativo" AND "tem"."enc"="eder2019_tem_calculada"."enc" AND "tem"."operativo"=p_operativo AND "tem"."enc"=p_id_caso;
   RETURN 'OK';
 END;

@@ -12,9 +12,9 @@ declare
 begin
   INSERT INTO variables 
           (operativo, tabla_datos,               variable,      tipovar, clase,      es_pk, orden, cerrada, activa, expresion, tabla_agregada, funcion_agregacion)
-    SELECT operativo, tabla_datos||'_calculada', variable||'_comp', tipovar, 'calculada', null, orden, cerrada, activa, true,      tabla_datos   ,'completa'
+    SELECT operativo, tabla_datos||'_calculada', variable||'_comp', tipovar, 'calculada', null, orden, cerrada, activa, variable,      tabla_datos   ,'completar'
       FROM variables 
-      WHERE tabla_datos = p_tabla AND operativo = p_operativo AND es_pk is null;
+      WHERE tabla_datos = p_tabla AND operativo = p_operativo AND es_pk is null AND variable NOT LIKE 'annio%';
   return 'ok';
 end;
 $body$;
