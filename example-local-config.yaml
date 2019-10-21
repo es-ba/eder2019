@@ -1,11 +1,11 @@
 db:
   port: 5435
-  password: 39ddkan3a__xfhfheu..33!!
+  password dos puntos
 log:
   req: false
 login:
   plus:
-    secret: 39djjfnvvjas..33.3.33
+    secret dos puntos
     allowHttpLogin: true
 devel:
   forceShowAsEditable: false
