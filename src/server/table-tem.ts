@@ -4,14 +4,13 @@ import {TableDefinition, TableContext} from "backend-plus";
 
 export function tem(context:TableContext):TableDefinition {
     var isAdmin=context.user.rol==='admin';
-    var isProcesamiento=context.user.rol==='coordinador'
+    var isProcesamiento=context.user.rol==='procesamiento'
     var isCoordinador=context.user.rol==='coordinador'
     var isSubCoordinador=context.user.rol==='subcoordinador'
     var isRecepcionista=context.user.rol==='recepcionista'
     var isSupervisor=context.user.rol==='supervisor'
 
-    var hasAdminPermision=isAdmin
-    var hasProcesamientoPermision=isProcesamiento || hasAdminPermision;
+    var hasProcesamientoPermision=isProcesamiento || isAdmin;
     var hasCoordinadorPermision=isCoordinador || hasProcesamientoPermision;
     var hasSubCoordinadorPermision=isSubCoordinador || hasCoordinadorPermision;
     var hasRecepcionistaPermision=isRecepcionista || hasSubCoordinadorPermision;
