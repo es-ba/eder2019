@@ -1,11 +1,17 @@
 "use strict";
                 
 import {TableDefinition, TableContext} from "backend-plus";
+
 export function personas(context:TableContext):TableDefinition {
-    var admin=context.user.rol==='admin';
+    var isAdmin=context.user.rol==='admin';
+    var isProcesamiento=context.user.rol==='procesamiento';
+    var hasProcesamientoPermision=isProcesamiento || isAdmin;
+
+    context.puede
     return {
     "name": "personas",
-    editable: admin,
+    editable: hasProcesamientoPermision,
+    allow:{delete:isAdmin, insert:isAdmin},
     "fields": [
         {
             "name": "operativo",

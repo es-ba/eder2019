@@ -2,10 +2,13 @@
                 
 import {TableDefinition, TableContext} from "backend-plus";
 export function visitas_hogar(context:TableContext):TableDefinition {
-    var admin=context.user.rol==='admin';
+    var isAdmin=context.user.rol==='admin';
+    var isProcesamiento=context.user.rol==='procesamiento';
+    var hasProcesamientoPermision=isProcesamiento || isAdmin;
     return {
     "name": "visitas_hogar",
-    editable: admin,
+    editable: hasProcesamientoPermision,
+    allow:{delete:isAdmin, insert:isAdmin},
     "fields": [
         {
             "name": "operativo",
