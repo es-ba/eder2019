@@ -4,11 +4,19 @@ import {TableDefinition, TableContext} from "backend-plus";
 
 export function tem(context:TableContext):TableDefinition {
     var isAdmin=context.user.rol==='admin';
-    var isCoordinador=context.user.rol==='coordinador' || isAdmin;
-    var isSubCoordinador=context.user.rol==='subcoordinador' || isCoordinador;
-    var isRecepcionista=context.user.rol==='recepcionista' || isSubCoordinador;
-    var isSupervisor=context.user.rol==='supervisor' || isRecepcionista;
-    //var isEncuestador=context.user.rol==='encuestador' || isSupervisor;
+    var isProcesamiento=context.user.rol==='coordinador'
+    var isCoordinador=context.user.rol==='coordinador'
+    var isSubCoordinador=context.user.rol==='subcoordinador'
+    var isRecepcionista=context.user.rol==='recepcionista'
+    var isSupervisor=context.user.rol==='supervisor'
+
+    var hasAdminPermision=isAdmin
+    var hasProcesamientoPermision=isProcesamiento || hasAdminPermision;
+    var hasCoordinadorPermision=isCoordinador || hasProcesamientoPermision;
+    var hasSubCoordinadorPermision=isSubCoordinador || hasCoordinadorPermision;
+    var hasRecepcionistaPermision=isRecepcionista || hasSubCoordinadorPermision;
+    // var hasSupervisorPermision=isSupervisor || hasRecepcionistaPermision;
+
     return {
     "name": "tem",
     editable: true,
@@ -37,27 +45,27 @@ export function tem(context:TableContext):TableDefinition {
         {
             "name": "lote",
             "typeName": "integer",
-            editable: isSubCoordinador,
+            editable: hasSubCoordinadorPermision,
             "nullable":false
         },
         {
             "name": "semana", //nullable false
-            editable: isSubCoordinador,
+            editable: hasSubCoordinadorPermision,
             "typeName": "integer"
         },
         {
             "name": "carga_rol",
-            editable: isRecepcionista,
+            editable: hasRecepcionistaPermision,
             "typeName": "text"
         },
         {
             "name": "carga_persona",
-            editable: isRecepcionista,
+            editable: hasRecepcionistaPermision,
             "typeName": "integer"
         },
         {
             "name": "carga_fecha",
-            editable: isRecepcionista,
+            editable: hasRecepcionistaPermision,
             "typeName": "date"
         },
         {
@@ -266,9 +274,9 @@ export function tem(context:TableContext):TableDefinition {
             "editable": false,
             "typeName": "text"
         },
-        {name:'result_sup', typeName:'text' ,editable: isRecepcionista  },
+        {name:'result_sup', typeName:'text' ,editable: hasRecepcionistaPermision  },
         {name:'obs_sup'   , typeName:'text' ,editable: isSupervisor     },
-        {name:'obs_coor'  , typeName:'text' ,editable: isSubCoordinador },
+        {name:'obs_coor'  , typeName:'text' ,editable: isCoordinador || isSubCoordinador },
         {
             "name": "telefonos",
             "editable": false,
