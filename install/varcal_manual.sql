@@ -148,6 +148,7 @@ create table "eder2019_personas_calculada" (
   "enc" text, 
   "hogar" bigint, 
   "p0" bigint, 
+  "cant_anniopers" bigint,
   "cant_cony" bigint, 
   "cant_hijo" bigint, 
   "ultimo_eder2_3" bigint, 
@@ -439,6 +440,7 @@ last_agg("annios_personas"."eder12_4") OVER (PARTITION BY operativo,enc,hogar,p0
     WHERE "hogares"."operativo"="eder2019_hogares_calculada"."operativo" AND "hogares"."enc"="eder2019_hogares_calculada"."enc" AND "hogares"."hogar"="eder2019_hogares_calculada"."hogar" AND "tem"."operativo"=p_operativo AND "tem"."enc"=p_id_caso;
   UPDATE eder2019_personas_calculada
     SET 
+      cant_anniopers = annios_personas_agg.cant_anniopers,
       cant_cony = conyuges_agg.cant_cony,
       cant_hijo = hijos_agg.cant_hijo,
       ultimo_eder2_3 = annios_personas_agg.ultimo_eder2_3,
@@ -465,6 +467,7 @@ last_agg("annios_personas"."eder12_4") OVER (PARTITION BY operativo,enc,hogar,p0
       ) as hijos_agg
       ,LATERAL (
         SELECT
+            count(nullif(true,false)) as cant_anniopers,
             last_agg("annios_personas"."eder2_3" order by operativo,enc,hogar,p0,edad) as ultimo_eder2_3,
             count(nullif(CASE WHEN informado("annios_personas"."eder4_2") and informado("annios_personas"."eder4_3") THEN true ELSE NULL END,false)) as cant_eder4_2y3_con_dato,
             count(nullif(CASE WHEN informado("annios_personas"."eder6_3") THEN true ELSE NULL END,false)) as cant_eder6_3_con_dato,
