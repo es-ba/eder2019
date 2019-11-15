@@ -135,7 +135,8 @@ create table "eder2019_hogares_calculada" (
   "hogar" bigint, 
   "cant_pers" bigint, 
   "cant_tia" bigint, 
-  "ultimo_p0" bigint
+  "ultimo_p0" bigint,
+  "cant_ti1_1" bigint
 , primary key ("operativo", "enc", "hogar")
 );
 grant select, insert, update, references on "eder2019_hogares_calculada" to eder2019_admin;
@@ -427,13 +428,15 @@ last_agg("annios_personas"."eder12_4") OVER (PARTITION BY operativo,enc,hogar,p0
     SET 
       cant_pers = personas_agg.cant_pers,
       cant_tia = personas_agg.cant_tia,
-      ultimo_p0 = personas_agg.ultimo_p0
+      ultimo_p0 = personas_agg.ultimo_p0,
+      cant_ti1_1 = personas_agg.cant_ti1_1
     FROM "tem" JOIN "hogares" ON "tem"."operativo"="hogares"."operativo" AND "tem"."enc"="hogares"."enc"  
       ,LATERAL (
         SELECT
             count(nullif(true,false)) as cant_pers,
             count(nullif(CASE WHEN informado("personas"."ti1") THEN true ELSE NULL END,false)) as cant_tia,
-            last_agg("personas"."p0" order by operativo,enc,hogar,p0) as ultimo_p0
+            last_agg("personas"."p0" order by operativo,enc,hogar,p0) as ultimo_p0,
+            count(nullif(true,false)) as cant_ti1_1
         FROM "personas"
         WHERE "hogares"."operativo"="personas"."operativo" AND "hogares"."enc"="personas"."enc" AND "hogares"."hogar"="personas"."hogar"
       ) as personas_agg
@@ -468,7 +471,7 @@ last_agg("annios_personas"."eder12_4") OVER (PARTITION BY operativo,enc,hogar,p0
       ,LATERAL (
         SELECT
             count(nullif(true,false)) as cant_anniopers,
-            last_agg("annios_personas"."eder2_3" order by operativo,enc,hogar,p0,edad) as ultimo_eder2_3,
+            last_agg("annios_personas"."eder2_3"  order by operativo,enc,hogar,p0,edad) as ultimo_eder2_3,
             count(nullif(CASE WHEN informado("annios_personas"."eder4_2") and informado("annios_personas"."eder4_3") THEN true ELSE NULL END,false)) as cant_eder4_2y3_con_dato,
             count(nullif(CASE WHEN informado("annios_personas"."eder6_3") THEN true ELSE NULL END,false)) as cant_eder6_3_con_dato,
             count(nullif(CASE WHEN informado("annios_personas"."eder6_2a") THEN true ELSE NULL END,false)) as cant_eder6_2a_con_dato,
