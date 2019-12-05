@@ -436,7 +436,7 @@ last_agg("annios_personas"."eder12_4") OVER (PARTITION BY operativo,enc,hogar,p0
             count(nullif(true,false)) as cant_pers,
             count(nullif(CASE WHEN informado("personas"."ti1") THEN true ELSE NULL END,false)) as cant_tia,
             last_agg("personas"."p0" order by operativo,enc,hogar,p0) as ultimo_p0,
-            count(nullif(true,false)) as cant_ti1_1
+            count(nullif(CASE WHEN "personas"."ti1"=1 THEN true ELSE NULL END,false)) as cant_ti1_1
         FROM "personas"
         WHERE "hogares"."operativo"="personas"."operativo" AND "hogares"."enc"="personas"."enc" AND "hogares"."hogar"="personas"."hogar"
       ) as personas_agg
