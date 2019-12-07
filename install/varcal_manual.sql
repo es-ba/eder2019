@@ -502,10 +502,10 @@ $THE_FUN$;
 begin 
   -- TODO: hacer este reemplazo en JS
   execute v_sql;
-  execute replace(replace(replace(
+  execute replace(regexp_replace(replace(
     v_sql,
     $$update_varcal_por_encuesta("p_operativo" text, "p_id_caso" text) RETURNS TEXT$$, $$update_varcal("p_operativo" text) RETURNS TEXT$$),
-    $$"tem"."enc"=p_id_caso$$, $$TRUE$$),
+    $$(.* )".*"\."enc"=p_id_caso(.*)$$, $$\1TRUE\2$$,'gm'),
     $$"enc"=p_id_caso$$, $$TRUE$$);
   return '2GENERATED';
 end;
