@@ -13,6 +13,7 @@ db:
   - eder
   - comun
 install:
+  table-data-dir: ./install/init_tabs
   dump:
     db:
       owner: eder_owner

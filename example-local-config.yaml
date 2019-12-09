@@ -1,6 +1,8 @@
 db:
   port: 5435
   password dos puntos
+install:
+  table-data-dir: ./install/init_tabs
 log:
   req: false
 login:
