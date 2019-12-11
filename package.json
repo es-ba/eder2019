@@ -47,7 +47,7 @@
     "publish-varcal": "cd %npm_package_config_stackFolder%/varcal && npm run publish-stack",
     "publish-consistencias": "cd %npm_package_config_stackFolder%/consistencias && npm run publish-stack",
     "publish-procesamiento": "cd %npm_package_config_stackFolder%/procesamiento && npm run publish-stack",
-    "git-commit": "git add package.json && git commit -m \"upgrading stack dependencies\"",
+    "git-commit": "git add package.json && (git commit -m \"upgrading stack dependencies\" || true)",
     "update-eder": "npm version patch && ncu -u && npm run git-commit && git push && npm i",
     "upgrade-stack": "npm run publish-operativos && sleep 2 && npm run publish-datos-ext && sleep 2 && npm run publish-varcal && sleep 2 && npm run publish-consistencias && sleep 2 && npm run publish-procesamiento && sleep 2 && npm run update-eder"
   },
