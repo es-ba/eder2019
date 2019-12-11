@@ -135,8 +135,8 @@ create table "eder2019_hogares_calculada" (
   "hogar" bigint, 
   "cant_pers" bigint, 
   "cant_tia" bigint, 
-  "ultimo_p0" bigint,
-  "cant_ti1_1" bigint
+  "cant_ti1_1" bigint, 
+  "ultimo_p0" bigint
 , primary key ("operativo", "enc", "hogar")
 );
 grant select, insert, update, references on "eder2019_hogares_calculada" to eder2019_admin;
@@ -149,7 +149,7 @@ create table "eder2019_personas_calculada" (
   "enc" text, 
   "hogar" bigint, 
   "p0" bigint, 
-  "cant_anniopers" bigint,
+  "cant_anniopers" bigint, 
   "cant_cony" bigint, 
   "cant_hijo" bigint, 
   "ultimo_eder2_3" bigint, 
@@ -428,15 +428,15 @@ last_agg("annios_personas"."eder12_4") OVER (PARTITION BY operativo,enc,hogar,p0
     SET 
       cant_pers = personas_agg.cant_pers,
       cant_tia = personas_agg.cant_tia,
-      ultimo_p0 = personas_agg.ultimo_p0,
-      cant_ti1_1 = personas_agg.cant_ti1_1
+      cant_ti1_1 = personas_agg.cant_ti1_1,
+      ultimo_p0 = personas_agg.ultimo_p0
     FROM "tem" JOIN "hogares" ON "tem"."operativo"="hogares"."operativo" AND "tem"."enc"="hogares"."enc"  
       ,LATERAL (
         SELECT
             count(nullif(true,false)) as cant_pers,
             count(nullif(CASE WHEN informado("personas"."ti1") THEN true ELSE NULL END,false)) as cant_tia,
-            last_agg("personas"."p0" order by operativo,enc,hogar,p0) as ultimo_p0,
             count(nullif(CASE WHEN "personas"."ti1"=1 THEN true ELSE NULL END,false)) as cant_ti1_1
+            last_agg("personas"."p0" order by operativo,enc,hogar,p0) as ultimo_p0,
         FROM "personas"
         WHERE "hogares"."operativo"="personas"."operativo" AND "hogares"."enc"="personas"."enc" AND "hogares"."hogar"="personas"."hogar"
       ) as personas_agg

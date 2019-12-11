@@ -36,7 +36,7 @@
     "dump": "npm start -- --dump-db",
     "bdump": "(tsc -p tsconfig-server.json  || echo \"continue w/error\") && npm run dump",
     "git-diff": "git log -p --branches --not --remotes",
-    "link-operativos": "cd %npm_package_config_stackFolder%/operativos && npm run build",
+    "link-operativos": "cd %npm_package_config_stackFolder%/operativos && npm run clink",
     "link-datos-ext": "cd %npm_package_config_stackFolder%/datos-ext && npm run clink",
     "link-varcal": "cd %npm_package_config_stackFolder%/varcal && npm run clink",
     "link-consistencias": "cd %npm_package_config_stackFolder%/consistencias && npm run clink",
