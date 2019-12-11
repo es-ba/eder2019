@@ -36,14 +36,23 @@
     "dump": "npm start -- --dump-db",
     "bdump": "(tsc -p tsconfig-server.json  || echo \"continue w/error\") && npm run dump",
     "git-diff": "git log -p --branches --not --remotes",
-    "link-operativos":    "cd %npm_package_config_stack-folder%/operativos && npm run build",
-    "link-varcal":        "cd %npm_package_config_stack-folder%/varcal/ && npm run clink",
-    "link-consistencias": "cd %npm_package_config_stack-folder%/consistencias/ && npm run clink",
-    "link-procesamiento": "cd %npm_package_config_stack-folder%/procesamiento/ && npm run clink",
-    "link-stack": "npm run link-operativos && npm run link-varcal && npm run link-consistencias && npm run link-procesamiento && npm link procesamiento"
+    "link-operativos":    "cd %npm_package_config_stackFolder%/operativos && npm run build",
+    "link-datos-ext":     "cd %npm_package_config_stackFolder%/datos-ext && npm run clink",
+    "link-varcal":        "cd %npm_package_config_stackFolder%/varcal && npm run clink",
+    "link-consistencias": "cd %npm_package_config_stackFolder%/consistencias && npm run clink",
+    "link-procesamiento": "cd %npm_package_config_stackFolder%/procesamiento && npm run clink",
+    "link-stack": "npm run link-operativos && npm run link-datos-ext && npm run link-varcal && npm run link-consistencias && npm run link-procesamiento && npm link procesamiento",
+    "publish-operativos":    "cd %npm_package_config_stackFolder%/operativos && npm run publish-stack",
+    "publish-datos-ext":     "cd %npm_package_config_stackFolder%/datos-ext && npm run publish-stack",
+    "publish-varcal":        "cd %npm_package_config_stackFolder%/varcal && npm run publish-stack",
+    "publish-consistencias": "cd %npm_package_config_stackFolder%/consistencias && npm run publish-stack",
+    "publish-procesamiento": "cd %npm_package_config_stackFolder%/procesamiento && npm run publish-stack",
+    "git-commit": "git add package.json && git commit -m \"upgrading stack dependencies\"",
+    "update-eder": "npm version patch && ncu -u && npm run git-commit && git push",
+    "update-stack": "npm run publish-operativos && sleep 2 && npm run publish-datos-ext && sleep 2 && npm run publish-varcal && sleep 2 && npm run publish-consistencias && sleep 2 && npm run publish-procesamiento && sleep 2 && npm run update-eder"
   },
   "config": {
-    "stack-folder":"../../codenautas"
+    "stackFolder":"../../codenautas"
   },
   "qa-control": {
     "package-version": "0.3.0",

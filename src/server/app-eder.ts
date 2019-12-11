@@ -36,7 +36,7 @@ import {annios_hijos} from "./table-annios_hijos";
 import {roles} from "./table-roles";
 import {personal_rol} from "./table-personal_rol";
 import {formularios_backup} from "./table-formularios_backup";
-import { TableContext, Request, Response } from "procesamiento";
+import { TableContext, Request, Response, OptsClientPage} from "procesamiento";
 
 interface Context extends procesamiento.Context{
   puede:object
@@ -93,7 +93,7 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
         super.configStaticConfig();
         this.setStaticConfig(defConfig);
     }
-    clientIncludes(req:Request, hideBEPlusInclusions:boolean){
+    clientIncludes(req:Request, hideBEPlusInclusions:OptsClientPage){
         var be = this;
         return super.clientIncludes(req, hideBEPlusInclusions).concat([
             {type:'js' , src:'client/client.js' },
