@@ -293,6 +293,8 @@ export function tem(context:TableContext):TableDefinition {
             visible: false,
             inTable: false
         },
+        { name: "consistido"    , label:'consistido'            , typeName: 'timestamp'},
+        // { name: "modificado"    , label:'modificado'            , typeName: 'timestamp'},
     ],
     hiddenColumns:['estados__nombre', 'estados__orden', 'estados__rol', 'estados__tipo_estado', 'estados__editable'],
     "primaryKey": [
