@@ -106,7 +106,7 @@ export function tem(context:TableContext):TableDefinition {
         },
         {
             "name": "zona",
-            "editable": false,
+            "editable": hasProcesamientoPermission,
             "typeName": "text"
         },
         {

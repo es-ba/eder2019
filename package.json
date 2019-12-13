@@ -41,7 +41,7 @@
     "link-varcal": "cd %npm_package_config_stackFolder%/varcal && npm run clink",
     "link-consistencias": "cd %npm_package_config_stackFolder%/consistencias && npm run clink",
     "link-procesamiento": "cd %npm_package_config_stackFolder%/procesamiento && npm run clink",
-    "link-stack": "npm prune && npm i && npm run link-operativos && npm run link-datos-ext && npm run link-varcal && npm run link-consistencias && npm run link-procesamiento && npm link procesamiento",
+    "link-stack": "npm prune && npm i && npm run link-operativos && npm run link-datos-ext && npm run link-varcal && npm run link-consistencias && npm run link-procesamiento && npm link procesamiento && npm run build",
     "publish-operativos": "cd %npm_package_config_stackFolder%/operativos && npm run publish-stack",
     "publish-datos-ext": "cd %npm_package_config_stackFolder%/datos-ext && npm run publish-stack",
     "publish-varcal": "cd %npm_package_config_stackFolder%/varcal && npm run publish-stack",
