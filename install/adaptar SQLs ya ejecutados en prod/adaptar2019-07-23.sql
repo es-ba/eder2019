@@ -6,7 +6,7 @@ set role to eder2019_owner;
 UPDATE tem SET estado = e.estado
 FROM estados e 
 WHERE tem.estado is null AND carga_persona is not null AND carga_rol is not null AND enc not like '90%' 
-  AND (tem.carga_rol=e.rol AND e.tipo_estado='asignado')
+  AND (tem.carga_rol=e.rol AND e.tipo_estado='asignado')  
   
 /*
 select e.estado, *

@@ -1059,7 +1059,8 @@ function agregarBotonesVolverHdr(){
     }
 }
 function age(currentDate, birthDate){
-    var diff = currentDate.sub(birthDate);
+    const currentDatePreviousDay = currentDate.add(bestGlobals.timeInterval({days:1})); // le agrego un dia a current date para que de bien la cuenta
+    var diff = currentDatePreviousDay.sub(birthDate);
     var fechaRelativa = bestGlobals.datetime.ms(diff.getTime());
     return fechaRelativa.getFullYear() - 1970;
 }
@@ -1557,35 +1558,35 @@ formStructure.SurveyManager.prototype.saveSurvey = async function saveSurvey(){
     },this)
 }*/
 
-myOwn.clientSides.generarRelevamiento={
-    update:function(_depot:myOwn.Depot, _fieldName:string){
-    },
-    prepare:function(depot:myOwn.Depot, fieldName:string){
-        var my=myOwn;
-        let td=depot.rowControls[fieldName];
-        let boton = html.button('generar').create();
-        td.buttonGenerar=boton;
-        td.innerHTML="";
-        td.appendChild(boton);
-        boton.onclick=async function(){
-            boton.style.title='generando formularios del recorrido '+depot.row.recorrido
-            boton.textContent='generando'
-            try{
-                await my.ajax.generar_formularios({
-                    recorrido:depot.row.recorrido
-                });
-                boton.textContent='ok';
-                setTimeout(function(){
-                    boton.textContent='generar';
-                },3000);
-            }catch(err){
-                boton.textContent='error'
-                boton.style.title=err.message
-                throw err;
-            }
-        }
-    }
-}
+// myOwn.clientSides.generarRelevamiento={
+//     update:function(_depot:myOwn.Depot, _fieldName:string){
+//     },
+//     prepare:function(depot:myOwn.Depot, fieldName:string){
+//         var my=myOwn;
+//         let td=depot.rowControls[fieldName];
+//         let boton = html.button('generar').create();
+//         td.buttonGenerar=boton;
+//         td.innerHTML="";
+//         td.appendChild(boton);
+//         boton.onclick=async function(){
+//             boton.style.title='generando formularios del recorrido '+depot.row.recorrido
+//             boton.textContent='generando'
+//             try{
+//                 await my.ajax.generar_formularios({
+//                     recorrido:depot.row.recorrido
+//                 });
+//                 boton.textContent='ok';
+//                 setTimeout(function(){
+//                     boton.textContent='generar';
+//                 },3000);
+//             }catch(err){
+//                 boton.textContent='error'
+//                 boton.style.title=err.message
+//                 throw err;
+//             }
+//         }
+//     }
+// }
 
 formStructure.globalSaltosABotones.o4={
     1:'boton-nuevo-F2'
@@ -1716,6 +1717,7 @@ myOwn.wScreens.editarEncuesta={
         {name:'hogar'    , typeName:'integer'},
     ],
     mainAction:async function(params,divResult){
+        //TODO: para que se llama el table_data si no se usa?
         var rowTem = await my.ajax.table_data({table:'tem',
             fixedFields:[
                 {fieldName:'operativo', value:params.operativo},
@@ -1746,7 +1748,7 @@ myOwn.clientSides.verCaso={
                     label:i==1?'ver':'hog '+i,
                     class:'grid-button',
                     preOnClick:function(){
-                        if (!depot.row.dispositivo || depot.row.estado.includes=='descargado'){ // TODO falta ajustar la condicion
+                        if (!depot.row.dispositivo || depot.row.estado.includes('descargado')){ // TODO falta ajustar la condicion
                             return null;
                         }else{
                             return 'No es posible abrir la encuesta '+depot.row.enc + ' porque está en campo';
@@ -1758,6 +1760,54 @@ myOwn.clientSides.verCaso={
         }
     }
 };
+
+function botonClientSideEnGrilla(opts: { nombreBoton: string, llamada: (depot: myOwn.Depot) => Promise<any> }) {
+    return {
+        prepare: function (depot: myOwn.Depot, fieldName: string) {
+            var td = depot.rowControls[fieldName];
+            var boton = html.button(opts.nombreBoton).create();
+            td.innerHTML = "";
+            td.appendChild(boton);
+            var restaurarBoton = function () {
+                boton.disabled = false;
+                boton.textContent = opts.nombreBoton;
+                boton.style.backgroundColor = '';
+            }
+
+            boton.onclick = function () {
+                boton.disabled = true;
+                boton.textContent = 'procesando...';
+                opts.llamada(depot).then(function(result){
+                    if(result && 'ok' in result){
+                        if(result.ok){
+                            depot.detailControls.inconsistencias.forceDisplayDetailGrid({});
+                            boton.textContent =  result.message;
+                            boton.title = result;
+                            boton.style.backgroundColor = '#8F8';
+                        }else{
+                            throw new Error(result.message);
+                        }
+                    }
+                    setTimeout(restaurarBoton, 2500);
+                }, function (err) {
+                    boton.textContent = 'error';
+                    boton.style.backgroundColor = '#FF8';
+                    alertPromise(err.message);
+                })
+            }
+        }
+    };
+}
+
+myOwn.clientSides.consistir = botonClientSideEnGrilla({
+    nombreBoton: 'consistir',
+    llamada: function (depot: myOwn.Depot) {
+        return depot.row.rea? myOwn.ajax.consistir_encuesta({
+            operativo: depot.row.operativo,
+            id_caso: depot.row.enc
+        }): alertPromise('La encuesta debe tener dato en rea para poder consistirla.');
+    }
+});
 
 // myOwn.clientSides.correrConsistencias={
 //     update:function(_depot:myOwn.Depot, _fieldName:string){
@@ -2151,6 +2201,45 @@ myOwn.wScreens.carga_recepcionista={
     }
 }
 
+myOwn.wScreens.acceso_encuestador={
+    parameters:[
+        {name:'operativo', typeName:'text'   , defaultValue:'eder2019'},
+        {name:'enc'      , typeName:'text'   }
+    ],
+    mainAction:async function(params,divResult){
+        return Promise.resolve().then(async function(){
+            try{
+                if (my.config.useragent.isMobile){
+                    throw new Error('Esta función está disponible solo para PC!');
+                }            
+            
+                // var res = await myOwn.ajax.acceso_encuestador(params);
+                var rowTem = await my.ajax.table_data({table:'tem',
+                    fixedFields:[
+                        {fieldName:'operativo', value:params.operativo},
+                        {fieldName:'enc'      , value:params.enc      },
+                    ]
+                });
+                let encuesta = rowTem[0];
+                if (! encuesta.estado.includes('descargado')){ // TODO falta ajustar la condicion
+                    throw new Error('No es posible abrir la encuesta '+params.enc + ' porque no está descargada');
+                }
+
+                let personalLogueado = myOwn.personalData.find(p=>p.usuario == my.config.username);
+
+                if (!personalLogueado || encuesta.carga_persona !== personalLogueado.persona){
+                    throw new Error('Solo puede acceder a encuestas del usuario logueado');
+                }
+
+                await myOwn.wScreens.editarEncuesta.mainAction({...params, hogar: 1});
+            } catch(err){
+                divResult.appendChild(html.p({class:'danger'},err.message).create());
+                throw err;
+            }                           
+        })
+    }
+}
+
 myOwn.wScreens.consistir=function(addrParams){
     let mainLayout = document.getElementById('main_layout')!;
     mainLayout.innerHTML="";
@@ -2431,14 +2520,14 @@ myOwn.clientSides.seleccionarCaso={
         async function updateFunc(depot, fieldName){
             const {operativo, enc} = depot.row;
             if(rowCtrl.seleccionar.getTypedValue()){
-                await my.ajax.asignarCaso({operativo, enc, nuevo_rol:params.carga_rol});
+                await my.ajax.asignar_caso({operativo, enc, nuevo_rol:params.carga_rol});
                 rowCtrl.carga_persona.setTypedValue(params.carga_persona, true);
                 rowCtrl.carga_rol.setTypedValue(params.carga_rol, true);
                 rowCtrl.carga_fecha.setTypedValue(params.carga_fecha, true);
             } else {
                 //blanquear campos
-                if (rowCtrl.estados__tipo_estado.getTypedValue() == 'asignado'){
-                    await my.ajax.desAsignarEstado({operativo, enc});
+                if (rowCtrl.estados__tipo_estado && rowCtrl.estados__tipo_estado.getTypedValue() == 'asignado'){
+                    await my.ajax.des_asignar_estado({operativo, enc});
                 }
                 rowCtrl.carga_persona.setTypedValue(null, true);
                 rowCtrl.carga_rol.setTypedValue(null, true);
@@ -2458,28 +2547,73 @@ myOwn.clientSides.seleccionarCaso={
     }
 }
 
+// myOwn.clientSides.verificarCaso={
+//     prepare: function(depot, fieldName){
+//         var grid = depot.manager;
+//         async function updateFunc(depot, fieldName){
+//             let procParams = {operativo:depot.row.operativo, enc:depot.row.enc, rol:depot.row.carga_rol};
+//             if(depot.rowControls.verificar.getTypedValue()){
+//                 await myOwn.ajax.verificar_encuesta(procParams);
+//             }else{
+//                 await myOwn.ajax.desverificar_encuesta(procParams);
+//             }
+//             await bestGlobals.sleep(500);
+//             //await grid.refresh();
+//             await grid.retrieveRowAndRefresh(depot);
+//         }
+//         depot.rowControls.verificar.addEventListener('update', function(){updateFunc(depot, fieldName)});
+//     },
+//     update: async function(depot, fieldName){
+//         //cuando pasa por primera vez chequeo
+//         let value = depot.row.estados__tipo_estado;
+//         value = !!(value && value == 'verificado') || null;
+//         depot.rowControls[fieldName].setTypedValue(value);
+//     }
+// }
+
 myOwn.clientSides.verificarCaso={
-    prepare: function(depot, fieldName){
-        var grid = depot.manager;
-        async function updateFunc(depot, fieldName){
-            let procParams = {operativo:depot.row.operativo, enc:depot.row.enc, rol:depot.row.carga_rol};
-            if(depot.rowControls.verificar.getTypedValue()){
-                await myOwn.ajax.verificar_encuesta(procParams);
-            }else{
-                await myOwn.ajax.desverificar_encuesta(procParams);
-            }
-            await bestGlobals.sleep(500);
-            //await grid.refresh();
-            await grid.retrieveRowAndRefresh(depot);
-        }
-        depot.rowControls.verificar.addEventListener('update', function(){updateFunc(depot, fieldName)});
-    },
-    update: async function(depot, fieldName){
-        //cuando pasa por primera vez chequeo
-        let value = depot.row.estados__tipo_estado;
-        value = !!(value && value == 'verificado') || null;
+    prepare: getPrepareFunction('verificar_caso', 'verificar'),
+    update: getUpdateFunction('verificado')
+}
+
+myOwn.clientSides.finalizarCampo={
+    prepare: getPrepareFunction('finalizar_campo'),
+    update: getUpdateFunction('fin_de_campo')
+}
+
+myOwn.clientSides.pasarAProcesamiento={
+    prepare: getPrepareFunction('pasar_a_procesamiento', 'procesamiento'),
+    update: getUpdateFunction('procesamiento')
+}
+
+function getPrepareFunction(nombreAccion:string, nombreColumna?:string): (depot: myOwn.Depot, fieldName: string) => void {
+    return function (depot, fieldName) {
+        depot.rowControls[fieldName].addEventListener('update', function () { updateFunc(depot, fieldName,nombreAccion, nombreColumna); });
+    };
+}
+
+function getUpdateFunction(nombreEstado:string):(depot: myOwn.Depot, fieldName: string) => void{
+    //función que cuando pasa por primera vez chequea si tiene que poner si, no o null en la celda
+    return async function (depot, fieldName) {
+        // cuando no tiene tipo de estado se usa estado
+        let value = depot.row.estados__tipo_estado || depot.row.estado;
+        value = !!(value && value == nombreEstado) || null;
         depot.rowControls[fieldName].setTypedValue(value);
+    };
+}
+
+async function updateFunc(depot:myOwn.Depot, fieldName:string,nombreAccion:string, nombreColumna?:string) {
+    var grid = depot.manager;
+    let procParams = { operativo: depot.row.operativo, enc: depot.row.enc, rol: depot.row.carga_rol };
+    if (depot.rowControls[nombreColumna || nombreAccion].getTypedValue()) {
+        await myOwn.ajax[nombreAccion](procParams);
     }
+    else {
+        await myOwn.ajax['deshacer_'+nombreAccion](procParams);
+    }
+    await bestGlobals.sleep(500);
+    //await grid.refresh();
+    await grid.retrieveRowAndRefresh(depot);
 }
 
 mostrarComoCachea();
@@ -2497,6 +2631,8 @@ myOwn.autoSetupFunctions.push(
             myOwn.getReference('personal');
             myOwn.getReference('roles');
             TypedControls.showLupa=0.5;
+
+            myOwn.personalData = await myOwn.references.personal.dataReady;
         }
         
     }

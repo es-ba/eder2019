@@ -13,6 +13,7 @@ db:
   - eder
   - comun
 install:
+  table-data-dir: ./install/init_tabs
   dump:
     db:
       owner: eder_owner
@@ -29,6 +30,8 @@ install:
       - ../node_modules/meta-enc/install/prepare.sql
       - ../node_modules/varcal/install/wrappers.sql
       - ../node_modules/operativos/install/sql2tabla_datos.sql
+      - ../node_modules/meta-enc/install/complete_variables.sql
+      - ../node_modules/last-agg/bin/create_last_agg.sql
       - tem_cod_per_trg.sql
       post-adapt: 
       - para-install.sql
@@ -42,8 +45,9 @@ install:
       - ../node_modules/meta-enc/install/casilleros_jerarquizados_fun.sql
       - ../node_modules/consistencias/install/try_sql.sql
       - esquema_dbo.sql 
-      - varcal_provisorio.sql
+      - varcal_manual.sql
       - desintegrarpk.sql
+      - ../node_modules/consistencias/install/update_var_names.sql
       - actualizar_inconvar.sql
       - agregar_adjunto_carto_trg
       - estados_permisos_trg.sql

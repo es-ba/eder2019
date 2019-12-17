@@ -2,10 +2,6 @@
 
 import * as procesamiento from "procesamiento";
 import {ProceduresEder} from "./procedures-eder";
-//
-//import * as pg from "pg-promise-strict";
-//import * as miniTools from "mini-tools";
-//import * as fs from "fs-extra";
 
 import { NextFunction } from "express-serve-static-core";
 
@@ -40,7 +36,7 @@ import {annios_hijos} from "./table-annios_hijos";
 import {roles} from "./table-roles";
 import {personal_rol} from "./table-personal_rol";
 import {formularios_backup} from "./table-formularios_backup";
-import { TableContext, Request, Response } from "procesamiento";
+import { TableContext, Request, Response, OptsClientPage} from "procesamiento";
 
 interface Context extends procesamiento.Context{
   puede:object
@@ -97,7 +93,7 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
         super.configStaticConfig();
         this.setStaticConfig(defConfig);
     }
-    clientIncludes(req:Request, hideBEPlusInclusions:boolean){
+    clientIncludes(req:Request, hideBEPlusInclusions:OptsClientPage){
         var be = this;
         return super.clientIncludes(req, hideBEPlusInclusions).concat([
             {type:'js' , src:'client/client.js' },
@@ -119,6 +115,7 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
         return {puede:{}, ...fatherContext};*/
     }
     
+    //TODO: ojo falta reemplazar el caso_traer_o_guardar.... que está sobre-escrito en procedures-eder
     async getProcedures(){
         var procedimientoAReemplazar=["caso_guardar","caso_traer"];
         var parentProc = await super.getProcedures();
@@ -132,6 +129,7 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
             {menuType:'menu', name:'recepcion', label:'recepción' ,menuContent:[
                 {menuType:'carga_recepcionista', name:'cargar'},
                 {menuType:'asignacion_recepcion', name:'asignacion', label:'asignación'},
+                {menuType:'acceso_encuestador', name:'encuestador'},
                 {menuType:'table', name:'recepcion', label:'recepción', table:'carga_fechas'},
             ]},
             {menuType:'menu', name:'procesar', menuContent:[
@@ -169,6 +167,14 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
                     {menuType:'table', name:'tipoc'       , label:'tipos de celdas'},
                     {menuType:'table', name:'tipoc_tipoc' , label:'inclusiones de celdas'},
                 ]},
+            ]},
+            {menuType:'menu', name:'eliminacion', label:'eliminación', menuContent:[
+                {menuType:'proc', name:'eliminar_conyuge',label:'eliminar conyuge', proc:'eliminar_conyuge'  },
+                {menuType:'proc', name:'eliminar_hijo',label:'eliminar hijo', proc:'eliminar_hijo'},
+                {menuType:'proc', name:'eliminar_persona',label:'eliminar persona', proc:'eliminar_persona'      },
+                //{menuType:'proc', name:'eliminar_hogar', label:'eliminar hogar', proc:'eliminar_hogar'    },
+                {menuType:'proc', name:'combinar_personas', proc:'combinar_personas'    },
+                {menuType:'proc', name:'intercambiar_personas', proc:'intercambiar_personas' },
             ]},
             /* FALTA incluir permisos por roles
             -- esta opcion de menu es del coordinador de campo
@@ -227,8 +233,11 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
             formularios_backup
         }
         be.appendToTableDefinition('inconsistencias',function(tableDef, context){
+            const rolHabilitadoEditarJustificacion = ['recepcionista', 'subcoordinador', 'coordinador'].includes(context.user.rol);
+            var puede_editar_justificacion=rolHabilitadoEditarJustificacion||(<TableContext>context).forDump;
+            tableDef.editable = true;
             tableDef.fields.splice(2,0,
-                {name:'id_caso'  , typeName:'text'   , label:'caso'   , editable: false},
+                {name:'enc'  , typeName:'text'   , label:'caso'   , editable: false},
                 {name:'hogar'    , typeName:'bigint', label:'hogar', editable: false},  
                 {name:'p0'       , typeName:'bigint', label:'persona', editable: false},
                 {name:'conyuge'  , typeName:'bigint', label:'conyuge', editable: false},    
@@ -240,12 +249,14 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
                 {name:'edad_h'   , typeName:'bigint', label:'annio h', editable: false}   
             );
             // tableDef.editable=tableDef.editable || (<TableContext>context).puede.encuestas.justificar;
+            
             tableDef.fields.forEach(function(field){
                 if(field.name=='pk_integrada'){
                     field.visible=false;
                 }
-                if(field.name=='justificacion'){
-                    field.editable=(<TableContext>context).forDump //|| (<TableContext>context).puede.encuestas.justificar;
+                if(puede_editar_justificacion && ['justificacion','autor_justificacion','observacion'].includes(field.name)){
+                    field.editable=true; //=puede_editar_justificacion;
+                    //(<TableContext>context).forDump //|| (<TableContext>context).puede.encuestas.justificar
                 }
             })
         })

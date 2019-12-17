@@ -1,4 +1,4 @@
-operativo|tabla_datos     |tiene                     |que_es  |misma_pk|max
+operativo|tabla_datos     |tiene                     |que_es  |misma_pk|aridad
 eder2019 |tem             |hogares                   |        |        |           
 eder2019 |hogares         |personas                  |        |        |           
 eder2019 |hogares         |visitas_hogar             |        |        |           

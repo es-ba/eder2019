@@ -2,10 +2,13 @@
                 
 import {TableDefinition, TableContext} from "backend-plus";
 export function conyuges(context:TableContext):TableDefinition {
-    var admin=context.user.rol==='admin';
+    var isAdmin=context.user.rol==='admin';
+    var isProcesamiento=context.user.rol==='procesamiento';
+    var hasProcesamientoPermision=isProcesamiento || isAdmin;
     return {
     "name": "conyuges",
-    editable: admin,
+    editable: hasProcesamientoPermision,
+    allow:{delete:isAdmin, insert:isAdmin},
     "fields": [
         {
             "name": "operativo",
@@ -88,6 +91,9 @@ export function conyuges(context:TableContext):TableDefinition {
                 "p0"
             ]
         }
-    ]
+    ],
+    sql:{
+        isReferable:true
+    }
 };
 }

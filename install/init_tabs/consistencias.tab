@@ -1,0 +1,107 @@
+operativo|consistencia|precondicion|postcondicion|activa|error_compilacion|valida|explicacion|falsos_positivos|momento
+eder2019|cam_lug|annios_personas.eder2_3>0 AND annios_personas.edad>0|annios_personas.eder3_2=1 or annios_personas.eder3_2=2|true||true|por cada cambio en el lugar de residencia debe haber una mudanza||etapa1
+eder2019|cant_per|con_dato(total_m)|total_m=cant_pers|true||true|no coincide la cantidad de personas informadas||etapa1
+eder2019|comp_gast|v1=2 and entrea=1|total_h>1|true||true|si no comparten los gastos de comida debe haber más de un hogar||etapa1
+eder2019|comp_gast_h|v1=1 and entrea=1|total_h=1|true||true|si comparten los gastos de comida debe haber un hogar||etapa1
+eder2019|con_cliente_1|hogares.v1=2 and entrea=1|hogares.total_h>1|true||true|si no comparten los gastos de comida debe haber más de un hogar||etapa1
+eder2019|con_cliente_2|hogares.v1=1 and entrea=1|hogares.total_h=1|true||true|si comparten los gastos de comida debe haber un hogar||etapa1
+eder2019|con_cliente_5|annios_personas.eder2_3>0 AND annios_personas.edad>0|annios_personas.eder3_2=1|true||true|por cada cambio en el lugar de residencia debe haber una mudanza||etapa1
+eder2019|con_cliente_6|con_dato(eder1_1annio) AND con_dato(p3a)|date_part('year', p3a) = eder1_1annio|true||true|no coincide el año con la fecha de nacimiento||etapa1
+eder2019|con_cliente_7|con_dato(eder7_2b) AND con_dato(eder1_1annio)|eder7_2b - eder1_1annio >= 0|true||true|el fallecimiento de la madre es anterior al nacimiento del respondiente||etapa1
+eder2019|con_cliente_8|con_dato(eder1_1mes) AND con_dato(p3a)|date_part('month', p3a) = eder1_1mes|true||true|no coincide el mes con el informado en la fecha de nacimiento||etapa1
+eder2019|con_cliente_9|con_dato(eder7_1a) AND con_dato(eder1_1annio)|eder7_1a - eder1_1annio >= -1|true||true|el fallecimiento del padre es anterior al nacimiento del respondiente||etapa1
+eder2019|con_cliente_10|con_dato(p3b) AND con_dato(f_realiz_o) AND con_dato(p3a)|date_part('year', age(f_realiz_o, p3a))=p3b|true||true|no coincide la fecha de nacimiento con la edad||etapa1
+eder2019|dato_modulo2|ti1=1|f2_fin=1|true||true|Tilde de Fin en columna residencia||etapa1
+eder2019|dato_modulo3|ti1=1|f3_fin=1|true||true|Tilde de Fin en columna vivienda||etapa1
+eder2019|dato_modulo4|ti1=1|f4_fin=1|true||true|Tilde de Fin en columna educacion||etapa1
+eder2019|dato_modulo5|ti1=1|f5_fin=1|true||true|Tilde de Fin en columna trabajo||etapa1
+eder2019|dato_modulo6|ti1=1|f5_10_fin=1|true||true|Tilde de Fin en columna sostén del hogar||etapa1
+eder2019|dato_modulo7|ti1=1|f6_2a_fin=1|true||true|Tilde de Fin en columna cuidado discapacitado||etapa1
+eder2019|dato_modulo8|ti1=1|f6_2b_fin=1|true||true|Tilde de Fin en columna cuidado hijas/os de 0-14||etapa1
+eder2019|dato_modulo9|ti1=1|f6_2c_fin=1|true||true|Tilde de Fin en columna cuidado personas de 0-14||etapa1
+eder2019|dato_modulo10|ti1=1 and entrea=1|f6_2d_fin=1|true||true|Tilde de Fin en columna cuidado 15-64||etapa1
+eder2019|dato_modulo11|ti1=1 and entrea=1|f6_2e_fin=1|true||true|Tilde de Fin en columna cuidado personas 65 y más||etapa1
+eder2019|dato_modulo12|ti1=1 and entrea=1|f6_3_fin=1|true||true|Tilde de Fin en columna trabajo doméstico||etapa1
+eder2019|dato_modulo13|ti1=1|f7_3_fin=1|true||true|Tilde de Fin en columna familia de origen padre||etapa1
+eder2019|dato_modulo14|ti1=1|f7_4_fin=1|true||true|Tilde de Fin en columna familia de origen madre||etapa1
+eder2019|dato_modulo15|ti1=1|f7_5_fin=1|true||true|Tilde de Fin en columna familia origen pareja padre o madre||etapa1
+eder2019|dato_modulo16|ti1=1|f7_6_fin=1|true||true|Tilde de Fin en columna familia de origen algún hermano o hermana||etapa1
+eder2019|dato_modulo17|ti1=1|f7_7_fin=1|true||true|Tilde de Fin en columna familia  de origen otra persona de su familia  de origen||etapa1
+eder2019|dato_modulo18|ti1=1|f9_1_fin=1|true||true|Tilde de Fin en columna familia politica suegro/a||etapa1
+eder2019|dato_modulo19|ti1=1|f9_2_fin=1|true||true|Tilde de Fin en columna familia politica hijo/as cónyuge||etapa1
+eder2019|dato_modulo20|ti1=1|f9_3_fin=1|true||true|Tilde de Fin en columna otro familiar político||etapa1
+eder2019|dato_modulo21|ti1=1|f11_fin=1|true||true|Tilde de Fin en columna anticoncepción||etapa1
+eder2019|dato_modulo22|ti1=1|f12_1_fin=1|true||true|Tilde de Fin en columna discapacidad VER||etapa1
+eder2019|dato_modulo23|ti1=1|f12_1b_fin=1|true||true|Tilde de Fin en columna discapacidad OIR||etapa1
+eder2019|dato_modulo24|ti1=1|f12_1c_fin=1|true||true|Tilde de Fin en columna discapacidad PARA CAMINAR/SUBIR ESCALERAS||etapa1
+eder2019|dato_modulo25|ti1=1|f12_1d_fin=1|true||true|Tilde de Fin en columna discapacidad RECORDAR O CONCENTRARSE||etapa1
+eder2019|dato_modulo26|ti1=1|f12_1e_fin=1|true||true|Tilde de Fin en columna discapacidad CUIDADO PERSONAL ||etapa1
+eder2019|dato_modulo27|ti1=1|f12_1f_fin=1|true||true|Tilde de Fin en columna discapacidad COMUNICARSE||etapa1
+eder2019|dato_modulo28|ti1=1|f12_3_fin=1|true||true|Tilde de Fin en columna discapacidad CERTIFICADO||etapa1
+eder2019|dato_modulo29|ti1=1|f8_fin=1|true||true|Tilde de Fin en columna cónyuge||etapa1
+eder2019|dato_modulo30|ti1=1|f10_fin=1|true||true|Tilde de Fin en columna hijos/as||etapa1
+eder2019|edu_dato1|eder4_1=1|cant_eder4_2y3_con_dato>0|true||true|por cada año de cursada debe haber dato informado en modulo educación||etapa1
+eder2019|edu_dato2|eder4_4>0|informado (eder4_5)|true||true|si menciona nivel educativo mas alto debe informar completitud de nivel y aprobacion del mismo||etapa1
+eder2019|edu_dato3|ti1=1|personas.eder4_1=1|true||true|NO ESCOLARIZADO o falta de dato en eder4_1||etapa1
+eder2019|edu_nivel7|eder4_2=7|annios_personas.edad>=20|true||true|asistio a un posgrado antes de los 20 años ||etapa1
+eder2019|forigen_dato1|personas.eder7_1=2|informado(eder7_1a)|true||true|Si el padre falleció, debe haber dato informado en año||etapa1
+eder2019|forigen_dato2|personas.eder7_2=2|informado(eder7_2b)|true||true|Si la madre falleció, debe haber dato informado en año||etapa1
+eder2019|forigen_dato3|personas.eder7_1=99|personas.eder7_3_dis<>1 |true||true|Si no conocío al padre, no debería haber convivido con el ||etapa1
+eder2019|forigen_dato4|personas.eder7_2=99|personas.eder7_4_dis<>1 |true||true|Si no conocío a la madre, no debería haber convivido con ella||etapa1
+eder2019|tnr_dato1|ti1=1|cant_eder6_3_con_dato > 0|true||true|Tiene que informar realizacón o no de tareas domésticas||etapa1
+eder2019|tnr_dato2|eder6_2a_dis=1|cant_eder6_2a_con_dato > 0|true||true|Si cuidó discapacitados, tiene que completar con quien realizó el cuidado||etapa1
+eder2019|tnr_dato3|eder6_2b_dis=1 and entrea=1|cant_eder6_2b_con_dato > 0|true||true|Si cuidó hijos de 0-14 , tiene que completar con quien realizó el cuidado||etapa1
+eder2019|tnr_dato4|eder6_2c_dis=1|cant_eder6_2c_con_dato > 0|true||true|Si cuidó otros 0-14 , tiene que completar con quien realizó el cuidado||etapa1
+eder2019|tnr_dato5|eder6_2d_dis=1|cant_eder6_2d_con_dato > 0|true||true|Si cuidó personas de 15-64, tiene que completar con quien realizó el cuidado||etapa1
+eder2019|tnr_dato6|eder6_2e_dis=1|cant_eder6_2e_con_dato > 0|true||true|Si cuidó personas de 65 y +, tiene que completar con quien realizó el cuidado||etapa1
+eder2019|trabajo_dato2|eder5_2=1|informado(eder5_3) and informado (eder5_4) and informado (eder5_5) and informado (eder5_6)and informado (eder5_7) and informado (eder5_8) and informado (eder5_9) |true||true|por cada cambio de trabajo, debe tener completo el modulo de preguntas sobre trabajo||etapa1
+eder2019|trabajo_dato3|eder5_1=1|cant_eder5_10_con_dato>0|true||true|si alguna vez trabajó, debe informar si fue sostén de hogar||etapa1
+eder2019|trabajo_dato4|eder5_1=2 and ti1=1|not informado(eder5_3) and not informado(eder5_4) and not informado(eder5_5) and not informado(eder5_6)and not informado(eder5_7) and not informado(eder5_8) and not informado(eder5_9) |true||true|Si nunca trabajó, el modulo de preguntas de trabajo debe estar vacío||etapa1
+eder2019|val_respond|entrea=1|respond <= cant_pers|true||true|el respondente tiene que ser menor a la cantidad de personas||etapa1
+eder2019|viv_dato2|not informado(eder3_2) and annios_personas.edad <> 0|not informado(eder3_3) and not informado(eder3_4) and not informado(eder3_5) and not informado(eder3_6) and NOT informado(eder3_7)|true||true|si no hay cambio de vivienda, no debe haber datos en modulo vivienda||etapa1
+eder2019|cant_conyuges|entrea=1 and con_dato(eder8_1)|eder8_1=cant_cony|true||true|no coincide la cantidad de cónyuges informados||etapa2
+eder2019|cant_hijos|con_dato(eder10_1)|eder10_1=cant_hijo|true||true|no coincide la cantidad de hijos informados||etapa2
+eder2019|compl_CHOM||e2=3 OR e6a=19 or e6a=20 or e12a=21 or e13=1 or informado(e16a)|true||true|Completitud simple del Formulario CHOM. Revisar si no falta ingresar las ultimas preguntas de la persona.||etapa2
+eder2019|compl_CHOS|informado(entrea)|entrea=2 and informado(razon) and (informado(razon_1) or informado(razon_2) or informado(razon_3) or informado(razon_4) or informado(razon_5) or informado(razon_6) or informado(razon_7) or informado(razon_8) or informado(razon_9)) or entrea=1 and (f1_f1_1=1 or f1_f1_2=1 or f1_f1_3=1) and informado(m_selec)|true||true|Completitud simple del Formulario CHOS. Revisar si no falta ingresar las ultimas preguntas.||etapa2
+eder2019|compl_conyuge||informado(conyuges.eder8_3c) and informado(eder8_6pie)|true||true|Completitud simple del registro de conyuge.  Revisar si no falta ingresar las ultimas preguntas del conyuge.||etapa2
+eder2019|compl_hijo||(eder10_6=2 and informado(eder2_esp)) or informado(eder10_6) |true||true|Completitud simple del registro de hijo. Revisar si no falta ingresar las ultimas preguntas del hijo.||etapa2
+eder2019|compl_TIA|seleccion=1 and m_selec=personas.p0|ti1='2' and informado(ti6) or ti1=1 and (eder14_0=88 or informado(eder16) or informado(ti5))|true||true|Completitud simple de persona relacionado con TIA.  Revisar si no falta ingresar las ultimas preguntas. ( o deberia combinar personas)||etapa2
+eder2019|edu_nivel1|eder4_2=1|annios_personas.edad>=0 and annios_personas.edad<=3|true||true|no asistio a jardin maternal entre los 0 y 3 años||etapa2
+eder2019|edu_nivel2|eder4_2=2|annios_personas.edad>=3 and annios_personas.edad<=6|true||true|no asistio a inicial pre jardin entre los 3 y los 6||etapa2
+eder2019|edu_nivel3|eder4_2=3|annios_personas.edad>=5 and annios_personas.edad<=14|true||true|no asistio a primaria entre los 5 años y los 14||etapa2
+eder2019|edu_nivel4|eder4_2=4|annios_personas.edad>=12 and annios_personas.edad<=20|true||true|no asisitio a la secundaria entre los 12 y los 20 años||etapa2
+eder2019|edu_nivel5|eder4_2=5|annios_personas.edad>=16 |true||true|asistio a un terciario no universitario antes de los 16 años||etapa2
+eder2019|edu_nivel6|eder4_2=6|annios_personas.edad>=16|true||true|asistio a una carrera universitaria antes de los 16 años||etapa2
+eder2019|norea95|f1_f1_1=2 and f1_f1_2=2 and f1_f1_3=2|entrea=2 and razon=9 and razon_9=5|true||true|Si en el hogar no hay personas en el rango de edades requerido,entonces debe indicar entrevista=2 y  razon 9  opcion 5||etapa2
+eder2019|corresidencia_sindato|eder8_3=1 or eder8_3=2 or eder8_3=3 or eder8_3=4|informado(eder8_6)|true||true|Si informa union debe indicar corresidencia||etapa3
+eder2019|jefe_primero|entrea=1 and personas.p0=1|p4=1|true||true|el primer p0 debe ser el jefe||etapa3
+eder2019|norea_sindato|entrea=2 and not ((razon=9 and razon_9=9) or (razon=8 and razon_8=3))|cant_pers=0|true||true|Si la entrevista no se realizó (salvo casos 8.3  y 9.9), no debe ingresar componentes del hogar||etapa3
+eder2019|ult_lug|ti1=1|ultimo_eder2_3=1|true||true|el último lugar de residencia debe ser esta ciudad||etapa3
+eder2019|ult_p0|informado(entrea)|ultimo_p0=cant_pers|true||true|el nro del último p0 debe coincidir con la cantidad de personas informadas||etapa3
+eder2019|valid_respondente|entrea=1|respond <= cant_pers|true||true|el nro de respondente debe estar dentro del rango de p0 del hogar||etapa3
+eder2019|valid_ti3|ti1=1|ti3=personas.p0|true||true|si es el tia seleccionado entonces el campo ti3 tiene que ser el nro del p0||etapa3
+eder2019|trabajo_edad|annios_personas.eder5_2=1|annios_personas.edad>=10|true||true|si tiene datos de trabajo, no es inconsistencia pero chequear edad menor a 10 años||procesamiento
+eder2019|valid_conyuge|conyuges.conyuge>0|conyuges.conyuge<=cant_cony|false|42P01 - falta una entrada para la tabla «eder2019_personas_calculada» en la cláusula FROM|false|el nro de conyuge debe estar dentro del rango de conyuges del p0||procesamiento
+eder2019|viv_dato3|annios_personas.edad>0 and annios_personas.eder3_3>0|annios_personas.eder3_2=1 or annios_personas.eder3_2=2|true||true|si hay datos de cambio en modulo vivienda, debe estar informado el evento ||procesamiento
+eder2019|viv_dato4|annios_personas.edad>0 and (informado(eder3_3) or informado(eder3_4) or informado(eder3_5) or informado(eder3_6) or informado(eder3_7))|informado(eder3_2)|true||true|Si hay dato al interior del bloque tiene que haber contestado eder3_2||procesamiento
+eder2019|viv_dato5|annios_personas.edad>0 and informado(eder3_2)|informado(eder3_3) or informado(eder3_4) or informado(eder3_5) or informado(eder3_6) or informado(eder3_7)|true||true|Si hay dato en la marca entonces debe haber datos en el interior||procesamiento
+eder2019|viv_dato6|annios_personas.edad>0 and informado(eder3_2) and eder3_3<>7|informado(eder3_4)|true||true|Si hay dato de marca de mudanza o cambio enn la vivienda controlar valor variable 3.4||procesamiento
+eder2019|viv_dato7|annios_personas.edad>0 and informado(eder3_2) and eder3_3<>7|informado(eder3_5)|true||true|Si hay dato de marca de mudanza o cambio enn la vivienda controlar valor variable 3.5||procesamiento
+eder2019|annio_pers_nocorresponde|ti1 is null or ti1=2|cant_anniopers=0|true||true|||procesamiento2
+eder2019|hogar_con_personas|entrea=1|cant_pers>0|true||true|si es rea el hogar tiene que tener personas||procesamiento2
+eder2019|no_seleccionado_val|ti1 is null or ti1=2|personas.p0<>m_selec|true||true|||procesamiento2
+eder2019|seleccionado_ti1|ti1=1|personas.p0=m_selec|true||true|m_selec debe ser igual al p0 con ti1=1||procesamiento2
+eder2019|solo_un_ti1|entrea=1|cant_ti1_1=1|true||true|debe haber solo un seleccionado por hogar||procesamiento2
+eder2019|trabajo_dato5|eder5_2=2|informado(eder5_3) and informado (eder5_4) and informado (eder5_5) and informado (eder5_6)and informado (eder5_7) and informado (eder5_8) and informado (eder5_9) |true||true|Si hubo cambio en la situación laboral, debe estar completo el módulo de preguntas de trabajo||procesamiento2
+eder2019|trabajo_dato6|eder5_2=0|not informado(eder5_3) and not informado(eder5_4) and not informado(eder5_5) and not informado(eder5_6) and not informado(eder5_7) and not informado(eder5_8) and not informado(eder5_9)|true||true|Si hay marca de finalizacion de trabajo, no debe haber información en modulo laboral||procesamiento2
+eder2019|trabajo_dato7|ti1=1|informado(eder5_1)|true||true|Completitud pregunta 5_1 mercado de trabajo||procesamiento2
+eder2019|viv_dato8|eder3_3=5|not informado(eder3_4)|true||true|Si la vivienda era "otra situación" NO ES INCONSISTENTE PERO  revisar modulo y observaciones para que no hayan quedado situaciones de calle u otras registradas en observaciones ||procesamiento2
+eder2019|conyuge_1|ti1=1|informado(eder8_1)|true||true|Completitud pregunta 8_1 trayectoria conyugal||
+eder2019|conyuge_2|ti1=1 and p4=2|eder8_1>0|true||true|Si declara en grilla ser conyuge p4=2, debe declarar estar casado u unido al menos una vez||
+eder2019|conyuge_3|ti1=1 |eder8_1=cant_cony|true||true|La cantidad de conyuges declarado en eder8_1 debe ser similar a la cantidad de cónyuges existente en tablas cónyuges y calculada en cant_cony||
+eder2019|edu_dato4|eder4_2>0|informado(eder4_3)|true||true|por cada año nivel educativo informado debe haber dato en 4_3 tipo de gestion||
+eder2019|edu_dato5|eder4_3>0|informado(eder4_2)|true||true|Si hay dato en el tipo de gestion educativa, debe haber dato en el nivel educativo 4_2||
+eder2019|forigen_dato5|ti1=1|informado(eder7_1)|true||true|completitud pregunta 7_1 familia de origen||
+eder2019|forigen_dato6|ti1=1|informado(eder7_2)|true||true|completitud pregunta 7_2 familia de origen||
+eder2019|residencia_1|ti1=1|informado(eder2_1)|true||true|Informado pregunta 2_1 lugar de residencia||
+eder2019|tnr_dato7|ti1=1|informado(eder6_1)|true||true|Completitud pregunta 6_1 trabajo no remunerado||

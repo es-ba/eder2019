@@ -10,7 +10,7 @@ export function carga_tem(context:TableContext):TableDefinition {
     tableDef.name='carga_tem';
     tableDef.tableName='tem';
     tableDef.editable=true;
-    tableDef.detailTables=[];
+    tableDef.detailTables=tableDef.detailTables.filter(t=>t.table=='inconsistencias')||[];
     tableDef.fields.push({name: "his_persona", typeName:'integer', inTable:false});
     tableDef.fields.push({name: "his_rol"    , typeName:'text'   , inTable:false});
     tableDef.fields.push({name: "his_fecha"  , typeName:'date'   , inTable:false});

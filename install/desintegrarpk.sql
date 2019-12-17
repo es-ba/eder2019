@@ -2,7 +2,7 @@ create or replace function desintegrarpk_trg() returns trigger
   language plpgsql as
 $body$
 begin
-  new.id_caso := new.pk_integrada->>'id_caso';
+  new.enc := new.pk_integrada->>'enc';
   new.hogar := new.pk_integrada->>'hogar';
   new.p0 := new.pk_integrada->>'p0';
   new.conyuge := new.pk_integrada->>'conyuge';
