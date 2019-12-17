@@ -106,6 +106,9 @@ export function hijos(context:TableContext):TableDefinition {
                 "p0"
             ]
         }
-    ]
+    ],
+    sql:{
+        isReferable:true
+    }
 };
 }

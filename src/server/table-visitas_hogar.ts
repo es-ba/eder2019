@@ -62,6 +62,9 @@ export function visitas_hogar(context:TableContext):TableDefinition {
                 "hogar"
             ]
         }
-    ]
+    ],
+    sql:{
+        isReferable:true
+    }
 };
 }

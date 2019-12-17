@@ -30,6 +30,7 @@ install:
       - ../node_modules/meta-enc/install/prepare.sql
       - ../node_modules/varcal/install/wrappers.sql
       - ../node_modules/operativos/install/sql2tabla_datos.sql
+      - ../node_modules/meta-enc/install/complete_variables.sql
       - ../node_modules/last-agg/bin/create_last_agg.sql
       - tem_cod_per_trg.sql
       post-adapt: 

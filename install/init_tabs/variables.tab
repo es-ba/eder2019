@@ -1,63 +1,110 @@
-operativo|tabla_datos                |variable  |tipovar|clase    |es_pk |activa|cerrada |grupo |orden  |expresion     
-eder2019 |annios_conyuges_calculada  |operativo |texto  |interna  |1     |true  |true    |claves|1      |                    
-eder2019 |annios_hijos_calculada     |operativo |texto  |interna  |1     |true  |true    |claves|1      |                 
-eder2019 |annios_personas_calculada  |operativo |texto  |interna  |1     |true  |true    |claves|1      |                    
-eder2019 |conyuges_calculada         |operativo |texto  |interna  |1     |true  |true    |claves|1      |             
-eder2019 |hijos_calculada            |operativo |texto  |interna  |1     |true  |true    |claves|1      |          
-eder2019 |hogares_calculada          |operativo |texto  |interna  |1     |true  |true    |claves|1      |            
-eder2019 |personas_calculada         |operativo |texto  |interna  |1     |true  |true    |claves|1      |             
-eder2019 |tem_calculada              |operativo |texto  |interna  |1     |true  |true    |claves|1      |        
-eder2019 |visitas_hogar_calculada    |operativo |texto  |interna  |1     |true  |true    |claves|1      |                  
-eder2019 |visitas_personas_calculada |operativo |texto  |interna  |1     |true  |true    |claves|1      |                     
-eder2019 |annios_conyuges_calculada  |enc       |texto  |interna  |2     |true  |true    |claves|2      |                  
-eder2019 |annios_hijos_calculada     |enc       |texto  |interna  |2     |true  |true    |claves|2      |               
-eder2019 |annios_personas_calculada  |enc       |texto  |interna  |2     |true  |true    |claves|2      |                  
-eder2019 |conyuges_calculada         |enc       |texto  |interna  |2     |true  |true    |claves|2      |           
-eder2019 |hijos_calculada            |enc       |texto  |interna  |2     |true  |true    |claves|2      |        
-eder2019 |hogares_calculada          |enc       |texto  |interna  |2     |true  |true    |claves|2      |          
-eder2019 |personas_calculada         |enc       |texto  |interna  |2     |true  |true    |claves|2      |           
-eder2019 |tem_calculada              |enc       |texto  |interna  |2     |true  |true    |claves|2      |      
-eder2019 |visitas_hogar_calculada    |enc       |texto  |interna  |2     |true  |true    |claves|2      |                
-eder2019 |visitas_personas_calculada |enc       |texto  |interna  |2     |true  |true    |claves|2      |                   
-eder2019 |annios_conyuges_calculada  |hogar     |numero  |interna  |3     |true  |true    |claves|3     |                
-eder2019 |annios_hijos_calculada     |hogar     |numero  |interna  |3     |true  |true    |claves|3     |             
-eder2019 |annios_personas_calculada  |hogar     |numero  |interna  |3     |true  |true    |claves|3     |                
-eder2019 |conyuges_calculada         |hogar     |numero  |interna  |3     |true  |true    |claves|3     |         
-eder2019 |hijos_calculada            |hogar     |numero  |interna  |3     |true  |true    |claves|3     |      
-eder2019 |hogares_calculada          |hogar     |numero  |interna  |3     |true  |true    |claves|4     |        
-eder2019 |personas_calculada         |hogar     |numero  |interna  |3     |true  |true    |claves|3     |         
-eder2019 |visitas_hogar_calculada    |hogar     |numero  |interna  |3     |true  |true    |claves|3     |              
-eder2019 |visitas_personas_calculada |hogar     |numero  |interna  |3     |true  |true    |claves|3     |                 
-eder2019 |annios_conyuges_calculada  |p0        |numero  |interna  |4     |true  |true    |claves|4     |             
-eder2019 |annios_hijos_calculada     |p0        |numero  |interna  |4     |true  |true    |claves|4     |          
-eder2019 |annios_personas_calculada  |p0        |numero  |interna  |4     |true  |true    |claves|4     |             
-eder2019 |conyuges_calculada         |p0        |numero  |interna  |4     |true  |true    |claves|4     |      
-eder2019 |hijos_calculada            |p0        |numero  |interna  |4     |true  |true    |claves|4     |   
-eder2019 |personas_calculada         |p0        |numero  |interna  |4     |true  |true    |claves|4     |      
-eder2019 |visitas_hogar_calculada    |visita    |numero  |interna  |4     |true  |true    |claves|4     |               
-eder2019 |visitas_personas_calculada |p0        |numero  |interna  |4     |true  |true    |claves|4     |              
-eder2019 |annios_conyuges_calculada  |conyuge   |numero  |interna  |5     |true  |true    |claves|5     |                  
-eder2019 |annios_hijos_calculada     |hijo      |numero  |interna  |5     |true  |true    |claves|5     |            
-eder2019 |annios_personas_calculada  |edad      |numero  |interna  |5     |true  |true    |claves|6     |               
-eder2019 |conyuges_calculada         |conyuge   |numero  |interna  |5     |true  |true    |claves|5     |           
-eder2019 |hijos_calculada            |hijo      |numero  |interna  |5     |true  |true    |claves|5     |     
-eder2019 |visitas_personas_calculada |visita_p  |numero  |interna  |5     |true  |true    |claves|5     |                    
-eder2019 |annios_conyuges_calculada  |edad_c    |numero  |interna  |6     |true  |true    |claves|7     |                 
-eder2019 |annios_hijos_calculada     |edad_h    |numero  |interna  |6     |true  |true    |claves|7     |              
-eder2019 |hogares_calculada          |cant_pers |numero  |calculada|6     |true  |true    |claves|7     |informado(p1) OR informado(p2) OR informado(p3a)
-eder2019|hogares_calculada|  cant_pers||                     Cantidad de miembros entrevistados|  numero|calculada||true|true||true|||true|contar|personas||1                                             
-eder2019|hogares_calculada|  cant_tia||                      Cant Tia|                            numero|calculada||true|true|informado(ti1)|true|||true|contar|personas||2                 
-eder2019|personas_calculada| cant_cony||                     Cantidad de registros conyuges|      numero|calculada||true|true||true|||true|contar|conyuges||1                                          
-eder2019|personas_calculada| cant_eder4_2y3_con_dato|||                                           numero|calculada||true|true|informado(eder4_2) and informado(eder4_3)|true|||true|contar|annios_personas||2                                          
-eder2019|personas_calculada| cant_eder5_10_con_dato|||                                            numero|calculada|||true|informado(eder5_10)|true|||true|contar|annios_personas||9                                      
-eder2019|personas_calculada| cant_eder6_2a_con_dato|||                                            numero|calculada||true|true|informado(eder6_2a)|true|||true|contar|annios_personas||4                                      
-eder2019|personas_calculada| cant_eder6_2b_con_dato|||                                            numero|calculada|||true|informado(eder6_2b)|true|||true|contar|annios_personas||5                                      
-eder2019|personas_calculada| cant_eder6_2c_con_dato|||                                            numero|calculada|||true|informado(eder6_2c)|true|||true|contar|annios_personas||6                                      
-eder2019|personas_calculada| cant_eder6_2d_con_dato|||                                            numero|calculada|||true|informado(eder6_2d)|true|||true|contar|annios_personas||7                                      
-eder2019|personas_calculada| cant_eder6_2e_con_dato|||                                            numero|calculada|||true|informado(eder6_2e)|true|||true|contar|annios_personas||8                                      
-eder2019|personas_calculada| cant_eder6_3_con_dato|||                                             numero|calculada||true|true|informado(eder6_3)|true|||true|contar|annios_personas||3                                    
-eder2019|personas_calculada| cant_hijo||                     Cantidad de registros de hijos|      numero|calculada||true|true||true|||true|contar|hijos||1                                          
-eder2019|personas_calculada| ultimo_eder2_3||                    Ultima residencia cronologica|       numero|calculada||true|false|eder2_3, p0, edad????|true|||true|ultimo|annios_personas||1                                           
-eder2019|personas_calculada| ultimo_cony||                   Ultimo conyuge en orden cronologico| numero|calculada||true|false|conyuge,p0,annio|true|||true|ultimo|annios_conyuges||1                                                   
-eder2019|tem_calculada|      cant_hog||                      Cantidad de hogares abiertos|        numero|calculada||true|true||true|||true|contar|hogares||1                                 
-eder2019|hogares_calculada|ultimo_p0||Ultimo p0|numero|calculada||true|true||personas.p0 order by operativo,enc,hogar,p0|||true|ultimo|personas||6
+operativo|tabla_datos|variable|abr|nombre|tipovar|clase|es_pk|es_nombre_unico|activa|filtro|expresion|cascada|nsnc_atipico|cerrada|funcion_agregacion|tabla_agregada|grupo|orden
+eder2019|annios_conyuges_calculada|operativo|||texto|interna|1||true|||||true|||claves|1
+eder2019|annios_conyuges_calculada|enc|||texto|interna|2||true|||||true|||claves|2
+eder2019|annios_conyuges_calculada|hogar||Hogar|numero|interna|3||true|||||true|||claves|3
+eder2019|annios_conyuges_calculada|p0||N°|numero|interna|4||true|||||true|||claves|4
+eder2019|annios_conyuges_calculada|conyuge||conyuge|numero|interna|5||true|||||true|||claves|5
+eder2019|annios_conyuges_calculada|edad_c||Edad|numero|interna|6||true|||||true|||claves|7
+eder2019|annios_hijos_calculada|operativo|||texto|interna|1||true|||||true|||claves|1
+eder2019|annios_hijos_calculada|enc|||texto|interna|2||true|||||true|||claves|2
+eder2019|annios_hijos_calculada|hogar||Hogar|numero|interna|3||true|||||true|||claves|3
+eder2019|annios_hijos_calculada|p0||N°|numero|interna|4||true|||||true|||claves|4
+eder2019|annios_hijos_calculada|hijo||hijo|numero|interna|5||true|||||true|||claves|5
+eder2019|annios_hijos_calculada|edad_h||Edad|numero|interna|6||true|||||true|||claves|7
+eder2019|annios_personas_calculada|operativo|||texto|interna|1||true|||||true|||claves|1
+eder2019|annios_personas_calculada|enc|||texto|interna|2||true|||||true|||claves|2
+eder2019|annios_personas_calculada|hogar||Hogar|numero|interna|3||true|||||true|||claves|3
+eder2019|annios_personas_calculada|p0||N°|numero|interna|4||true|||||true|||claves|4
+eder2019|annios_personas_calculada|edad|||numero|interna|5||true|||||true|||claves|6
+eder2019|conyuges_calculada|operativo|||texto|interna|1||true|||||true|||claves|1
+eder2019|conyuges_calculada|enc|||texto|interna|2||true|||||true|||claves|2
+eder2019|conyuges_calculada|hogar||Hogar|numero|interna|3||true|||||true|||claves|3
+eder2019|conyuges_calculada|p0||N°|numero|interna|4||true|||||true|||claves|4
+eder2019|conyuges_calculada|conyuge||conyuge|numero|interna|5||true|||||true|||claves|5
+eder2019|hijos_calculada|operativo|||texto|interna|1||true|||||true|||claves|1
+eder2019|hijos_calculada|enc|||texto|interna|2||true|||||true|||claves|2
+eder2019|hijos_calculada|hogar||Hogar|numero|interna|3||true|||||true|||claves|3
+eder2019|hijos_calculada|p0||N°|numero|interna|4||true|||||true|||claves|4
+eder2019|hijos_calculada|hijo||hijo|numero|interna|5||true|||||true|||claves|5
+eder2019|hogares_calculada|operativo|||texto|interna|1||true|||||true|||claves|1
+eder2019|hogares_calculada|enc|||texto|interna|2||true|||||true|||claves|2
+eder2019|hogares_calculada|hogar||Hogar|numero|interna|3||true|||||true|||claves|4
+eder2019|personas_calculada|operativo|||texto|interna|1||true|||||true|||claves|1
+eder2019|personas_calculada|enc|||texto|interna|2||true|||||true|||claves|2
+eder2019|personas_calculada|hogar||Hogar|numero|interna|3||true|||||true|||claves|3
+eder2019|personas_calculada|p0||N°|numero|interna|4||true|||||true|||claves|4
+eder2019|tem_calculada|operativo|||texto|interna|1||true|||||true|||claves|1
+eder2019|tem_calculada|enc|||texto|interna|2||true|||||true|||claves|2
+eder2019|visitas_hogar_calculada|operativo|||texto|interna|1||true|||||true|||claves|1
+eder2019|visitas_hogar_calculada|enc|||texto|interna|2||true|||||true|||claves|2
+eder2019|visitas_hogar_calculada|hogar||Hogar|numero|interna|3||true|||||true|||claves|3
+eder2019|visitas_hogar_calculada|visita||Visita|numero|interna|4||true|||||true|||claves|4
+eder2019|visitas_personas_calculada|operativo|||texto|interna|1||true|||||true|||claves|1
+eder2019|visitas_personas_calculada|enc|||texto|interna|2||true|||||true|||claves|2
+eder2019|visitas_personas_calculada|hogar||Hogar|numero|interna|3||true|||||true|||claves|3
+eder2019|visitas_personas_calculada|p0||N°|numero|interna|4||true|||||true|||claves|4
+eder2019|visitas_personas_calculada|visita_p||Visita|numero|interna|5||true|||||true|||claves|5
+eder2019|annios_conyuges_calculada|eder8_3_comp|||numero|calculada|||true||eder8_3|||true|completar|annios_conyuges||8
+eder2019|annios_conyuges_calculada|eder8_6_comp|||numero|calculada|||true||eder8_6|||true|completar|annios_conyuges||9
+eder2019|annios_hijos_calculada|eder10_7_comp|||numero|calculada|||true||eder10_7|||true|completar|annios_hijos||8
+eder2019|annios_personas_calculada|eder2_3_comp|||numero|calculada|||true||eder2_3|||true|completar|annios_personas||7
+eder2019|annios_personas_calculada|eder2_3_2_esp_comp|||texto|calculada|||true||eder2_3_2_esp|||true|completar|annios_personas||8
+eder2019|annios_personas_calculada|eder2_3_3_esp_comp|||texto|calculada|||true||eder2_3_3_esp|||true|completar|annios_personas||9
+eder2019|annios_personas_calculada|eder2_3_4_esp_comp|||texto|calculada|||true||eder2_3_4_esp|||true|completar|annios_personas||10
+eder2019|annios_personas_calculada|eder3_2_comp|||numero|calculada|||true||eder3_2|||true|completar|annios_personas||11
+eder2019|annios_personas_calculada|eder3_3_comp|||numero|calculada|||true||eder3_3|||true|completar|annios_personas||12
+eder2019|annios_personas_calculada|eder3_4_comp|||numero|calculada|||true||eder3_4|||true|completar|annios_personas||13
+eder2019|annios_personas_calculada|eder3_5_comp|||numero|calculada|||true||eder3_5|||true|completar|annios_personas||14
+eder2019|annios_personas_calculada|eder3_6_comp|||numero|calculada|||true||eder3_6|||true|completar|annios_personas||15
+eder2019|annios_personas_calculada|eder3_7_comp|||numero|calculada|||true||eder3_7|||true|completar|annios_personas||16
+eder2019|annios_personas_calculada|eder4_2_comp|||numero|calculada|||true||eder4_2|||true|completar|annios_personas||17
+eder2019|annios_personas_calculada|eder4_3_comp|||numero|calculada|||true||eder4_3|||true|completar|annios_personas||18
+eder2019|annios_personas_calculada|eder5_2_comp|||numero|calculada|||true||eder5_2|||true|completar|annios_personas||19
+eder2019|annios_personas_calculada|eder5_3_comp|||texto|calculada|||true||eder5_3|||true|completar|annios_personas||20
+eder2019|annios_personas_calculada|eder5_3h_comp|||texto|calculada|||true||eder5_3h|||true|completar|annios_personas||21
+eder2019|annios_personas_calculada|eder5_4_comp|||texto|calculada|||true||eder5_4|||true|completar|annios_personas||22
+eder2019|annios_personas_calculada|eder5_5_comp|||texto|calculada|||true||eder5_5|||true|completar|annios_personas||23
+eder2019|annios_personas_calculada|eder5_6_comp|||numero|calculada|||true||eder5_6|||true|completar|annios_personas||24
+eder2019|annios_personas_calculada|eder5_7_comp|||numero|calculada|||true||eder5_7|||true|completar|annios_personas||25
+eder2019|annios_personas_calculada|eder5_8_comp|||numero|calculada|||true||eder5_8|||true|completar|annios_personas||26
+eder2019|annios_personas_calculada|eder5_9_comp|||numero|calculada|||true||eder5_9|||true|completar|annios_personas||27
+eder2019|annios_personas_calculada|eder5_10_comp|||numero|calculada|||true||eder5_10|||true|completar|annios_personas||28
+eder2019|annios_personas_calculada|eder6_2a_comp|||numero|calculada|||true||eder6_2a|||true|completar|annios_personas||29
+eder2019|annios_personas_calculada|eder6_2b_comp|||numero|calculada|||true||eder6_2b|||true|completar|annios_personas||30
+eder2019|annios_personas_calculada|eder6_2c_comp|||numero|calculada|||true||eder6_2c|||true|completar|annios_personas||31
+eder2019|annios_personas_calculada|eder6_2d_comp|||numero|calculada|||true||eder6_2d|||true|completar|annios_personas||32
+eder2019|annios_personas_calculada|eder6_2e_comp|||numero|calculada|||true||eder6_2e|||true|completar|annios_personas||33
+eder2019|annios_personas_calculada|eder6_3_comp|||numero|calculada|||true||eder6_3|||true|completar|annios_personas||34
+eder2019|annios_personas_calculada|eder7_3_comp|||numero|calculada|||true||eder7_3|||true|completar|annios_personas||35
+eder2019|annios_personas_calculada|eder7_4_comp|||numero|calculada|||true||eder7_4|||true|completar|annios_personas||36
+eder2019|annios_personas_calculada|eder7_5_comp|||numero|calculada|||true||eder7_5|||true|completar|annios_personas||37
+eder2019|annios_personas_calculada|eder7_6_comp|||numero|calculada|||true||eder7_6|||true|completar|annios_personas||38
+eder2019|annios_personas_calculada|eder7_7_comp|||numero|calculada|||true||eder7_7|||true|completar|annios_personas||39
+eder2019|annios_personas_calculada|eder9_1_comp|||numero|calculada|||true||eder9_1|||true|completar|annios_personas||40
+eder2019|annios_personas_calculada|eder9_2_comp|||numero|calculada|||true||eder9_2|||true|completar|annios_personas||41
+eder2019|annios_personas_calculada|eder9_3_comp|||numero|calculada|||true||eder9_3|||true|completar|annios_personas||42
+eder2019|annios_personas_calculada|eder11_3_comp|||numero|calculada|||true||eder11_3|||true|completar|annios_personas||43
+eder2019|annios_personas_calculada|eder12_1a_comp|||numero|calculada|||true||eder12_1a|||true|completar|annios_personas||44
+eder2019|annios_personas_calculada|eder12_1b_comp|||numero|calculada|||true||eder12_1b|||true|completar|annios_personas||45
+eder2019|annios_personas_calculada|eder12_1c_comp|||numero|calculada|||true||eder12_1c|||true|completar|annios_personas||46
+eder2019|annios_personas_calculada|eder12_1d_comp|||numero|calculada|||true||eder12_1d|||true|completar|annios_personas||47
+eder2019|annios_personas_calculada|eder12_1e_comp|||numero|calculada|||true||eder12_1e|||true|completar|annios_personas||48
+eder2019|annios_personas_calculada|eder12_1f_comp|||numero|calculada|||true||eder12_1f|||true|completar|annios_personas||49
+eder2019|annios_personas_calculada|eder12_4_comp|||numero|calculada|||true||eder12_4|||true|completar|annios_personas||50
+eder2019|hogares_calculada|cant_pers||Cantidad de miembros entrevistados|numero|calculada||true|true||true|||true|contar|personas||1
+eder2019|hogares_calculada|cant_tia||Cant Tia|numero|calculada||true|true|informado(ti1)|true|||true|contar|personas||2
+eder2019|hogares_calculada|ultimo_p0||Ultimo p0|numero|calculada||true|true||personas.p0|||true|ultimo|personas||6
+eder2019|hogares_calculada|cant_ti1_1||Cantidad de ti1 igual a 1 en el hogar|numero|calculada||true|true|ti1=1|true|||true|contar|personas||
+eder2019|personas_calculada|cant_anniopers||Cantidad de registros de annios_personas|numero|calculada||true|true||true|||true|contar|annios_personas||1
+eder2019|personas_calculada|cant_cony||Cantidad de registros conyuges|numero|calculada||true|true||true|||true|contar|conyuges||1
+eder2019|personas_calculada|cant_hijo||Cantidad de registros de hijos|numero|calculada||true|true||true|||true|contar|hijos||1
+eder2019|personas_calculada|ultimo_eder2_3||Ultima residencia cronologica|numero|calculada||true|true||eder2_3 |||true|ultimo|annios_personas||1
+eder2019|personas_calculada|cant_eder4_2y3_con_dato|||numero|calculada||true|true|informado(eder4_2) and informado(eder4_3)|true|||true|contar|annios_personas||2
+eder2019|personas_calculada|cant_eder6_3_con_dato|||numero|calculada||true|true|informado(eder6_3)|true|||true|contar|annios_personas||3
+eder2019|personas_calculada|cant_eder6_2a_con_dato|||numero|calculada||true|true|informado(eder6_2a)|true|||true|contar|annios_personas||4
+eder2019|personas_calculada|cant_eder6_2b_con_dato|||numero|calculada|||true|informado(eder6_2b)|true|||true|contar|annios_personas||5
+eder2019|personas_calculada|cant_eder6_2c_con_dato|||numero|calculada|||true|informado(eder6_2c)|true|||true|contar|annios_personas||6
+eder2019|personas_calculada|cant_eder6_2d_con_dato|||numero|calculada|||true|informado(eder6_2d)|true|||true|contar|annios_personas||7
+eder2019|personas_calculada|cant_eder6_2e_con_dato|||numero|calculada|||true|informado(eder6_2e)|true|||true|contar|annios_personas||8
+eder2019|personas_calculada|cant_eder5_10_con_dato|||numero|calculada|||true|informado(eder5_10)|true|||true|contar|annios_personas||9
+eder2019|tem_calculada|cant_hog||Cantidad de hogares abiertos|numero|calculada||true|true||true|||true|contar|hogares||1

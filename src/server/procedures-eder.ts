@@ -354,7 +354,7 @@ export const ProceduresEder : ProcedureDef[] = [
         }
     },
     {
-        action:'desAsignarEstado',
+        action:'des_asignar_estado',
         parameters:[
             {name:'operativo'   ,references:'operativos',  typeName:'text'},
             {name:'enc'                                 ,  typeName:'text'},
@@ -366,7 +366,7 @@ export const ProceduresEder : ProcedureDef[] = [
         }
     },
     {
-        action:'asignarCaso',
+        action:'asignar_caso',
         parameters:[
             {name:'operativo'   ,references:'operativos',  typeName:'text'},
             {name:'enc'                                 ,  typeName:'text'},

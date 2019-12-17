@@ -71,6 +71,9 @@ export function annios_hijos(context:TableContext):TableDefinition {
                 "hijo"
             ]
         }
-    ]
+    ],
+    sql:{
+        isReferable:true
+    }
 };
 }

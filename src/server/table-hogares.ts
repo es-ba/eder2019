@@ -211,6 +211,9 @@ export function hogares(context:TableContext):TableDefinition {
                 "enc"
             ]
         }
-    ]
+    ],
+    sql:{
+        isReferable:true
+    }
 };
 }

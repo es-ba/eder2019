@@ -76,6 +76,9 @@ export function annios_conyuges(context:TableContext):TableDefinition {
                 "conyuge"
             ]
         }
-    ]
+    ],
+    sql:{
+        isReferable:true
+    }
 };
 }

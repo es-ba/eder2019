@@ -741,6 +741,9 @@ export function personas(context:TableContext):TableDefinition {
                 "hogar"
             ]
         }
-    ]
+    ],
+    sql:{
+        isReferable:true
+    }
 };
 }

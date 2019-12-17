@@ -69,6 +69,9 @@ export function visitas_personas(context:TableContext):TableDefinition {
                 "p0"
             ]
         }
-    ]
+    ],
+    sql:{
+        isReferable:true
+    }
 };
 }

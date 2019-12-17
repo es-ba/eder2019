@@ -2520,14 +2520,14 @@ myOwn.clientSides.seleccionarCaso={
         async function updateFunc(depot, fieldName){
             const {operativo, enc} = depot.row;
             if(rowCtrl.seleccionar.getTypedValue()){
-                await my.ajax.asignarCaso({operativo, enc, nuevo_rol:params.carga_rol});
+                await my.ajax.asignar_caso({operativo, enc, nuevo_rol:params.carga_rol});
                 rowCtrl.carga_persona.setTypedValue(params.carga_persona, true);
                 rowCtrl.carga_rol.setTypedValue(params.carga_rol, true);
                 rowCtrl.carga_fecha.setTypedValue(params.carga_fecha, true);
             } else {
                 //blanquear campos
                 if (rowCtrl.estados__tipo_estado && rowCtrl.estados__tipo_estado.getTypedValue() == 'asignado'){
-                    await my.ajax.desAsignarEstado({operativo, enc});
+                    await my.ajax.des_asignar_estado({operativo, enc});
                 }
                 rowCtrl.carga_persona.setTypedValue(null, true);
                 rowCtrl.carga_rol.setTypedValue(null, true);
