@@ -44,10 +44,11 @@ select *
       ,sum(rea_coincidente) as rea_coincidente
       ,sum(rea_entrante) as rea_entrante
       ,sum(rea_saliente) as rea_saliente
-      ,sum(rea_saliente) as rea_problemas
+      ,sum(rea_problemas) as rea_problemas
       ,sum(muestra - (norea + rea_saliente)) as posibles
       -- ,string_agg(son_entrantes, ', ') as son_entrantes
       -- ,string_agg(son_salientes, ', ') as son_salientes
+      -- ,string_agg(son_problemas, ', ') as son_problemas
       ,sum(muestra - (recuperable + norea + rea_saliente+ rea_coincidente+rea_problemas)) as sin_novedad
       ,round(100.0-100.0*sum(en_campo_sin_nov+no_salio_aun)/sum(muestra),0) ||'% ~ '||round(100.0-100.0*sum(no_salio_aun)/sum(muestra),0)||'%' as "avance"
 from (
@@ -70,7 +71,7 @@ select zona, cohorte, rango_edad, sexo,
        ,string_agg(case when rea_p=1 and cohorte_sel is not null and sexo_sel is not null and (cohorte_sel <> cohorte or sexo_sel <> sexo) then enc else null end, ', ') as son_salientes
        ,count(case when rea_p=1 and cohorte_sel is not null and sexo_sel is not null and (cohorte_sel <> cohorte or sexo_sel <> sexo) then 1 else null end) as rea_saliente 
        ,string_agg(case when rea_p=1 and (cohorte_sel is null or sexo_sel is null) then enc else null end, ', ') as son_problemas
-       ,count(case when rea_p=1 and (cohorte_sel is null or sexo_sel is null) then 1 else null end) as rea_problemas
+            ,count(case when rea_p=1 and (cohorte_sel is null or sexo_sel is null) then 1 else null end) as rea_problemas
        ,count(case when rea=2 and (norea like '8%' or norea like '7%') or rea=1 and rea_p is distinct from 1 then 1 else null end) as recuperable
        ,count(case when rea=2 and (norea not like '8%' and norea not like '7%') then 1 else null end) as norea
        ,count(case when rea is null and estado is not null then 1 else null end) as en_campo_sin_nov
