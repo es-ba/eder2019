@@ -157,6 +157,11 @@ create table "eder2019_personas_calculada" (
   "cant_annios_universitaria" bigint, 
   "cant_cony" bigint, 
   "cant_hijo" bigint, 
+  "edad_comienzo_postgrado" bigint, 
+  "edad_comienzo_primaria" bigint, 
+  "edad_comienzo_secundaria" bigint, 
+  "edad_comienzo_terciaria" bigint, 
+  "edad_comienzo_universitaria" bigint, 
   "ultimo_eder2_3" bigint, 
   "cant_eder4_2y3_con_dato" bigint, 
   "cant_eder6_3_con_dato" bigint, 
@@ -451,12 +456,17 @@ last_agg("annios_personas"."eder12_4") OVER (PARTITION BY operativo,enc,hogar,p0
     SET 
       cant_anniopers = annios_personas_agg.cant_anniopers,
       cant_annios_postgrado = annios_personas_agg.cant_annios_postgrado,
-  cant_annios_primaria = annios_personas_agg.cant_annios_primaria,
-  cant_annios_secundaria = annios_personas_agg.cant_annios_secundaria,
-  cant_annios_terciaria = annios_personas_agg.cant_annios_terciaria,
-  cant_annios_universitaria = annios_personas_agg.cant_annios_universitaria,
+      cant_annios_primaria = annios_personas_agg.cant_annios_primaria,
+      cant_annios_secundaria = annios_personas_agg.cant_annios_secundaria,
+      cant_annios_terciaria = annios_personas_agg.cant_annios_terciaria,
+      cant_annios_universitaria = annios_personas_agg.cant_annios_universitaria,
       cant_cony = conyuges_agg.cant_cony,
       cant_hijo = hijos_agg.cant_hijo,
+      edad_comienzo_postgrado = annios_personas_agg.edad_comienzo_postgrado,
+      edad_comienzo_primaria = annios_personas_agg.edad_comienzo_primaria,
+      edad_comienzo_secundaria = annios_personas_agg.edad_comienzo_secundaria,
+      edad_comienzo_terciaria = annios_personas_agg.edad_comienzo_terciaria,
+      edad_comienzo_universitaria = annios_personas_agg.edad_comienzo_universitaria,
       ultimo_eder2_3 = annios_personas_agg.ultimo_eder2_3,
       cant_eder4_2y3_con_dato = annios_personas_agg.cant_eder4_2y3_con_dato,
       cant_eder6_3_con_dato = annios_personas_agg.cant_eder6_3_con_dato,
@@ -475,6 +485,11 @@ last_agg("annios_personas"."eder12_4") OVER (PARTITION BY operativo,enc,hogar,p0
             count(nullif(CASE WHEN "annios_personas"."eder4_2"=4 THEN true ELSE NULL END,false)) as cant_annios_secundaria,
             count(nullif(CASE WHEN "annios_personas"."eder4_2"=5 THEN true ELSE NULL END,false)) as cant_annios_terciaria,
             count(nullif(CASE WHEN "annios_personas"."eder4_2"=6 THEN true ELSE NULL END,false)) as cant_annios_universitaria,
+            first(CASE WHEN "annios_personas"."eder4_2" = 7 THEN "annios_personas"."edad" ELSE NULL END order by "annios_personas"."edad") as edad_comienzo_postgrado,
+            first(CASE WHEN "annios_personas"."eder4_2" = 3  THEN "annios_personas"."edad" ELSE NULL END order by "annios_personas"."edad") as edad_comienzo_primaria,
+            first(CASE WHEN "annios_personas"."eder4_2" = 4  THEN "annios_personas"."edad" ELSE NULL END order by "annios_personas"."edad") as edad_comienzo_secundaria,
+            first(CASE WHEN "annios_personas"."eder4_2" = 5 THEN "annios_personas"."edad" ELSE NULL END order by "annios_personas"."edad") as edad_comienzo_terciaria,
+            first(CASE WHEN "annios_personas"."eder4_2" = 6  THEN "annios_personas"."edad" ELSE NULL END order by "annios_personas"."edad") as edad_comienzo_universitaria,
             last_agg("annios_personas"."eder2_3"  order by operativo,enc,hogar,p0,edad) as ultimo_eder2_3,
             count(nullif(CASE WHEN informado("annios_personas"."eder4_2") and informado("annios_personas"."eder4_3") THEN true ELSE NULL END,false)) as cant_eder4_2y3_con_dato,
             count(nullif(CASE WHEN informado("annios_personas"."eder6_3") THEN true ELSE NULL END,false)) as cant_eder6_3_con_dato,
@@ -533,4 +548,4 @@ UPDATE operativos SET calculada=now()::timestamp(0) WHERE operativo='eder2019';
 UPDATE tabla_datos SET generada=now()::timestamp(0) WHERE operativo='eder2019' AND tipo='calculada';
 ----
 end
-$SQL_DUMP$--- tocado a mano el 17 de diciembre
+$SQL_DUMP$--- tocado a mano el 18 de diciembre
