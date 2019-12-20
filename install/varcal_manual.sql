@@ -149,6 +149,14 @@ create table "eder2019_personas_calculada" (
   "enc" text, 
   "hogar" bigint, 
   "p0" bigint, 
+  "cant_eder4_2y3_con_dato" bigint, 
+  "cant_eder6_3_con_dato" bigint, 
+  "cant_eder6_2a_con_dato" bigint, 
+  "cant_eder6_2b_con_dato" bigint, 
+  "cant_eder6_2c_con_dato" bigint, 
+  "cant_eder6_2d_con_dato" bigint, 
+  "cant_eder6_2e_con_dato" bigint, 
+  "cant_eder5_10_con_dato" bigint,
   "cant_anniopers" bigint, 
   "cant_annios_postgrado" bigint, 
   "cant_annios_primaria" bigint, 
@@ -157,21 +165,17 @@ create table "eder2019_personas_calculada" (
   "cant_annios_universitaria" bigint, 
   "cant_cony" bigint, 
   "cant_hijo" bigint, 
-  "edad_comienzo_postgrado" bigint, 
   "edad_comienzo_primaria" bigint, 
   "edad_comienzo_secundaria" bigint, 
   "edad_comienzo_terciaria" bigint, 
   "edad_comienzo_universitaria" bigint, 
+  "edad_comienzo_postgrado" bigint, 
   "edad_final_primaria" bigint, 
-  "ultimo_eder2_3" bigint, 
-  "cant_eder4_2y3_con_dato" bigint, 
-  "cant_eder6_3_con_dato" bigint, 
-  "cant_eder6_2a_con_dato" bigint, 
-  "cant_eder6_2b_con_dato" bigint, 
-  "cant_eder6_2c_con_dato" bigint, 
-  "cant_eder6_2d_con_dato" bigint, 
-  "cant_eder6_2e_con_dato" bigint, 
-  "cant_eder5_10_con_dato" bigint
+  "edad_final_secundaria" bigint, 
+  "edad_final_terciaria" bigint, 
+  "edad_final_universitaria" bigint, 
+  "edad_final_postgrado" bigint,
+  "ultimo_eder2_3" bigint
 , primary key ("operativo", "enc", "hogar", "p0")
 );
 grant select, insert, update, references on "eder2019_personas_calculada" to eder2019_admin;
@@ -331,7 +335,7 @@ BEGIN
           last_agg("annios_conyuges"."eder8_6") OVER (PARTITION BY operativo,enc,hogar,p0,conyuge order by edad_c) as eder8_6_comp
         FROM "annios_conyuges" JOIN "eder2019_annios_conyuges_calculada" using ("operativo","enc","hogar","p0","conyuge","edad_c")) as annios_conyuges_comp
     WHERE "annios_conyuges"."operativo"="eder2019_annios_conyuges_calculada"."operativo" AND "annios_conyuges"."enc"="eder2019_annios_conyuges_calculada"."enc" AND "annios_conyuges"."hogar"="eder2019_annios_conyuges_calculada"."hogar" AND "annios_conyuges"."p0"="eder2019_annios_conyuges_calculada"."p0" AND "annios_conyuges"."conyuge"="eder2019_annios_conyuges_calculada"."conyuge" AND "annios_conyuges"."edad_c"="eder2019_annios_conyuges_calculada"."edad_c" AND "annios_conyuges"."operativo"=p_operativo AND "annios_conyuges"."enc"=p_id_caso
-      AND "annios_conyuges_comp"."operativo"="eder2019_annios_conyuges_calculada"."operativo" AND "annios_conyuges_comp"."enc"="eder2019_annios_conyuges_calculada"."enc" AND "annios_conyuges_comp"."hogar"="eder2019_annios_conyuges_calculada"."hogar" AND "annios_conyuges_comp"."p0"="eder2019_annios_conyuges_calculada"."p0" AND "annios_conyuges_comp"."conyuge"="eder2019_annios_conyuges_calculada"."conyuge" AND "annios_conyuges_comp"."edad_c"="eder2019_annios_conyuges_calculada"."edad_c" ;
+      AND "annios_conyuges_comp"."operativo"="eder2019_annios_conyuges_calculada"."operativo" AND "annios_conyuges_comp"."enc"="eder2019_annios_conyuges_calculada"."enc" AND "annios_conyuges_comp"."hogar"="eder2019_annios_conyuges_calculada"."hogar" AND "annios_conyuges_comp"."p0"="eder2019_annios_conyuges_calculada"."p0" AND "annios_conyuges_comp"."conyuge"="eder2019_annios_conyuges_calculada"."conyuge" AND "annios_conyuges_comp"."edad_c"="eder2019_annios_conyuges_calculada"."edad_c" 
   UPDATE eder2019_annios_hijos_calculada
     SET 
         eder10_7_comp = annios_hijos_comp.eder10_7_comp
@@ -447,14 +451,22 @@ last_agg("annios_personas"."eder12_4") OVER (PARTITION BY operativo,enc,hogar,p0
         SELECT
             count(nullif(true,false)) as cant_pers,
             count(nullif(CASE WHEN informado("personas"."ti1") THEN true ELSE NULL END,false)) as cant_tia,
-            last_agg("personas"."p0" order by operativo,enc,hogar,p0) as ultimo_p0,
-            count(nullif(CASE WHEN "personas"."ti1"=1 THEN true ELSE NULL END,false)) as cant_ti1_1
+            count(nullif(CASE WHEN "personas"."ti1"=1 THEN true ELSE NULL END,false)) as cant_ti1_1,
+            last_agg("personas"."p0" order by operativo,enc,hogar,p0) as ultimo_p0
         FROM "personas" JOIN "eder2019_personas_calculada" using ("operativo","enc","hogar","p0")
         WHERE "hogares"."operativo"="personas"."operativo" AND "hogares"."enc"="personas"."enc" AND "hogares"."hogar"="personas"."hogar"
       ) as personas_agg
     WHERE "hogares"."operativo"="eder2019_hogares_calculada"."operativo" AND "hogares"."enc"="eder2019_hogares_calculada"."enc" AND "hogares"."hogar"="eder2019_hogares_calculada"."hogar" AND "hogares"."operativo"=p_operativo AND "hogares"."enc"=p_id_caso;
   UPDATE eder2019_personas_calculada
     SET 
+      cant_eder4_2y3_con_dato = annios_personas_agg.cant_eder4_2y3_con_dato,
+      cant_eder6_3_con_dato = annios_personas_agg.cant_eder6_3_con_dato,
+      cant_eder6_2a_con_dato = annios_personas_agg.cant_eder6_2a_con_dato,
+      cant_eder6_2b_con_dato = annios_personas_agg.cant_eder6_2b_con_dato,
+      cant_eder6_2c_con_dato = annios_personas_agg.cant_eder6_2c_con_dato,
+      cant_eder6_2d_con_dato = annios_personas_agg.cant_eder6_2d_con_dato,
+      cant_eder6_2e_con_dato = annios_personas_agg.cant_eder6_2e_con_dato,
+      cant_eder5_10_con_dato = annios_personas_agg.cant_eder5_10_con_dato,
       cant_anniopers = annios_personas_agg.cant_anniopers,
       cant_annios_postgrado = annios_personas_agg.cant_annios_postgrado,
       cant_annios_primaria = annios_personas_agg.cant_annios_primaria,
@@ -463,45 +475,45 @@ last_agg("annios_personas"."eder12_4") OVER (PARTITION BY operativo,enc,hogar,p0
       cant_annios_universitaria = annios_personas_agg.cant_annios_universitaria,
       cant_cony = conyuges_agg.cant_cony,
       cant_hijo = hijos_agg.cant_hijo,
-      edad_comienzo_postgrado = annios_personas_agg.edad_comienzo_postgrado,
       edad_comienzo_primaria = annios_personas_agg.edad_comienzo_primaria,
       edad_comienzo_secundaria = annios_personas_agg.edad_comienzo_secundaria,
       edad_comienzo_terciaria = annios_personas_agg.edad_comienzo_terciaria,
       edad_comienzo_universitaria = annios_personas_agg.edad_comienzo_universitaria,
+      edad_comienzo_postgrado = annios_personas_agg.edad_comienzo_postgrado,
       edad_final_primaria = annios_personas_agg.edad_final_primaria,
-      ultimo_eder2_3 = annios_personas_agg.ultimo_eder2_3,
-      cant_eder4_2y3_con_dato = annios_personas_agg.cant_eder4_2y3_con_dato,
-      cant_eder6_3_con_dato = annios_personas_agg.cant_eder6_3_con_dato,
-      cant_eder6_2a_con_dato = annios_personas_agg.cant_eder6_2a_con_dato,
-      cant_eder6_2b_con_dato = annios_personas_agg.cant_eder6_2b_con_dato,
-      cant_eder6_2c_con_dato = annios_personas_agg.cant_eder6_2c_con_dato,
-      cant_eder6_2d_con_dato = annios_personas_agg.cant_eder6_2d_con_dato,
-      cant_eder6_2e_con_dato = annios_personas_agg.cant_eder6_2e_con_dato,
-      cant_eder5_10_con_dato = annios_personas_agg.cant_eder5_10_con_dato
+      edad_final_secundaria = annios_personas_agg.edad_final_secundaria,
+      edad_final_terciaria = annios_personas_agg.edad_final_terciaria,
+      edad_final_universitaria = annios_personas_agg.edad_final_universitaria,
+      edad_final_postgrado = annios_personas_agg.edad_final_postgrado,
+      ultimo_eder2_3 = annios_personas_agg.ultimo_eder2_3
     FROM "personas"  
       ,LATERAL (
         SELECT
-            count(nullif(true,false)) as cant_anniopers,
-            count(nullif(CASE WHEN "annios_personas"."eder4_2"=7 THEN true ELSE NULL END,false)) as cant_annios_postgrado,
-            count(nullif(CASE WHEN "annios_personas"."eder4_2"=3 THEN true ELSE NULL END,false)) as cant_annios_primaria,
-            count(nullif(CASE WHEN "annios_personas"."eder4_2"=4 THEN true ELSE NULL END,false)) as cant_annios_secundaria,
-            count(nullif(CASE WHEN "annios_personas"."eder4_2"=5 THEN true ELSE NULL END,false)) as cant_annios_terciaria,
-            count(nullif(CASE WHEN "annios_personas"."eder4_2"=6 THEN true ELSE NULL END,false)) as cant_annios_universitaria,
-            first(CASE WHEN "annios_personas"."eder4_2" = 7 THEN "annios_personas"."edad" ELSE NULL END order by "annios_personas"."edad") as edad_comienzo_postgrado,
-            first(CASE WHEN "annios_personas"."eder4_2" = 3  THEN "annios_personas"."edad" ELSE NULL END order by "annios_personas"."edad") as edad_comienzo_primaria,
-            first(CASE WHEN "annios_personas"."eder4_2" = 4  THEN "annios_personas"."edad" ELSE NULL END order by "annios_personas"."edad") as edad_comienzo_secundaria,
-            first(CASE WHEN "annios_personas"."eder4_2" = 5 THEN "annios_personas"."edad" ELSE NULL END order by "annios_personas"."edad") as edad_comienzo_terciaria,
-            first(CASE WHEN "annios_personas"."eder4_2" = 6  THEN "annios_personas"."edad" ELSE NULL END order by "annios_personas"."edad") as edad_comienzo_universitaria,
-            last_agg(CASE WHEN "eder2019_annios_personas_calculada"."eder4_2_comp" = 3 THEN "annios_personas"."edad" ELSE NULL END order by operativo,enc,hogar,p0,edad) as edad_final_primaria,
-            last_agg("annios_personas"."eder2_3"  order by operativo,enc,hogar,p0,edad) as ultimo_eder2_3,
-            count(nullif(CASE WHEN informado("annios_personas"."eder4_2") and informado("annios_personas"."eder4_3") THEN true ELSE NULL END,false)) as cant_eder4_2y3_con_dato,
-            count(nullif(CASE WHEN informado("annios_personas"."eder6_3") THEN true ELSE NULL END,false)) as cant_eder6_3_con_dato,
-            count(nullif(CASE WHEN informado("annios_personas"."eder6_2a") THEN true ELSE NULL END,false)) as cant_eder6_2a_con_dato,
-            count(nullif(CASE WHEN informado("annios_personas"."eder6_2b") THEN true ELSE NULL END,false)) as cant_eder6_2b_con_dato,
-            count(nullif(CASE WHEN informado("annios_personas"."eder6_2c") THEN true ELSE NULL END,false)) as cant_eder6_2c_con_dato,
-            count(nullif(CASE WHEN informado("annios_personas"."eder6_2d") THEN true ELSE NULL END,false)) as cant_eder6_2d_con_dato,
-            count(nullif(CASE WHEN informado("annios_personas"."eder6_2e") THEN true ELSE NULL END,false)) as cant_eder6_2e_con_dato,
-            count(nullif(CASE WHEN informado("annios_personas"."eder5_10") THEN true ELSE NULL END,false)) as cant_eder5_10_con_dato
+          count(nullif(CASE WHEN informado("annios_personas"."eder4_2") and informado("annios_personas"."eder4_3") THEN true ELSE NULL END,false)) as cant_eder4_2y3_con_dato,
+          count(nullif(CASE WHEN informado("annios_personas"."eder6_3") THEN true ELSE NULL END,false)) as cant_eder6_3_con_dato,
+          count(nullif(CASE WHEN informado("annios_personas"."eder6_2a") THEN true ELSE NULL END,false)) as cant_eder6_2a_con_dato,
+          count(nullif(CASE WHEN informado("annios_personas"."eder6_2b") THEN true ELSE NULL END,false)) as cant_eder6_2b_con_dato,
+          count(nullif(CASE WHEN informado("annios_personas"."eder6_2c") THEN true ELSE NULL END,false)) as cant_eder6_2c_con_dato,
+          count(nullif(CASE WHEN informado("annios_personas"."eder6_2d") THEN true ELSE NULL END,false)) as cant_eder6_2d_con_dato,
+          count(nullif(CASE WHEN informado("annios_personas"."eder6_2e") THEN true ELSE NULL END,false)) as cant_eder6_2e_con_dato,
+          count(nullif(CASE WHEN informado("annios_personas"."eder5_10") THEN true ELSE NULL END,false)) as cant_eder5_10_con_dato,
+          count(nullif(true,false)) as cant_anniopers,
+          count(nullif(CASE WHEN "annios_personas"."eder4_2"=7 THEN true ELSE NULL END,false)) as cant_annios_postgrado,
+          count(nullif(CASE WHEN "annios_personas"."eder4_2"=3 THEN true ELSE NULL END,false)) as cant_annios_primaria,
+          count(nullif(CASE WHEN "annios_personas"."eder4_2"=4 THEN true ELSE NULL END,false)) as cant_annios_secundaria,
+          count(nullif(CASE WHEN "annios_personas"."eder4_2"=5 THEN true ELSE NULL END,false)) as cant_annios_terciaria,
+          count(nullif(CASE WHEN "annios_personas"."eder4_2"=6 THEN true ELSE NULL END,false)) as cant_annios_universitaria,
+          first(CASE WHEN "annios_personas"."eder4_2" = 3  THEN "annios_personas"."edad" ELSE NULL END order by annios_personas.edad) as edad_comienzo_primaria,
+          first(CASE WHEN "annios_personas"."eder4_2" = 4  THEN "annios_personas"."edad" ELSE NULL END order by annios_personas.edad) as edad_comienzo_secundaria,
+          first(CASE WHEN "annios_personas"."eder4_2" = 5 THEN "annios_personas"."edad" ELSE NULL END order by annios_personas.edad) as edad_comienzo_terciaria,
+          first(CASE WHEN "annios_personas"."eder4_2" = 6  THEN "annios_personas"."edad" ELSE NULL END order by annios_personas.edad) as edad_comienzo_universitaria,
+          first(CASE WHEN "annios_personas"."eder4_2" = 7 THEN "annios_personas"."edad" ELSE NULL END order by annios_personas.edad) as edad_comienzo_postgrado,
+          last_agg(CASE WHEN "eder2019_annios_personas_calculada"."eder4_2_comp"=3 THEN "annios_personas"."edad" ELSE NULL END order by operativo,enc,hogar,p0,edad) as edad_final_primaria,
+          last_agg(CASE WHEN "eder2019_annios_personas_calculada"."eder4_2_comp"=4 THEN "annios_personas"."edad" ELSE NULL END order by operativo,enc,hogar,p0,edad) as edad_final_secundaria,
+          last_agg(CASE WHEN "eder2019_annios_personas_calculada"."eder4_2_comp"=5 THEN "annios_personas"."edad" ELSE NULL END order by operativo,enc,hogar,p0,edad) as edad_final_terciaria,
+          last_agg(CASE WHEN "eder2019_annios_personas_calculada"."eder4_2_comp"=6 THEN "annios_personas"."edad" ELSE NULL END order by operativo,enc,hogar,p0,edad) as edad_final_universitaria,
+          last_agg(CASE WHEN "eder2019_annios_personas_calculada"."eder4_2_comp"=7 THEN "annios_personas"."edad" ELSE NULL END order by operativo,enc,hogar,p0,edad) as edad_final_postgrado,
+          last_agg("annios_personas"."eder2_3"  order by operativo,enc,hogar,p0,edad) as ultimo_eder2_3
         FROM "annios_personas" JOIN "eder2019_annios_personas_calculada" using ("operativo","enc","hogar","p0","edad")
         WHERE "personas"."operativo"="annios_personas"."operativo" AND "personas"."enc"="annios_personas"."enc" AND "personas"."hogar"="annios_personas"."hogar" AND "personas"."p0"="annios_personas"."p0"
       ) as annios_personas_agg
