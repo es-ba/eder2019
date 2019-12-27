@@ -11,7 +11,7 @@ export function rama_ocupacion_padre(context:TableContext):TableDefinition {
     tableDef.tableName='personas';
     tableDef.editable=permitidoEditar;
     tableDef.detailTables=[];
-    var campos=['operativo', 'enc', 'hogar', 'p0','p1', 'ti1','eder13_1', 'rama1_padre', 'rama2_padre', 'rama_padre', 'obs_rama_padre','eder13_7', 'eder13_8', 'eder13_9', 'eder13_10']
+    var campos=['operativo', 'enc', 'hogar', 'p0','p1', 'ti1','eder13_1', 'rama_padre', 'rama_descripcion_padre', 'obs_rama_padre','eder13_7', 'eder13_7h', 'eder13_8', 'eder13_9', 'eder13_10']
     /*
     var fields_personas=tableDef.fields
     tableDef.fields=[]
@@ -30,16 +30,16 @@ export function rama_ocupacion_padre(context:TableContext):TableDefinition {
     tableDef.sql={
         isTable:false,
         from:`(
-            select operativo, enc, hogar,p0, p1, ti1, eder13_1, eder13_7, eder13_8, eder13_9, eder13_10, rama1_padre, rama2_padre,rama_padre, rama_descripcion rama_descripcion_padre, obs_rama_padre 
+            select operativo, enc, hogar,p0, p1, ti1, eder13_1, eder13_7, eder13_7h, eder13_8, eder13_9, eder13_10, rama_padre, rama_descripcion rama_descripcion_padre, obs_rama_padre 
             from personas 
               left join (
                         select rama, descripcion rama_descripcion
                             from rama
                     ) r on rama=rama_padre
         )`,
-        postCreateSqls:`
-            CREATE TRIGGER pers_unir_rama_ocu_trg before UPDATE OF rama1_padre,rama2_padre,  ON eder.personas FOR EACH ROW  EXECUTE PROCEDURE eder.pers_codif_rama_ocu_trg();
-        `
+        // postCreateSqls:`
+        //     CREATE TRIGGER pers_unir_rama_ocu_trg before UPDATE OF rama1_padre,rama2_padre,  ON eder.personas FOR EACH ROW  EXECUTE PROCEDURE eder.pers_codif_rama_ocu_trg();
+        // `
     };
     return tableDef;
 };
