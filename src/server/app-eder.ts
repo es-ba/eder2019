@@ -40,6 +40,7 @@ import {rama} from "./table-rama";
 import {ocupacion} from "./table-ocupacion";
 import {rama_ocupacion_padre} from "./table-rama_ocupacion_padre";
 import {rama_ocupacion_madre} from "./table-rama_ocupacion_madre";
+import {rama_ocupacion_persona} from "./table-rama_ocupacion_persona";
 import { TableContext, Request, Response } from "procesamiento";
 
 interface Context extends procesamiento.Context{
@@ -246,6 +247,7 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
             ocupacion,
             rama_ocupacion_padre,
             rama_ocupacion_madre,
+            rama_ocupacion_persona
         }
         be.appendToTableDefinition('inconsistencias',function(tableDef, context){
             const rolHabilitadoEditarJustificacion = ['recepcionista', 'subcoordinador', 'coordinador'].includes(context.user.rol);
