@@ -259,6 +259,36 @@ export function annios_personas(context:TableContext):TableDefinition {
             "name": "eder12_4",
             "typeName": "bigint",
             "nullable": true
+        },
+        {
+            "name": "rama",
+            "typeName": "integer",
+            "nullable": true,
+            "editable": hasProcesamientoPermision
+        },
+        {
+            "name": "rama_descripcion",
+            "typeName": "integer",
+            "nullable": true,
+            "editable": hasProcesamientoPermision
+        },
+        {
+            "name": "obs_rama",
+            "typeName": "text",
+            "nullable": true,
+            "editable": hasProcesamientoPermision
+        },
+        {
+            "name": "ocu",
+            "typeName": "integer",
+            "nullable": false,
+            "editable": hasProcesamientoPermision
+        },
+        {
+            "name": "obs_ocu",
+            "typeName": "text",
+            "nullable": true,
+            "editable": hasProcesamientoPermision
         }
     ],
     "primaryKey": [

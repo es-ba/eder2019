@@ -682,6 +682,66 @@ export function personas(context:TableContext):TableDefinition {
             "name": "eder12_3_dis",
             "typeName": "bigint",
             "nullable": true
+        },
+        {
+            "name": "rama_padre",
+            "typeName": "integer",
+            "nullable": true,
+            "editable": hasProcesamientoPermision
+        },
+        {
+            "name": "rama_descripcion_padre",
+            "typeName": "integer",
+            "nullable": true,
+            "editable": hasProcesamientoPermision
+        },
+        {
+            "name": "obs_rama_padre",
+            "typeName": "text",
+            "nullable": true,
+            "editable": hasProcesamientoPermision
+        },
+        {
+            "name": "ocu_padre",
+            "typeName": "integer",
+            "nullable": false,
+            "editable": hasProcesamientoPermision
+        },
+        {
+            "name": "obs_ocu_padre",
+            "typeName": "text",
+            "nullable": true,
+            "editable": hasProcesamientoPermision
+        },
+        {
+            "name": "rama_madre",
+            "typeName": "integer",
+            "nullable": true,
+            "editable": hasProcesamientoPermision
+        },
+        {
+            "name": "rama_descripcion_madre",
+            "typeName": "integer",
+            "nullable": true,
+            "editable": hasProcesamientoPermision
+        },
+        {
+            "name": "obs_rama_madre",
+            "typeName": "text",
+            "nullable": true,
+            "editable": hasProcesamientoPermision
+        },
+        {
+            "name": "ocu_madre",
+            "typeName": "integer",
+            "nullable": false,
+            "editable": hasProcesamientoPermision
+        },
+        {
+            "name": "obs_ocu_madre",
+            "typeName": "text",
+            "nullable": true,
+            "editable": hasProcesamientoPermision
         }
     ],
     "primaryKey": [
@@ -741,9 +801,6 @@ export function personas(context:TableContext):TableDefinition {
                 "hogar"
             ]
         }
-    ],
-    sql:{
-        isReferable:true
-    }
+    ]
 };
 }

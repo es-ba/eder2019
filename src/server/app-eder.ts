@@ -36,7 +36,11 @@ import {annios_hijos} from "./table-annios_hijos";
 import {roles} from "./table-roles";
 import {personal_rol} from "./table-personal_rol";
 import {formularios_backup} from "./table-formularios_backup";
-import { TableContext, Request, Response, OptsClientPage} from "procesamiento";
+import {rama} from "./table-rama";
+import {ocupacion} from "./table-ocupacion";
+import {rama_ocupacion_padre} from "./table-rama_ocupacion_padre";
+import {rama_ocupacion_madre} from "./table-rama_ocupacion_madre";
+import { TableContext, Request, Response } from "procesamiento";
 
 interface Context extends procesamiento.Context{
   puede:object
@@ -137,6 +141,13 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
                 {menuType:'table', name:'consistencias'  },
                 {menuType:'table', name:'inconsistencias'},
                 {menuType:'table', name:'tabla_datos'    },
+                {menuType:'menu', name:'rama-ocupacion',menuContent:[
+                    {menuType:'table', name:'rama_ocupacion_persona'},
+                    {menuType:'table', name:'rama_ocupacion_padre'},
+                    {menuType:'table', name:'rama_ocupacion_madre'},
+                    {menuType:'table', name:'rama'},
+                    {menuType:'table', name:'ocupacion'} ,
+                ] },
                 {menuType:'table', name:'diccionario'    },
             ]},
             //{menuType:'mapa', name:'mapa'},
@@ -230,7 +241,11 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
             annios_hijos,
             roles,
             personal_rol,
-            formularios_backup
+            formularios_backup,
+            rama,
+            ocupacion,
+            rama_ocupacion_padre,
+            rama_ocupacion_madre,
         }
         be.appendToTableDefinition('inconsistencias',function(tableDef, context){
             const rolHabilitadoEditarJustificacion = ['recepcionista', 'subcoordinador', 'coordinador'].includes(context.user.rol);
