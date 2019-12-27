@@ -267,12 +267,6 @@ export function annios_personas(context:TableContext):TableDefinition {
             "editable": hasProcesamientoPermision
         },
         {
-            "name": "rama_descripcion",
-            "typeName": "integer",
-            "nullable": true,
-            "editable": hasProcesamientoPermision
-        },
-        {
             "name": "obs_rama",
             "typeName": "text",
             "nullable": true,
@@ -281,7 +275,7 @@ export function annios_personas(context:TableContext):TableDefinition {
         {
             "name": "ocu",
             "typeName": "integer",
-            "nullable": false,
+            "nullable": true,
             "editable": hasProcesamientoPermision
         },
         {

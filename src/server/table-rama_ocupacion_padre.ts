@@ -1,7 +1,7 @@
 "use strict";
                 
 import {TableDefinition, TableContext} from "./types-eder";
-//import { changing } from "best-globals";
+import { changing } from "best-globals";
 import {personas} from "./table-personas";
 
 export function rama_ocupacion_padre(context:TableContext):TableDefinition {
@@ -11,7 +11,7 @@ export function rama_ocupacion_padre(context:TableContext):TableDefinition {
     tableDef.tableName='personas';
     tableDef.editable=permitidoEditar;
     tableDef.detailTables=[];
-    var campos=['operativo', 'enc', 'hogar', 'p0','p1', 'ti1','eder13_1', 'rama_padre', 'rama_descripcion_padre', 'obs_rama_padre','eder13_7', 'eder13_7h', 'eder13_8', 'eder13_9', 'eder13_10']
+    var campos=['operativo', 'enc', 'hogar', 'p0','p1', 'ti1','eder13_1', 'rama_padre', 'obs_rama_padre','eder13_7', 'eder13_7h', 'eder13_8', 'eder13_9', 'eder13_10']
     /*
     var fields_personas=tableDef.fields
     tableDef.fields=[]
@@ -27,7 +27,7 @@ export function rama_ocupacion_padre(context:TableContext):TableDefinition {
         "inTable":false,
         "editable": false
     });
-    tableDef.sql={
+    tableDef.sql=changing(tableDef.sql,{
         isTable:false,
         from:`(
             select operativo, enc, hogar,p0, p1, ti1, eder13_1, eder13_7, eder13_7h, eder13_8, eder13_9, eder13_10, rama_padre, rama_descripcion rama_descripcion_padre, obs_rama_padre 
@@ -40,6 +40,6 @@ export function rama_ocupacion_padre(context:TableContext):TableDefinition {
         // postCreateSqls:`
         //     CREATE TRIGGER pers_unir_rama_ocu_trg before UPDATE OF rama1_padre,rama2_padre,  ON eder.personas FOR EACH ROW  EXECUTE PROCEDURE eder.pers_codif_rama_ocu_trg();
         // `
-    };
+    });
     return tableDef;
 };

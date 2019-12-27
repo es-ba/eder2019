@@ -690,12 +690,6 @@ export function personas(context:TableContext):TableDefinition {
             "editable": hasProcesamientoPermision
         },
         {
-            "name": "rama_descripcion_padre",
-            "typeName": "integer",
-            "nullable": true,
-            "editable": hasProcesamientoPermision
-        },
-        {
             "name": "obs_rama_padre",
             "typeName": "text",
             "nullable": true,
@@ -704,7 +698,7 @@ export function personas(context:TableContext):TableDefinition {
         {
             "name": "ocu_padre",
             "typeName": "integer",
-            "nullable": false,
+            "nullable": true,
             "editable": hasProcesamientoPermision
         },
         {
@@ -720,12 +714,6 @@ export function personas(context:TableContext):TableDefinition {
             "editable": hasProcesamientoPermision
         },
         {
-            "name": "rama_descripcion_madre",
-            "typeName": "integer",
-            "nullable": true,
-            "editable": hasProcesamientoPermision
-        },
-        {
             "name": "obs_rama_madre",
             "typeName": "text",
             "nullable": true,
@@ -734,7 +722,7 @@ export function personas(context:TableContext):TableDefinition {
         {
             "name": "ocu_madre",
             "typeName": "integer",
-            "nullable": false,
+            "nullable": true,
             "editable": hasProcesamientoPermision
         },
         {
@@ -801,6 +789,9 @@ export function personas(context:TableContext):TableDefinition {
                 "hogar"
             ]
         }
-    ]
+    ],
+    sql:{
+        isReferable:true
+    }
 };
 }
