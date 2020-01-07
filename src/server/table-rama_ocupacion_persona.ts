@@ -35,6 +35,7 @@ export function rama_ocupacion_persona(context:TableContext):TableDefinition {
               left join rama r using(rama)
               left join ocupacion o on ocupacion=ocu
         )`,
+        insertIfNotUpdate:false
         // postCreateSqls:`
         //     CREATE TRIGGER pers_unir_rama_ocu_trg before UPDATE OF rama1_persona,rama2_persona,  ON eder.annios_personas FOR EACH ROW  EXECUTE PROCEDURE eder.pers_codif_rama_ocu_trg();
         // `
