@@ -26,11 +26,13 @@ import {semanas} from "./table-semanas";
 import {tem_seleccionable} from "./table-tem_seleccionable";
 import {hogares} from "./table-hogares";
 import {personas} from "./table-personas";
+import {personas_aux} from "./table-personas_aux";
 import {conyuges} from "./table-conyuges";
 import {hijos} from "./table-hijos";
 import {visitas_hogar} from "./table-visitas_hogar";
 import {visitas_personas} from "./table-visitas_personas";
 import {annios_personas} from "./table-annios_personas";
+import {annios_personas_aux} from "./table-annios_personas_aux";
 import {annios_conyuges} from "./table-annios_conyuges";
 import {annios_hijos} from "./table-annios_hijos";
 import {roles} from "./table-roles";
@@ -233,11 +235,13 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
             tem_seleccionable,
             hogares,
             personas,
+            personas_aux,
             conyuges,
             hijos,
             visitas_hogar,
             visitas_personas,
             annios_personas,
+            annios_personas_aux,
             annios_conyuges,
             annios_hijos,
             roles,
