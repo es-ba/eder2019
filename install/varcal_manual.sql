@@ -53,9 +53,6 @@ create table "eder2019_annios_personas_calculada" (
   "p0" bigint, 
   "edad" bigint, 
   "eder2_3_comp" bigint, 
-  "eder2_3_2_esp_comp" text, 
-  "eder2_3_3_esp_comp" text, 
-  "eder2_3_4_esp_comp" text, 
   "eder3_2_comp" bigint, 
   "eder3_3_comp" bigint, 
   "eder3_4_comp" bigint, 
@@ -65,10 +62,6 @@ create table "eder2019_annios_personas_calculada" (
   "eder4_2_comp" bigint, 
   "eder4_3_comp" bigint, 
   "eder5_2_comp" bigint, 
-  "eder5_3_comp" text, 
-  "eder5_3h_comp" text, 
-  "eder5_4_comp" text, 
-  "eder5_5_comp" text, 
   "eder5_6_comp" bigint, 
   "eder5_7_comp" bigint, 
   "eder5_8_comp" bigint, 
@@ -108,7 +101,8 @@ create table "eder2019_conyuges_calculada" (
   "enc" text, 
   "hogar" bigint, 
   "p0" bigint, 
-  "conyuge" bigint
+  "conyuge" bigint, 
+  "cant_eder8_3_con_dato" bigint
 , primary key ("operativo", "enc", "hogar", "p0", "conyuge")
 );
 grant select, insert, update, references on "eder2019_conyuges_calculada" to eder2019_admin;
@@ -121,7 +115,8 @@ create table "eder2019_hijos_calculada" (
   "enc" text, 
   "hogar" bigint, 
   "p0" bigint, 
-  "hijo" bigint
+  "hijo" bigint, 
+  "cant_eder10_7_con_dato" bigint
 , primary key ("operativo", "enc", "hogar", "p0", "hijo")
 );
 grant select, insert, update, references on "eder2019_hijos_calculada" to eder2019_admin;
@@ -175,7 +170,15 @@ create table "eder2019_personas_calculada" (
   "edad_final_terciaria" bigint, 
   "edad_final_universitaria" bigint, 
   "edad_final_postgrado" bigint,
-  "ultimo_eder2_3" bigint
+  "ultimo_eder2_3" bigint, 
+  "cant_eder7_3_con_dato" bigint, 
+  "cant_eder7_4_con_dato" bigint, 
+  "cant_eder7_5_con_dato" bigint, 
+  "cant_eder7_6_con_dato" bigint, 
+  "cant_eder7_7_con_dato" bigint, 
+  "cant_eder9_1_con_dato" bigint, 
+  "cant_eder9_2_con_dato" bigint, 
+  "cant_eder9_3_con_dato" bigint
 , primary key ("operativo", "enc", "hogar", "p0")
 );
 grant select, insert, update, references on "eder2019_personas_calculada" to eder2019_admin;
@@ -226,13 +229,6 @@ alter table "eder2019_annios_hijos_calculada" add constraint "operativo<>''" che
 alter table "eder2019_annios_hijos_calculada" add constraint "enc<>''" check ("enc"<>'');
 alter table "eder2019_annios_personas_calculada" add constraint "operativo<>''" check ("operativo"<>'');
 alter table "eder2019_annios_personas_calculada" add constraint "enc<>''" check ("enc"<>'');
-alter table "eder2019_annios_personas_calculada" add constraint "eder2_3_2_esp_comp<>''" check ("eder2_3_2_esp_comp"<>'');
-alter table "eder2019_annios_personas_calculada" add constraint "eder2_3_3_esp_comp<>''" check ("eder2_3_3_esp_comp"<>'');
-alter table "eder2019_annios_personas_calculada" add constraint "eder2_3_4_esp_comp<>''" check ("eder2_3_4_esp_comp"<>'');
-alter table "eder2019_annios_personas_calculada" add constraint "eder5_3_comp<>''" check ("eder5_3_comp"<>'');
-alter table "eder2019_annios_personas_calculada" add constraint "eder5_3h_comp<>''" check ("eder5_3h_comp"<>'');
-alter table "eder2019_annios_personas_calculada" add constraint "eder5_4_comp<>''" check ("eder5_4_comp"<>'');
-alter table "eder2019_annios_personas_calculada" add constraint "eder5_5_comp<>''" check ("eder5_5_comp"<>'');
 alter table "eder2019_conyuges_calculada" add constraint "operativo<>''" check ("operativo"<>'');
 alter table "eder2019_conyuges_calculada" add constraint "enc<>''" check ("enc"<>'');
 alter table "eder2019_hijos_calculada" add constraint "operativo<>''" check ("operativo"<>'');
@@ -348,9 +344,6 @@ BEGIN
   UPDATE eder2019_annios_personas_calculada
     SET 
         eder2_3_comp = annios_personas_comp.eder2_3_comp,
-        eder2_3_2_esp_comp = annios_personas_comp.eder2_3_2_esp_comp,
-        eder2_3_3_esp_comp = annios_personas_comp.eder2_3_3_esp_comp,
-        eder2_3_4_esp_comp = annios_personas_comp.eder2_3_4_esp_comp,
         eder3_2_comp = annios_personas_comp.eder3_2_comp,
         eder3_3_comp = annios_personas_comp.eder3_3_comp,
         eder3_4_comp = annios_personas_comp.eder3_4_comp,
@@ -360,10 +353,6 @@ BEGIN
         eder4_2_comp = annios_personas_comp.eder4_2_comp,
         eder4_3_comp = annios_personas_comp.eder4_3_comp,
         eder5_2_comp = annios_personas_comp.eder5_2_comp,
-        eder5_3_comp = annios_personas_comp.eder5_3_comp,
-        eder5_3h_comp = annios_personas_comp.eder5_3h_comp,
-        eder5_4_comp = annios_personas_comp.eder5_4_comp,
-        eder5_5_comp = annios_personas_comp.eder5_5_comp,
         eder5_6_comp = annios_personas_comp.eder5_6_comp,
         eder5_7_comp = annios_personas_comp.eder5_7_comp,
         eder5_8_comp = annios_personas_comp.eder5_8_comp,
@@ -394,9 +383,6 @@ BEGIN
     FROM "annios_personas"  
       ,(SELECT "operativo","enc","hogar","p0","edad",
                last_agg("annios_personas"."eder2_3") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder2_3_comp,
-last_agg("annios_personas"."eder2_3_2_esp") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder2_3_2_esp_comp,
-last_agg("annios_personas"."eder2_3_3_esp") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder2_3_3_esp_comp,
-last_agg("annios_personas"."eder2_3_4_esp") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder2_3_4_esp_comp,
 last_agg("annios_personas"."eder3_2") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder3_2_comp,
 last_agg("annios_personas"."eder3_3") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder3_3_comp,
 last_agg("annios_personas"."eder3_4") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder3_4_comp,
@@ -406,10 +392,6 @@ last_agg("annios_personas"."eder3_7") OVER (PARTITION BY operativo,enc,hogar,p0 
 last_agg("annios_personas"."eder4_2") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder4_2_comp,
 last_agg("annios_personas"."eder4_3") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder4_3_comp,
 last_agg("annios_personas"."eder5_2") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder5_2_comp,
-last_agg("annios_personas"."eder5_3") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder5_3_comp,
-last_agg("annios_personas"."eder5_3h") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder5_3h_comp,
-last_agg("annios_personas"."eder5_4") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder5_4_comp,
-last_agg("annios_personas"."eder5_5") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder5_5_comp,
 last_agg("annios_personas"."eder5_6") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder5_6_comp,
 last_agg("annios_personas"."eder5_7") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder5_7_comp,
 last_agg("annios_personas"."eder5_8") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder5_8_comp,
@@ -440,6 +422,28 @@ last_agg("annios_personas"."eder12_4") OVER (PARTITION BY operativo,enc,hogar,p0
         FROM "annios_personas" JOIN "eder2019_annios_personas_calculada" using ("operativo","enc","hogar","p0","edad")) as annios_personas_comp
     WHERE "annios_personas"."operativo"="eder2019_annios_personas_calculada"."operativo" AND "annios_personas"."enc"="eder2019_annios_personas_calculada"."enc" AND "annios_personas"."hogar"="eder2019_annios_personas_calculada"."hogar" AND "annios_personas"."p0"="eder2019_annios_personas_calculada"."p0" AND "annios_personas"."edad"="eder2019_annios_personas_calculada"."edad" AND "annios_personas"."operativo"=p_operativo AND "annios_personas"."enc"=p_id_caso
       AND "annios_personas_comp"."operativo"="eder2019_annios_personas_calculada"."operativo" AND "annios_personas_comp"."enc"="eder2019_annios_personas_calculada"."enc" AND "annios_personas_comp"."hogar"="eder2019_annios_personas_calculada"."hogar" AND "annios_personas_comp"."p0"="eder2019_annios_personas_calculada"."p0" AND "annios_personas_comp"."edad"="eder2019_annios_personas_calculada"."edad";
+  UPDATE eder2019_conyuges_calculada
+    SET 
+        cant_eder8_3_con_dato = annios_conyuges_agg.cant_eder8_3_con_dato
+    FROM "conyuges"  
+      ,LATERAL (
+        SELECT
+        count(nullif(CASE WHEN informado("annios_conyuges"."eder8_3") THEN true ELSE NULL END,false)) as cant_eder8_3_con_dato
+    FROM "annios_conyuges" JOIN "eder2019_annios_conyuges_calculada" using ("operativo","enc","hogar","p0","conyuge","edad_c")
+        WHERE "conyuges"."operativo"="annios_conyuges"."operativo" AND "conyuges"."enc"="annios_conyuges"."enc" AND "conyuges"."hogar"="annios_conyuges"."hogar" AND "conyuges"."p0"="annios_conyuges"."p0" AND "conyuges"."conyuge"="annios_conyuges"."conyuge"
+      ) as annios_conyuges_agg
+    WHERE "conyuges"."operativo"="eder2019_conyuges_calculada"."operativo" AND "conyuges"."enc"="eder2019_conyuges_calculada"."enc" AND "conyuges"."hogar"="eder2019_conyuges_calculada"."hogar" AND "conyuges"."p0"="eder2019_conyuges_calculada"."p0" AND "conyuges"."conyuge"="eder2019_conyuges_calculada"."conyuge" AND "conyuges"."operativo"=p_operativo AND "conyuges"."enc"=p_id_caso;
+  UPDATE eder2019_hijos_calculada
+    SET 
+        cant_eder10_7_con_dato = annios_hijos_agg.cant_eder10_7_con_dato
+    FROM "hijos"  
+      ,LATERAL (
+        SELECT
+        count(nullif(CASE WHEN informado("annios_hijos"."eder10_7") THEN true ELSE NULL END,false)) as cant_eder10_7_con_dato
+    FROM "annios_hijos" JOIN "eder2019_annios_hijos_calculada" using ("operativo","enc","hogar","p0","hijo","edad_h")
+        WHERE "hijos"."operativo"="annios_hijos"."operativo" AND "hijos"."enc"="annios_hijos"."enc" AND "hijos"."hogar"="annios_hijos"."hogar" AND "hijos"."p0"="annios_hijos"."p0" AND "hijos"."hijo"="annios_hijos"."hijo"
+      ) as annios_hijos_agg
+    WHERE "hijos"."operativo"="eder2019_hijos_calculada"."operativo" AND "hijos"."enc"="eder2019_hijos_calculada"."enc" AND "hijos"."hogar"="eder2019_hijos_calculada"."hogar" AND "hijos"."p0"="eder2019_hijos_calculada"."p0" AND "hijos"."hijo"="eder2019_hijos_calculada"."hijo" AND "hijos"."operativo"=p_operativo AND "hijos"."enc"=p_id_caso;
   UPDATE eder2019_hogares_calculada
     SET 
       cant_pers = personas_agg.cant_pers,
@@ -485,7 +489,15 @@ last_agg("annios_personas"."eder12_4") OVER (PARTITION BY operativo,enc,hogar,p0
       edad_final_terciaria = annios_personas_agg.edad_final_terciaria,
       edad_final_universitaria = annios_personas_agg.edad_final_universitaria,
       edad_final_postgrado = annios_personas_agg.edad_final_postgrado,
-      ultimo_eder2_3 = annios_personas_agg.ultimo_eder2_3
+      ultimo_eder2_3 = annios_personas_agg.ultimo_eder2_3,
+      cant_eder7_3_con_dato = annios_personas_agg.cant_eder7_3_con_dato,
+      cant_eder7_4_con_dato = annios_personas_agg.cant_eder7_4_con_dato,
+      cant_eder7_5_con_dato = annios_personas_agg.cant_eder7_5_con_dato,
+      cant_eder7_6_con_dato = annios_personas_agg.cant_eder7_6_con_dato,
+      cant_eder7_7_con_dato = annios_personas_agg.cant_eder7_7_con_dato,
+      cant_eder9_1_con_dato = annios_personas_agg.cant_eder9_1_con_dato,
+      cant_eder9_2_con_dato = annios_personas_agg.cant_eder9_2_con_dato,
+      cant_eder9_3_con_dato = annios_personas_agg.cant_eder9_3_con_dato
     FROM "personas"  
       ,LATERAL (
         SELECT
@@ -513,7 +525,15 @@ last_agg("annios_personas"."eder12_4") OVER (PARTITION BY operativo,enc,hogar,p0
           last_agg(CASE WHEN "eder2019_annios_personas_calculada"."eder4_2_comp"=5 THEN "annios_personas"."edad" ELSE NULL END order by operativo,enc,hogar,p0,edad) as edad_final_terciaria,
           last_agg(CASE WHEN "eder2019_annios_personas_calculada"."eder4_2_comp"=6 THEN "annios_personas"."edad" ELSE NULL END order by operativo,enc,hogar,p0,edad) as edad_final_universitaria,
           last_agg(CASE WHEN "eder2019_annios_personas_calculada"."eder4_2_comp"=7 THEN "annios_personas"."edad" ELSE NULL END order by operativo,enc,hogar,p0,edad) as edad_final_postgrado,
-          last_agg("annios_personas"."eder2_3"  order by operativo,enc,hogar,p0,edad) as ultimo_eder2_3
+          last_agg("annios_personas"."eder2_3"  order by operativo,enc,hogar,p0,edad) as ultimo_eder2_3,
+          count(nullif(CASE WHEN informado("annios_personas"."eder7_3") THEN true ELSE NULL END,false)) as cant_eder7_3_con_dato,
+          count(nullif(CASE WHEN informado("annios_personas"."eder7_4") THEN true ELSE NULL END,false)) as cant_eder7_4_con_dato,
+          count(nullif(CASE WHEN informado("annios_personas"."eder7_5") THEN true ELSE NULL END,false)) as cant_eder7_5_con_dato,
+          count(nullif(CASE WHEN informado("annios_personas"."eder7_6") THEN true ELSE NULL END,false)) as cant_eder7_6_con_dato,
+          count(nullif(CASE WHEN informado("annios_personas"."eder7_7") THEN true ELSE NULL END,false)) as cant_eder7_7_con_dato,
+          count(nullif(CASE WHEN informado("annios_personas"."eder9_1") THEN true ELSE NULL END,false)) as cant_eder9_1_con_dato,
+          count(nullif(CASE WHEN informado("annios_personas"."eder9_2") THEN true ELSE NULL END,false)) as cant_eder9_2_con_dato,
+          count(nullif(CASE WHEN informado("annios_personas"."eder9_3") THEN true ELSE NULL END,false)) as cant_eder9_3_con_dato
         FROM "annios_personas" JOIN "eder2019_annios_personas_calculada" using ("operativo","enc","hogar","p0","edad")
         WHERE "personas"."operativo"="annios_personas"."operativo" AND "personas"."enc"="annios_personas"."enc" AND "personas"."hogar"="annios_personas"."hogar" AND "personas"."p0"="annios_personas"."p0"
       ) as annios_personas_agg
