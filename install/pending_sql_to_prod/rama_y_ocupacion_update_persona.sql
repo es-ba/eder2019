@@ -1,13 +1,16 @@
 set search_path = eder;
 set role to eder2019_owner;
-select p.ti1, p.enc, p.p0, p.p1,p.rama_padre,p.ocu_padre,p.rama_madre,p.ocu_madre, pa.enc,pa.p0,pa.p1,pa.rama_padre,pa.ocu_padre,pa.rama_madre,pa.ocu_madre 
+
+-- prueba select
+/*select p.ti1, p.enc, p.p0, p.p1,p.rama_padre,p.ocu_padre,p.rama_madre,p.ocu_madre, pa.enc,pa.p0,pa.p1,pa.rama_padre,pa.ocu_padre,pa.rama_madre,pa.ocu_madre 
 from personas p JOIN personas_aux pa on (p.enc=pa.enc and p.ti1=1)
 where 
      pa.rama_padre is not null or
         pa.ocu_padre is not null or
         pa.rama_madre is not null or
         pa.ocu_madre is not null
-order by p.enc;
+order by p.enc;*/
+-- limpieza de campos
 /*
 update personas 
 set 
