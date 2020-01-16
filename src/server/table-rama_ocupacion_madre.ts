@@ -11,7 +11,7 @@ export function rama_ocupacion_madre(context:TableContext):TableDefinition {
     tableDef.tableName='personas';
     tableDef.editable=permitidoEditar;
     tableDef.detailTables=[];
-    var campos=['operativo', 'enc', 'hogar', 'p0','p1', 'ti1', 'eder13_1', 'rama_madre', 'obs_rama_madre', 'ocu_madre', 'obs_ocu_madre','eder13_7', 'eder13_7h', 'eder13_8', 'eder13_9', 'eder13_10']
+    var campos=['operativo', 'enc', 'hogar', 'p0','p1', 'ti1', 'eder14_1', 'rama_madre', 'obs_rama_madre', 'ocu_madre', 'obs_ocu_madre','eder14_7', 'eder14_7h', 'eder14_8', 'eder14_9', 'eder14_10']
     /*
     var fields_personas=tableDef.fields
     tableDef.fields=[]
@@ -36,7 +36,7 @@ export function rama_ocupacion_madre(context:TableContext):TableDefinition {
     tableDef.sql=changing(tableDef.sql,{
         isTable:false,
         from:`(
-            select operativo, enc, hogar,p0, p1, ti1, eder13_1, eder13_7, eder13_7h, eder13_8, eder13_9, eder13_10, rama_madre, r.descripcion rama_descripcion_madre, obs_rama_madre, ocu_madre, o.descripcion ocu_descripcion_madre, obs_ocu_madre  
+            select operativo, enc, hogar,p0, p1, ti1, eder14_1, eder14_7, eder14_7h, eder14_8, eder14_9, eder14_10, rama_madre, r.descripcion rama_descripcion_madre, obs_rama_madre, ocu_madre, o.descripcion ocu_descripcion_madre, obs_ocu_madre  
             from personas 
               left join rama r on rama=rama_madre
               left join ocupacion o on ocupacion=ocu_madre

@@ -22,10 +22,10 @@ ocu_madre = null;
 
 update personas p
 set 
-rama_padre = pa.rama_padre, 
-ocu_padre =  pa.ocu_padre,
-rama_madre = pa.rama_madre, 
-ocu_madre = pa.ocu_madre
+   rama_padre = pa.rama_padre, 
+   ocu_padre =  pa.ocu_padre,
+   rama_madre = pa.rama_madre, 
+   ocu_madre = pa.ocu_madre
 from personas_aux pa 
 where 
  	p.enc=pa.enc and p.ti1=1 and
