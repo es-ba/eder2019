@@ -9,7 +9,7 @@ create table "rama" (
 , primary key ("rama")
 );
 grant select, insert, update, delete on "rama" to eder2019_admin;
-grant all on "rama" to eder_owner;
+grant all on "rama" to eder2019_owner;
 
 create table "ocupacion" (
   "ocupacion" integer, 
@@ -17,7 +17,7 @@ create table "ocupacion" (
 , primary key ("ocupacion")
 );
 grant select, insert, update, delete on "ocupacion" to eder2019_admin;
-grant all on "ocupacion" to eder_owner;
+grant all on "ocupacion" to eder2019_owner;
 
 
 -- new fields in existing tables
