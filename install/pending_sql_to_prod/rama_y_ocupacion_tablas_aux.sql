@@ -184,7 +184,7 @@ alter table "personas_aux" add constraint "obs_rama_madre<>''" check ("obs_rama_
 alter table "personas_aux" add constraint "obs_ocu_madre<>''" check ("obs_ocu_madre"<>'');
 
 --fks
-alter table "personas_aux" add constraint "personas_aux hogares REL" foreign key ("operativo", "enc", "hogar") references "hogares" ("operativo", "enc", "hogar")  on update cascade;
+--alter table "personas_aux" add constraint "personas_aux hogares REL" foreign key ("operativo", "enc", "hogar") references "hogares" ("operativo", "enc", "hogar")  on update cascade;
 --index
 create index "operativo,enc,hogar 4 personas_aux IDX" ON "personas_aux" ("operativo", "enc", "hogar");
 --enances

@@ -293,17 +293,6 @@ export function annios_personas_aux(context:TableContext):TableDefinition {
         "edad"
     ],
     "detailTables": [],
-    "foreignKeys": [
-        {
-            "references": "personas",
-            "fields": [
-                "operativo",
-                "enc",
-                "hogar",
-                "p0"
-            ]
-        }
-    ],
     sql:{
         isReferable:true
     }

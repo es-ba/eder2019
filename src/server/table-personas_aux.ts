@@ -780,16 +780,6 @@ export function personas_aux(context:TableContext):TableDefinition {
             "abr": "a"
         }
     ],
-    "foreignKeys": [
-        {
-            "references": "hogares",
-            "fields": [
-                "operativo",
-                "enc",
-                "hogar"
-            ]
-        }
-    ],
     sql:{
         isReferable:true
     }
