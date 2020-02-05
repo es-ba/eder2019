@@ -573,7 +573,7 @@ last_agg("annios_personas"."eder12_4") OVER (PARTITION BY operativo,enc,hogar,p0
       ,LATERAL (
         SELECT
             count(nullif(true,false)) as cant_cony,
-            last_agg(8_2b order by operativo,enc,hogar,p0,conyuge) as annio_ultimo_cony,
+            last_agg("conyuges"."eder8_2b" order by operativo,enc,hogar,p0,conyuge) as annio_ultimo_cony,
             last_agg("conyuges"."conyuge" order by operativo,enc,hogar,p0,conyuge) as ultimo_cony
         FROM "conyuges" JOIN "eder2019_conyuges_calculada" using ("operativo","enc","hogar","p0","conyuge")
         WHERE "personas"."operativo"="conyuges"."operativo" AND "personas"."enc"="conyuges"."enc" AND "personas"."hogar"="conyuges"."hogar" AND "personas"."p0"="conyuges"."p0"
