@@ -43,7 +43,7 @@ import {ocupacion} from "./table-ocupacion";
 import {rama_ocupacion_padre} from "./table-rama_ocupacion_padre";
 import {rama_ocupacion_madre} from "./table-rama_ocupacion_madre";
 import {rama_ocupacion_persona} from "./table-rama_ocupacion_persona";
-import { TableContext, Request, Response } from "procesamiento";
+import { TableContext, Request, Response, pgWhiteList } from "procesamiento";
 
 interface Context extends procesamiento.Context{
   puede:object
@@ -63,6 +63,7 @@ export function emergeAppEder<T extends Constructor<procesamiento.AppProcesamien
   return class AppEder extends Base{
     constructor(...args:any[]){ 
         super(args); 
+        pgWhiteList.push('to_number');
     }
 
     async controlLoggedOrTokenDevolverRecorrido(req:Request):Promise<number>{
