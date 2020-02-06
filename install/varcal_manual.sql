@@ -133,8 +133,8 @@ create table "eder2019_hogares_calculada" (
   "cant_tia" bigint, 
   "cant_ti1_1" bigint, 
   "ultimo_p0" bigint, 
-  "annio_nac_cony_hogar" bigint, 
-  "cant_cony_hogar" bigint
+  "cant_cony_hogar" bigint, 
+  "annio_nac_cony_hogar" bigint
 , primary key ("operativo", "enc", "hogar")
 );
 grant select, insert, update, references on "eder2019_hogares_calculada" to eder2019_admin;
@@ -190,7 +190,8 @@ create table "eder2019_personas_calculada" (
   "cant_eder12_1f_con_dato" bigint, 
   "cant_eder12_4_con_dato" bigint, 
   "annio_ultimo_cony" bigint, 
-  "ultimo_cony" bigint
+  "ultimo_cony" bigint, 
+  "sexo_calc_ejemplo_opcional" bigint
 , primary key ("operativo", "enc", "hogar", "p0")
 );
 grant select, insert, update, references on "eder2019_personas_calculada" to eder2019_admin;
@@ -465,15 +466,16 @@ last_agg("annios_personas"."eder12_4") OVER (PARTITION BY operativo,enc,hogar,p0
       cant_ti1_1 = personas_agg.cant_ti1_1,
       ultimo_p0 = personas_agg.ultimo_p0,
       cant_cony_hogar = personas_agg.cant_cony_hogar,
-      annio_nac_cony_hogar = case when null2zero(personas.p4) = 2 then date_part('year', null2zero(personas.p3a)) else null end
-    FROM "hogares" JOIN "personas" ON "hogares"."operativo"="personas"."operativo" AND "hogares"."enc"="personas"."enc" AND "hogares"."hogar"="personas"."hogar"
+      annio_nac_cony_hogar = personas_agg.annio_nac_cony_hogar
+    FROM "hogares"
       ,LATERAL (
         SELECT
             count(nullif(true,false)) as cant_pers,
             count(nullif(CASE WHEN informado("personas"."ti1") THEN true ELSE NULL END,false)) as cant_tia,
             count(nullif(CASE WHEN "personas"."ti1"=1 THEN true ELSE NULL END,false)) as cant_ti1_1,
             last_agg("personas"."p0" order by operativo,enc,hogar,p0) as ultimo_p0,
-            count(nullif(CASE WHEN "personas"."p4"=2 THEN true ELSE NULL END,false)) as cant_cony_hogar
+            count(nullif(CASE WHEN "personas"."p4"=2 THEN true ELSE NULL END,false)) as cant_cony_hogar,
+            last_agg(CASE WHEN "personas"."p4"=2 THEN date_part('year', "personas"."p3a") ELSE NULL END order by operativo,enc,hogar,p0) as annio_nac_cony_hogar
         FROM "personas" JOIN "eder2019_personas_calculada" using ("operativo","enc","hogar","p0")
         WHERE "hogares"."operativo"="personas"."operativo" AND "hogares"."enc"="personas"."enc" AND "hogares"."hogar"="personas"."hogar"
       ) as personas_agg
@@ -523,7 +525,8 @@ last_agg("annios_personas"."eder12_4") OVER (PARTITION BY operativo,enc,hogar,p0
       cant_eder12_1f_con_dato = annios_personas_agg.cant_eder12_1f_con_dato,
       cant_eder12_4_con_dato = annios_personas_agg.cant_eder12_4_con_dato,
       annio_ultimo_cony = conyuges_agg.annio_ultimo_cony,
-      ultimo_cony = conyuges_agg.ultimo_cony
+      ultimo_cony = conyuges_agg.ultimo_cony,
+      sexo_calc_ejemplo_opcional = case when null2zero(personas.p2) = 1 then 44 when null2zero(personas.p2) <> 1 then 222 when null2zero(personas.p2) = 2 then 1234 else lanzar_error("operativo"::text,"enc"::text,"hogar"::text,"p0"::text) end
     FROM "personas"  
       ,LATERAL (
         SELECT
