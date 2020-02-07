@@ -190,6 +190,7 @@ create table "eder2019_personas_calculada" (
   "cant_eder12_1f_con_dato" bigint, 
   "cant_eder12_4_con_dato" bigint, 
   "annio_ultimo_cony" bigint, 
+  "edad_agr" bigint, 
   "ultimo_cony" bigint
 , primary key ("operativo", "enc", "hogar", "p0")
 );
@@ -524,7 +525,8 @@ last_agg("annios_personas"."eder12_4") OVER (PARTITION BY operativo,enc,hogar,p0
       cant_eder12_1f_con_dato = annios_personas_agg.cant_eder12_1f_con_dato,
       cant_eder12_4_con_dato = annios_personas_agg.cant_eder12_4_con_dato,
       annio_ultimo_cony = conyuges_agg.annio_ultimo_cony,
-      ultimo_cony = conyuges_agg.ultimo_cony
+      ultimo_cony = conyuges_agg.ultimo_cony,
+      edad_agr = case when null2zero(personas.p3b) >= 0 and null2zero(personas.p3b) <= 29 then null when null2zero(personas.p3b) >= 30 and null2zero(personas.p3b) <= 39 then null when null2zero(personas.p3b) >= 30 and null2zero(personas.p3b) <= 49 then null when null2zero(personas.p3b) >= 50 and null2zero(personas.p3b) <= 59 then null when null2zero(personas.p3b) >= 60 then null else lanzar_error("operativo"::text,"enc"::text,"hogar"::text,"p0"::text) end
     FROM "personas"  
       ,LATERAL (
         SELECT
