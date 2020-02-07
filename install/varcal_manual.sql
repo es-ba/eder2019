@@ -526,7 +526,7 @@ last_agg("annios_personas"."eder12_4") OVER (PARTITION BY operativo,enc,hogar,p0
       cant_eder12_4_con_dato = annios_personas_agg.cant_eder12_4_con_dato,
       annio_ultimo_cony = conyuges_agg.annio_ultimo_cony,
       ultimo_cony = conyuges_agg.ultimo_cony,
-  edad_agr = case when null2zero(personas.p3b) >= 0 and null2zero(personas.p3b) <= 29 then 11 when null2zero(personas.p3b) >= 30 and null2zero(personas.p3b) <= 39 then 22 when null2zero(personas.p3b) >= 30 and null2zero(personas.p3b) <= 49 then 33 when null2zero(personas.p3b) >= 50 and null2zero(personas.p3b) <= 59 then 44 when null2zero(personas.p3b) >= 60 then 55 else lanzar_error(personas.operativo::text,personas.enc::text,personas.hogar::text,personas.p0::text) end
+  edad_agr = case when null2zero(personas.p3b) >= 0 and null2zero(personas.p3b) <= 29 then 11 when null2zero(personas.p3b) >= 30 and null2zero(personas.p3b) <= 39 then 12345 when null2zero(personas.p3b) >= 30 and null2zero(personas.p3b) <= 49 then 3 when null2zero(personas.p3b) >= 50 and null2zero(personas.p3b) <= 59 then 44 when null2zero(personas.p3b) >= 60 then 55 else lanzar_error(personas.operativo::text,personas.enc::text,personas.hogar::text,personas.p0::text) end
     FROM "personas"  
       ,LATERAL (
         SELECT
