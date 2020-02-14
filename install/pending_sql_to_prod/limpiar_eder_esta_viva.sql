@@ -24,22 +24,9 @@ select operativo, enc, hogar, p0, annio, count(*) from annios_personas
     having count(*)>1
 
 delete
- from annios_personas a
- where operativo='eder2019' and enc ='425603' and hogar=1 and p0=1
-   and edad>(select p3b from personas p where p.operativo= a.operativo and p.enc=a.enc and p.hogar=a.hogar and p.p0=a.p0 and p.ti1=1);
---25
-
-delete
- from annios_personas a
- where operativo='eder2019' and enc ='428610' and hogar=1 and p0=1
-   and edad>(select p3b from personas p where p.operativo= a.operativo and p.enc=a.enc and p.hogar=a.hogar and p.p0=a.p0 and p.ti1=1);
---4
-
-delete
- from annios_personas a
- where operativo='eder2019' and enc ='434003' and hogar=1 and p0=2
-   and edad>(select p3b from personas p where p.operativo= a.operativo and p.enc=a.enc and p.hogar=a.hogar and p.p0=a.p0 and p.ti1=1);
---16
+ from annios_x a
+ where operativo='eder2019' and enc ='x' and hogar=x and p0=x
+   and edad_x>(select p3b+1 from personas p where p.operativo= a.operativo and p.enc=a.enc and p.hogar=a.hogar and p.p0=a.p0 and p.ti1=1);
 
 -- los casos restantes limpiarlos a mano por grilla
 
