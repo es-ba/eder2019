@@ -85,6 +85,7 @@ client-setup:
   lang: es
   menu: true
   operativo: eder2019
+  annio-operativo: 2019
   initial-scale: 1.0
   user-scalable: no
   deviceWidthForMobile: 768px

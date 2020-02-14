@@ -1325,7 +1325,7 @@ formStructure.SurveyManager.performCustomActionForLoadedFormManager = function p
             bloqueTablaDiv.appendChild(html.h1("año fuera de rango").create());
         }else{
             var annioInicial=formData.eder1_1annio-0;
-            var annioActual=bestGlobals.datetime.now().parts.year;
+            var annioActual=Math.min(bestGlobals.datetime.now().parts.year, my.config.config['annio-operativo']);
             var hastaEdad=annioActual-annioInicial+1;
             bestGlobals.serie(0,hastaEdad).forEach(edad=>{
                 var edad=edad;
