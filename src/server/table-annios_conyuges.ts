@@ -64,6 +64,7 @@ export function annios_conyuges(context:TableContext):TableDefinition {
         "conyuge",
         "edad_c"
     ],
+    constraints:[{consName: 'annio debe ser unico', constraintType: 'unique', fields: ["operativo","enc","hogar","p0","conyuge","annio_c"]}],
     "detailTables": [],
     "foreignKeys": [
         {
