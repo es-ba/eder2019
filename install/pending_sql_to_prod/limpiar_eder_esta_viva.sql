@@ -23,12 +23,13 @@ select operativo, enc, hogar, p0, annio, count(*) from annios_personas
     group by 1,2,3,4,5 
     having count(*)>1
 
+-- delete para casos con muchos años extras en las 3 tablas de años
 delete
  from annios_x a
  where operativo='eder2019' and enc ='x' and hogar=x and p0=x
    and edad_x>(select p3b+1 from personas p where p.operativo= a.operativo and p.enc=a.enc and p.hogar=a.hogar and p.p0=a.p0 and p.ti1=1);
 
--- los casos restantes limpiarlos a mano por grilla
+-- los casos con 2019 duplicado limpiarlos a mano por grilla en las 3 tablas de años
 
 
 --falta sentencia para borrar los duplicados 2019!!!
