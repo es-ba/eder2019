@@ -19,7 +19,7 @@ select p3b,a.*
    and edad > p3b+1
  order by 1,2,3,4,5,6 ;
 
-select operativo, enc, hogar, p0, annio, count(*) from annios_personas 
+select operativo, enc, hogar, p0, annio_x, count(*) from annios_x
     group by 1,2,3,4,5 
     having count(*)>1
 
