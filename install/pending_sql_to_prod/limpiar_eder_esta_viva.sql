@@ -8,22 +8,22 @@ set role to eder2019_owner;
 delete from annios_personas
  where annio =2020;
 delete from annios_hijos
- where annio =2020;
+ where annio_h =2020;
 delete from annios_conyuges
- where annio =2020;
+ where annio_c =2020;
 
 -- Años duplicados en annios_personas (podríamos agregar UK)
 select p3b,a.*
  from annios_personas a join personas p on (p.operativo= a.operativo and p.enc=a.enc and p.hogar=a.hogar and p.p0=a.p0 )
  where p.operativo='eder2019'
    and edad > p3b+1
- order by 1,2,3,4,5,6 
+ order by 1,2,3,4,5,6 ;
 
 select operativo, enc, hogar, p0, annio, count(*) from annios_personas 
     group by 1,2,3,4,5 
     having count(*)>1
 
--- delete para casos con muchos años extras en las 3 tablas de años
+-- delete para casos con muchos años extras en las 3 tablas de años, cuidado de no borrar todos los 2019s 
 delete
  from annios_x a
  where operativo='eder2019' and enc ='x' and hogar=x and p0=x
