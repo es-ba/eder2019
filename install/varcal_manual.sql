@@ -88,7 +88,8 @@ create table "eder2019_annios_personas_calculada" (
   "eder12_1d_comp" bigint, 
   "eder12_1e_comp" bigint, 
   "eder12_1f_comp" bigint, 
-  "eder12_4_comp" bigint
+  "eder12_4_comp" bigint, 
+  "e_nivel_retro" bigint
 , primary key ("operativo", "enc", "hogar", "p0", "edad")
 );
 grant select, insert, update, references on "eder2019_annios_personas_calculada" to eder2019_admin;
@@ -133,8 +134,13 @@ create table "eder2019_hogares_calculada" (
   "cant_tia" bigint, 
   "cant_ti1_1" bigint, 
   "ultimo_p0" bigint, 
+  "annio_nac_cony_hogar" bigint, 
   "cant_cony_hogar" bigint, 
-  "annio_nac_cony_hogar" bigint
+  "cant_hijos_hogar" bigint, 
+  "cant_madre_hogar" bigint, 
+  "cant_padre_hogar" bigint, 
+  "dia_f_realiz" bigint, 
+  "mes_f_realiz" bigint
 , primary key ("operativo", "enc", "hogar")
 );
 grant select, insert, update, references on "eder2019_hogares_calculada" to eder2019_admin;
@@ -190,7 +196,12 @@ create table "eder2019_personas_calculada" (
   "cant_eder12_1f_con_dato" bigint, 
   "cant_eder12_4_con_dato" bigint, 
   "annio_ultimo_cony" bigint, 
-  "edad_agr" bigint, 
+  "dia_nac" bigint, 
+  "e_nivel" bigint, 
+  "e_nivela" bigint, 
+  "e_nivelb" bigint, 
+  "e_nivelc" bigint, 
+  "mes_nac" bigint, 
   "ultimo_cony" bigint
 , primary key ("operativo", "enc", "hogar", "p0")
 );
@@ -392,8 +403,9 @@ BEGIN
         eder12_1d_comp = annios_personas_comp.eder12_1d_comp,
         eder12_1e_comp = annios_personas_comp.eder12_1e_comp,
         eder12_1f_comp = annios_personas_comp.eder12_1f_comp,
-        eder12_4_comp = annios_personas_comp.eder12_4_comp
-    FROM "annios_personas"  
+        eder12_4_comp = annios_personas_comp.eder12_4_comp,
+  e_nivel_retro = case when null then null when null2zero(personas.eder4_4) = 3 and null2zero(personas.eder4_5) = 2 then null when null2zero(personas.eder4_4) = 3 and null2zero(personas.eder4_5) = 1 then null when null2zero(personas.eder4_4) = 4 and null2zero(personas.eder4_5) = 2 then null when null2zero(personas.eder4_4) = 4 and null2zero(personas.eder4_5) = 1 then null when (null2zero(personas.eder4_4) = 5 or null2zero(personas.eder4_4) = 6) and null2zero(personas.eder4_5) = 2 then null when (null2zero(personas.eder4_4) = 5 or null2zero(personas.eder4_4) = 6) and null2zero(personas.eder4_5) = 1 or null2zero(personas.eder4_4) = 7 then null when null then null else lanzar_error(personas.operativo::text,personas.enc::text,personas.hogar::text,personas.p0::text) end
+            FROM "personas" JOIN "annios_personas" ON "personas"."operativo"="annios_personas"."operativo" AND "personas"."enc"="annios_personas"."enc" AND "personas"."hogar"="annios_personas"."hogar" AND "personas"."p0"="annios_personas"."p0"  
       ,(SELECT "operativo","enc","hogar","p0","edad",
                last_agg("annios_personas"."eder2_3") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder2_3_comp,
 last_agg("annios_personas"."eder3_2") OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder3_2_comp,
@@ -466,8 +478,13 @@ last_agg("annios_personas"."eder12_4") OVER (PARTITION BY operativo,enc,hogar,p0
       cant_ti1_1 = personas_agg.cant_ti1_1,
       ultimo_p0 = personas_agg.ultimo_p0,
       cant_cony_hogar = personas_agg.cant_cony_hogar,
-      annio_nac_cony_hogar = personas_agg.annio_nac_cony_hogar
-    FROM "hogares"
+      cant_hijos_hogar = personas_agg.cant_hijos_hogar,
+      cant_madre_hogar = personas_agg.cant_madre_hogar,
+      cant_padre_hogar = personas_agg.cant_padre_hogar,
+      annio_nac_cony_hogar = personas_agg.annio_nac_cony_hogar,
+      dia_f_realiz = case when null2zero(personas.ti1) = 1 then date_part('day', null2zero(hogares.f_realiz_o)) else null end,
+      mes_f_realiz = case when null2zero(personas.ti1) = 1 then date_part('month', null2zero(hogares.f_realiz_o)) else null end
+    FROM "hogares" JOIN "personas" ON "hogares"."operativo"="personas"."operativo" AND "hogares"."enc"="personas"."enc" AND "hogares"."hogar"="personas"."hogar"  
       ,LATERAL (
         SELECT
             count(nullif(true,false)) as cant_pers,
@@ -475,6 +492,9 @@ last_agg("annios_personas"."eder12_4") OVER (PARTITION BY operativo,enc,hogar,p0
             count(nullif(CASE WHEN "personas"."ti1"=1 THEN true ELSE NULL END,false)) as cant_ti1_1,
             last_agg("personas"."p0" order by operativo,enc,hogar,p0) as ultimo_p0,
             count(nullif(CASE WHEN "personas"."p4"=2 THEN true ELSE NULL END,false)) as cant_cony_hogar,
+            count(nullif(CASE WHEN "personas"."p4"=3 THEN true ELSE NULL END,false)) as cant_hijos_hogar,
+            count(nullif(CASE WHEN "personas"."p4"=7 and "personas"."p2"=2 THEN true ELSE NULL END,false)) as cant_madre_hogar,
+            count(nullif(CASE WHEN "personas"."p4"=7 and "personas"."p2"=1 THEN true ELSE NULL END,false)) as cant_padre_hogar,
             last_agg(CASE WHEN "personas"."p4"=2 THEN date_part('year', "personas"."p3a") ELSE NULL END order by operativo,enc,hogar,p0) as annio_nac_cony_hogar
         FROM "personas" JOIN "eder2019_personas_calculada" using ("operativo","enc","hogar","p0")
         WHERE "hogares"."operativo"="personas"."operativo" AND "hogares"."enc"="personas"."enc" AND "hogares"."hogar"="personas"."hogar"
@@ -526,7 +546,10 @@ last_agg("annios_personas"."eder12_4") OVER (PARTITION BY operativo,enc,hogar,p0
       cant_eder12_4_con_dato = annios_personas_agg.cant_eder12_4_con_dato,
       annio_ultimo_cony = conyuges_agg.annio_ultimo_cony,
       ultimo_cony = conyuges_agg.ultimo_cony,
-  edad_agr = case when null2zero(personas.p3b) >= 0 and null2zero(personas.p3b) <= 29 then 11 when null2zero(personas.p3b) >= 30 and null2zero(personas.p3b) <= 39 then 12345 when null2zero(personas.p3b) >= 30 and null2zero(personas.p3b) <= 49 then 3 when null2zero(personas.p3b) >= 50 and null2zero(personas.p3b) <= 59 then 44 when null2zero(personas.p3b) >= 60 then 55 else lanzar_error(personas.operativo::text,personas.enc::text,personas.hogar::text,personas.p0::text) end
+      dia_nac = case when null2zero(personas.ti1) = 1 then date_part('day', null2zero(personas.p3a)) else null end,
+      e_nivela = case when null2zero(e2) = 1 and (null2zero(personas.e6a) = 19 or null2zero(personas.e6a) = 20) then null when null2zero(e2) = 1 and null2zero(personas.e6a) = 3 then null when null2zero(e2) = 1 and (null2zero(personas.e6a) = 7 or null2zero(personas.e6a) = 11) then null when null2zero(e2) = 1 and null2zero(personas.e6a) = 12 then null when null2zero(e2) = 1 and null2zero(personas.e6a) = 13 then null when null2zero(e2) = 1 and null2zero(personas.e6a) = 5 then null when null2zero(e2) = 1 and null2zero(personas.e6a) = 6 then null when null2zero(e2) = 1 and null2zero(personas.e6a) = 15 then null when null2zero(e2) = 1 and null2zero(personas.e6a) = 10 then null when null2zero(e2) = 1 and null2zero(personas.e6a) = 14 then null when null2zero(e2) = 1 and (null2zero(personas.e6a) = 99 or null2zero(personas.e6a) = 0) then null when null then null else 0 end,
+      e_nivelb = case when null2zero(e2) = 2 and null2zero(personas.e12a) = 21 then null when null2zero(e2) = 2 and null2zero(personas.e13) = 2 and (null2zero(personas.e12a) = 3 or null2zero(personas.e12a) = 4 and null2zero(personas.e16a) >= 1 and null2zero(personas.e16a) <= 6) then null when null2zero(e2) = 2 and (null2zero(personas.e13) = 1 and null2zero(personas.e12a) = 3 or null2zero(personas.e12a) = 4 and null2zero(e13) = 2 and null2zero(personas.e16a) = 7) then null when null2zero(e2) = 2 and null2zero(e13) = 1 and null2zero(personas.e12a) = 4 then null when null2zero(e2) = 2 and null2zero(personas.e13) = 1 and (null2zero(personas.e12a) = 7 or null2zero(personas.e12a) = 11) then null when null2zero(e2) = 2 and null2zero(personas.e13) = 2 and null2zero(personas.e12a) = 5 then null when null2zero(e2) = 2 and null2zero(e13) = 1 and null2zero(personas.e12a) = 5 then null when null2zero(e2) = 2 and null2zero(personas.e12a) = 6 then null when null2zero(e2) = 2 and null2zero(personas.e12a) = 15 and null2zero(personas.e13) = 2 then null when null2zero(e2) = 2 and null2zero(personas.e12a) = 15 and null2zero(personas.e13) = 1 then null when null2zero(e2) = 2 and null2zero(personas.e12a) = 10 and null2zero(personas.e13) = 2 then null when null2zero(e2) = 2 and null2zero(personas.e12a) = 10 and null2zero(personas.e13) = 1 then null when null2zero(e2) = 2 and null2zero(e13) = 2 and null2zero(personas.e12a) = 12 then null when null2zero(e2) = 2 and null2zero(e13) = 1 and null2zero(personas.e12a) = 12 then null when null2zero(e2) = 2 and null2zero(e13) = 2 and null2zero(personas.e12a) = 13 then null when null2zero(e2) = 2 and null2zero(e13) = 1 and null2zero(personas.e12a) = 13 then null when null2zero(e2) = 2 and null2zero(personas.e12a) = 14 then null when null2zero(e2) = 2 and (null2zero(personas.e12a) = 99 or null2zero(personas.e12a) = 99 or (null2zero(personas.e13) = 0 or null2zero(personas.e13) = 9) and null2zero(personas.e12a) > 2 and null2zero(personas.e12a) < 16) then null when null then null else 0 end,
+      mes_nac = case when null2zero(personas.ti1) = 1 then date_part('month', null2zero(personas.p3a)) else null end
     FROM "personas"  
       ,LATERAL (
         SELECT
@@ -588,6 +611,11 @@ last_agg("annios_personas"."eder12_4") OVER (PARTITION BY operativo,enc,hogar,p0
         WHERE "personas"."operativo"="hijos"."operativo" AND "personas"."enc"="hijos"."enc" AND "personas"."hogar"="hijos"."hogar" AND "personas"."p0"="hijos"."p0"
       ) as hijos_agg
     WHERE "personas"."operativo"="eder2019_personas_calculada"."operativo" AND "personas"."enc"="eder2019_personas_calculada"."enc" AND "personas"."hogar"="eder2019_personas_calculada"."hogar" AND "personas"."p0"="eder2019_personas_calculada"."p0" AND "personas"."operativo"=p_operativo AND "personas"."enc"=p_id_caso;
+    UPDATE eder2019_personas_calculada
+            SET 
+                e_nivelc = case when null2zero(eder2019_personas_calculada.e_nivela) = 1 or null2zero(eder2019_personas_calculada.e_nivelb) = 1 then null when null2zero(eder2019_personas_calculada.e_nivela) = 2 or null2zero(eder2019_personas_calculada.e_nivelb) = 2 then null when null2zero(eder2019_personas_calculada.e_nivelb) = 3 then null when null2zero(eder2019_personas_calculada.e_nivela) = 4 or null2zero(eder2019_personas_calculada.e_nivelb) = 4 then null when null2zero(eder2019_personas_calculada.e_nivelb) = 5 then null when null2zero(eder2019_personas_calculada.e_nivela) = 6 or null2zero(eder2019_personas_calculada.e_nivelb) = 17 or null2zero(eder2019_personas_calculada.e_nivela) = 7 or null2zero(eder2019_personas_calculada.e_nivelb) = 19 then null when null2zero(eder2019_personas_calculada.e_nivela) = 16 or null2zero(eder2019_personas_calculada.e_nivelb) = 18 or null2zero(eder2019_personas_calculada.e_nivelb) = 20 or null2zero(eder2019_personas_calculada.e_nivelb) = 21 then null when null2zero(eder2019_personas_calculada.e_nivela) = 8 or null2zero(eder2019_personas_calculada.e_nivelb) = 8 then null when null2zero(eder2019_personas_calculada.e_nivelb) = 9 then null when null2zero(eder2019_personas_calculada.e_nivela) = 10 or null2zero(eder2019_personas_calculada.e_nivelb) = 10 then null when null2zero(eder2019_personas_calculada.e_nivela) = 12 or null2zero(eder2019_personas_calculada.e_nivelb) = 12 then null when null2zero(eder2019_personas_calculada.e_nivelb) = 13 then null when null2zero(eder2019_personas_calculada.e_nivela) = 14 or null2zero(eder2019_personas_calculada.e_nivelb) = 14 then null when null2zero(eder2019_personas_calculada.e_nivelb) = 15 then null when null2zero(personas.e2) = 9 or not informado(null2zero(personas.e2)) or null2zero(personas.e13) = - 9 or null2zero(personas.e16a) = - 9 or null2zero(eder2019_personas_calculada.e_nivela) = 99 or null2zero(eder2019_personas_calculada.e_nivelb) = 99 then null when null2zero(personas.e2) = 3 then null else lanzar_error(eder2019_personas_calculada.operativo::text,eder2019_personas_calculada.enc::text,eder2019_personas_calculada.hogar::text,eder2019_personas_calculada.p0::text) end
+            FROM "personas" JOIN "eder2019_personas_calculada" ON "personas"."operativo"="eder2019_personas_calculada"."operativo" AND "personas"."enc"="eder2019_personas_calculada"."enc" AND "personas"."hogar"="eder2019_personas_calculada"."hogar" AND "personas"."p0"="eder2019_personas_calculada"."p0"  
+            WHERE "personas"."operativo"="eder2019_personas_calculada"."operativo" AND "personas"."enc"="eder2019_personas_calculada"."enc" AND "personas"."hogar"="eder2019_personas_calculada"."hogar" AND "personas"."p0"="eder2019_personas_calculada"."p0" AND "personas"."operativo"=p_operativo AND "personas"."enc"=p_id_caso;
   UPDATE eder2019_tem_calculada
     SET 
       cant_hog = hogares_agg.cant_hog
@@ -599,6 +627,11 @@ last_agg("annios_personas"."eder12_4") OVER (PARTITION BY operativo,enc,hogar,p0
         WHERE "tem"."operativo"="hogares"."operativo" AND "tem"."enc"="hogares"."enc"
       ) as hogares_agg
     WHERE "tem"."operativo"="eder2019_tem_calculada"."operativo" AND "tem"."enc"="eder2019_tem_calculada"."enc" AND "tem"."operativo"=p_operativo AND "tem"."enc"=p_id_caso;
+  UPDATE eder2019_personas_calculada
+    SET 
+      e_nivel = case when null2zero(eder2019_personas_calculada.e_nivelc) = 1 then null when null2zero(eder2019_personas_calculada.e_nivelc) = 2 or null2zero(eder2019_personas_calculada.e_nivelc) = 8 or null2zero(eder2019_personas_calculada.e_nivelc) = 12 then null when null2zero(eder2019_personas_calculada.e_nivelc) = 3 or null2zero(eder2019_personas_calculada.e_nivelc) = 9 or null2zero(eder2019_personas_calculada.e_nivelc) = 13 then null when null2zero(eder2019_personas_calculada.e_nivelc) = 4 or null2zero(eder2019_personas_calculada.e_nivelc) = 14 then null when null2zero(eder2019_personas_calculada.e_nivelc) = 5 or null2zero(eder2019_personas_calculada.e_nivelc) = 15 then null when null2zero(eder2019_personas_calculada.e_nivelc) = 6 then null when null2zero(eder2019_personas_calculada.e_nivelc) = 7 then null when null2zero(eder2019_personas_calculada.e_nivelc) = 0 then null when null2zero(eder2019_personas_calculada.e_nivelc) = 99 then null when null then null else 0 end
+    FROM "personas" JOIN "eder2019_personas_calculada" ON "personas"."operativo"="eder2019_personas_calculada"."operativo" AND "personas"."enc"="eder2019_personas_calculada"."enc" AND "personas"."hogar"="eder2019_personas_calculada"."hogar" AND "personas"."p0"="eder2019_personas_calculada"."p0"  
+    WHERE "personas"."operativo"="eder2019_personas_calculada"."operativo" AND "personas"."enc"="eder2019_personas_calculada"."enc" AND "personas"."hogar"="eder2019_personas_calculada"."hogar" AND "personas"."p0"="eder2019_personas_calculada"."p0" AND "personas"."operativo"=p_operativo AND "personas"."enc"=p_id_caso;
   RETURN 'OK';
 END;
 $BODY$;
@@ -621,4 +654,4 @@ UPDATE operativos SET calculada=now()::timestamp(0) WHERE operativo='eder2019';
 UPDATE tabla_datos SET generada=now()::timestamp(0) WHERE operativo='eder2019' AND tipo='calculada';
 ----
 end
-$SQL_DUMP$--- tocado a mano el 18 de diciembre
+$SQL_DUMP$--- tocado a mano
