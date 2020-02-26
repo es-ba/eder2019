@@ -303,6 +303,14 @@ export function annios_personas(context:TableContext):TableDefinition {
                 "hogar",
                 "p0"
             ]
+        },
+        {
+            "references": "rama",
+            "fields": ["rama"]
+        },
+        {
+            "references": "ocupacion",
+            "fields": [{source:'ocu', target:'ocupacion'}]
         }
     ],
     sql:{

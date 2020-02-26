@@ -788,6 +788,22 @@ export function personas(context:TableContext):TableDefinition {
                 "enc",
                 "hogar"
             ]
+        },
+        {
+            "references": "rama",
+            "fields": [{source: "rama_madre", target:'rama'}]
+        },
+        {
+            "references": "ocupacion",
+            "fields": [{source: "ocu_madre", target:'ocupacion'}]
+        },
+        {
+            "references": "rama",
+            "fields": [{source: "rama_padre", target:'rama'}]
+        },
+        {
+            "references": "ocupacion",
+            "fields": [{source: "ocu_padre", target:'ocupacion'}]
         }
     ],
     sql:{
