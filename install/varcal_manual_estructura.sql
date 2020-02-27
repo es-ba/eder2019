@@ -53,6 +53,9 @@ create table "eder2019_annios_personas_calculada" (
   "p0" bigint, 
   "edad" bigint, 
   "eder2_3_comp" bigint, 
+  "eder2_3_2_esp_comp" text, 
+  "eder2_3_3_esp_comp" text, 
+  "eder2_3_4_esp_comp" text, 
   "eder3_2_comp" bigint, 
   "eder3_3_comp" bigint, 
   "eder3_4_comp" bigint, 
@@ -254,6 +257,9 @@ alter table "eder2019_annios_hijos_calculada" add constraint "operativo<>''" che
 alter table "eder2019_annios_hijos_calculada" add constraint "enc<>''" check ("enc"<>'');
 alter table "eder2019_annios_personas_calculada" add constraint "operativo<>''" check ("operativo"<>'');
 alter table "eder2019_annios_personas_calculada" add constraint "enc<>''" check ("enc"<>'');
+alter table "eder2019_annios_personas_calculada" add constraint "eder2_3_2_esp_comp<>''" check ("eder2_3_2_esp_comp"<>'');
+alter table "eder2019_annios_personas_calculada" add constraint "eder2_3_3_esp_comp<>''" check ("eder2_3_3_esp_comp"<>'');
+alter table "eder2019_annios_personas_calculada" add constraint "eder2_3_4_esp_comp<>''" check ("eder2_3_4_esp_comp"<>'');
 alter table "eder2019_conyuges_calculada" add constraint "operativo<>''" check ("operativo"<>'');
 alter table "eder2019_conyuges_calculada" add constraint "enc<>''" check ("enc"<>'');
 alter table "eder2019_hijos_calculada" add constraint "operativo<>''" check ("operativo"<>'');
