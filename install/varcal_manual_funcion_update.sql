@@ -72,6 +72,7 @@ BEGIN
         eder4_2_comp = annios_personas_comp.eder4_2_comp,
         eder4_3_comp = annios_personas_comp.eder4_3_comp,
         eder5_2_comp = annios_personas_comp.eder5_2_comp,
+        eder5_10_comp = annios_personas_comp.eder5_10_comp,
         eder6_2a_comp = annios_personas_comp.eder6_2a_comp,
         eder6_2b_comp = annios_personas_comp.eder6_2b_comp,
         eder6_2c_comp = annios_personas_comp.eder6_2c_comp,
@@ -94,7 +95,7 @@ BEGIN
         eder12_1e_comp = annios_personas_comp.eder12_1e_comp,
         eder12_1f_comp = annios_personas_comp.eder12_1f_comp,
         eder12_4_comp = annios_personas_comp.eder12_4_comp,
-        e_nivel_retro = case when 2 + 2 = 3 then 1 when null2zero(personas.eder4_4) = 3 and null2zero(personas.eder4_5) = 2 then 2 when null2zero(personas.eder4_4) = 3 and null2zero(personas.eder4_5) = 1 then 3 when null2zero(personas.eder4_4) = 4 and null2zero(personas.eder4_5) = 2 then 4 when null2zero(personas.eder4_4) = 4 and null2zero(personas.eder4_5) = 1 then 5 when (null2zero(personas.eder4_4) = 5 or null2zero(personas.eder4_4) = 6) and null2zero(personas.eder4_5) = 2 then 6 when (null2zero(personas.eder4_4) = 5 or null2zero(personas.eder4_4) = 6) and null2zero(personas.eder4_5) = 1 or null2zero(personas.eder4_4) = 7 then 7 when 2 + 2 = 3 then 0 else null end
+        e_nivel_retro = case when false then 1 when null2zero(personas.eder4_4) = 3 and null2zero(personas.eder4_5) = 2 then 2 when null2zero(personas.eder4_4) = 3 and null2zero(personas.eder4_5) = 1 then 3 when null2zero(personas.eder4_4) = 4 and null2zero(personas.eder4_5) = 2 then 4 when null2zero(personas.eder4_4) = 4 and null2zero(personas.eder4_5) = 1 then 5 when (null2zero(personas.eder4_4) = 5 or null2zero(personas.eder4_4) = 6) and null2zero(personas.eder4_5) = 2 then 6 when (null2zero(personas.eder4_4) = 5 or null2zero(personas.eder4_4) = 6) and null2zero(personas.eder4_5) = 1 or null2zero(personas.eder4_4) = 7 then 7 when false then 0 else null end
             FROM "personas" JOIN "annios_personas" ON "personas"."operativo"="annios_personas"."operativo" AND "personas"."enc"="annios_personas"."enc" AND "personas"."hogar"="annios_personas"."hogar" AND "personas"."p0"="annios_personas"."p0"  
       ,(SELECT "operativo","enc","hogar","p0","edad",
           last_agg(CASE WHEN "annios_personas"."eder2_3" is null and edad = 0 THEN 0 ELSE "annios_personas"."eder2_3" END) 
@@ -117,6 +118,8 @@ BEGIN
             OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder4_3_comp,
           last_agg(CASE WHEN "annios_personas"."eder5_2" is null and edad = 0 THEN 0 ELSE "annios_personas"."eder5_2" END) 
             OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder5_2_comp,
+          last_agg(CASE WHEN "annios_personas"."eder5_10" is null and edad = 0 THEN 0 ELSE "annios_personas"."eder5_10" END) 
+            OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder5_10_comp,
           last_agg(CASE WHEN "annios_personas"."eder6_2a" is null and edad = 0 THEN 0 ELSE "annios_personas"."eder6_2a" END) 
             OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder6_2a_comp,
           last_agg(CASE WHEN "annios_personas"."eder6_2b" is null and edad = 0 THEN 0 ELSE "annios_personas"."eder6_2b" END) 
@@ -169,8 +172,7 @@ BEGIN
       eder5_6_comp = annios_personas_comp.eder5_6_comp,
       eder5_7_comp = annios_personas_comp.eder5_7_comp,
       eder5_8_comp = annios_personas_comp.eder5_8_comp,
-      eder5_9_comp = annios_personas_comp.eder5_9_comp,
-      eder5_10_comp = annios_personas_comp.eder5_10_comp
+      eder5_9_comp = annios_personas_comp.eder5_9_comp
     FROM "annios_personas"  
       ,(SELECT "operativo","enc","hogar","p0","edad",
         CASE
@@ -184,10 +186,7 @@ BEGIN
         ELSE 0 END as eder5_8_comp,
       CASE
         WHEN eder5_2_comp=1 or eder5_2_comp=2 THEN last_agg(CASE WHEN "eder2019_annios_personas_calculada"."eder5_2_comp"=1 or "eder2019_annios_personas_calculada"."eder5_2_comp"=2 THEN "annios_personas"."eder5_9" ELSE NULL END) OVER (PARTITION BY operativo,enc,hogar,p0 order by edad)
-        ELSE 0 END as eder5_9_comp,
-      CASE
-        WHEN eder5_2_comp=1 or eder5_2_comp=2 THEN last_agg(CASE WHEN "eder2019_annios_personas_calculada"."eder5_2_comp"=1 or "eder2019_annios_personas_calculada"."eder5_2_comp"=2 THEN "annios_personas"."eder5_10" ELSE NULL END) OVER (PARTITION BY operativo,enc,hogar,p0 order by edad)
-        ELSE 0 END as eder5_10_comp
+        ELSE 0 END as eder5_9_comp
       FROM "annios_personas" JOIN "eder2019_annios_personas_calculada" using ("operativo","enc","hogar","p0","edad")) as annios_personas_comp
     WHERE "annios_personas"."operativo"="eder2019_annios_personas_calculada"."operativo" AND "annios_personas"."enc"="eder2019_annios_personas_calculada"."enc" AND "annios_personas"."hogar"="eder2019_annios_personas_calculada"."hogar" AND "annios_personas"."p0"="eder2019_annios_personas_calculada"."p0" AND "annios_personas"."edad"="eder2019_annios_personas_calculada"."edad" AND "annios_personas"."operativo"=p_operativo AND "annios_personas"."enc"=p_id_caso
       AND "annios_personas_comp"."operativo"="eder2019_annios_personas_calculada"."operativo" AND "annios_personas_comp"."enc"="eder2019_annios_personas_calculada"."enc" AND "annios_personas_comp"."hogar"="eder2019_annios_personas_calculada"."hogar" AND "annios_personas_comp"."p0"="eder2019_annios_personas_calculada"."p0" AND "annios_personas_comp"."edad"="eder2019_annios_personas_calculada"."edad";
@@ -290,9 +289,10 @@ BEGIN
       cant_eder12_4_con_dato = annios_personas_agg.cant_eder12_4_con_dato,
       annio_ultimo_cony = conyuges_agg.annio_ultimo_cony,
       ultimo_cony = conyuges_agg.ultimo_cony,
+      cohorte_calc = case when null2zero(p3b) >= 36 and null2zero(p3b) <= 41 then 3 when null2zero(p3b) >= 46 and null2zero(p3b) <= 51 then 2 when null2zero(p3b) >= 66 and null2zero(p3b) <= 71 then 1 else null end,      
       dia_nac = case when null2zero(personas.ti1) = 1 then date_part('day', null2zero(personas.p3a)) else null end,
-  e_nivela = case when null2zero(e2) = 1 and (null2zero(personas.e6a) = 19 or null2zero(personas.e6a) = 20) then 1 when null2zero(e2) = 1 and null2zero(personas.e6a) = 3 then 2 when null2zero(e2) = 1 and (null2zero(personas.e6a) = 7 or null2zero(personas.e6a) = 11) then 4 when null2zero(e2) = 1 and null2zero(personas.e6a) = 12 then 6 when null2zero(e2) = 1 and null2zero(personas.e6a) = 13 then 7 when null2zero(e2) = 1 and null2zero(personas.e6a) = 5 then 8 when null2zero(e2) = 1 and null2zero(personas.e6a) = 6 then 10 when null2zero(e2) = 1 and null2zero(personas.e6a) = 15 then 12 when null2zero(e2) = 1 and null2zero(personas.e6a) = 10 then 14 when null2zero(e2) = 1 and null2zero(personas.e6a) = 14 then 16 when null2zero(e2) = 1 and (null2zero(personas.e6a) = 99 or null2zero(personas.e6a) = 0) then 99 when 2 + 2 = 3 then 0 else 0 end,
-  e_nivelb = case when null2zero(e2) = 2 and null2zero(personas.e12a) = 21 then 1 when null2zero(e2) = 2 and null2zero(personas.e13) = 2 and (null2zero(personas.e12a) = 3 or null2zero(personas.e12a) = 4 and null2zero(personas.e16a) >= 1 and null2zero(personas.e16a) <= 6) then 2 when null2zero(e2) = 2 and (null2zero(personas.e13) = 1 and null2zero(personas.e12a) = 3 or null2zero(personas.e12a) = 4 and null2zero(e13) = 2 and null2zero(personas.e16a) = 7) then 3 when null2zero(e2) = 2 and null2zero(e13) = 1 and null2zero(personas.e12a) = 4 then 4 when null2zero(e2) = 2 and null2zero(personas.e13) = 1 and (null2zero(personas.e12a) = 7 or null2zero(personas.e12a) = 11) then 5 when null2zero(e2) = 2 and null2zero(personas.e13) = 2 and null2zero(personas.e12a) = 5 then 8 when null2zero(e2) = 2 and null2zero(e13) = 1 and null2zero(personas.e12a) = 5 then 9 when null2zero(e2) = 2 and null2zero(personas.e12a) = 6 then 10 when null2zero(e2) = 2 and null2zero(personas.e12a) = 15 and null2zero(personas.e13) = 2 then 12 when null2zero(e2) = 2 and null2zero(personas.e12a) = 15 and null2zero(personas.e13) = 1 then 13 when null2zero(e2) = 2 and null2zero(personas.e12a) = 10 and null2zero(personas.e13) = 2 then 14 when null2zero(e2) = 2 and null2zero(personas.e12a) = 10 and null2zero(personas.e13) = 1 then 15 when null2zero(e2) = 2 and null2zero(e13) = 2 and null2zero(personas.e12a) = 12 then 17 when null2zero(e2) = 2 and null2zero(e13) = 1 and null2zero(personas.e12a) = 12 then 18 when null2zero(e2) = 2 and null2zero(e13) = 2 and null2zero(personas.e12a) = 13 then 19 when null2zero(e2) = 2 and null2zero(e13) = 1 and null2zero(personas.e12a) = 13 then 20 when null2zero(e2) = 2 and null2zero(personas.e12a) = 14 then 21 when null2zero(e2) = 2 and (null2zero(personas.e12a) = 99 or null2zero(personas.e12a) = 99 or (null2zero(personas.e13) = 0 or null2zero(personas.e13) = 9) and null2zero(personas.e12a) > 2 and null2zero(personas.e12a) < 16) then 99 when 2 + 2 = 3 then 0 else 0 end,
+      e_nivela = case when null2zero(e2) = 1 and (null2zero(personas.e6a) = 19 or null2zero(personas.e6a) = 20) then 1 when null2zero(e2) = 1 and null2zero(personas.e6a) = 3 then 2 when null2zero(e2) = 1 and (null2zero(personas.e6a) = 7 or null2zero(personas.e6a) = 11) then 4 when null2zero(e2) = 1 and null2zero(personas.e6a) = 12 then 6 when null2zero(e2) = 1 and null2zero(personas.e6a) = 13 then 7 when null2zero(e2) = 1 and null2zero(personas.e6a) = 5 then 8 when null2zero(e2) = 1 and null2zero(personas.e6a) = 6 then 10 when null2zero(e2) = 1 and null2zero(personas.e6a) = 15 then 12 when null2zero(e2) = 1 and null2zero(personas.e6a) = 10 then 14 when null2zero(e2) = 1 and null2zero(personas.e6a) = 14 then 16 when null2zero(e2) = 1 and (null2zero(personas.e6a) = 99 or null2zero(personas.e6a) = 0) then 99 when false then 0 else 0 end,
+      e_nivelb = case when null2zero(e2) = 2 and null2zero(personas.e12a) = 21 then 1 when null2zero(e2) = 2 and null2zero(personas.e13) = 2 and (null2zero(personas.e12a) = 3 or null2zero(personas.e12a) = 4 and null2zero(personas.e16a) >= 1 and null2zero(personas.e16a) <= 6) then 2 when null2zero(e2) = 2 and (null2zero(personas.e13) = 1 and null2zero(personas.e12a) = 3 or null2zero(personas.e12a) = 4 and null2zero(e13) = 2 and null2zero(personas.e16a) = 7) then 3 when null2zero(e2) = 2 and null2zero(personas.e13) = 2 and (null2zero(personas.e12a) = 7 or null2zero(personas.e12a) = 11 or null2zero(personas.e12a) = 4 and null2zero(personas.e16a) >= 8 and null2zero(personas.e16a) <= 9) then 4 when null2zero(e2) = 2 and null2zero(personas.e13) = 1 and (null2zero(personas.e12a) = 7 or null2zero(personas.e12a) = 11) then 5 when null2zero(e2) = 2 and null2zero(personas.e13) = 2 and null2zero(personas.e12a) = 5 then 8 when null2zero(e2) = 2 and null2zero(e13) = 1 and null2zero(personas.e12a) = 5 then 9 when null2zero(e2) = 2 and null2zero(personas.e12a) = 6 then 10 when null2zero(e2) = 2 and null2zero(personas.e12a) = 15 and null2zero(personas.e13) = 2 then 12 when null2zero(e2) = 2 and null2zero(personas.e12a) = 15 and null2zero(personas.e13) = 1 then 13 when null2zero(e2) = 2 and null2zero(personas.e12a) = 10 and null2zero(personas.e13) = 2 then 14 when null2zero(e2) = 2 and null2zero(personas.e12a) = 10 and null2zero(personas.e13) = 1 then 15 when null2zero(e2) = 2 and null2zero(e13) = 2 and null2zero(personas.e12a) = 12 then 17 when null2zero(e2) = 2 and null2zero(e13) = 1 and null2zero(personas.e12a) = 12 then 18 when null2zero(e2) = 2 and null2zero(e13) = 2 and null2zero(personas.e12a) = 13 then 19 when null2zero(e2) = 2 and null2zero(e13) = 1 and null2zero(personas.e12a) = 13 then 20 when null2zero(e2) = 2 and null2zero(personas.e12a) = 14 then 21 when null2zero(e2) = 2 and (null2zero(personas.e12a) = 99 or null2zero(personas.e12a) = 99 or (null2zero(personas.e13) = 0 or null2zero(personas.e13) = 9) and null2zero(personas.e12a) > 2 and null2zero(personas.e12a) < 16) then 99 when 2 = 4 then 0 else 0 end,
       mes_nac = case when null2zero(personas.ti1) = 1 then date_part('month', null2zero(personas.p3a)) else null end
     FROM "personas"  
       ,LATERAL (
