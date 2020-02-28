@@ -71,7 +71,7 @@ export function hijos(context:TableContext):TableDefinition {
             "nullable": true
         },
         {
-            "name": "eder2_esp",
+            "name": "eder10_6_esp",
             "typeName": "bigint",
             "nullable": true
         }

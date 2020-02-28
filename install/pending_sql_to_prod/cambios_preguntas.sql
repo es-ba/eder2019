@@ -26,7 +26,7 @@ update variables_opciones
 
 -- modificar consistencias forigen_dato19, forigen_dato20
 update consistencias set postcondicion ='eder7_4_dis=2'
-  where consistencia in ('forigen_dato19', 'forigen_dato20') and post_condicion='eder7_4_dis=0';
+  where consistencia in ('forigen_dato19', 'forigen_dato20') and postcondicion='eder7_4_dis=0';
   
 
 -----------------------------------------------------------------
@@ -45,7 +45,7 @@ where casillero='2_esp';
 update variables 
   set variable='eder10_6_esp'
   where variable='eder2_esp';
-  --sin opciones;
+--sin opciones;
 
 select count(*) --46
 from hijos where informado(eder2_esp);
