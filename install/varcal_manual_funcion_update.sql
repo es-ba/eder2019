@@ -175,7 +175,9 @@ BEGIN
       eder5_6_comp = annios_personas_comp.eder5_6_comp,
       eder5_7_comp = annios_personas_comp.eder5_7_comp,
       eder5_8_comp = annios_personas_comp.eder5_8_comp,
-      eder5_9_comp = annios_personas_comp.eder5_9_comp
+      eder5_9_comp = annios_personas_comp.eder5_9_comp,
+      rama_comp = annios_personas_comp.rama_comp,
+      ocu_comp = annios_personas_comp.ocu_comp
     FROM "annios_personas"  
       ,(SELECT "operativo","enc","hogar","p0","edad",
       CASE
@@ -198,7 +200,13 @@ BEGIN
         ELSE 0 END as eder5_8_comp,
       CASE
         WHEN eder5_2_comp=1 or eder5_2_comp=2 THEN last_agg(CASE WHEN "eder2019_annios_personas_calculada"."eder5_2_comp"=1 or "eder2019_annios_personas_calculada"."eder5_2_comp"=2 THEN "annios_personas"."eder5_9" ELSE NULL END) OVER (PARTITION BY operativo,enc,hogar,p0 order by edad)
-        ELSE 0 END as eder5_9_comp
+        ELSE 0 END as eder5_9_comp,
+      CASE
+        WHEN eder5_2_comp=1 or eder5_2_comp=2 THEN last_agg(CASE WHEN "eder2019_annios_personas_calculada"."eder5_2_comp"=1 or "eder2019_annios_personas_calculada"."eder5_2_comp"=2 THEN "annios_personas"."rama" ELSE NULL END) OVER (PARTITION BY operativo,enc,hogar,p0 order by edad)
+        ELSE 0 END as rama_comp,
+      CASE
+        WHEN eder5_2_comp=1 or eder5_2_comp=2 THEN last_agg(CASE WHEN "eder2019_annios_personas_calculada"."eder5_2_comp"=1 or "eder2019_annios_personas_calculada"."eder5_2_comp"=2 THEN "annios_personas"."ocu" ELSE NULL END) OVER (PARTITION BY operativo,enc,hogar,p0 order by edad)
+        ELSE 0 END as ocu_comp
       FROM "annios_personas" JOIN "eder2019_annios_personas_calculada" using ("operativo","enc","hogar","p0","edad")) as annios_personas_comp
     WHERE "annios_personas"."operativo"="eder2019_annios_personas_calculada"."operativo" AND "annios_personas"."enc"="eder2019_annios_personas_calculada"."enc" AND "annios_personas"."hogar"="eder2019_annios_personas_calculada"."hogar" AND "annios_personas"."p0"="eder2019_annios_personas_calculada"."p0" AND "annios_personas"."edad"="eder2019_annios_personas_calculada"."edad" AND "annios_personas"."operativo"=p_operativo AND "annios_personas"."enc"=p_id_caso
       AND "annios_personas_comp"."operativo"="eder2019_annios_personas_calculada"."operativo" AND "annios_personas_comp"."enc"="eder2019_annios_personas_calculada"."enc" AND "annios_personas_comp"."hogar"="eder2019_annios_personas_calculada"."hogar" AND "annios_personas_comp"."p0"="eder2019_annios_personas_calculada"."p0" AND "annios_personas_comp"."edad"="eder2019_annios_personas_calculada"."edad";
