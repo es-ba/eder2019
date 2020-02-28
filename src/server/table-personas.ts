@@ -791,18 +791,22 @@ export function personas(context:TableContext):TableDefinition {
         },
         {
             "references": "rama",
+            "alias": "rmadre",
             "fields": [{source: "rama_madre", target:'rama'}]
         },
         {
             "references": "ocupacion",
+            "alias": "ocumadre",
             "fields": [{source: "ocu_madre", target:'ocupacion'}]
         },
         {
             "references": "rama",
+            "alias": "rpadre",
             "fields": [{source: "rama_padre", target:'rama'}]
         },
         {
             "references": "ocupacion",
+            "alias": "ocupadre",
             "fields": [{source: "ocu_padre", target:'ocupacion'}]
         }
     ],
