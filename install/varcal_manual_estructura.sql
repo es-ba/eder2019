@@ -204,6 +204,7 @@ create table "eder2019_personas_calculada" (
   "ultimo_cony" bigint,
   "cohorte_calc" bigint, 
   "dia_nac" bigint, 
+  "e_aesc" bigint, 
   "e_nivel" bigint, 
   "e_nivela" bigint, 
   "e_nivelb" bigint, 
