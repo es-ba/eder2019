@@ -43,7 +43,12 @@ BEGIN
         eder8_6_comp = annios_conyuges_comp.eder8_6_comp
     FROM "annios_conyuges"  
       ,(SELECT "operativo","enc","hogar","p0","conyuge","edad_c",
-          last_agg(CASE WHEN "annios_conyuges"."eder8_3" is null and edad_c = 0 THEN 0 ELSE "annios_conyuges"."eder8_3" END) 
+          last_agg(CASE WHEN "annios_conyuges"."eder8_3" is null and edad_c = 0 THEN 0
+            --cambio manual hardcodeado: se agrega un when extra a la función "completar" para descartar el valor 9 del de la variable 8_3
+            -- ya que se usa visualmente en la retro, pero no se quiere en la variable completa 8_3_comp
+            WHEN "annios_conyuges"."eder8_3" = 9 THEN null 
+            ELSE "annios_conyuges"."eder8_3" END
+            ) 
             OVER (PARTITION BY operativo,enc,hogar,p0,conyuge order by edad_c) as eder8_3_comp,
           last_agg(CASE WHEN "annios_conyuges"."eder8_6" is null and edad_c = 0 THEN 0 ELSE "annios_conyuges"."eder8_6" END) 
             OVER (PARTITION BY operativo,enc,hogar,p0,conyuge order by edad_c) as eder8_6_comp
