@@ -312,6 +312,7 @@ BEGIN
       cant_eder12_1e_con_dato = annios_personas_agg.cant_eder12_1e_con_dato,
       cant_eder12_1f_con_dato = annios_personas_agg.cant_eder12_1f_con_dato,
       cant_eder12_4_con_dato = annios_personas_agg.cant_eder12_4_con_dato,
+      ult_nivel_retro = annios_personas_agg.ult_nivel_retro,
       annio_ultimo_cony = conyuges_agg.annio_ultimo_cony,
       ultimo_cony = conyuges_agg.ultimo_cony,
       cohorte_calc = case when null2zero(p3b) >= 36 and null2zero(p3b) <= 41 then 3 when null2zero(p3b) >= 46 and null2zero(p3b) <= 51 then 2 when null2zero(p3b) >= 66 and null2zero(p3b) <= 71 then 1 else null end,      
@@ -361,7 +362,8 @@ BEGIN
           count(nullif(CASE WHEN informado("annios_personas"."eder12_1d") THEN true ELSE NULL END,false)) as cant_eder12_1d_con_dato,
           count(nullif(CASE WHEN informado("annios_personas"."eder12_1e") THEN true ELSE NULL END,false)) as cant_eder12_1e_con_dato,
           count(nullif(CASE WHEN informado("annios_personas"."eder12_1f") THEN true ELSE NULL END,false)) as cant_eder12_1f_con_dato,
-          count(nullif(CASE WHEN informado("annios_personas"."eder12_4") THEN true ELSE NULL END,false)) as cant_eder12_4_con_dato
+          count(nullif(CASE WHEN informado("annios_personas"."eder12_4") THEN true ELSE NULL END,false)) as cant_eder12_4_con_dato,
+          last_agg("eder2019_annios_personas_calculada"."e_nivel_retro" order by operativo,enc,hogar,p0,edad) as ult_nivel_retro
         FROM "annios_personas" JOIN "eder2019_annios_personas_calculada" using ("operativo","enc","hogar","p0","edad")
         WHERE "personas"."operativo"="annios_personas"."operativo" AND "personas"."enc"="annios_personas"."enc" AND "personas"."hogar"="annios_personas"."hogar" AND "personas"."p0"="annios_personas"."p0"
       ) as annios_personas_agg
