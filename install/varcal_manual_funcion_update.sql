@@ -3,7 +3,6 @@ do $SQL_DUMP$
 ----
 set search_path = eder;
 set role to eder2019_admin;
-
 ----
 CREATE OR REPLACE FUNCTION eder.gen_fun_var_calc() RETURNS TEXT
   LANGUAGE PLPGSQL AS
@@ -46,6 +45,9 @@ BEGIN
           last_agg(CASE WHEN "annios_conyuges"."eder8_3" is null and edad_c = 0 THEN 0
             --cambio manual hardcodeado: se agrega un when extra a la función "completar" para descartar el valor 9 del de la variable 8_3
             -- ya que se usa visualmente en la retro, pero no se quiere en la variable completa 8_3_comp
+            -- update: 
+            -- creo que se podría haber escrito una completa "eder8_3_comp_9_to_null" basada en eder8_3_comp
+            -- la cual tenga en la columna filtro "eder8_3_comp <> 9" y en expresión "null"
             WHEN "annios_conyuges"."eder8_3" = 9 THEN null 
             ELSE "annios_conyuges"."eder8_3" END
             ) 
@@ -70,10 +72,6 @@ BEGIN
         eder2_3_comp = annios_personas_comp.eder2_3_comp,
         eder3_2_comp = annios_personas_comp.eder3_2_comp,
         eder3_3_comp = annios_personas_comp.eder3_3_comp,
-        eder3_4_comp = annios_personas_comp.eder3_4_comp,
-        eder3_5_comp = annios_personas_comp.eder3_5_comp,
-        eder3_6_comp = annios_personas_comp.eder3_6_comp,
-        eder3_7_comp = annios_personas_comp.eder3_7_comp,
         eder4_2_comp = annios_personas_comp.eder4_2_comp,
         eder4_3_comp = annios_personas_comp.eder4_3_comp,
         eder5_2_comp = annios_personas_comp.eder5_2_comp,
@@ -109,14 +107,6 @@ BEGIN
             OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder3_2_comp,
           last_agg(CASE WHEN "annios_personas"."eder3_3" is null and edad = 0 THEN 0 ELSE "annios_personas"."eder3_3" END) 
             OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder3_3_comp,
-          last_agg(CASE WHEN "annios_personas"."eder3_4" is null and edad = 0 THEN 0 ELSE "annios_personas"."eder3_4" END) 
-            OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder3_4_comp,
-          last_agg(CASE WHEN "annios_personas"."eder3_5" is null and edad = 0 THEN 0 ELSE "annios_personas"."eder3_5" END) 
-            OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder3_5_comp,
-          last_agg(CASE WHEN "annios_personas"."eder3_6" is null and edad = 0 THEN 0 ELSE "annios_personas"."eder3_6" END) 
-            OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder3_6_comp,
-          last_agg(CASE WHEN "annios_personas"."eder3_7" is null and edad = 0 THEN 0 ELSE "annios_personas"."eder3_7" END) 
-            OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder3_7_comp,
           last_agg(CASE WHEN "annios_personas"."eder4_2" is null and edad = 0 THEN 0 ELSE "annios_personas"."eder4_2" END) 
             OVER (PARTITION BY operativo,enc,hogar,p0 order by edad) as eder4_2_comp,
           last_agg(CASE WHEN "annios_personas"."eder4_3" is null and edad = 0 THEN 0 ELSE "annios_personas"."eder4_3" END) 
@@ -177,6 +167,10 @@ BEGIN
       eder2_3_2_esp_comp = annios_personas_comp.eder2_3_2_esp_comp,
       eder2_3_3_esp_comp = annios_personas_comp.eder2_3_3_esp_comp,
       eder2_3_4_esp_comp = annios_personas_comp.eder2_3_4_esp_comp,
+      eder3_4_comp = annios_personas_comp.eder3_4_comp,
+      eder3_5_comp = annios_personas_comp.eder3_5_comp,
+      eder3_6_comp = annios_personas_comp.eder3_6_comp,
+      eder3_7_comp = annios_personas_comp.eder3_7_comp,
       eder5_6_comp = annios_personas_comp.eder5_6_comp,
       eder5_7_comp = annios_personas_comp.eder5_7_comp,
       eder5_8_comp = annios_personas_comp.eder5_8_comp,
@@ -194,6 +188,18 @@ BEGIN
       CASE
         WHEN eder2_3_comp = 4 THEN last_agg(CASE WHEN "eder2019_annios_personas_calculada"."eder2_3_comp" = 4 THEN "annios_personas"."eder2_3_4_esp" ELSE NULL END) OVER (PARTITION BY operativo,enc,hogar,p0 order by edad)
         ELSE null END as eder2_3_4_esp_comp,
+      CASE
+        WHEN eder3_3_comp<>7 or informado(eder3_4) THEN last_agg(CASE WHEN "eder2019_annios_personas_calculada"."eder3_3_comp"<>7 or (informado("annios_personas"."eder3_4")) THEN "annios_personas"."eder3_4" ELSE NULL END) OVER (PARTITION BY operativo,enc,hogar,p0 order by edad)
+        ELSE 0 END as eder3_4_comp,
+      CASE
+        WHEN eder3_3_comp<>7 or informado(eder3_5) THEN last_agg(CASE WHEN "eder2019_annios_personas_calculada"."eder3_3_comp"<>7 or (informado("annios_personas"."eder3_5")) THEN "annios_personas"."eder3_5" ELSE NULL END) OVER (PARTITION BY operativo,enc,hogar,p0 order by edad)
+        ELSE 0 END as eder3_5_comp,
+      CASE
+        WHEN eder3_3_comp<>7 or informado(eder3_6) THEN last_agg(CASE WHEN "eder2019_annios_personas_calculada"."eder3_3_comp"<>7 or (informado("annios_personas"."eder3_6")) THEN "annios_personas"."eder3_6" ELSE NULL END) OVER (PARTITION BY operativo,enc,hogar,p0 order by edad)
+        ELSE 0 END as eder3_6_comp,
+      CASE
+        WHEN eder3_3_comp<>7 or informado(eder3_7) THEN last_agg(CASE WHEN "eder2019_annios_personas_calculada"."eder3_3_comp"<>7 or (informado("annios_personas"."eder3_7")) THEN "annios_personas"."eder3_7" ELSE NULL END) OVER (PARTITION BY operativo,enc,hogar,p0 order by edad)
+        ELSE 0 END as eder3_7_comp,
       CASE
         WHEN eder5_2_comp=1 or eder5_2_comp=2 THEN last_agg(CASE WHEN "eder2019_annios_personas_calculada"."eder5_2_comp"=1 or "eder2019_annios_personas_calculada"."eder5_2_comp"=2 THEN "annios_personas"."eder5_6" ELSE NULL END) OVER (PARTITION BY operativo,enc,hogar,p0 order by edad)
         ELSE 0 END as eder5_6_comp,
