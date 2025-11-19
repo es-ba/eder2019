@@ -2283,7 +2283,7 @@ myOwn.wScreens.consistir=function(addrParams){
         ).create());
     })
 }
-
+/*
 var appCache = window.applicationCache;
 appCache.addEventListener('downloading', async function(e) {
     var layout = await awiatForCacheLayout;
@@ -2303,7 +2303,7 @@ appCache.addEventListener('error', async function(e) {
         layout.appendChild(texto);
     }
 }, false);
-
+*/
 function cacheReady(){
     AjaxBestPromise.get({
         url:'ext/app.manifest',
@@ -2329,7 +2329,7 @@ function cacheReady(){
             }, 5000);
         },500)
     });
-}
+}/*
 appCache.addEventListener('updateready', function (e) {
     console.log("actualiza cache");
     if (appCache.status == appCache.UPDATEREADY) {
@@ -2341,7 +2341,7 @@ appCache.addEventListener('updateready', function (e) {
 appCache.addEventListener('cached', function() {
     console.log("cachea primera vez");
     cacheReady()
-}, false );
+}, false );*/
 var awiatForCacheLayout = async function prepareLayoutForChace(){
     await new Promise(function(resolve, _reject){
         window.addEventListener('load',resolve);
@@ -2616,7 +2616,7 @@ async function updateFunc(depot:myOwn.Depot, fieldName:string,nombreAccion:strin
     await grid.retrieveRowAndRefresh(depot);
 }
 
-mostrarComoCachea();
+//mostrarComoCachea();
 
 myOwn.autoSetupFunctions.push(
     async function getReferences(){

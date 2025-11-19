@@ -14,14 +14,15 @@
   ],
   "dependencies": {
     "meta-enc": "~0.7.20",
-    "procesamiento": "~0.7.15"
+    "procesamiento": "~0.7.15",
+    "typescript": "^5.9.3"
   },
   "devDependencies": {
     "@types/mocha": "~7.0.1",
     "@types/yazl": "~2.4.2",
     "discrepances": "~0.2.4",
-    "types.d.ts": "~0.4.14",
-    "mixin-patch": "~0.3.3"
+    "mixin-patch": "~0.3.3",
+    "types.d.ts": "~0.4.14"
   },
   "engines": {
     "node": ">= 12.0.0"
